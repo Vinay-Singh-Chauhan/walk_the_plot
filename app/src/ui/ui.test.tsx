@@ -25,9 +25,9 @@ afterEach(() => {
 });
 
 describe('artUris and design system hygiene', () => {
-  it('memoizes data URIs for all 19 assets', () => {
+  it('memoizes data URIs for all 28 assets', () => {
     const assetKeys = Object.keys(artAssets);
-    expect(assetKeys).toHaveLength(19);
+    expect(assetKeys).toHaveLength(28);
     for (const key of assetKeys) {
       expect(artUris[key as keyof typeof artUris]).toMatch(/^data:image\/svg\+xml;charset=utf-8,/);
     }

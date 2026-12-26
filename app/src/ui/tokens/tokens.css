@@ -64,7 +64,7 @@
   /* Watercolour atmosphere, grain & vignette */
   --wtp-sky-gradient: linear-gradient(180deg, #dce4f2 0%, #efe9e8 42%, #fbf5ee 68%, #f7cdb0 100%);
   --wtp-voice-ribbon-gradient: linear-gradient(90deg, #7c6bc4 0%, #b8a4e3 34%, #f7cdb0 68%, #f2994a 100%);
-  --wtp-vignette-cream: radial-gradient(ellipse 78% 72% at 50% 44%, rgba(251, 245, 238, 0) 54%, rgba(251, 245, 238, 0.56) 82%, #fbf5ee 100%);
+  --wtp-vignette-cream: radial-gradient(ellipse 86% 82% at 50% 46%, rgba(251, 245, 238, 0) 62%, rgba(251, 245, 238, 0.42) 88%, rgba(251, 245, 238, 0.8) 100%);
   --wtp-vignette-bottom: linear-gradient(180deg, rgba(251, 245, 238, 0) 0%, rgba(251, 245, 238, 0.65) 68%, #fbf5ee 100%);
   --wtp-grain-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='wtp-g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23wtp-g)' opacity='0.055'/%3E%3C/svg%3E");
   --wtp-grain-opacity: 0.55;

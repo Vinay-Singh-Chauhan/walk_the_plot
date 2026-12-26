@@ -6,49 +6,123 @@ import { Street } from './Street.tsx';
 afterEach(() => {
   delete document.documentElement.dataset.reducedMotion;
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
+function stubFrames() {
+  let callback: FrameRequestCallback | null = null;
+  let now = 1000;
+  const cancel = vi.fn();
+  vi.stubGlobal('requestAnimationFrame', (fn: FrameRequestCallback) => {
+    callback = fn;
+    return 42;
+  });
+  vi.stubGlobal('cancelAnimationFrame', cancel);
+  return {
+    cancel,
+    /** Runs this many 50 ms frames. */
+    run(frames: number) {
+      for (let i = 0; i < frames; i += 1) {
+        now += 50;
+        callback?.(now);
+      }
+    },
+  };
+}
+
+function scaleOf(el: HTMLElement | null): number {
+  return Number(/scale\(([\d.]+)\)/.exec(el?.style.transform ?? '')?.[1]);
+}
+
 describe('Street', () => {
-  it('lines both left and right sides with shops, lamps, palms, and people', () => {
+  it('lines both sides with walls, lamps, trees and people at several depths', () => {
     const { container } = render(<Street walking={false} ariaLabel="Evening lane" />);
     expect(screen.getByRole('img', { name: 'Evening lane' })).toBeInTheDocument();
 
-    const leftProps = container.querySelectorAll('[data-prop-side="left"]');
-    const rightProps = container.querySelectorAll('[data-prop-side="right"]');
-    expect(leftProps.length).toBeGreaterThanOrEqual(6);
-    expect(rightProps.length).toBeGreaterThanOrEqual(6);
-
-    expect(container.querySelectorAll('[data-prop-kind="elder"]')).toHaveLength(2);
-    expect(container.querySelectorAll('[data-prop-kind="family"]')).toHaveLength(2);
-    expect(container.querySelectorAll('.wtp-road-band')).toHaveLength(7);
-    expect(container.querySelectorAll('.wtp-street-bird')).toHaveLength(2);
+    for (const side of ['left', 'right']) {
+      const kinds = [...container.querySelectorAll<HTMLElement>(`[data-prop-side="${side}"]`)].map(
+        (el) => el.dataset.propKind,
+      );
+      const count = (...wanted: string[]) => kinds.filter((kind) => wanted.includes(kind ?? '')).length;
+      expect(count('building')).toBeGreaterThanOrEqual(3);
+      expect(count('lamp')).toBeGreaterThanOrEqual(2);
+      expect(count('palm', 'neem')).toBeGreaterThanOrEqual(2);
+      expect(new Set(kinds)).toEqual(
+        new Set(['building', 'lamp', 'palm', 'neem', 'elder', 'family', 'vendor', 'walker', 'children']),
+      );
+    }
+    expect(container.querySelectorAll('.wtp-street-bird').length).toBeGreaterThanOrEqual(2);
   });
 
-  it('advances perspective prop z positions and walking bob when walking', () => {
-    const raf = { cb: null as FrameRequestCallback | null };
-    vi.stubGlobal('requestAnimationFrame', (fn: FrameRequestCallback) => {
-      raf.cb = fn;
-      return 42;
-    });
-    const cancelSpy = vi.fn();
-    vi.stubGlobal('cancelAnimationFrame', cancelSpy);
-
+  it('scrolls the paving, brings the street closer and bobs with each step while walking', () => {
+    const raf = stubFrames();
     const { container, unmount } = render(<Street walking cadenceSpm={110} />);
-    const stage = container.querySelector('.wtp-street');
-    expect(stage).toHaveAttribute('data-walking', 'true');
+    expect(container.querySelector('.wtp-street')).toHaveAttribute('data-walking', 'true');
 
-    const firstProp = container.querySelector<HTMLElement>('.wtp-street-prop');
-    const initialZ = Number(firstProp?.dataset.propZ);
-    raf.cb?.(100);
-    raf.cb?.(140);
-    const movedZ = Number(firstProp?.dataset.propZ);
-    expect(movedZ).toBeGreaterThan(initialZ);
-
+    const ground = container.querySelector<HTMLElement>('.wtp-street-ground');
     const world = container.querySelector<HTMLElement>('.wtp-street-world');
-    expect(world?.style.transform).toContain('translate3d(0,');
+    const lamp = container.querySelector<HTMLElement>('[data-prop-id="lamp-l-0"]');
+    const groundBefore = ground?.style.transform;
+    const scaleBefore = scaleOf(lamp);
+    expect(groundBefore).toContain('rotateX(90deg)');
+
+    raf.run(20);
+    expect(ground?.style.transform).not.toBe(groundBefore);
+    expect(scaleOf(lamp)).toBeGreaterThan(scaleBefore);
+    expect(world?.style.transform).toMatch(/^translate3d\((?!0px, 0px)/);
 
     unmount();
-    expect(cancelSpy).toHaveBeenCalled();
+    expect(raf.cancel).toHaveBeenCalled();
+  });
+
+  it('moves further in the same time at a brisker cadence', () => {
+    const growth = (cadenceSpm: number) => {
+      const raf = stubFrames();
+      const { container, unmount } = render(<Street walking cadenceSpm={cadenceSpm} />);
+      const lamp = container.querySelector<HTMLElement>('[data-prop-id="lamp-l-0"]');
+      const before = scaleOf(lamp);
+      raf.run(30);
+      const after = scaleOf(lamp);
+      unmount();
+      return after - before;
+    };
+    expect(growth(130)).toBeGreaterThan(growth(70) * 1.5);
+  });
+
+  it('freezes in place, without jumping back, the moment walking ends', () => {
+    const raf = stubFrames();
+    const { container, rerender } = render(<Street walking cadenceSpm={110} />);
+    raf.run(20);
+    const snapshot = () =>
+      [...container.querySelectorAll<HTMLElement>('.wtp-street-item, .wtp-street-ground')].map(
+        (el) => el.style.transform,
+      );
+    const whenStopped = snapshot();
+
+    rerender(<Street walking={false} cadenceSpm={110} />);
+    expect(raf.cancel).toHaveBeenCalled();
+    expect(snapshot()).toEqual(whenStopped);
+    expect(container.querySelector('.wtp-street')).toHaveClass('wtp-street--still');
+  });
+
+  it('sends passed items to the far end, behind everything else, so the street never empties', () => {
+    const raf = stubFrames();
+    const { container } = render(<Street walking cadenceSpm={120} />);
+    const lamp = container.querySelector<HTMLElement>('[data-prop-id="lamp-r-0"]');
+    const layerBefore = Number(lamp?.style.zIndex);
+    raf.run(60);
+    const layers = [...container.querySelectorAll<HTMLElement>('[data-prop-kind]')].map((el) =>
+      Number(el.style.zIndex),
+    );
+    expect(Number(lamp?.style.zIndex)).toBeLessThan(layerBefore);
+    expect(new Set(layers).size).toBe(layers.length);
+    raf.run(600);
+    for (const side of ['left', 'right']) {
+      const shown = [...container.querySelectorAll<HTMLElement>(`[data-prop-side="${side}"]`)].filter(
+        (el) => el.style.visibility !== 'hidden',
+      );
+      expect(shown.length).toBeGreaterThanOrEqual(6);
+    }
   });
 
   it('stops dead when walking is false or cadence is 0', () => {

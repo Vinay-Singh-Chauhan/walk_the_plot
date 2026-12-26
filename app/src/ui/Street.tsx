@@ -1,7 +1,36 @@
-import { useEffect, useRef, type ReactElement, type ReactNode } from 'react';
+import {
+  Fragment,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import type { ClueIconKey, TaraMood } from './art/index.ts';
 import { artUris, lampStateUris } from './artUris.ts';
 import { ClueIcon } from './Icon.tsx';
+import { DockHeightContext } from './shellViewport.ts';
+import {
+  CAP_WIDTH_M,
+  GROUND_LENGTH_M,
+  GROUND_TILE_M,
+  GROUND_WIDTH_M,
+  LOOP_M,
+  RECYCLE_Z_M,
+  STREET_ITEMS,
+  cameraLift,
+  groundTransform,
+  placeCap,
+  placeUpright,
+  placeWall,
+  speedFor,
+  viewportFor,
+  type Placement,
+  type StreetItem,
+  type Viewport,
+} from './streetScene.ts';
 import { useReducedMotion } from './useReducedMotion.ts';
 
 export interface StreetProps {
@@ -21,59 +50,35 @@ export interface StreetProps {
   className?: string;
 }
 
-type PropKind = 'shop' | 'lamp' | 'palm' | 'elder' | 'family';
+const isDarkLamp = (item: StreetItem, darkLamp: boolean): boolean =>
+  item.kind === 'lamp' && darkLamp && (item.slotIdx ?? 0) % 2 === 0;
 
-interface StreetPropSpec {
-  readonly id: string;
-  readonly kind: PropKind;
-  readonly side: -1 | 1;
-  readonly initialZ: number;
-  readonly laneX: number;
-  readonly width: number;
-  readonly yShift: number;
-  readonly flip?: boolean;
-  readonly slotIdx?: number;
+function artUriFor(item: StreetItem, darkLamp: boolean): string {
+  if (item.kind === 'lamp') return isDarkLamp(item, darkLamp) ? lampStateUris.dark : lampStateUris.glow;
+  return artUris[item.art];
 }
 
-const MAX_Z = 1.14;
-const BAND_COUNT = 7;
+// Farther things sit lower in the stack. Everything approaches at the same speed, so the order
+// only changes when an item goes back to the far end.
+const TOP_LAYER = 1_000_000;
+const INITIAL_LAYERS: readonly number[] = STREET_ITEMS.map(
+  (item) => TOP_LAYER - STREET_ITEMS.filter((other) => other.z < item.z).length,
+);
 
-// Balanced left and right composition so both edges of the street feel lush and alive.
-const STREET_PROPS: readonly StreetPropSpec[] = [
-  { id: 'shop-l-0', kind: 'shop', side: -1, initialZ: 0.08, laneX: 1.06, width: 228, yShift: 0.14 },
-  { id: 'shop-r-0', kind: 'shop', side: 1, initialZ: 0.18, laneX: 1.06, width: 228, yShift: 0.14 },
-  { id: 'palm-r-0', kind: 'palm', side: 1, initialZ: 0.28, laneX: 0.86, width: 172, yShift: 0.12 },
-  { id: 'lamp-l-1', kind: 'lamp', side: -1, initialZ: 0.32, laneX: 0.58, width: 124, yShift: 0.16, slotIdx: 1 },
-  { id: 'lamp-r-0', kind: 'lamp', side: 1, initialZ: 0.42, laneX: 0.58, width: 128, yShift: 0.16, slotIdx: 0 },
-  { id: 'shop-l-1', kind: 'shop', side: -1, initialZ: 0.48, laneX: 1.04, width: 228, yShift: 0.14 },
-  { id: 'elder-r-0', kind: 'elder', side: 1, initialZ: 0.54, laneX: 0.56, width: 92, yShift: 0.18, flip: true },
-  { id: 'shop-r-1', kind: 'shop', side: 1, initialZ: 0.58, laneX: 1.04, width: 228, yShift: 0.14 },
-  { id: 'palm-l-0', kind: 'palm', side: -1, initialZ: 0.62, laneX: 0.86, width: 172, yShift: 0.12 },
-  { id: 'elder-l-0', kind: 'elder', side: -1, initialZ: 0.66, laneX: 0.55, width: 94, yShift: 0.18 },
-  { id: 'family-r-0', kind: 'family', side: 1, initialZ: 0.72, laneX: 0.66, width: 112, yShift: 0.18, flip: true },
-  { id: 'lamp-l-3', kind: 'lamp', side: -1, initialZ: 0.78, laneX: 0.6, width: 124, yShift: 0.16, slotIdx: 3 },
-  { id: 'family-l-0', kind: 'family', side: -1, initialZ: 0.84, laneX: 0.68, width: 114, yShift: 0.18 },
-  { id: 'palm-r-1', kind: 'palm', side: 1, initialZ: 0.88, laneX: 0.88, width: 172, yShift: 0.12, flip: true },
-  { id: 'lamp-r-2', kind: 'lamp', side: 1, initialZ: 0.92, laneX: 0.6, width: 124, yShift: 0.16, slotIdx: 2 },
-  { id: 'shop-l-2', kind: 'shop', side: -1, initialZ: 0.98, laneX: 1.08, width: 228, yShift: 0.14 },
-];
+const paving = { backgroundImage: `url("${artUris.groundPaving}")` };
 
-const BAND_INDICES = Array.from({ length: BAND_COUNT }, (_, i) => i);
+const lengthInUnits = (metres: number): string => `calc(var(--wtp-street-unit) * ${metres})`;
 
-function propUriFor(spec: StreetPropSpec, darkLamp: boolean): string {
-  switch (spec.kind) {
-    case 'shop':
-      return spec.side < 0 ? artUris.propShopLeft : artUris.propShopRight;
-    case 'palm':
-      return artUris.propPalm;
-    case 'elder':
-      return artUris.personElder;
-    case 'family':
-      return artUris.personFamily;
-    case 'lamp': {
-      const isDark = darkLamp && (spec.slotIdx ?? 0) % 2 === 0;
-      return isDark ? lampStateUris.dark : lampStateUris.glow;
-    }
+function applyPlacement(el: HTMLElement | null, placement: Placement): void {
+  if (!el) return;
+  const visibility = placement.visible ? 'visible' : 'hidden';
+  if (el.style.visibility !== visibility) el.style.visibility = visibility;
+  if (!placement.visible) return;
+  el.style.transform = placement.transform;
+  const opacity = placement.opacity.toFixed(2);
+  if (el.dataset.o !== opacity) {
+    el.dataset.o = opacity;
+    el.style.opacity = opacity;
   }
 }
 
@@ -106,108 +111,105 @@ export function Street({
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const worldRef = useRef<HTMLDivElement | null>(null);
-  const propRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const bandRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const zStateRef = useRef<number[]>(STREET_PROPS.map((item) => item.initialZ));
-  const bandZRef = useRef<number[]>(BAND_INDICES.map((i) => (i / BAND_COUNT) * MAX_Z));
-  const bobPhaseRef = useRef<number>(0);
+  const groundRef = useRef<HTMLDivElement | null>(null);
+  const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const capRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const zRef = useRef<number[]>(STREET_ITEMS.map((item) => item.z));
+  const lowestLayerRef = useRef(TOP_LAYER - STREET_ITEMS.length);
+  const travelledRef = useRef(0);
+  const bobPhaseRef = useRef(0);
 
-  useEffect(() => {
+  const dockHeight = useContext(DockHeightContext);
+  const [view, setView] = useState<Viewport>(() => viewportFor(390, 740));
+
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const measure = () => {
+      const width = stage.clientWidth || 390;
+      const height = stage.clientHeight || 740;
+      setView((prev) => (prev.width === width && prev.height === height ? prev : viewportFor(width, height)));
+    };
+    measure();
+    if (typeof ResizeObserver !== 'function') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  // Layout effect: the first painted frame already shows the full street.
+  useLayoutEffect(() => {
     const renderScene = () => {
-      const stageW = stageRef.current?.clientWidth || 390;
-      const stageH = stageRef.current?.clientHeight || 640;
-      const spreadX = Math.max(stageW * 0.56, 220);
-      const dropY = stageH * 0.45;
-
-      // Project paving bands down the converging road with p = z^2.25.
-      for (let i = 0; i < BAND_COUNT; i += 1) {
-        const el = bandRefs.current[i];
-        if (!el) continue;
-        const z = bandZRef.current[i];
-        const p = Math.pow(z, 2.25);
-        const y = p * dropY;
-        const scaleX = 0.42 + p * 5.2;
-        const scaleY = 0.5 + p * 1.65;
-        let opacity = 0.42;
-        if (z < 0.14) opacity *= z / 0.14;
-        else if (z > 0.94) opacity *= Math.max(0, 1 - (z - 0.94) / 0.2);
-
-        el.style.opacity = opacity.toFixed(3);
-        el.style.transform = `translate3d(-50%, ${y.toFixed(1)}px, 0) scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
-      }
-
-      // Project shops, lamps, palms, elders, and families outward from the vanishing point.
-      for (let i = 0; i < STREET_PROPS.length; i += 1) {
-        const spec = STREET_PROPS[i];
-        const el = propRefs.current[i];
-        if (!el) continue;
-
-        const z = zStateRef.current[i];
-        const p = Math.pow(z, 2.25);
-        const scale = 0.09 + p * 1.24;
-        const x = spec.side * spec.laneX * spreadX * (0.14 + p * 1.08);
-        const y = p * dropY + spec.yShift * stageH * p * 0.24;
-        let opacity = 1;
-        if (z < 0.14) opacity = z / 0.14;
-        else if (z > 0.96) opacity = Math.max(0, 1 - (z - 0.96) / 0.18);
-
-        el.style.zIndex = String(Math.round(z * 100));
-        el.style.opacity = opacity.toFixed(3);
-        el.dataset.propZ = z.toFixed(3);
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -92%) scale(${scale.toFixed(3)})`;
-      }
+      if (groundRef.current) groundRef.current.style.transform = groundTransform(travelledRef.current, view);
+      STREET_ITEMS.forEach((item, i) => {
+        const z = zRef.current[i];
+        if (item.kind === 'building') {
+          applyPlacement(itemRefs.current[i], placeWall(item, z, view));
+          applyPlacement(capRefs.current[i], placeCap(item, z, view));
+        } else {
+          applyPlacement(itemRefs.current[i], placeUpright(item, z, view));
+        }
+      });
     };
 
     renderScene();
+    if (!isMoving || typeof requestAnimationFrame !== 'function') return;
 
-    if (!isMoving || typeof requestAnimationFrame !== 'function') {
-      if (worldRef.current) {
-        worldRef.current.style.transform = 'translate3d(0, 0, 0)';
-      }
-      return;
-    }
-
+    const world = worldRef.current;
+    const speed = speedFor(effectiveCadence);
     let rafId = 0;
-    let lastTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    let lastTs: number | null = null;
 
     const step = (ts: number) => {
-      const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+      const dt = lastTs === null ? 0 : Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
       lastTs = ts;
-      const speed = (effectiveCadence / 104) * 0.175;
+      const advance = speed * dt;
+      travelledRef.current += advance;
 
-      for (let i = 0; i < STREET_PROPS.length; i += 1) {
-        let nextZ = zStateRef.current[i] + speed * dt;
-        if (nextZ > MAX_Z) nextZ -= MAX_Z;
-        zStateRef.current[i] = nextZ;
+      for (let i = 0; i < STREET_ITEMS.length; i += 1) {
+        const z = zRef.current[i] - advance;
+        if (z >= RECYCLE_Z_M) {
+          zRef.current[i] = z;
+          continue;
+        }
+        zRef.current[i] = z + LOOP_M;
+        lowestLayerRef.current -= 1;
+        const layer = String(lowestLayerRef.current);
+        const el = itemRefs.current[i];
+        const cap = capRefs.current[i];
+        if (el) el.style.zIndex = layer;
+        if (cap) cap.style.zIndex = layer;
       }
 
-      for (let i = 0; i < BAND_COUNT; i += 1) {
-        let nextBandZ = bandZRef.current[i] + speed * dt;
-        if (nextBandZ > MAX_Z) nextBandZ -= MAX_Z;
-        bandZRef.current[i] = nextBandZ;
-      }
-
+      // One dip per step, and a slower sway from the left foot to the right.
       bobPhaseRef.current += dt * (effectiveCadence / 60) * Math.PI * 2;
-      const bobY = Math.sin(bobPhaseRef.current) * 3.2;
-      if (worldEl) {
-        worldEl.style.transform = `translate3d(0, ${bobY.toFixed(2)}px, 0)`;
+      if (world) {
+        const bobY = Math.sin(bobPhaseRef.current) * 2.6;
+        const swayX = Math.sin(bobPhaseRef.current / 2) * 1.8;
+        world.style.transform = `translate3d(${swayX.toFixed(2)}px, ${bobY.toFixed(2)}px, 0)`;
       }
 
       renderScene();
       rafId = requestAnimationFrame(step);
     };
 
-    const worldEl = worldRef.current;
     rafId = requestAnimationFrame(step);
     return () => {
-      if (typeof cancelAnimationFrame === 'function') {
-        cancelAnimationFrame(rafId);
-      }
-      if (worldEl) {
-        worldEl.style.transform = 'translate3d(0, 0, 0)';
-      }
+      if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+      if (world) world.style.transform = 'translate3d(0, 0, 0)';
     };
-  }, [isMoving, effectiveCadence]);
+  }, [isMoving, effectiveCadence, view]);
+
+  // The layer is written by the walk loop from here on, so React only sets the starting value.
+  useLayoutEffect(() => {
+    STREET_ITEMS.forEach((_, i) => {
+      const layer = String(INITIAL_LAYERS[i]);
+      const el = itemRefs.current[i];
+      const cap = capRefs.current[i];
+      if (el) el.style.zIndex = layer;
+      if (cap) cap.style.zIndex = layer;
+    });
+  }, []);
 
   const classes = [
     'wtp-street',
@@ -219,11 +221,17 @@ export function Street({
     .filter(Boolean)
     .join(' ');
 
+  const stageStyle = {
+    ...(height ? { height } : {}),
+    '--wtp-street-unit': `${view.unit}px`,
+    '--wtp-street-horizon': `${view.horizonY}px`,
+  } as CSSProperties;
+
   return (
     <div
       ref={stageRef}
       className={classes}
-      style={height ? { height } : undefined}
+      style={stageStyle}
       role={ariaLabel ? 'img' : undefined}
       aria-label={ariaLabel}
       data-walking={isMoving ? 'true' : 'false'}
@@ -233,84 +241,79 @@ export function Street({
       data-clue-type={clueType}
       data-tara-mood={taraMood}
     >
-      <div ref={worldRef} className="wtp-street-world" aria-hidden="true">
-        <div className="wtp-street-horizon">
+      <div
+        className="wtp-street-camera"
+        style={{ transform: `translate3d(0, ${-cameraLift(view, dockHeight)}px, 0)` }}
+        aria-hidden="true"
+      >
+        <div ref={worldRef} className="wtp-street-world">
           <img src={artUris.horizonBackdrop} alt="" className="wtp-street-horizon-img" draggable={false} />
-        </div>
 
-        <div className="wtp-street-birds">
-          <svg
-            width="28"
-            height="14"
-            viewBox="0 0 28 14"
-            fill="none"
-            className="wtp-street-bird wtp-street-bird--a"
-            aria-hidden="true"
-          >
-            <path d="M2 10Q8 3 14 9Q20 3 26 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-          <svg
-            width="22"
-            height="12"
-            viewBox="0 0 28 14"
-            fill="none"
-            className="wtp-street-bird wtp-street-bird--b"
-            aria-hidden="true"
-          >
-            <path d="M2 10Q8 4 14 9Q20 4 26 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-        </div>
-
-        <div className="wtp-street-road">
-          <svg className="wtp-street-road-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
-            <polygon points="462,542 538,542 960,1000 40,1000" className="wtp-road-surface" />
-            <line x1="462" y1="542" x2="40" y2="1000" className="wtp-road-kerb" />
-            <line x1="538" y1="542" x2="960" y2="1000" className="wtp-road-kerb" />
-            <line x1="448" y1="542" x2="0" y2="1000" className="wtp-road-kerb-outer" />
-            <line x1="552" y1="542" x2="1000" y2="1000" className="wtp-road-kerb-outer" />
-            <polygon points="496,542 504,542 522,1000 478,1000" className="wtp-road-center" />
-          </svg>
-          <div className="wtp-road-bands">
-            {BAND_INDICES.map((idx) => (
-              <div
-                key={idx}
-                ref={(node) => {
-                  bandRefs.current[idx] = node;
-                }}
-                className="wtp-road-band"
-              />
+          <div className="wtp-street-birds">
+            {(['a', 'b', 'c'] as const).map((bird) => (
+              <svg key={bird} viewBox="0 0 28 14" fill="none" className={`wtp-street-bird wtp-street-bird--${bird}`}>
+                <path d="M2 10Q8 3 14 9Q20 3 26 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
             ))}
           </div>
-        </div>
 
-        <div className="wtp-street-props">
-          {STREET_PROPS.map((spec, idx) => {
-            const isDarkLamp = spec.kind === 'lamp' && darkLamp && (spec.slotIdx ?? 0) % 2 === 0;
-            return (
-              <div
-                key={spec.id}
-                ref={(node) => {
-                  propRefs.current[idx] = node;
-                }}
-                className="wtp-street-prop"
-                style={{ width: `${spec.width}px` }}
-                data-prop-kind={spec.kind}
-                data-prop-side={spec.side < 0 ? 'left' : 'right'}
-                data-lamp-state={spec.kind === 'lamp' ? (isDarkLamp ? 'dark' : 'glow') : undefined}
-              >
-                {isDarkLamp ? <span className="wtp-street-dark-pool" /> : null}
-                <img
-                  src={propUriFor(spec, darkLamp)}
-                  alt=""
-                  className={spec.flip ? 'wtp-street-prop-img wtp-street-prop-img--flip' : 'wtp-street-prop-img'}
-                  draggable={false}
-                />
-              </div>
-            );
-          })}
+          <div className="wtp-street-earth" />
+          <div
+            ref={groundRef}
+            className="wtp-street-ground"
+            style={{
+              ...paving,
+              width: lengthInUnits(GROUND_WIDTH_M),
+              height: lengthInUnits(GROUND_LENGTH_M),
+              backgroundSize: `100% ${lengthInUnits(GROUND_TILE_M)}`,
+            }}
+          />
+          <div className="wtp-street-haze" />
+
+          <div className="wtp-street-props">
+            {STREET_ITEMS.map((item, i) => {
+              const dark = isDarkLamp(item, darkLamp);
+              return (
+                <Fragment key={item.id}>
+                  {item.cap ? (
+                    <div
+                      ref={(node) => {
+                        capRefs.current[i] = node;
+                      }}
+                      className={`wtp-street-item wtp-street-cap wtp-street-cap--${item.cap}`}
+                      style={{ width: lengthInUnits(CAP_WIDTH_M), height: lengthInUnits(item.heightM) }}
+                    />
+                  ) : null}
+                  <div
+                    ref={(node) => {
+                      itemRefs.current[i] = node;
+                    }}
+                    className="wtp-street-item"
+                    style={{
+                      width: lengthInUnits(item.widthM * item.detail),
+                      height: lengthInUnits(item.heightM * item.detail),
+                    }}
+                    data-prop-id={item.id}
+                    data-prop-kind={item.kind}
+                    data-prop-side={item.side < 0 ? 'left' : item.side > 0 ? 'right' : 'across'}
+                    data-lamp-state={item.kind === 'lamp' ? (dark ? 'dark' : 'glow') : undefined}
+                  >
+                    {dark ? <span className="wtp-street-dark-pool" /> : null}
+                    <img
+                      src={artUriFor(item, darkLamp)}
+                      alt=""
+                      className={item.flip ? 'wtp-street-item-img wtp-street-item-img--flip' : 'wtp-street-item-img'}
+                      draggable={false}
+                    />
+                  </div>
+                </Fragment>
+              );
+            })}
+          </div>
         </div>
       </div>
 
+      <div className="wtp-street-light" aria-hidden="true" />
       <div className="wtp-street-vignette" aria-hidden="true" />
       <div className="wtp-street-vignette-bottom" aria-hidden="true" />
       <div className="wtp-street-arch" aria-hidden="true">

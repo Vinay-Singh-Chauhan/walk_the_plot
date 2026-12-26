@@ -55,7 +55,7 @@ export const atmosphere = {
   skyGradient: 'linear-gradient(180deg, #DCE4F2 0%, #EFE9E8 42%, #FBF5EE 68%, #F7CDB0 100%)',
   voiceRibbonGradient: 'linear-gradient(90deg, #7C6BC4 0%, #B8A4E3 34%, #F7CDB0 68%, #F2994A 100%)',
   vignetteCream:
-    'radial-gradient(ellipse 78% 72% at 50% 44%, rgba(251, 245, 238, 0) 54%, rgba(251, 245, 238, 0.56) 82%, #FBF5EE 100%)',
+    'radial-gradient(ellipse 86% 82% at 50% 46%, rgba(251, 245, 238, 0) 62%, rgba(251, 245, 238, 0.42) 88%, rgba(251, 245, 238, 0.8) 100%)',
   vignetteBottom:
     'linear-gradient(180deg, rgba(251, 245, 238, 0) 0%, rgba(251, 245, 238, 0.65) 68%, #FBF5EE 100%)',
   grainOpacity: 0.55,

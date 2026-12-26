@@ -49,7 +49,7 @@ Until those packages are installed, `--wtp-font-display` and `--wtp-font-body` f
 
 - `@media (prefers-reduced-motion: reduce)` and `:root[data-reduced-motion='true']` collapse durations and freeze the 2.5D street perspective loop, substituting calm cross-fades (`240ms`).
 - `--wtp-grain-texture` supplies a static, ultra-lightweight inline SVG paper grain overlay (never animated per frame).
-- `--wtp-vignette-cream` and `--wtp-vignette-bottom` melt the arched street gently into the cream ground.
+- `--wtp-vignette-cream` and `--wtp-vignette-bottom` soften only the outer edge, so the street stays the brightest part of the picture.
 
 ## Touch target rule
 

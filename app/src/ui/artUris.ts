@@ -34,6 +34,15 @@ export const artUris: Readonly<Record<ArtAssetKey, string>> = {
   clueClear: getArtDataUri('clueClear'),
   brassBell: getArtDataUri('brassBell'),
   voiceRibbon: getArtDataUri('voiceRibbon'),
+  facadeChai: getArtDataUri('facadeChai'),
+  facadeHaveli: getArtDataUri('facadeHaveli'),
+  facadeHome: getArtDataUri('facadeHome'),
+  propNeem: getArtDataUri('propNeem'),
+  propToran: getArtDataUri('propToran'),
+  personVendor: getArtDataUri('personVendor'),
+  personWalker: getArtDataUri('personWalker'),
+  personChildren: getArtDataUri('personChildren'),
+  groundPaving: getArtDataUri('groundPaving'),
 };
 
 export const taraMoodUris: Readonly<Record<TaraMood, string>> = {

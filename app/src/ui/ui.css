@@ -716,192 +716,199 @@
   isolation: isolate;
 }
 
+/* Tilts the whole picture up when a tall dock would hide the road */
+.wtp-street-camera {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--wtp-duration-slow) var(--wtp-ease-out);
+}
+
 .wtp-street-world {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 54%;
   will-change: transform;
-  transition: filter var(--wtp-duration-base) var(--wtp-ease-out);
 }
 
 .wtp-street--dim .wtp-street-world {
   filter: saturate(0.76) brightness(0.96);
 }
 
-.wtp-street-horizon {
+.wtp-street-horizon-img {
   position: absolute;
-  inset: 0;
-  z-index: var(--wtp-z-horizon);
+  left: -2%;
+  top: -8px;
+  width: 104%;
+  height: calc(var(--wtp-street-horizon) + 12px);
+  object-fit: cover;
+  object-position: 50% 100%;
+  display: block;
   pointer-events: none;
 }
 
-.wtp-street-horizon-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 52%;
-  display: block;
-}
-
-/* Gliding silhouette birds (cheap CSS transform only) */
+/* Birds cross only now and then: each spends most of its cycle out of the picture */
 .wtp-street-birds {
   position: absolute;
   inset: 0;
-  z-index: calc(var(--wtp-z-horizon) + 1);
   pointer-events: none;
-  overflow: hidden;
 }
 
 .wtp-street-bird {
   position: absolute;
-  top: 24%;
-  left: -12%;
+  left: -40px;
+  width: 26px;
+  height: 13px;
   color: var(--wtp-plum-soft);
-  opacity: 0.44;
+  opacity: 0.6;
   will-change: transform;
+  animation: wtp-bird-glide 24s linear infinite;
 }
 
 .wtp-street-bird--a {
-  top: 21%;
-  animation: wtp-bird-glide-a 19s linear infinite;
+  top: calc(var(--wtp-street-horizon) * 0.46);
+  animation-delay: -4s;
 }
 
 .wtp-street-bird--b {
-  top: 28%;
-  animation: wtp-bird-glide-b 26s linear infinite;
-  animation-delay: -9s;
-  opacity: 0.34;
+  top: calc(var(--wtp-street-horizon) * 0.52);
+  width: 20px;
+  height: 10px;
+  animation-delay: -3.4s;
+}
+
+.wtp-street-bird--c {
+  top: calc(var(--wtp-street-horizon) * 0.4);
+  width: 18px;
+  height: 9px;
+  animation-delay: -15s;
 }
 
 .wtp-street--still .wtp-street-bird {
   animation-play-state: paused;
 }
 
-@keyframes wtp-bird-glide-a {
+@keyframes wtp-bird-glide {
   from {
-    transform: translate3d(0, 0, 0) scale(0.92);
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(calc(50vw + 40px), -16px, 0);
   }
   50% {
-    transform: translate3d(62vw, -10px, 0) scale(1);
+    transform: translate3d(calc(100vw + 80px), 6px, 0);
   }
   to {
-    transform: translate3d(124vw, 4px, 0) scale(0.86);
+    transform: translate3d(calc(100vw + 80px), 6px, 0);
   }
 }
 
-@keyframes wtp-bird-glide-b {
-  from {
-    transform: translate3d(118vw, 0, 0) scale(0.76);
-  }
-  50% {
-    transform: translate3d(52vw, 8px, 0) scale(0.84);
-  }
-  to {
-    transform: translate3d(-12vw, -6px, 0) scale(0.7);
-  }
-}
-
-/* Perspective converging road with scrolling paving bands */
-.wtp-street-road {
+/* Earth fills everything below the horizon; the paved lane lies on top of it */
+.wtp-street-earth {
   position: absolute;
-  inset: 0;
-  z-index: var(--wtp-z-road);
-  pointer-events: none;
-  overflow: hidden;
+  left: -2%;
+  right: -2%;
+  top: var(--wtp-street-horizon);
+  bottom: -60%;
+  background-image: linear-gradient(
+    180deg,
+    var(--wtp-peach-wash) 0%,
+    var(--wtp-cream-deep) 14%,
+    var(--wtp-sandstone) 60%,
+    var(--wtp-sandstone) 100%
+  );
 }
 
-.wtp-street-road-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.wtp-road-surface {
-  fill: var(--wtp-sandstone);
-  opacity: 0.34;
-}
-
-.wtp-road-kerb {
-  stroke: var(--wtp-paper);
-  stroke-width: 3.5;
-  opacity: 0.72;
-}
-
-.wtp-road-kerb-outer {
-  stroke: var(--wtp-sandstone-shadow);
-  stroke-width: 2;
-  opacity: 0.48;
-}
-
-.wtp-road-center {
-  fill: var(--wtp-paper);
-  opacity: 0.3;
-}
-
-.wtp-road-bands {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.wtp-road-band {
+.wtp-street-ground {
   position: absolute;
   left: 50%;
-  top: 54.2%;
-  width: 96px;
-  height: 5px;
-  border-radius: var(--wtp-radius-pill);
+  top: var(--wtp-street-horizon);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.wtp-street-haze {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--wtp-street-horizon) - 5%);
+  height: 13%;
   background-image: linear-gradient(
-    90deg,
+    180deg,
     transparent 0%,
-    var(--wtp-sandstone-shadow) 16%,
-    var(--wtp-paper) 50%,
-    var(--wtp-sandstone-shadow) 84%,
+    var(--wtp-peach-wash) 40%,
+    var(--wtp-peach-glow) 62%,
     transparent 100%
   );
-  opacity: 0;
-  transform-origin: 50% 50%;
-  will-change: transform, opacity;
 }
 
 .wtp-street-props {
   position: absolute;
-  inset: 0;
-  z-index: var(--wtp-z-props);
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.wtp-street-prop {
-  position: absolute;
   left: 50%;
-  top: 54.2%;
-  transform-origin: 50% 96%;
-  will-change: transform, opacity;
+  top: var(--wtp-street-horizon);
+  width: 0;
+  height: 0;
+  isolation: isolate;
   pointer-events: none;
-  opacity: 0;
 }
 
-.wtp-street-prop-img {
+.wtp-street-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+
+.wtp-street-item-img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  max-width: none;
   user-select: none;
-  pointer-events: none;
 }
 
-.wtp-street-prop-img--flip {
+.wtp-street-item-img--flip {
   transform: scaleX(-1);
+}
+
+/* The end wall of a building, in the same wash as its front */
+.wtp-street-cap {
+  border-top: calc(var(--wtp-street-unit) * 0.24) solid var(--wtp-sandstone-deep);
+  border-bottom: calc(var(--wtp-street-unit) * 0.32) solid var(--wtp-sandstone-shadow);
+  box-sizing: border-box;
+}
+
+.wtp-street-cap--peach {
+  background-image: linear-gradient(180deg, var(--wtp-peach) 0%, var(--wtp-sandstone) 100%);
+}
+
+.wtp-street-cap--lavender {
+  background-image: linear-gradient(180deg, var(--wtp-lavender) 0%, var(--wtp-sandstone) 100%);
+}
+
+.wtp-street-cap--haze {
+  background-image: linear-gradient(180deg, var(--wtp-haze-blue) 0%, var(--wtp-sandstone) 100%);
+}
+
+/* One still wash of evening light softens the paint; it never moves, so it costs nothing per frame */
+.wtp-street-light {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--wtp-z-vignette) - 1);
+  background-image:
+    radial-gradient(ellipse 70% 46% at 50% 36%, var(--wtp-peach-glow) 0%, transparent 100%),
+    linear-gradient(180deg, var(--wtp-cream) 0%, var(--wtp-cream) 100%);
+  opacity: 0.2;
+  pointer-events: none;
 }
 
 .wtp-street-dark-pool {
   position: absolute;
   left: 50%;
-  bottom: -4%;
-  width: 120%;
-  height: 22%;
+  bottom: -3%;
+  width: 130%;
+  height: 16%;
   transform: translate3d(-50%, 0, 0);
   border-radius: 50%;
   border: 2.5px dashed var(--wtp-coral);
@@ -922,7 +929,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 36%;
+  height: 12%;
   z-index: calc(var(--wtp-z-vignette) + 1);
   background-image: var(--wtp-vignette-bottom);
   pointer-events: none;
@@ -930,7 +937,7 @@
 
 .wtp-street-arch {
   position: absolute;
-  inset: -2px -4px 0 -4px;
+  inset: -5% -4% 0;
   z-index: var(--wtp-z-arch);
   pointer-events: none;
 }
@@ -966,6 +973,12 @@
 
 .wtp-street-hud > * {
   pointer-events: auto;
+}
+
+/* A backdrop blur over the moving street would be recomputed on every frame */
+.wtp-street .wtp-street-hud * {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .wtp-street-clue-pill {
@@ -1083,9 +1096,7 @@
   padding: var(--wtp-space-3);
   border-radius: var(--wtp-radius-xl);
   background-color: var(--wtp-cream);
-  background-color: color-mix(in srgb, var(--wtp-cream) 89%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: color-mix(in srgb, var(--wtp-cream) 95%, transparent);
   border: 1.5px solid var(--wtp-cream-line);
   box-shadow: var(--wtp-shadow-panel);
 }
@@ -1169,7 +1180,7 @@
 
   .wtp-btn,
   .wtp-ribbon-fill,
-  .wtp-street-world {
+  .wtp-street-camera {
     transition-duration: 0.01ms !important;
   }
 }
@@ -1182,6 +1193,6 @@
 
 :root[data-reduced-motion='true'] .wtp-btn,
 :root[data-reduced-motion='true'] .wtp-ribbon-fill,
-:root[data-reduced-motion='true'] .wtp-street-world {
+:root[data-reduced-motion='true'] .wtp-street-camera {
   transition-duration: 0.01ms !important;
 }

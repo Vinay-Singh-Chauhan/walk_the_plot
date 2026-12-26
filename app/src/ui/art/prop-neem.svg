@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300" role="img" aria-label="Rounded watercolour neem tree in golden light">
+  <defs>
+    <radialGradient id="nm-leaf" cx="58%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#E6EFE0"/>
+      <stop offset="50%" stop-color="#7FA36B"/>
+      <stop offset="100%" stop-color="#7FA36B"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="285" rx="66" ry="9" fill="#594B6A" opacity="0.16"/>
+  <path d="M104 286 Q112 240 106 186 L74 146 L82 140 L112 168 L116 128 H128 L130 164 L158 134 L166 142 L136 186 Q130 240 140 286 Z" fill="#AD8F6B"/>
+  <path d="M124 284 Q122 230 126 176" fill="none" stroke="#685B77" stroke-width="5" opacity="0.35"/>
+  <path d="M34 164 Q6 156 12 126 Q0 98 30 84 Q32 48 70 48 Q86 14 124 20 Q164 8 180 42 Q216 46 216 82 Q240 106 222 134 Q222 164 188 164 Q168 186 142 168 Q118 186 96 168 Q62 188 34 164 Z" fill="url(#nm-leaf)"/>
+  <path d="M42 150 Q22 138 34 116 Q58 140 86 134 Q116 160 148 142 Q178 154 206 126 Q212 150 184 152 Q164 172 142 156 Q118 174 98 156 Q66 172 42 150 Z" fill="#3E5C2E" opacity="0.2"/>
+  <path d="M64 86 Q74 58 100 66 Q92 90 64 86 Z M122 58 Q142 34 166 52 Q152 74 122 58 Z M154 100 Q172 80 196 94 Q182 114 154 100 Z M92 112 Q108 96 130 108 Q114 126 92 112 Z" fill="#E6EFE0" opacity="0.46"/>
+  <g fill="#FFFDF9" opacity="0.75"><circle cx="58" cy="106" r="3"/><circle cx="110" cy="42" r="3"/><circle cx="184" cy="72" r="3"/><circle cx="146" cy="122" r="3"/><circle cx="84" cy="142" r="3"/></g>
+</svg>
