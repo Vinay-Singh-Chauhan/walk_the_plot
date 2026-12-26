@@ -1,8 +1,9 @@
-import { ApiError, type AnswerResult, type ApiClient, type FinishRequest } from '../../api/client.ts';
+import type { AnswerResult, ApiClient, FinishRequest } from '../../api/client.ts';
 import {
   createInMemoryOfflineStore,
   enqueuePendingTap,
   flushPendingTaps,
+  isFinalRefusal,
   toTapAnswer,
   type OfflineStore,
   type PendingTapAnswer,
@@ -27,12 +28,9 @@ export interface AnswerSyncOptions {
   readonly token: string;
   readonly onQueueChange?: (count: number) => void;
   readonly onTapSaved?: (result: AnswerResult) => void;
+  /** The server has confirmed or refused the finish. */
+  readonly onFinishSettled?: () => void;
   readonly onError?: (error: unknown) => void;
-}
-
-/** The server has decided about this request; sending it again cannot help. */
-function isFinal(error: unknown): boolean {
-  return error instanceof ApiError && [400, 404, 409, 413, 415, 422].includes(error.status);
 }
 
 /**
@@ -83,7 +81,10 @@ export class AnswerSync {
     const { network, walkId, onError } = this.options;
     try {
       if (network.isOnline()) {
-        const result = await flushPendingTaps(this.store, (tap) => this.sendTap(tap), { walkId, isConflict: isFinal });
+        const result = await flushPendingTaps(this.store, (tap) => this.sendTap(tap), {
+          walkId,
+          isConflict: isFinalRefusal,
+        });
         if (result.stoppedOnError !== null) onError?.(result.stoppedOnError);
       }
       this.remaining = (await this.store.listPendingTaps(walkId)).length;
@@ -97,7 +98,7 @@ export class AnswerSync {
   /** Resolves after the first attempt; later attempts go on in the background. */
   finish(body: FinishRequest): Promise<void> {
     this.firstFinishAttempt ??= this.tryFinish(body, false).then((done) => {
-      if (done) this.release();
+      if (done) this.settleFinish();
       else void this.keepFinishing(body);
     });
     return this.firstFinishAttempt;
@@ -129,7 +130,7 @@ export class AnswerSync {
       return true;
     } catch (error: unknown) {
       this.options.onError?.(error);
-      return isFinal(error);
+      return isFinalRefusal(error);
     }
   }
 
@@ -138,7 +139,10 @@ export class AnswerSync {
       const online = this.options.network.isOnline();
       await this.waitForRetry(online ? RETRY_DELAYS_MS[attempt] : null);
       if (online) attempt += 1;
-      if (await this.tryFinish(body, attempt === RETRY_DELAYS_MS.length)) break;
+      if (await this.tryFinish(body, attempt === RETRY_DELAYS_MS.length)) {
+        this.settleFinish();
+        return;
+      }
     }
     this.release();
   }
@@ -172,6 +176,11 @@ export class AnswerSync {
   private clearRetry(): void {
     if (this.retryTimer !== null) clearTimeout(this.retryTimer);
     this.retryTimer = null;
+  }
+
+  private settleFinish(): void {
+    this.options.onFinishSettled?.();
+    this.release();
   }
 
   private release(): void {

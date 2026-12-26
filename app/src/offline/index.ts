@@ -6,7 +6,10 @@ export {
   openOfflineDb,
   sanitizePendingTap,
 } from './db.ts';
+export { deliverOwedWalks, isFinalRefusal } from './deliver.ts';
+export type { DeliveryResult } from './deliver.ts';
 export {
+  clearFinishOwed,
   loadResumableWalk,
   markWalkEnded,
   savePackSnapshot,

@@ -3,6 +3,7 @@ import { DEFAULT_DEMO_STREET } from '../../demo/index.ts';
 import {
   WALK_EXPIRY_MS,
   makePackKey,
+  clearFinishOwed,
   markWalkEnded,
   saveProgress,
   type SavedWalkProgress,
@@ -177,6 +178,10 @@ export class WalkController implements WalkActions {
       walkId: options.session.walkId,
       token: options.session.token,
       onError: this.report,
+      onFinishSettled: () => {
+        // After any save still running, which would otherwise mark the finish as owed again.
+        this.saving = this.saving.then(() => clearFinishOwed(ports.store, options.session.walkId)).catch(this.report);
+      },
       onQueueChange: (count) => {
         this.queuedCount = count;
         this.refresh();
@@ -421,6 +426,7 @@ export class WalkController implements WalkActions {
     } catch (error: unknown) {
       this.report(error);
     }
+    this.activeMs = (saved.activeSeconds ?? 0) * 1000;
     return {
       startBeatId: answered ? beat.next : beat.id,
       steps: saved.steps,
@@ -587,6 +593,8 @@ export class WalkController implements WalkActions {
       findings: [...this.restored.findings, ...snapshot.findings, ...this.tapFindings],
       savedAt: this.ports.now(),
       ended: snapshot.ending,
+      activeSeconds: this.activeSeconds(),
+      finishOwed: snapshot.ending,
     };
     const pinned = snapshot.ending ? undefined : (this.rawPack ?? undefined);
     this.saving = this.saving

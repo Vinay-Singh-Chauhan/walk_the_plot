@@ -31,6 +31,10 @@ export interface SavedWalkProgress {
   /** Epoch milliseconds when this snapshot was saved. */
   readonly savedAt: number;
   readonly ended: boolean;
+  /** Missing in records saved by older versions. */
+  readonly activeSeconds?: number;
+  /** The walk ended, but the server has not confirmed the finish yet. */
+  readonly finishOwed?: boolean;
 }
 
 /** Waiting tap answer persisted for ordered replay; never holds audio blobs. */

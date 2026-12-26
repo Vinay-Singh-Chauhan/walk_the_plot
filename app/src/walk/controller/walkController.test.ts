@@ -424,7 +424,47 @@ describe('finishing', () => {
   });
 });
 
+describe('a finish the server has not confirmed', () => {
+  it('stays owed after the app closes offline, with its numbers', async () => {
+    const h = createHarness();
+    const { walk } = await startWalk(h, { access: DENIED });
+    await settle(5000);
+    h.network.set(false);
+    walk.end();
+    await settle(3000);
+    walk.dispose();
+    const saved = await h.store.getWalk('walk-1');
+    expect(saved).toMatchObject({ ended: true, finishOwed: true });
+    expect(saved?.activeSeconds).toBeGreaterThanOrEqual(5);
+  });
+
+  it('is settled once the server has it', async () => {
+    const h = createHarness();
+    const { walk } = await startWalk(h, { access: DENIED });
+    walk.end();
+    await settle(100);
+    expect(await h.store.getWalk('walk-1')).toMatchObject({ ended: true, finishOwed: false });
+    walk.dispose();
+  });
+});
+
 describe('resume', () => {
+  it('carries on counting active time', async () => {
+    const first = createHarness();
+    const before = await startWalk(first, { access: DENIED });
+    await settle(7000);
+    before.walk.pause();
+    await settle();
+    const counted = before.view().activeSeconds;
+    expect(counted).toBeGreaterThanOrEqual(7);
+    before.walk.dispose();
+    const again = createHarness(DEMO_PACK, first.store);
+    const { walk, view } = await startWalk(again, { access: DENIED, resumeFromSaved: true });
+    await settle(2000);
+    expect(view().activeSeconds).toBeGreaterThanOrEqual(counted + 2);
+    walk.dispose();
+  });
+
   it('starts again after the last completed beat, with its counts, from the pinned pack', async () => {
     const first = createHarness(twoQuestionPack());
     const before = await startWalk(first, { access: DENIED });

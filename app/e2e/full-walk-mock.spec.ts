@@ -45,3 +45,20 @@ test('a refresh in the middle offers to resume the walk', async ({ page }) => {
   await expect(page).toHaveURL('/walk');
   await expect(page.getByRole('button', { name: 'Start walking' })).toBeVisible();
 });
+
+test('a walk ended offline reaches the server the next time the app opens', async ({ page, context }) => {
+  await startDeniedWalk(page);
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+  await page.waitForTimeout(1500);
+  await context.setOffline(true);
+  await page.getByRole('button', { name: 'End', exact: true }).click();
+  await page.getByRole('button', { name: 'End and review' }).click();
+  await expect(page).toHaveURL('/review');
+  await page.close();
+
+  await context.setOffline(false);
+  const reopened = await context.newPage();
+  const finish = reopened.waitForRequest((request) => request.method() === 'POST' && /\/finish$/.test(request.url()));
+  await reopened.goto('/');
+  expect((await finish).postDataJSON()).toMatchObject({ activeSeconds: expect.any(Number), steps: expect.any(Number) });
+});

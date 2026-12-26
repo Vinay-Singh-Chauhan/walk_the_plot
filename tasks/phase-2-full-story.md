@@ -81,7 +81,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd app && pnpm test && pnpm test:e2e`
 
 ### D8 · Deliver an offline ending after the app was closed
-- **Lane:** D · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 16:29 IST
+- **Lane:** D · **Owner:** P2 · **Status:** DONE (this commit). Checked on mocks; the real-server check is still open
 - **Needs:** D5, D7
 - **Writes in:** `app/src/offline/`, `app/src/walk/controller/`, `app/src/app/`, `app/e2e/`
 - **Requirements:** W7, X4

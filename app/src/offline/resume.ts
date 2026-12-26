@@ -105,6 +105,12 @@ export async function markWalkEnded(
   return updated;
 }
 
+/** The server has confirmed or refused the finish, so nothing is left to send. */
+export async function clearFinishOwed(store: OfflineStore, walkId: string): Promise<void> {
+  const walk = await store.getWalk(walkId);
+  if (walk?.finishOwed) await store.putWalk({ ...walk, finishOwed: false });
+}
+
 /** When offline, voice answers cannot be transcribed, so the app asks for a tap instead. */
 export function shouldFallbackVoiceToTap(isOnline: boolean): boolean {
   return !isOnline;

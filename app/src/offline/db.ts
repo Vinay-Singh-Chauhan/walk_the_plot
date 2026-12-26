@@ -82,6 +82,8 @@ export function cloneWalk(walk: SavedWalkProgress): SavedWalkProgress {
     findings: walk.findings.map((finding) => ({ ...finding })),
     savedAt: walk.savedAt,
     ended: walk.ended,
+    ...(walk.activeSeconds !== undefined ? { activeSeconds: walk.activeSeconds } : {}),
+    ...(walk.finishOwed !== undefined ? { finishOwed: walk.finishOwed } : {}),
   };
 }
 

@@ -14,6 +14,7 @@ import { resumeSession, type LiveSession } from './session.ts';
 import { StatusScreen } from './StatusScreen.tsx';
 import { StoryLanguageSheet } from './StoryLanguageSheet.tsx';
 import { useOnline } from './useOnline.ts';
+import { useOwedWalks } from './useOwedWalks.ts';
 import { useStartWalk } from './useStartWalk.ts';
 import './app.css';
 
@@ -56,6 +57,7 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
   const { api, store, router, storage } = services;
   const route = useRoute(router);
   const online = useOnline();
+  const lateDeliveries = useOwedWalks(store, api, online);
   const [locale, setLocale] = useState(() => pickInitialLocale());
   const t = useMemo(() => createTranslator(locale), [locale]);
   const [session, setSession] = useState<LiveSession | null>(null);
@@ -176,6 +178,7 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
       case 'review':
         return (
           <ReviewPage
+            key={lateDeliveries}
             t={t}
             api={api}
             store={store}
