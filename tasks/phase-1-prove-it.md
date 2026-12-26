@@ -62,7 +62,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*Prism*,*DecisionPolicy*,*Keyword*'`
 
 ### D1 · Step detector and motion adapter
-- **Lane:** D · **Owner:** P2 · **Status:** TODO
+- **Lane:** D · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 13:55 IST
 - **Needs:** K1
 - **Writes in:** `app/src/walk/steps/`, `app/src/platform/motion/`, `quality/sensors/` (recordings)
 - **Requirements:** W2, W3, X2, T2
