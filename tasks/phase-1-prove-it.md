@@ -109,7 +109,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd app && pnpm dev:mock`; `pnpm test:e2e -- welcome`; screenshots in `quality/screenshots/E2/`
 
 ### F1 · Final script and three Tara voice samples
-- **Lane:** F · **Owner:** P2 · **Status:** TODO
+- **Lane:** F · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 13:34 IST
 - **Needs:** none (can start in Wave 0)
 - **Writes in:** `story/`
 - **Requirements:** T4, BRD "Story: Case 1, Gayab Ghanti" and "Voice and writing rules"

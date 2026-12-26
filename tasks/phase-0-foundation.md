@@ -60,7 +60,7 @@ K1, K2 and K3 run **in parallel** after K0. F1 (in phase 1) may start writing th
 
 ### K3 · Design tokens and the finished Walk screen design (U1)
 - **Lane:** E · **Owner:** P2
-- **Status:** TODO
+- **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 13:34 IST
 - **Needs:** K0 (`frontend-design` plugin installed by the user)
 - **Writes in:** `app/src/ui/tokens/`, `app/src/ui/art/`, `docs/design/`
 - **Requirements:** U1, U2, BRD "UI and experience"
