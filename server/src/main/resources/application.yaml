@@ -41,6 +41,28 @@ wtp:
   sarvam:
     base-url: ${SARVAM_BASE_URL:https://api.sarvam.ai}
     api-key: ${SARVAM_API_KEY:}
+    # live | fake. Empty: live when a key is set, fake otherwise (local runs and CI need no key).
+    mode: ${SARVAM_MODE:}
+    # Shared client (C4): per-product ceilings and bulkheads; one retry only after a dropped
+    # connection with at least min-retry-budget left; circuit opens at 50% failures over 10 calls.
+    connect-timeout: 1s
+    min-retry-budget: 1500ms
+    speech:
+      timeout: 2500ms
+      max-concurrent: 16
+    decision:
+      timeout: 1s
+      max-concurrent: 16
+    circuit:
+      sliding-window-size: 10
+      minimum-calls: 5
+      failure-rate-percent: 50
+      open-for: 30s
+    # Saaras (C1). language: walk sends the walk's language, auto sends "unknown".
+    saaras:
+      model: saaras:v4
+      mode: codemix
+      language: walk
     # Daily Sarvam spending cap in rupees, reset at IST midnight (C5).
     daily-cap-inr: ${SARVAM_DAILY_CAP_INR:150}
     # Pay-as-you-go prices before GST (docs.sarvam.ai pricing, 26 Dec 2026). Change here when Sarvam does.
@@ -74,6 +96,16 @@ wtp:
     speaker: ${TARA_SPEAKER:ishita_enhi_companion}
   features:
     echo: ${FEATURE_ECHO:true}
+  # Decision thresholds (C2, BRD "Decision contract"): accept at 0.75, ask for a tap from 0.45.
+  # A problem the walker never named needs 0.9 (Prism scored "bada gadda hai" 0.79 for garbage).
+  decision:
+    accept: 0.75
+    ask: 0.45
+    unnamed-accept: 0.9
+  # One voice answer gets 4.5 s on the server: Saaras up to 2.5 s, Prism up to 1 s of what is left.
+  understanding:
+    overall-budget: 4500ms
+    min-decision-budget: 150ms
 
 ---
 # A2: request limits, CORS and structured logs (bootstrap/adapter/config). A separate YAML document,

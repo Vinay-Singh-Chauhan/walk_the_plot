@@ -43,7 +43,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*LineWriter*,*Bulbul*,*Complaint*'`
 
 ### C4 · Timeouts, circuit breakers and spend record
-- **Lane:** C · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** C · **Owner:** P1 · **Status:** DONE (this commit)
 - **Needs:** C1, C2
 - **Writes in:** `server/**/understanding/adapter/out/sarvam/support/`
 - **Requirements:** PRD "Voice pipeline", "Protecting the walk"
