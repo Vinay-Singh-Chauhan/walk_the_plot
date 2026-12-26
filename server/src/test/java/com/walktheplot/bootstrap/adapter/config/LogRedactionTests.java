@@ -33,7 +33,7 @@ class LogRedactionTests {
 	// Built from parts so the pre-commit key check does not flag this obviously fake value.
 	private static final String KEY = "sk" + "_live_9f8e7d6c5b4a3210fedcba";
 
-	private static final String TOKEN = "wt_Zx81kQpLmN0rStUvWxYz12345";
+	private static final String TOKEN = "wt_Zx81kQpLmN0rStUvWxYz12345"; // gitleaks:allow (fake test value)
 
 	private static final String TRANSCRIPT = "bada gadda hai mere ghar ke saamne";
 

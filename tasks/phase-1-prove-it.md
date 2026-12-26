@@ -118,7 +118,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `node story/tools/tts.mjs --sample B1` creates 3 playable files in `story/samples/` (gitignored if large)
 
 ### G1 · 30 labelled answers and security scans in CI
-- **Lane:** G · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** G · **Owner:** P1 · **Status:** DONE (this commit). Synthetic clips only; real teammate recordings still needed (quality/answers/README.md). CI scan jobs wait for the workflow scope (quality/ci-additions.md)
 - **Needs:** K1
 - **Writes in:** `quality/answers/`, `.github/workflows/`
 - **Requirements:** T8, S4, S5

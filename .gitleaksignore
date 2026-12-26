@@ -1,0 +1,3 @@
+# Reviewed false positives (gitleaks fingerprints). Each line: commit:file:rule:line.
+# Fake walk token used by LogRedactionTests to prove the log writer redacts it (A2).
+6fd6b918d1dfa6703e04c938ef128fb971356ae0:server/src/test/java/com/walktheplot/bootstrap/adapter/config/LogRedactionTests.java:generic-api-key:36
