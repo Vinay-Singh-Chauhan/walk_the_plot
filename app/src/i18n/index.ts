@@ -1,0 +1,40 @@
+export { enCatalog, enLocalePack } from './locales/en.ts';
+export { hiCatalog, hiLocalePack } from './locales/hi.ts';
+export {
+  DEFAULT_LOCALE,
+  LOCALE_METADATA,
+  LOCALE_STORAGE_KEY,
+  PLANNED_LOCALES,
+  PLANNED_LOCALE_METADATA,
+  SUPPORTED_LOCALES,
+  createLocaleRegistry,
+  createTranslator,
+  defaultLocaleRegistry,
+  getCatalog,
+  getLocaleMeta,
+  interpolate,
+  pickInitialLocale,
+  registerLocale,
+  resolveLocale,
+} from './registry.ts';
+export type { InitialLocaleInput, LocaleRegistry } from './registry.ts';
+export type {
+  ClueKey,
+  ComplaintLanguage,
+  FutureLocale,
+  LocaleMeta,
+  LocalePack,
+  MessageCatalog,
+  MessageKey,
+  Outcome,
+  PermissionItemCopy,
+  PlannedLocale,
+  ProblemType,
+  ReportStatus,
+  SupportedLocale,
+  TapChoiceCopy,
+  TextDirection,
+  TranslationParamValue,
+  TranslationParams,
+  Translator,
+} from './types.ts';
