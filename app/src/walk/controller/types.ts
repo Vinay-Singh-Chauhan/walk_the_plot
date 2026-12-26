@@ -1,0 +1,86 @@
+import type { ApiClient } from '../../api/client.ts';
+import type { ClueKey, OpenReviewReason, ProblemType, TapReason, WalkStatus } from '../state/index.ts';
+
+export interface WalkSession {
+  readonly walkId: string;
+  readonly token: string;
+  readonly packUrl: string;
+  readonly packId: string;
+  readonly packVersion: number;
+  /** BCP 47 tag. */
+  readonly language: string;
+  readonly isDemo: boolean;
+}
+
+export type AccessState = 'pending' | 'granted' | 'denied';
+
+export interface WalkAccess {
+  readonly motion: AccessState;
+  readonly microphone: AccessState;
+  readonly location: AccessState;
+}
+
+export interface WalkEndInfo {
+  readonly reason: OpenReviewReason;
+  readonly steps: number;
+  readonly activeSeconds: number;
+  readonly cluesCount: number;
+  readonly draftsCount: number;
+}
+
+export interface UseWalkOptions {
+  readonly session: WalkSession;
+  readonly access: WalkAccess;
+  readonly resumeFromSaved?: boolean;
+  /** Defaults to the shared client. */
+  readonly api?: ApiClient;
+  readonly onEnded: (info: WalkEndInfo) => void;
+}
+
+export interface WalkClue {
+  readonly key: ClueKey;
+  readonly line: string;
+  readonly findings: readonly ProblemType[];
+  readonly transcript: string | null;
+}
+
+export interface WalkView {
+  readonly phase: 'loading' | 'ready' | 'active' | 'ended' | 'error';
+  readonly status: WalkStatus;
+  readonly caption: string;
+  /** 0..1 */
+  readonly voiceLevel: number;
+  /** Set while LISTENING. */
+  readonly secondsRemaining: number | null;
+  readonly walking: boolean;
+  readonly cadenceSpm: number;
+  readonly steps: number;
+  readonly activeSeconds: number;
+  /** Zero-based position in the story. */
+  readonly beatIndex: number;
+  readonly beatTotal: number;
+  readonly cluesCount: number;
+  readonly draftsCount: number;
+  /** Set while a clue clip plays. */
+  readonly clue: WalkClue | null;
+  readonly tapReason: TapReason | null;
+  /** Show the Walk/Stop switch. */
+  readonly manualSwitch: boolean;
+  readonly online: boolean;
+  readonly queuedCount: number;
+  readonly wakeLockActive: boolean;
+  readonly error: 'PACK' | 'PLAYBACK' | null;
+}
+
+export interface WalkActions {
+  start(): void;
+  pause(): void;
+  resume(): void;
+  end(): void;
+  setWalking(walking: boolean): void;
+  submitTap(choice: ClueKey): void;
+  finishSpeaking(): void;
+  useTapInstead(): void;
+  continueAfterClue(): void;
+  retry(): void;
+}
