@@ -7,7 +7,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 ---
 
 ### A3 · Signed Android app and download page
-- **Lane:** A · **Owner:** P1 · **Status:** TODO
+- **Lane:** A · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** A1. **Person input:** the release keystore, stored outside the repo
 - **Writes in:** `app/android/`, `ops/`, `app/src/screens/download/`
 - **Requirements:** X7
@@ -16,7 +16,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Verify:** `ops/build-apk.sh && apksigner verify --print-certs app/android/app/build/outputs/apk/release/*.apk`
 
 ### B5 · Reports, complaint and map endpoints
-- **Lane:** B · **Owner:** P1 · **Status:** TODO
+- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** B3, C3
 - **Writes in:** `server/**/report/`
 - **Requirements:** R1–R6, PRD "Aggregates"
@@ -25,7 +25,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Verify:** `cd server && ./mvnw -B verify -Dtest='*Report*,*Complaint*,*Map*'`
 
 ### B6 · Short-lived handoff link (X6, P1)
-- **Lane:** B · **Owner:** P1 · **Status:** TODO
+- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** B4
 - **Writes in:** `server/**/handoff/`
 - **Requirements:** X6
@@ -34,7 +34,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*Handoff*'`
 
 ### C5 · Daily ₹150 spending cap and failure drill
-- **Lane:** C · **Owner:** P1 · **Status:** TODO
+- **Lane:** C · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** C4
 - **Writes in:** `server/**/understanding/adapter/out/sarvam/support/`, `quality/drills/`
 - **Requirements:** BRD "Cost", "When the cap is reached"

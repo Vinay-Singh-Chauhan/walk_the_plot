@@ -8,7 +8,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 
 ### A1 · VPS deploy with HTTPS, and the Android debug app
 > **Hosting order:** the web app goes on **Vercel first** (set up in K1). Its `*.vercel.app` HTTPS link is the public link for Gate 1 sensor tests. The VPS steps below run **once the subdomain is supplied**. Where the API runs before then is an **open question** (see the technical solution). Keep the app's API base configurable (`VITE_API_BASE`) so either answer works without code changes.
-- **Lane:** A · **Owner:** P1 · **Status:** TODO
+- **Lane:** A · **Owner:** P1 · **Status:** BLOCKED: VPS subdomain and GitHub production secrets from the user (web app is on Vercel meanwhile)
 - **Needs:** K1. **Person input:** the subdomain (DNS A record pointing at the VPS), SSH access, and the GitHub environment secrets below set on the `walk_the_plot` repo
 - **Writes in:** `ops/`, `app/android/`
 - **Requirements:** T1, X1, X2
@@ -23,7 +23,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `curl -s https://$DOMAIN/api/v1/health`; install `app-debug.apk`, open `/debug`, and see live motion, mic and GPS.
 
 ### B1 · Walk and StreetReport domain rules
-- **Lane:** B · **Owner:** P1 · **Status:** TODO
+- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** K2
 - **Writes in:** `server/src/main/java/com/walktheplot/*/domain/`, matching tests
 - **Requirements:** PRD "Domain design"
@@ -33,7 +33,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*Domain*,*Arch*'`
 
 ### B2 · SubmitAnswer use case with fake ports
-- **Lane:** B · **Owner:** P1 · **Status:** TODO
+- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** K2 (B1 may land in parallel; the same agent may do B1 then B2)
 - **Writes in:** `server/src/main/java/com/walktheplot/*/application/`, tests, `server/src/test/**/fakes/`
 - **Requirements:** S4, S5, S6, PRD "Voice pipeline"
@@ -43,7 +43,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*SubmitAnswer*,*StartWalk*,*FinishWalk*'`
 
 ### C1 · Saaras speech-to-text adapter
-- **Lane:** C · **Owner:** P1 · **Status:** TODO
+- **Lane:** C · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** K2
 - **Writes in:** `server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/speech/`, tests
 - **Requirements:** S4, PRD "Sarvam adapters"
@@ -52,7 +52,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*Saaras*'` and `./mvnw -B test -Plive -Dtest='*SaarasLive*'` (needs `.env`)
 
 ### C2 · Prism adapter and decision rules
-- **Lane:** C · **Owner:** P1 · **Status:** TODO
+- **Lane:** C · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** K2
 - **Writes in:** `server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/decision/`, `.../understanding/domain/` (DecisionPolicy), tests
 - **Requirements:** S4, S5, R1, PRD "Prism request" and "Decision order"
@@ -118,7 +118,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `node story/tools/tts.mjs --sample B1` creates 3 playable files in `story/samples/` (gitignored if large)
 
 ### G1 · 30 labelled answers and security scans in CI
-- **Lane:** G · **Owner:** P1 · **Status:** TODO
+- **Lane:** G · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** K1
 - **Writes in:** `quality/answers/`, `.github/workflows/`
 - **Requirements:** T8, S4, S5

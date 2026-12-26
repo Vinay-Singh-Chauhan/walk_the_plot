@@ -7,7 +7,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 ---
 
 ### A2 · Request limits, logs, health checks, daily backup
-- **Lane:** A · **Owner:** P1 · **Status:** TODO
+- **Lane:** A · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** A1
 - **Writes in:** `ops/`, `server/src/main/resources/`, `server/**/bootstrap/`
 - **Requirements:** PRD "Starting limits", "Monitoring"
@@ -16,7 +16,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `ops/backup.sh && ops/restore.sh <file>` on staging; `cd server && ./mvnw -B test -Dtest='*RateLimit*,*LogRedaction*'`
 
 ### B3 · PostgreSQL adapters and Flyway migrations
-- **Lane:** B · **Owner:** P1 · **Status:** TODO
+- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** B1
 - **Writes in:** `server/**/adapter/out/persistence/`, `server/src/main/resources/db/migration/`
 - **Requirements:** PRD "Database"
@@ -25,7 +25,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd server && ./mvnw -B verify -Dtest='*Jdbc*,*Migration*'`
 
 ### B4 · Walk and answer endpoints
-- **Lane:** B · **Owner:** P1 · **Status:** TODO
+- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** B2 (B3 for real storage; use the in-memory fakes until then)
 - **Writes in:** `server/**/adapter/in/web/`
 - **Requirements:** W1, S4–S6, PRD "API", "Voice answer request", "Error format"
@@ -34,7 +34,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd server && ./mvnw -B verify -Dtest='*Controller*,*Contract*,*Ownership*'`
 
 ### C3 · 105B and Bulbul adapters (echo line and complaint)
-- **Lane:** C · **Owner:** P1 · **Status:** TODO
+- **Lane:** C · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** K2
 - **Writes in:** `server/**/understanding/adapter/out/sarvam/language/`
 - **Requirements:** S7 (P1), R4, BRD "Echo line prompt" and "Complaint prompt"
@@ -43,7 +43,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*LineWriter*,*Bulbul*,*Complaint*'`
 
 ### C4 · Timeouts, circuit breakers and spend record
-- **Lane:** C · **Owner:** P1 · **Status:** TODO
+- **Lane:** C · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** C1, C2
 - **Writes in:** `server/**/understanding/adapter/out/sarvam/support/`
 - **Requirements:** PRD "Voice pipeline", "Protecting the walk"
@@ -90,7 +90,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd app && pnpm validate:pack ../story/packs/gayab-ghanti-hi/v1/pack.json`
 
 ### G2 · Accuracy report and contract tests
-- **Lane:** G · **Owner:** P1 · **Status:** TODO
+- **Lane:** G · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
 - **Needs:** G1, C2 (C1 for the live run)
 - **Writes in:** `quality/`
 - **Requirements:** S4 target (27 of 30)
