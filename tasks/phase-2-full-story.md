@@ -80,6 +80,15 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Done when:** the full walk and the desk demo finish in a browser with mocks and with the real server, with every permission denied too.
 - **Verify:** `cd app && pnpm test && pnpm test:e2e`
 
+### D8 · Deliver an offline ending after the app was closed
+- **Lane:** D · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 16:29 IST
+- **Needs:** D5, D7
+- **Writes in:** `app/src/offline/`, `app/src/walk/controller/`, `app/src/app/`, `app/e2e/`
+- **Requirements:** W7, X4
+- **Steps:** remember that a finish is owed, with its steps and active seconds; on app start and when back online, send waiting taps in order and then the finish; keep active time across a resume.
+- **Done when:** a walk that ends offline, with the app closed, reaches the server the next time the app opens online.
+- **Verify:** `cd app && pnpm test && pnpm test:e2e`
+
 ### E3 · Listening, Clue found and Case closed screens
 - **Lane:** E · **Owner:** P2 · **Status:** DONE (this commit). Browser e2e and a real-phone check run with the wired app in D7
 - **Needs:** E1

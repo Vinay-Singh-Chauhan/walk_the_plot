@@ -61,7 +61,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Verify:** `cd app && pnpm test:e2e -- review map`; screenshots in `quality/screenshots/E4/`
 
 ### F3 · README, captions and video script
-- **Lane:** F · **Owner:** P2 · **Status:** TODO
+- **Lane:** F · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 16:29 IST (draft now; final pass after F2 approvals)
 - **Needs:** F2
 - **Writes in:** `README.md`, `story/video/`
 - **Requirements:** T13, BRD "90-second video", submission checklist
