@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS walk (
   token_hash      bytea NOT NULL UNIQUE,
   pack_id         varchar(80) NOT NULL,
   pack_version    integer NOT NULL,
+  language        varchar(16) NOT NULL,
   is_demo         boolean NOT NULL DEFAULT false,
   started_at      timestamptz NOT NULL,
   ended_at        timestamptz,

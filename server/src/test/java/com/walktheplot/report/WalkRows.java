@@ -27,8 +27,8 @@ public final class WalkRows {
         byte[] hash = new byte[32];
         RANDOM.nextBytes(hash);
         jdbc.sql("""
-                INSERT INTO walk (id, token_hash, pack_id, pack_version, is_demo, started_at)
-                VALUES (:id, :hash, 'gayab-ghanti-hi', 1, :demo, :now)
+                INSERT INTO walk (id, token_hash, pack_id, pack_version, language, is_demo, started_at)
+                VALUES (:id, :hash, 'gayab-ghanti-hi', 1, 'hi-IN', :demo, :now)
                 """)
             .param("id", id.value()).param("hash", hash).param("demo", demo)
             .param("now", OffsetDateTime.now(ZoneOffset.UTC))
