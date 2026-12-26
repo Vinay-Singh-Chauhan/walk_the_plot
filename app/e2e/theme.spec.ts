@@ -4,7 +4,10 @@ import { expectNoSidewaysScroll, withoutMotionSensor } from './helpers';
 test('a look can be changed on the start screen and during a walk, and survives a refresh', async ({ page }) => {
   await withoutMotionSensor(page);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Change the look. Now: Morning' }).click();
+  const look = page.getByRole('button', { name: 'Change the look. Now: Morning' });
+  await expect(look).toBeInViewport({ ratio: 1 });
+  await expect(look).toHaveText('Look');
+  await look.click();
   await page.getByRole('button', { name: /^Dusk/ }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dusk');
   await page.reload();

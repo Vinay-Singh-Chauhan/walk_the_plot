@@ -243,6 +243,13 @@
   background-color: var(--wtp-lavender-wash);
 }
 
+/* On a wide screen the look button sits beside the languages, not alone in the middle. */
+@media (min-width: 520px) {
+  .wtp-welcome-topbar .wtp-theme-btn {
+    margin-inline-start: auto;
+  }
+}
+
 @media (min-width: 520px) {
   .wtp-welcome-resume-actions {
     grid-template-columns: 1fr 1fr;

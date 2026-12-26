@@ -76,6 +76,7 @@ export interface MessageCatalog {
     readonly switchLanguage: string;
   };
   readonly theme: {
+    readonly label: string;
     readonly title: string;
     readonly open: string;
     readonly morning: string;

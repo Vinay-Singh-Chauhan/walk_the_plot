@@ -33,6 +33,7 @@ export const hiCatalog: MessageCatalog = {
     switchLanguage: 'Bhasha badlo',
   },
   theme: {
+    label: 'Look',
     title: 'Look chuno',
     open: 'Look badlo. Abhi: {name}',
     morning: 'Subah',

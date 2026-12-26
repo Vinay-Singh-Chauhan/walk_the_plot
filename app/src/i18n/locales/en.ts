@@ -33,6 +33,7 @@ export const enCatalog: MessageCatalog = {
     switchLanguage: 'Switch language',
   },
   theme: {
+    label: 'Look',
     title: 'Choose a look',
     open: 'Change the look. Now: {name}',
     morning: 'Morning',

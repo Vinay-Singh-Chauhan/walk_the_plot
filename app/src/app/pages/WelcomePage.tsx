@@ -55,7 +55,7 @@ export function WelcomePage({
       onResumeWalk={saved ? () => onResume(saved) : undefined}
       onDiscardResume={startFresh}
       onOpenDownload={onOpenDownload}
-      themeControl={<ThemePicker t={t} />}
+      themeControl={<ThemePicker t={t} showLabel />}
       loading={starter.busy}
       loadingAction={starter.busy ? 'walk' : null}
       offline={!online}
