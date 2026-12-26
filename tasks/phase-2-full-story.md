@@ -71,8 +71,17 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Done when:** closing mid-walk and reopening, in the browser and the APK, returns to the last completed beat.
 - **Verify:** `cd app && pnpm test -- offline`
 
+### D7 · App integration: walk controller and routes
+- **Lane:** D · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 15:26 IST
+- **Needs:** D1, D2, D3, D4, D5, D6, E2, E3, E4
+- **Writes in:** `app/src/walk/controller/`, `app/src/app/`, `app/src/App.tsx`, `app/src/App.test.tsx`, `app/e2e/`
+- **Requirements:** W1–W7, S1–S6, D1–D3, R3–R6, X2, X4, X5
+- **Steps:** a walk controller that runs the D2 effects against the D1/D3/D4/D5 ports and the K2 client (real or MSW); routes for welcome, permissions, walk, review, complaint, map, demo and download; send `language` on `POST /walks`; mocks first, then the real API.
+- **Done when:** the full walk and the desk demo finish in a browser with mocks and with the real server, with every permission denied too.
+- **Verify:** `cd app && pnpm test && pnpm test:e2e`
+
 ### E3 · Listening, Clue found and Case closed screens
-- **Lane:** E · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 15:19 IST
+- **Lane:** E · **Owner:** P2 · **Status:** DONE (this commit). Browser e2e and a real-phone check run with the wired app in D7
 - **Needs:** E1
 - **Writes in:** `app/src/screens/listening/`, `app/src/screens/clue/`, `app/src/screens/case-closed/`, `app/src/screens/tap-answer/`
 - **Requirements:** U4, U5, S6, BRD "Screens"
