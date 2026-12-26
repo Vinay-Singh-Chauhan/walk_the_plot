@@ -1,0 +1,16 @@
+# G3 load stack: ops/compose.yaml with fake Sarvam, no rate limits, its own database and port 8091.
+#   docker compose -p wtp-load -f ops/compose.yaml -f quality/load/compose.load.yaml up -d --build
+#   docker compose -p wtp-load -f ops/compose.yaml -f quality/load/compose.load.yaml down -v
+services:
+  server:
+    environment:
+      SARVAM_API_KEY: ""
+      SARVAM_MODE: fake
+      RATE_LIMIT_ENABLED: "false"
+      FEATURE_ECHO: "false"
+  web:
+    ports: !override
+      - "127.0.0.1:8091:8080"
+volumes:
+  db_data:
+    name: wtp_load_db_data

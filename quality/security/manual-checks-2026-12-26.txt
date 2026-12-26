@@ -1,0 +1,39 @@
+# Manual checks against http://localhost:8090 at 2026-12-26 18:40 IST
+PASS  B's token cannot read A's summary (401)
+PASS  no token cannot read a summary (401)
+PASS  B's token cannot answer on A's walk (401)
+PASS  B's token cannot edit A's report (401)
+PASS  B's token cannot get a complaint for A's report (401)
+PASS  a made-up walk ID with a real token (401)
+PASS  a forged token (401)
+PASS  text renamed .mp3 is refused (415)
+PASS  a clip over 1 MB is refused (413)
+PASS  a truncated WebM is handled without a 5xx (200)
+PASS  an answer without audio (400)
+PASS  SQL in bbox is refused (400)
+PASS  unknown fields in a patch are refused (400)
+PASS  a malformed JSON body (400)
+PASS  error body has no stack trace or class names
+PASS  a note with markup and instructions can be confirmed (stored as text) (200)
+PASS  complaint has no injected markup, sum or phone number
+      complaint text: Dear the concerned authority, I wish to report a pothole or broken road at 12.9716, 77.5946 on 26 December 2026. I request that you inspect and fix the problem. 
+PASS  a confirmed report is on the public map
+PASS  a draft report is not on the public map
+PASS  the map shows no note, walk ID, token or accuracy
+PASS  the map rounds coordinates
+PASS  a confirmed demo report stays off the public map
+PASS  the walker can delete their report (200)
+PASS  a deleted report has no location or note
+PASS  a deleted report leaves the map
+PASS  an unknown origin gets no CORS allow header
+PASS  an unknown origin's preflight is refused (403)
+PASS  header x-content-type-options: nosniff
+PASS  header x-frame-options: deny
+PASS  header referrer-policy
+PASS  header permissions-policy
+PASS  header content-security-policy: default-src 'self'; script-src 'self';
+PASS  header cross-origin-opener-policy: same-origin
+PASS  the server header shows no version
+PASS  the map limit answers 429 (429)
+PASS  429 carries Retry-After
+# 0 failed
