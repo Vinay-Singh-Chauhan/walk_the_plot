@@ -70,7 +70,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Verify:** fresh clone → follow the README → the app runs
 
 ### G3 · VAPT checks, load test and device tests
-- **Lane:** G · **Owner:** P1 · **Status:** TODO
+- **Lane:** G · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 18:25 IST
 - **Needs:** B5, C5, D6
 - **Writes in:** `quality/security/`, `quality/load/`, `quality/devices/`
 - **Requirements:** PRD "Security and VAPT", "Release gate"
