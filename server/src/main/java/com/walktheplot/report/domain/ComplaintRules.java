@@ -45,6 +45,14 @@ public final class ComplaintRules {
         "corporator", "mayor", "contractor", "engineer", "adhikari", "mantri", "parshad", "vidhayak", "neta",
         "thekedar", "पुलिस", "अधिकारी", "मंत्री", "पार्षद", "विधायक", "सांसद", "नेता", "ठेकेदार", "महापौर");
 
+    /**
+     * The generic addressee the prompt asks for ("the concerned authority"), as the model writes it. It names
+     * no person, so it is blanked before the invented-official check; any other official still fails.
+     */
+    private static final List<String> ADDRESSEES = List.of(
+        "संबंधित अधिकारीगण", "संबंधित अधिकारी", "सम्बन्धित अधिकारी", "संबंधित प्राधिकारी",
+        "sambandhit adhikari", "the concerned authority", "concerned authority", "concerned authorities");
+
     private ComplaintRules() {
     }
 
@@ -63,7 +71,7 @@ public final class ComplaintRules {
     }
 
     private static boolean invents(String text, String note) {
-        String lowerText = " " + text.toLowerCase(Locale.ROOT);
+        String lowerText = " " + withoutAddressee(text.toLowerCase(Locale.ROOT));
         String lowerNote = " " + note.toLowerCase(Locale.ROOT);
         for (String stem : INVENTED) {
             if (startsAWord(lowerText, stem) && !startsAWord(lowerNote, stem)) {
@@ -71,6 +79,14 @@ public final class ComplaintRules {
             }
         }
         return false;
+    }
+
+    private static String withoutAddressee(String lowerText) {
+        String result = lowerText;
+        for (String addressee : ADDRESSEES) {
+            result = result.replace(addressee, " ");
+        }
+        return result;
     }
 
     private static boolean startsAWord(String text, String stem) {

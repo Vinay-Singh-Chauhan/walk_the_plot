@@ -58,6 +58,30 @@ class ComplaintDomainTests {
     }
 
     @Test
+    void the_addressee_the_prompt_asks_for_is_not_an_invented_official() {
+        // A live sarvam-105b reply: the prompt asks for "the concerned authority", which is "संबंधित अधिकारी".
+        String live = """
+            सेवा में, संबंधित अधिकारी,
+
+            मैं यह शिकायत दर्ज कराना चाहता हूँ कि 26 दिसंबर 2026 को 28.6131, 77.2297 पर सड़क में गड्ढा है।
+
+            कृपया इस स्थान का निरीक्षण करें और समस्या को जल्द से जल्द ठीक करें।
+
+            धन्यवाद।""";
+        assertThat(ComplaintRules.acceptable(live, FACTS)).isTrue();
+        assertThat(ComplaintRules.acceptable("To the concerned authority, please fix the pothole.", FACTS)).isTrue();
+        assertThat(ComplaintRules.acceptable("Sambandhit adhikari ji, kripya gadda theek karein.", FACTS)).isTrue();
+        assertThat(ComplaintRules.acceptable("सेवा में, संबंधित अधिकारीगण, कृपया गड्ढा ठीक करें।", FACTS)).isTrue();
+    }
+
+    @Test
+    void any_other_official_is_still_an_invented_person() {
+        assertThat(ComplaintRules.acceptable("संबंधित अधिकारी, कृपया पुलिस को बताएं और गड्ढा ठीक करें।", FACTS)).isFalse();
+        assertThat(ComplaintRules.acceptable("सड़क विभाग के अधिकारी ने गड्ढा नहीं भरा, कृपया ठीक करें।", FACTS)).isFalse();
+        assertThat(ComplaintRules.acceptable("The road officer ignored it. Please fix the pothole.", FACTS)).isFalse();
+    }
+
+    @Test
     void words_from_the_walkers_own_note_are_facts() {
         var facts = new ComplaintFacts(ProblemType.POTHOLE, "1.0, 2.0", LocalDate.of(2026, 12, 26),
             "bike wala gir gaya, accident hua");
