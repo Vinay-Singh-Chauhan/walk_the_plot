@@ -102,3 +102,11 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Writes in:** `docs/design/theme-mocks/`
 - **Steps:** Walk, Clue found and Welcome at 360 px in four themes plus a pre-dawn dark mode, on one page beside the current look. No app changes.
 - **Done when:** the team can pick a direction from `docs/design/theme-mocks/index.html`.
+
+### U8 · Theme picker: Morning, Dusk, Pre-dawn, Indian comic
+- **Lane:** E · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 22:05 IST
+- **Needs:** U7
+- **Writes in:** `app/src/ui/`, `app/src/app/`, `app/src/i18n/`, `app/src/screens/`, `app/e2e/`, `quality/screenshots/U8/`
+- **Steps:** turn three of the U7 mocks into real themes that recolour every screen and the moving street; a theme button on Welcome and Walk; keep the choice on the device; Morning (the current look) stays the default.
+- **Done when:** every screen is readable in every theme (4.5:1), the choice survives a refresh, and the tests pass.
+- **Verify:** `cd app && pnpm lint && pnpm test && pnpm test:e2e`; screenshots in `quality/screenshots/U8/`
