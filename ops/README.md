@@ -99,16 +99,37 @@ docker compose -f compose.prod.yaml --env-file .env.prod logs server \
   | grep -E -c 'sk_[A-Za-z0-9]{6}|[0-9]{1,3}\.[0-9]{5,}, ?[0-9]{1,3}\.[0-9]{5,}'   # expect 0
 ```
 
+## Release keystore
+
+The release key lives **outside the repo** at `~/.walk-the-plot/release.jks` (PKCS12, RSA 4096,
+alias `walktheplot`, valid about 27 years), with its password only in
+`~/.walk-the-plot/keystore.properties` (`chmod 600`, keys `storeFile`, `storePassword`, `keyAlias`,
+`keyPassword`). `app/android/app/build.gradle` reads that file, or the env variables
+`WTP_KEYSTORE_FILE`, `WTP_KEYSTORE_PASSWORD`, `WTP_KEY_ALIAS`, `WTP_KEY_PASSWORD` in CI.
+
+- **Back it up now** to a password manager or an encrypted drive. If it is lost, installed apps can
+  never be updated; users must uninstall and reinstall.
+- Never commit it, paste it into chat, or put it in a GitHub secret without base64 and the
+  `production` environment.
+- To build on another machine, copy both files to `~/.walk-the-plot/` there and `chmod 600` them.
+
 ## Publish the APK
 
-`ops/build-apk.sh` (run locally, keystore outside the repo) builds, signs and verifies the release
-APK and copies it to `app/public/download/walk-the-plot.apk` (gitignored). To serve it from the VPS
-without rebuilding the web image:
+```bash
+VITE_API_BASE=https://$DOMAIN ops/build-apk.sh --publish
+```
+
+`ops/build-apk.sh` builds the web app with mocks off, syncs Capacitor, runs `assembleRelease`,
+verifies the signature with `apksigner`, and refuses the APK if it is debuggable, allows cleartext,
+allows backup, lacks the network security config, or contains an `.env` file or anything that looks
+like a Sarvam key. `--publish` copies it to `app/public/download/walk-the-plot.apk` plus
+`walk-the-plot.json` (version, size, SHA-256; both gitignored) for the `/download` page. To serve it
+from the VPS without rebuilding the web image:
 
 ```bash
-sudo mkdir -p /var/www/walk-the-plot/download
-scp app/public/download/walk-the-plot.apk $VPS:/tmp/ && \
-  ssh $VPS 'sudo install -m 644 /tmp/walk-the-plot.apk /var/www/walk-the-plot/download/ && rm /tmp/walk-the-plot.apk'
+ssh $VPS 'sudo mkdir -p /var/www/walk-the-plot/download'
+scp app/public/download/walk-the-plot.apk app/public/download/walk-the-plot.json $VPS:/tmp/ && \
+  ssh $VPS 'sudo install -m 644 /tmp/walk-the-plot.apk /tmp/walk-the-plot.json /var/www/walk-the-plot/download/ && rm /tmp/walk-the-plot.*'
 ```
 
 The host nginx serves `/download/walk-the-plot.apk` from that folder first, so the download page's

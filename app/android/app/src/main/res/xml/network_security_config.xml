@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A3: HTTPS only. No cleartext to any host, and only the system's trusted CAs (no user-installed
+  CAs, so a proxy certificate on the phone cannot read the walk token). The app's own pages load
+  from https://localhost inside the WebView, served by Capacitor, not over the network.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

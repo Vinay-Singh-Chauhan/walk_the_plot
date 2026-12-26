@@ -1,0 +1,342 @@
+/*
+ * /download page. Tokens only (app/src/ui/tokens/tokens.css); semantic names where they exist so a
+ * palette change in the tokens re-skins this page without edits here.
+ * One memorable element: the QR code as a paper clue ticket hanging under a lamp's glow.
+ */
+
+.dl {
+  min-height: 100dvh;
+  box-sizing: border-box;
+  margin: 0;
+  width: 100%;
+  /* Full-bleed background; content kept to 68rem by the side padding. */
+  padding: calc(var(--wtp-space-8) + var(--wtp-safe-top))
+    max(calc(var(--wtp-space-5) + var(--wtp-safe-right)), calc((100% - 68rem) / 2))
+    calc(var(--wtp-space-10) + var(--wtp-safe-bottom))
+    max(calc(var(--wtp-space-5) + var(--wtp-safe-left)), calc((100% - 68rem) / 2));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'intro'
+    'ticket'
+    'steps';
+  gap: var(--wtp-space-8);
+  color: var(--wtp-text);
+  background: var(--wtp-bg);
+  font-family: var(--wtp-font-body);
+  font-size: var(--wtp-text-base);
+  line-height: var(--wtp-leading-body);
+}
+
+.dl__intro {
+  grid-area: intro;
+  max-width: var(--wtp-measure-max);
+}
+
+.dl__tara {
+  display: block;
+  width: 104px;
+  height: auto;
+  margin-bottom: var(--wtp-space-4);
+}
+
+.dl__title {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-weight: var(--wtp-weight-extrabold);
+  font-size: var(--wtp-text-3xl);
+  line-height: var(--wtp-leading-tight);
+  color: var(--wtp-text);
+  text-wrap: balance;
+}
+
+.dl__hindi {
+  margin: var(--wtp-space-2) 0 0;
+  font-family: var(--wtp-font-display);
+  font-weight: var(--wtp-weight-semibold);
+  font-size: var(--wtp-text-xl);
+  color: var(--wtp-lavender-ink);
+}
+
+.dl__lede {
+  margin: var(--wtp-space-4) 0 0;
+  color: var(--wtp-text-muted);
+  max-width: 52ch;
+}
+
+.dl__action {
+  margin-top: var(--wtp-space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--wtp-space-3);
+}
+
+.dl__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wtp-space-3);
+  box-sizing: border-box;
+  min-height: var(--wtp-touch-min);
+  width: 100%;
+  max-width: 22rem;
+  padding: var(--wtp-space-3) var(--wtp-space-6);
+  border: 0;
+  border-radius: var(--wtp-radius-pill);
+  background: var(--wtp-accent-btn);
+  color: var(--wtp-accent-ink);
+  box-shadow: var(--wtp-shadow-button);
+  font-family: var(--wtp-font-display);
+  font-weight: var(--wtp-weight-bold);
+  font-size: var(--wtp-text-lg);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--wtp-duration-instant) var(--wtp-ease-out),
+    box-shadow var(--wtp-duration-instant) var(--wtp-ease-out);
+}
+
+.dl__cta:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.dl__cta:focus-visible {
+  outline: var(--wtp-focus-width) solid var(--wtp-focus-ring);
+  outline-offset: var(--wtp-focus-offset);
+}
+
+.dl__cta:disabled {
+  cursor: progress;
+  background: var(--wtp-cream-deep);
+  color: var(--wtp-text-muted);
+  box-shadow: none;
+}
+
+.dl__cta-size {
+  font-family: var(--wtp-font-body);
+  font-weight: var(--wtp-weight-medium);
+  font-size: var(--wtp-text-sm);
+  opacity: 0.85;
+}
+
+.dl__hint,
+.dl__note {
+  margin: 0;
+  color: var(--wtp-text-muted);
+  font-size: var(--wtp-text-sm);
+  max-width: 44ch;
+}
+
+.dl__note {
+  color: var(--wtp-text);
+  font-size: var(--wtp-text-base);
+}
+
+/* The ticket: a paper clue hanging in the lamp's glow. */
+.dl__ticket-wrap {
+  grid-area: ticket;
+  display: flex;
+  justify-content: center;
+  padding: var(--wtp-space-8) 0;
+  background: radial-gradient(closest-side, var(--wtp-orange-halo), var(--wtp-orange-halo-soft) 55%, transparent);
+}
+
+.dl__ticket {
+  margin: 0;
+  box-sizing: border-box;
+  width: min(100%, 18rem);
+  padding: var(--wtp-space-5) var(--wtp-space-5) var(--wtp-space-4);
+  border-radius: var(--wtp-radius-sm);
+  background: var(--wtp-paper);
+  color: var(--wtp-text);
+  box-shadow: var(--wtp-shadow-notebook);
+  transform: rotate(-1.5deg);
+  transform-origin: 50% 0;
+  animation: dl-ticket-hang var(--wtp-duration-slow) var(--wtp-ease-spring) both;
+}
+
+.dl__ticket::before {
+  /* the pin it hangs from */
+  content: '';
+  display: block;
+  width: var(--wtp-space-3);
+  height: var(--wtp-space-3);
+  margin: calc(-1 * var(--wtp-space-3)) auto var(--wtp-space-3);
+  border-radius: var(--wtp-radius-pill);
+  background: var(--wtp-lamp-glow);
+  box-shadow: var(--wtp-shadow-lamp);
+}
+
+.dl__qr {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--wtp-radius-xs);
+}
+
+.dl__qr--pending {
+  background: var(--wtp-cream-warm);
+}
+
+.dl__ticket-caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-1);
+  margin-top: var(--wtp-space-3);
+  text-align: center;
+  font-family: var(--wtp-font-display);
+  font-weight: var(--wtp-weight-semibold);
+  font-size: var(--wtp-text-base);
+  line-height: var(--wtp-leading-snug);
+}
+
+.dl__ticket-meta {
+  font-family: var(--wtp-font-body);
+  font-weight: var(--wtp-weight-regular);
+  font-size: var(--wtp-text-sm);
+  color: var(--wtp-text-muted);
+}
+
+.dl__ticket--empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--wtp-surface);
+  color: var(--wtp-text-muted);
+  box-shadow: none;
+  border: 1px dashed var(--wtp-border);
+  transform: none;
+  animation: none;
+}
+
+.dl__ticket--empty::before {
+  display: none;
+}
+
+.dl__ticket--empty .dl__ticket-caption {
+  font-family: var(--wtp-font-body);
+  font-weight: var(--wtp-weight-regular);
+  font-size: var(--wtp-text-sm);
+}
+
+.dl__lamp {
+  width: 48px;
+  height: auto;
+}
+
+.dl__steps {
+  grid-area: steps;
+  max-width: var(--wtp-measure-max);
+}
+
+.dl__steps-title {
+  margin: 0 0 var(--wtp-space-4);
+  font-family: var(--wtp-font-display);
+  font-weight: var(--wtp-weight-bold);
+  font-size: var(--wtp-text-2xl);
+  line-height: var(--wtp-leading-tight);
+}
+
+.dl__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: dl-step;
+  display: grid;
+  gap: var(--wtp-space-4);
+}
+
+.dl__list li {
+  counter-increment: dl-step;
+  display: grid;
+  grid-template-columns: var(--wtp-space-10) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--wtp-space-3);
+}
+
+.dl__list li > span {
+  padding-top: var(--wtp-space-2);
+}
+
+.dl__list li::before {
+  content: counter(dl-step);
+  display: grid;
+  place-items: center;
+  width: var(--wtp-space-10);
+  height: var(--wtp-space-10);
+  border-radius: var(--wtp-radius-pill);
+  background: var(--wtp-lavender-wash);
+  color: var(--wtp-lavender-ink);
+  font-family: var(--wtp-font-display);
+  font-weight: var(--wtp-weight-bold);
+  font-size: var(--wtp-text-lg);
+}
+
+.dl__list strong {
+  color: var(--wtp-text);
+  font-weight: var(--wtp-weight-semibold);
+}
+
+.dl__fine {
+  margin: var(--wtp-space-6) 0 0;
+  color: var(--wtp-text-dim);
+  font-size: var(--wtp-text-sm);
+  line-height: var(--wtp-leading-caption);
+}
+
+.dl__fine code {
+  color: var(--wtp-text-muted);
+  font-size: var(--wtp-text-sm);
+  overflow-wrap: anywhere;
+}
+
+@keyframes dl-ticket-hang {
+  from {
+    opacity: 0;
+    transform: rotate(4deg) translateY(calc(-1 * var(--wtp-space-3)));
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl__ticket {
+    animation: none;
+  }
+}
+
+:root[data-reduced-motion='true'] .dl__ticket {
+  animation: none;
+}
+
+/* Laptop: story and steps on the left, the ticket hanging on the right. */
+@media (min-width: 860px) {
+  .dl {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas:
+      'intro ticket'
+      'steps ticket';
+    column-gap: var(--wtp-space-12);
+    padding-top: calc(var(--wtp-space-12) + var(--wtp-safe-top));
+  }
+
+  .dl__ticket-wrap {
+    align-self: start;
+    position: sticky;
+    top: var(--wtp-space-8);
+    padding: var(--wtp-space-12) 0;
+  }
+
+  .dl__ticket {
+    width: 20rem;
+  }
+
+  .dl__cta {
+    width: auto;
+  }
+}

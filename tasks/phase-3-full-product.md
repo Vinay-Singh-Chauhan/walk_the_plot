@@ -7,7 +7,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 ---
 
 ### A3 · Signed Android app and download page
-- **Lane:** A · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** A · **Owner:** P1 · **Status:** DONE (this commit). Still needs a person: publish with the real domain, wire /download into the app router, clean-phone install (quality/reports/apk-release-2026-12-26.md)
 - **Needs:** A1. **Person input:** the release keystore, stored outside the repo
 - **Writes in:** `app/android/`, `ops/`, `app/src/screens/download/`
 - **Requirements:** X7

@@ -1,5 +1,25 @@
 apply plugin: 'com.android.application'
 
+// Release signing (A3). The keystore and its passwords never enter the repo. They come from, in order:
+//   1. env: WTP_KEYSTORE_FILE, WTP_KEYSTORE_PASSWORD, WTP_KEY_ALIAS, WTP_KEY_PASSWORD (CI)
+//   2. ~/.walk-the-plot/keystore.properties (storeFile, storePassword, keyAlias, keyPassword), chmod 600
+// With neither, release builds are left unsigned and ops/build-apk.sh refuses to publish them.
+def releaseSigning = { ->
+    def env = System.getenv()
+    if (env.WTP_KEYSTORE_FILE) {
+        return [storeFile: env.WTP_KEYSTORE_FILE, storePassword: env.WTP_KEYSTORE_PASSWORD,
+                keyAlias: env.WTP_KEY_ALIAS ?: 'walktheplot', keyPassword: env.WTP_KEY_PASSWORD ?: env.WTP_KEYSTORE_PASSWORD]
+    }
+    def propsFile = new File(System.getProperty('user.home'), '.walk-the-plot/keystore.properties')
+    if (propsFile.isFile()) {
+        def props = new Properties()
+        propsFile.withInputStream { props.load(it) }
+        return [storeFile: props.getProperty('storeFile'), storePassword: props.getProperty('storePassword'),
+                keyAlias: props.getProperty('keyAlias'), keyPassword: props.getProperty('keyPassword')]
+    }
+    return null
+}()
+
 android {
     namespace = "app.walktheplot"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -16,10 +36,25 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (releaseSigning != null) {
+            release {
+                storeFile file(releaseSigning.storeFile)
+                storePassword releaseSigning.storePassword
+                keyAlias releaseSigning.keyAlias
+                keyPassword releaseSigning.keyPassword
+            }
+        }
+    }
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (releaseSigning != null) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }
