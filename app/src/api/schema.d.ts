@@ -155,7 +155,8 @@ export interface paths {
         put?: never;
         /** Create a one-use code, valid 24 hours, that opens this walk on another device (P1) */
         post: operations["createHandoff"];
-        delete?: never;
+        /** Turn off every handoff code and read-only token for this walk (P1) */
+        delete: operations["revokeHandoff"];
         options?: never;
         head?: never;
         patch?: never;
@@ -264,13 +265,17 @@ export interface components {
         };
         Health: {
             /** @enum {string} */
-            status: "UP";
+            status: "healthy";
         };
         WalkStartRequest: {
             /** @description Desk demo walk (false when omitted); it can create only demo reports. */
             demo?: boolean;
+            /** @description BCP 47 tag of the story and answer language, for example hi-IN or ta-IN. Omitted means the server default. A language without a pack returns 400. */
+            language?: string;
         };
         WalkStart: {
+            /** @description Language of the chosen pack. */
+            language?: string;
             /** Format: uuid */
             walkId: string;
             /** @description Send as X-Walk-Token. Shown once; the server keeps only its hash. */
@@ -362,8 +367,8 @@ export interface components {
             status?: "CONFIRMED" | "DELETED";
             version: number;
         };
-        /** @enum {string} */
-        ComplaintLanguage: "hi" | "en";
+        /** @description ISO 639 language code. The server accepts the languages it has complaint templates for and returns 400 for others. */
+        ComplaintLanguage: string;
         ComplaintRequest: {
             language: components["schemas"]["ComplaintLanguage"];
         };
@@ -704,6 +709,28 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             429: components["responses"]["TooManyRequests"];
+        };
+    };
+    revokeHandoff: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["WalkId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Handoff turned off */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
         };
     };
     redeemHandoff: {

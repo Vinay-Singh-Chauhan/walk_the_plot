@@ -243,6 +243,17 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+    delete:
+      tags: [handoffs]
+      operationId: revokeHandoff
+      summary: Turn off every handoff code and read-only token for this walk (P1)
+      responses:
+        '204':
+          description: Handoff turned off
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
 
   /handoffs/redeem:
     post:
@@ -480,7 +491,7 @@ components:
       properties:
         status:
           type: string
-          enum: [UP]
+          enum: [healthy]
 
     # ---------- Walk ----------
     WalkStartRequest:
@@ -490,11 +501,19 @@ components:
         demo:
           type: boolean
           description: Desk demo walk (false when omitted); it can create only demo reports.
+        language:
+          type: string
+          pattern: '^[a-z]{2,3}-[A-Z]{2}$'
+          description: BCP 47 tag of the story and answer language, for example hi-IN or ta-IN. Omitted means the server default. A language without a pack returns 400.
     WalkStart:
       type: object
       additionalProperties: false
       required: [walkId, token, packUrl, packId, packVersion, isDemo]
       properties:
+        language:
+          type: string
+          pattern: '^[a-z]{2,3}-[A-Z]{2}$'
+          description: Language of the chosen pack.
         walkId:
           type: string
           format: uuid
@@ -690,7 +709,8 @@ components:
           minimum: 0
     ComplaintLanguage:
       type: string
-      enum: [hi, en]
+      description: ISO 639 language code. The server accepts the languages it has complaint templates for and returns 400 for others.
+      pattern: '^[a-z]{2,3}$'
     ComplaintRequest:
       type: object
       additionalProperties: false

@@ -7,7 +7,7 @@ type S = components['schemas'];
 
 /** contracts/examples/health.json */
 export const health: S['Health'] = {
-  "status": "UP"
+  "status": "healthy"
 };
 
 /** contracts/examples/walk-start.json */
