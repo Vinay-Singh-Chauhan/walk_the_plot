@@ -72,7 +72,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd app && pnpm test -- offline`
 
 ### D7 · App integration: walk controller and routes
-- **Lane:** D · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 15:26 IST
+- **Lane:** D · **Owner:** P2 · **Status:** DONE (this commit). Demo and full walk finish on mocks and on the local server with the Sarvam fake. Still open: a real phone, live speech, and a recorded demo answer (the demo recorder sends a tone, not speech)
 - **Needs:** D1, D2, D3, D4, D5, D6, E2, E3, E4
 - **Writes in:** `app/src/walk/controller/`, `app/src/app/`, `app/src/App.tsx`, `app/src/App.test.tsx`, `app/e2e/`
 - **Requirements:** W1–W7, S1–S6, D1–D3, R3–R6, X2, X4, X5
