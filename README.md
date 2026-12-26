@@ -33,7 +33,7 @@ At a desk, choose **Try at your desk**. A Walk/Stop switch stands in for your fe
 **Not done yet**
 
 - No test on a real phone or a real street, so step detection is proven only on synthetic sensor recordings.
-- No accuracy result for live speech. The run of 50 labelled clips through Saaras and Prism is [ready but not run](quality/reports/accuracy-2026-12-26.md).
+- No accuracy result for real voices. Live Saaras and Prism got [48 of 50 clips right](quality/reports/accuracy-2026-12-26.md), but the clips are computer-generated speech. The first run got 41 right; we then improved our rules and ran the same clips again, so expect a lower score on new speech.
 - No five-person test, and no Hindi speaker has approved the story clips.
 - No public deployment on the real server.
 - The desk demo answers with a recorded Hindi sentence, made with Bulbul. Without a key, the server's fake speech supplies the transcript, so the demo shows the flow and **not** speech recognition. We have not played the whole demo with live Saaras yet.
@@ -165,7 +165,7 @@ Results from 26 December 2026.
 | Story pack | `cd app && pnpm validate:pack ../story/packs/gayab-ghanti-hi/v1/pack.json` | Valid |
 | App build | `cd app && pnpm build` | Builds |
 | App lint | `cd app && pnpm lint` | Passes |
-| Live speech accuracy | [How to run it](quality/reports/accuracy-2026-12-26.md) | **Not run.** Target: 27 of 30 answers right |
+| Live speech accuracy | [Report and clips](quality/reports/accuracy-2026-12-26.md) | 48 of 50 generated clips right, 95% of answers within 0.86 s on the server. One garbage answer became a pothole. **Not run** with real voices |
 | Real phone, street and five-person tests | By hand | **Not run** |
 
 Before the browser tests, install the browser once with `pnpm exec playwright install chromium` (not re-run for this README).
