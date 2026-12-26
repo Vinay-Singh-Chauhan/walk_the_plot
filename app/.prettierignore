@@ -12,3 +12,4 @@ src/api/mocks/examples.ts
 src/walk/state/
 src/ui/tokens/
 src/ui/art/
+public/packs

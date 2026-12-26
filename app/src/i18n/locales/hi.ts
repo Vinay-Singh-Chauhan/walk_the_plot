@@ -46,7 +46,7 @@ export const hiCatalog: MessageCatalog = {
     startFresh: 'Nayi walk shuru karo',
     installHint: 'Android app lo',
     webNote: 'Koi account nahi chahiye. Phone aur laptop dono par chalta hai.',
-    privacyNote: 'Recording save nahi hoti. Sirf confirm ki gayi reports map par dikhti hain.',
+    privacyNote: 'Hum recording save nahi karte. Sirf confirm ki gayi reports map par dikhti hain.',
     safetyPreview: 'Ek earbud lagao aur traffic pehle dekho.',
   },
   permissions: {

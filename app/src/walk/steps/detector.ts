@@ -59,12 +59,7 @@ export class StepDetector {
    * Returns true if this sample registered a new step.
    */
   push(t: number, x: number, y: number, z: number): boolean {
-    if (
-      !Number.isFinite(t) ||
-      !Number.isFinite(x) ||
-      !Number.isFinite(y) ||
-      !Number.isFinite(z)
-    ) {
+    if (!Number.isFinite(t) || !Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) {
       return false;
     }
 
@@ -74,8 +69,7 @@ export class StepDetector {
     this.lastTimestamp = t;
 
     const magnitude = Math.hypot(x, y, z);
-    const { alpha, minThreshold, deviationFactor, releaseRatio, minStepIntervalMs, walkingWindowMs } =
-      this.config;
+    const { alpha, minThreshold, deviationFactor, releaseRatio, minStepIntervalMs, walkingWindowMs } = this.config;
 
     this.mean += alpha * (magnitude - this.mean);
     const delta = magnitude - this.mean;

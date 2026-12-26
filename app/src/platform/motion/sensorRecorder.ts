@@ -28,13 +28,7 @@ export class SensorRecorder {
   }
 
   record(t: number, x: number, y: number, z: number): boolean {
-    if (
-      !this.recording ||
-      !Number.isFinite(t) ||
-      !Number.isFinite(x) ||
-      !Number.isFinite(y) ||
-      !Number.isFinite(z)
-    ) {
+    if (!this.recording || !Number.isFinite(t) || !Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) {
       return false;
     }
 
@@ -105,10 +99,7 @@ export function parseSensorRecording(json: string): SensorRecording {
   if (typeof record.recordedAt !== 'string' || record.recordedAt.length === 0) {
     throw new Error('Sensor recording recordedAt must be a non-empty string.');
   }
-  if (
-    typeof record.placement !== 'string' ||
-    !VALID_PLACEMENTS.includes(record.placement as SensorPlacement)
-  ) {
+  if (typeof record.placement !== 'string' || !VALID_PLACEMENTS.includes(record.placement as SensorPlacement)) {
     throw new Error(`Invalid sensor placement: ${String(record.placement)}.`);
   }
   if (typeof record.sampleRateHz !== 'number' || !Number.isFinite(record.sampleRateHz) || record.sampleRateHz < 0) {

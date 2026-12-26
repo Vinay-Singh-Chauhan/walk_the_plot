@@ -3,10 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  DEFAULT_STEP_DETECTOR_CONFIG,
-  StepDetector,
-} from './index.ts';
+import { DEFAULT_STEP_DETECTOR_CONFIG, StepDetector } from './index.ts';
 import type { StepDetectorSnapshot } from './index.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -103,11 +100,7 @@ describe('StepDetector', () => {
     // Stay still after the last step at t=2000.
     for (let t = 2100; t < 6000; t += 100) {
       detector.push(t, 0, 9.81, 0);
-      assert.equal(
-        detector.isStopped(t),
-        false,
-        `expected not stopped at t=${t} (${t - 2000}ms since last step)`,
-      );
+      assert.equal(detector.isStopped(t), false, `expected not stopped at t=${t} (${t - 2000}ms since last step)`);
     }
 
     detector.push(6000, 0, 9.81, 0);

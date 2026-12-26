@@ -25,9 +25,5 @@
   },
   "include": ["src"],
   // node:test suites for pure TypeScript run under Node and are type-checked by tsconfig.node.json.
-  "exclude": [
-    "src/walk/state/**/*.test.ts",
-    "src/walk/steps/**/*.test.ts",
-    "src/platform/motion/**/*.test.ts"
-  ]
+  "exclude": ["src/walk/state/**/*.test.ts", "src/walk/steps/**/*.test.ts", "src/platform/motion/**/*.test.ts"]
 }

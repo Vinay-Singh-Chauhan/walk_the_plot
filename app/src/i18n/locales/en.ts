@@ -46,7 +46,7 @@ export const enCatalog: MessageCatalog = {
     startFresh: 'Start a new walk',
     installHint: 'Get the Android app',
     webNote: 'No account needed. Works on phone and laptop.',
-    privacyNote: 'Recordings are never stored. Only confirmed reports go on the map.',
+    privacyNote: 'We never store your recordings. Only confirmed reports go on the map.',
     safetyPreview: 'Use one earbud and watch traffic first.',
   },
   permissions: {

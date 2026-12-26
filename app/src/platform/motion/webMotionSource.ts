@@ -66,9 +66,7 @@ export class WebMotionSource implements MotionSource {
   constructor(options?: WebMotionSourceOptions) {
     this.target = options && 'target' in options ? (options.target ?? null) : defaultTarget();
     this.deviceMotionEvent =
-      options && 'deviceMotionEvent' in options
-        ? (options.deviceMotionEvent ?? null)
-        : defaultDeviceMotionEvent();
+      options && 'deviceMotionEvent' in options ? (options.deviceMotionEvent ?? null) : defaultDeviceMotionEvent();
     this.now = options?.now ?? defaultNow;
   }
 

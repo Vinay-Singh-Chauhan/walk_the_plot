@@ -1,16 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  ManualMotionSource,
-  SensorRecorder,
-  WebMotionSource,
-  parseSensorRecording,
-} from './index.ts';
-import type {
-  DeviceMotionEventLike,
-  MotionEventTarget,
-  MotionSample,
-} from './index.ts';
+import { ManualMotionSource, SensorRecorder, WebMotionSource, parseSensorRecording } from './index.ts';
+import type { DeviceMotionEventLike, MotionEventTarget, MotionSample } from './index.ts';
 
 function createFakeTarget() {
   const listeners = new Map<string, Set<(event: unknown) => void>>();
