@@ -66,12 +66,29 @@ public final class StreetAnswerEvaluator implements AnswerEvaluator {
 				return fallback.assess(transcript.text(), context.attempt());
 			}
 			ProblemProbabilities probabilities = classifier.classify(transcript, context, forPrism);
-			return policy.decide(probabilities, fallback.mentionOrder(transcript.text()), context.attempt());
+			Assessment decided = policy.decide(probabilities, fallback.mentionOrder(transcript.text()),
+				context.attempt());
+			return decided.outcome().accepted() ? decided : settleWithKeywords(decided, fallback, transcript, context);
 		} catch (UnderstandingUnavailableException e) {
 			log.info("decision by keywords reason={}", e.reason());
 		} catch (RuntimeException e) {
 			log.warn("decision by keywords reason=ERROR type={}", e.getClass().getSimpleName());
 		}
 		return fallback.assess(transcript.text(), context.attempt());
+	}
+
+	/**
+	 * Prism left the answer open. The keyword reading may settle it, but only with an accepted outcome
+	 * (STOP, CLEAR or a named problem): it already returns NEEDS_TAP for anything ambiguous, negated
+	 * unclearly or trying to instruct the system, so the walker is still asked whenever both are unsure.
+	 */
+	private static Assessment settleWithKeywords(Assessment undecided, KeywordFallback fallback, Transcript transcript,
+			QuestionContext context) {
+		Assessment byKeywords = fallback.assess(transcript.text(), context.attempt());
+		if (!byKeywords.outcome().accepted()) {
+			return undecided;
+		}
+		log.info("decision by keywords reason=PRISM_UNSURE outcome={}", byKeywords.outcome());
+		return byKeywords;
 	}
 }

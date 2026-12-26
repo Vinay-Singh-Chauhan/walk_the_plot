@@ -66,6 +66,9 @@ class KeywordFallbackTests {
 		"streetlight kharab hai | STREETLIGHT",
 		"light nahi jal rahi | STREETLIGHT",
 		"बत्ती बंद है | STREETLIGHT",
+		"light झपक रही है, कभी जलती कभी बुझती। | STREETLIGHT",
+		"बत्ती झपकती रहती है | STREETLIGHT",
+		"लाइट बुझ गई है | STREETLIGHT",
 		"स्ट्रीट लाइट नहीं जल रही | STREETLIGHT",
 		"yahan bahut andhera hai | STREETLIGHT",
 		"bus stop ke paas gadda hai | POTHOLE"})
