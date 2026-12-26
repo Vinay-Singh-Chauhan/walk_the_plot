@@ -77,3 +77,18 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Steps:** ZAP baseline against staging; manual checks of ownership (two users), uploads (fake, huge, broken), limits, CORS, injection in note and transcript, and report privacy; APK inspection for secrets, permissions, debug mode and cleartext (`apkanalyzer`, `strings | grep sk_`); a k6 or Gatling load test against our server only, with Sarvam faked; a device matrix (Android, iPhone web, laptop).
 - **Done when:** the release gate passes (no Critical or High findings; every Medium has an owner), with evidence in `quality/security/`.
 - **Verify:** read `quality/security/release-gate.md`
+
+---
+
+### A4 · Production Android app: final app ID, icons, permissions and pocket walking (X8)
+- **Lane:** A + D · **Owner:** P1 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 19:48 IST
+- **Needs:** A3, D6. **Person input:** the release signing key on the build machine
+- **Writes in:** `app/android/`, `app/capacitor.config.ts`, `app/index.html`, `app/public/` (icons), `app/src/platform/pocket/`, `app/src/walk/controller/`, `app/src/app/access.ts`, `app/src/screens/walk/`, `app/src/i18n/`, `ops/`, `quality/reports/`, the background row in `docs/`
+- **Requirements:** X8, X2, W2, S2
+- **Steps:**
+  1. App ID and package `in.stubdevs.wtp`.
+  2. Launcher icon (adaptive and themed), splash, notification icon, and a browser favicon, all from the brand bell.
+  3. Every permission the app uses is declared, and none that it does not use.
+  4. In the Android app a walk goes on with the screen off and the phone in a pocket: story audio, step detection, voice answers and location. The screen may sleep to save battery. The browser keeps its current behaviour.
+- **Done when:** on Android with the screen off, the story keeps playing, steps count, a stop pauses it, and the service ends with the walk. A real-phone pocket walk is recorded in `quality/devices/matrix.md`.
+- **Verify:** `cd app && pnpm lint && pnpm test && pnpm build`, then `ops/build-apk.sh` and an emulator run with the screen off
