@@ -16,7 +16,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `ops/backup.sh && ops/restore.sh <file>` on staging; `cd server && ./mvnw -B test -Dtest='*RateLimit*,*LogRedaction*'`
 
 ### B3 · PostgreSQL adapters and Flyway migrations
-- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST · walk side (V1, walk repository, retention) DONE (cf165af) · report side DONE (this commit)
+- **Lane:** B · **Owner:** P1 · **Status:** DONE · walk side (V1, walk repository, retention) DONE (cf165af) · report side DONE (this commit)
 - **Needs:** B1
 - **Writes in:** `server/**/adapter/out/persistence/`, `server/src/main/resources/db/migration/`
 - **Requirements:** PRD "Database"
