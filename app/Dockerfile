@@ -12,7 +12,8 @@ ARG VITE_API_BASE=
 ARG VITE_USE_MOCKS=false
 ENV VITE_API_BASE=$VITE_API_BASE \
     VITE_USE_MOCKS=$VITE_USE_MOCKS
-RUN pnpm build
+# Tests import ../contracts, which is outside this build context, so type checks run in CI instead.
+RUN pnpm exec vite build
 
 # Serve: static files plus the /api proxy to the server container.
 FROM nginx:alpine
