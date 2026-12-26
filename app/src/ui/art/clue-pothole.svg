@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Pothole clue icon">
+  <!-- Warm dark badge base so icon stays crisp on both night and paper -->
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#331E22" stroke="#FF6B4A" stroke-width="2.5"/>
+  <!-- Road slab -->
+  <path d="M12 34 L52 34 L54 46 L10 46 Z" fill="#262C4A" stroke="#FFF4DE" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Pothole crater -->
+  <ellipse cx="32" cy="36" rx="13" ry="6" fill="#0E1120" stroke="#FF8E73" stroke-width="2.2"/>
+  <path d="M22 36 Q32 42 42 36" fill="none" stroke="#FF6B4A" stroke-width="2" stroke-linecap="round"/>
+  <!-- Crack lines -->
+  <path d="M18 39 L14 43 M46 38 L50 43" stroke="#FF8E73" stroke-width="2" stroke-linecap="round"/>
+  <!-- Alert triangle marker floating above -->
+  <path d="M32 14 L40 27 L24 27 Z" fill="#FF6B4A" stroke="#FFF4DE" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M32 19 L32 22.5" stroke="#14182B" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="32" cy="24.8" r="1.1" fill="#14182B"/>
+</svg>

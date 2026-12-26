@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220" width="160" height="220" role="img" aria-label="Inspector Tara listening carefully with sound arcs">
+  <defs>
+    <radialGradient id="wtp-tara-lantern-listen" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF4DE" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#FFB547" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FFB547" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="78" cy="206" rx="40" ry="7" fill="#0B0E1A" opacity="0.55"/>
+
+  <!-- Lantern held gently lower so sound arcs stay the focus -->
+  <circle cx="116" cy="128" r="26" fill="url(#wtp-tara-lantern-listen)"/>
+
+  <!-- Listening sound wave arcs near Tara's ear -->
+  <g fill="none" stroke="#FFB547" stroke-linecap="round">
+    <path d="M104 42 Q114 54 104 66" stroke-width="2.6" opacity="0.9"/>
+    <path d="M114 34 Q130 54 114 74" stroke-width="2.2" opacity="0.62"/>
+    <path d="M124 26 Q146 54 124 82" stroke-width="1.8" opacity="0.34"/>
+  </g>
+
+  <!-- Teal scarf tail (still, attentive) -->
+  <path d="M60 80 Q44 92 38 110 Q48 110 56 98 Q62 90 66 84 Z" fill="#2FB8A6"/>
+
+  <!-- Standing attentive silhouette -->
+  <path d="M64 176 L62 203 L72 203 L74 176 Z" fill="#121627"/>
+  <path d="M84 176 L86 203 L96 203 L94 176 Z" fill="#121627"/>
+  <path d="M60 84 Q76 78 92 84 L104 168 Q78 176 48 168 Z" fill="#192038"/>
+  <path d="M60 84 Q76 78 92 84 L104 168 Q78 176 48 168 Z" fill="none" stroke="#2FB8A6" stroke-width="1.6" stroke-opacity="0.35"/>
+  <path d="M58 88 L66 72 L78 80 L90 72 L96 88 Q76 82 58 88 Z" fill="#232C4A"/>
+  <path d="M60 82 Q76 90 92 82 L90 90 Q76 98 62 90 Z" fill="#2FB8A6"/>
+  <path d="M56 128 Q77 134 98 128" fill="none" stroke="#FFB547" stroke-width="2.4" stroke-opacity="0.5"/>
+
+  <!-- Head tilted slightly forward toward listener -->
+  <g transform="rotate(10 78 56)">
+    <circle cx="58" cy="52" r="10" fill="#14182B"/>
+    <circle cx="78" cy="56" r="17" fill="#14182B"/>
+    <path d="M89 43 A17 17 0 0 1 90 68" fill="none" stroke="#FFB547" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="85" cy="53" r="1.8" fill="#FFF4DE"/>
+  </g>
+
+  <!-- Hand raised cupping ear -->
+  <path d="M60 98 Q46 84 62 66" fill="none" stroke="#192038" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="64" cy="65" r="5" fill="#14182B"/>
+
+  <!-- Right arm carrying glowing lantern lower -->
+  <path d="M92 98 Q110 112 116 118" fill="none" stroke="#192038" stroke-width="9" stroke-linecap="round"/>
+  <rect x="110" y="119" width="12" height="3.5" rx="1.5" fill="#14182B"/>
+  <polygon points="111,122.5 121,122.5 119.5,134.5 112.5,134.5" fill="#FFF4DE"/>
+  <polygon points="111,122.5 121,122.5 119.5,134.5 112.5,134.5" fill="none" stroke="#14182B" stroke-width="1.6"/>
+  <rect x="111" y="134.5" width="10" height="2.8" rx="1" fill="#14182B"/>
+</svg>

@@ -1,0 +1,199 @@
+/**
+ * Walk the Plot design tokens
+ *
+ * Source of truth for colour, type, spacing, radii, shadows, z-index,
+ * motion, and touch target size across web and Android.
+ *
+ * Font loading note: install @fontsource/baloo-2 and @fontsource/mukta
+ * once app/package.json lands (after K1), then import the Devanagari +
+ * Latin subsets at app entry.
+ */
+
+:root {
+  /* Core BRD palette */
+  --wtp-night: #14182b;
+  --wtp-lamp: #ffb547;
+  --wtp-paper: #fff4de;
+  --wtp-teal: #2fb8a6;
+  --wtp-coral: #ff6b4a;
+
+  /* Night surfaces (indigo dusk ramp, zero purple) */
+  --wtp-night-deep: #0e1120;
+  --wtp-night-soft: #1d223a;
+  --wtp-night-raised: #262c4a;
+  --wtp-night-line: #32395e;
+  --wtp-night-line-strong: #464f7c;
+
+  /* Horizon & dusk illustration stops (indigo -> slate blue -> warm ochre) */
+  --wtp-sky-zenith: #14182b;
+  --wtp-sky-mid: #1d2948;
+  --wtp-sky-low: #2d3857;
+  --wtp-sky-haze: #5c4940;
+  --wtp-sky-horizon: #9c6239;
+
+  /* Paper inks & surfaces (notebook cards) */
+  --wtp-paper-warm: #f5e5c6;
+  --wtp-paper-line: #d9c7a3;
+  --wtp-paper-muted: #d8ceba;
+  --wtp-paper-dim: #b8ae9b;
+  --wtp-ink-on-paper: #14182b;
+  --wtp-ink-soft: #3b3647;
+
+  /* Lamp tints & ink-safe shades */
+  --wtp-lamp-bright: #ffc973;
+  --wtp-lamp-deep: #d98e20;
+  --wtp-lamp-ink: #854f00;
+  --wtp-lamp-surface: #2e261b;
+  --wtp-lamp-halo: rgba(255, 181, 71, 0.22);
+  --wtp-lamp-halo-soft: rgba(255, 181, 71, 0.1);
+
+  /* Teal tints & ink-safe shades */
+  --wtp-teal-bright: #5ad4c3;
+  --wtp-teal-deep: #16665c;
+  --wtp-teal-ink: #116157;
+  --wtp-teal-surface: #142b2f;
+  --wtp-teal-halo: rgba(47, 184, 166, 0.2);
+
+  /* Coral tints & ink-safe shades */
+  --wtp-coral-bright: #ff8e73;
+  --wtp-coral-deep: #b03a20;
+  --wtp-coral-ink: #a6331b;
+  --wtp-coral-surface: #331e22;
+  --wtp-coral-halo: rgba(255, 107, 74, 0.22);
+
+  /* Semantic aliases */
+  --wtp-bg: var(--wtp-night);
+  --wtp-surface: var(--wtp-night-soft);
+  --wtp-surface-raised: var(--wtp-night-raised);
+  --wtp-border: var(--wtp-night-line);
+  --wtp-text: var(--wtp-paper);
+  --wtp-text-muted: var(--wtp-paper-muted);
+  --wtp-text-dim: var(--wtp-paper-dim);
+  --wtp-accent: var(--wtp-lamp);
+  --wtp-accent-ink: var(--wtp-night);
+  --wtp-ok: var(--wtp-teal);
+  --wtp-alert: var(--wtp-coral);
+  --wtp-focus-ring: var(--wtp-lamp);
+
+  /* Typography */
+  --wtp-font-display: 'Baloo 2', 'Noto Sans Devanagari', 'Kohinoor Devanagari', ui-rounded, system-ui, sans-serif;
+  --wtp-font-body: 'Mukta', 'Noto Sans Devanagari', 'Kohinoor Devanagari', system-ui, -apple-system, sans-serif;
+
+  /* Type scale (mobile-first, generous line-height for Devanagari matras) */
+  --wtp-text-xs: 0.8125rem;   /* 13px */
+  --wtp-text-sm: 0.9375rem;   /* 15px */
+  --wtp-text-base: 1.0625rem; /* 17px */
+  --wtp-text-lg: 1.1875rem;   /* 19px */
+  --wtp-text-xl: 1.375rem;    /* 22px */
+  --wtp-text-2xl: 1.75rem;    /* 28px */
+  --wtp-text-3xl: 2.25rem;    /* 36px */
+
+  --wtp-leading-tight: 1.18;
+  --wtp-leading-snug: 1.32;
+  --wtp-leading-body: 1.5;
+  --wtp-leading-caption: 1.48;
+
+  --wtp-weight-regular: 400;
+  --wtp-weight-medium: 500;
+  --wtp-weight-semibold: 600;
+  --wtp-weight-bold: 700;
+  --wtp-weight-extrabold: 800;
+
+  /* Spacing scale (4px grid) */
+  --wtp-space-1: 0.25rem;  /* 4px */
+  --wtp-space-2: 0.5rem;   /* 8px */
+  --wtp-space-3: 0.75rem;  /* 12px */
+  --wtp-space-4: 1rem;     /* 16px */
+  --wtp-space-5: 1.25rem;  /* 20px */
+  --wtp-space-6: 1.5rem;   /* 24px */
+  --wtp-space-8: 2rem;     /* 32px */
+  --wtp-space-10: 2.5rem;  /* 40px */
+  --wtp-space-12: 3rem;    /* 48px */
+
+  /* Radii (varied by role: notebook paper vs pills vs panels) */
+  --wtp-radius-xs: 6px;
+  --wtp-radius-sm: 10px;
+  --wtp-radius-md: 14px;
+  --wtp-radius-lg: 20px;
+  --wtp-radius-xl: 26px;
+  --wtp-radius-pill: 9999px;
+
+  /* Shadows & warm lamp glow */
+  --wtp-shadow-panel: 0 10px 28px rgba(7, 9, 18, 0.45);
+  --wtp-shadow-notebook: 0 14px 32px rgba(7, 9, 18, 0.5), 0 2px 0 rgba(217, 199, 163, 0.55);
+  --wtp-shadow-button: 0 4px 0 rgba(7, 9, 18, 0.35);
+  --wtp-shadow-lamp: 0 0 28px rgba(255, 181, 71, 0.38);
+  --wtp-shadow-coral: 0 0 24px rgba(255, 107, 74, 0.35);
+
+  /* Z-index layers */
+  --wtp-z-lane-sky: 10;
+  --wtp-z-lane-houses: 20;
+  --wtp-z-lane-lamps: 25;
+  --wtp-z-lane-fg: 30;
+  --wtp-z-tara: 35;
+  --wtp-z-vignette: 40;
+  --wtp-z-hud: 50;
+  --wtp-z-sheet: 60;
+  --wtp-z-overlay: 70;
+  --wtp-z-toast: 80;
+
+  /* Motion */
+  --wtp-duration-instant: 80ms;  /* tap feedback < 100ms */
+  --wtp-duration-fast: 160ms;
+  --wtp-duration-base: 260ms;
+  --wtp-duration-slow: 460ms;
+  --wtp-duration-pulse: 1600ms;
+
+  /* Parallax cycle durations (playing speed) */
+  --wtp-lane-speed-sky: 48s;
+  --wtp-lane-speed-houses: 20s;
+  --wtp-lane-speed-fg: 10s;
+  --wtp-lane-bob-duration: 640ms;
+
+  --wtp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --wtp-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --wtp-ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+
+  /* Touch & layout */
+  --wtp-touch-min: 56px;
+  --wtp-touch-lg: 64px;
+  --wtp-content-max: 44rem;
+  --wtp-measure-max: 62ch;
+  --wtp-focus-width: 3px;
+  --wtp-focus-offset: 2px;
+
+  /* Safe-area inset fallbacks */
+  --wtp-safe-top: env(safe-area-inset-top, 0px);
+  --wtp-safe-right: env(safe-area-inset-right, 0px);
+  --wtp-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --wtp-safe-left: env(safe-area-inset-left, 0px);
+
+  color-scheme: dark;
+}
+
+/* Reduced-motion switch: honours OS preference and explicit app toggle */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --wtp-duration-instant: 0.01ms;
+    --wtp-duration-fast: 0.01ms;
+    --wtp-duration-base: 0.01ms;
+    --wtp-duration-slow: 0.01ms;
+    --wtp-duration-pulse: 0.01ms;
+    --wtp-lane-speed-sky: 0s;
+    --wtp-lane-speed-houses: 0s;
+    --wtp-lane-speed-fg: 0s;
+    --wtp-lane-bob-duration: 0s;
+  }
+}
+
+:root[data-reduced-motion='true'] {
+  --wtp-duration-instant: 0.01ms;
+  --wtp-duration-fast: 0.01ms;
+  --wtp-duration-base: 0.01ms;
+  --wtp-duration-slow: 0.01ms;
+  --wtp-duration-pulse: 0.01ms;
+  --wtp-lane-speed-sky: 0s;
+  --wtp-lane-speed-houses: 0s;
+  --wtp-lane-speed-fg: 0s;
+  --wtp-lane-bob-duration: 0s;
+}
