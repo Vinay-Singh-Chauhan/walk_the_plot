@@ -15,13 +15,21 @@ Built for the [Sarvam Year-End Hackathon 2026](https://www.sarvam.ai/year-end-ha
 
 More: [walk on a laptop](quality/screenshots/E1/walk-playing-1440.jpg) · [clue on a laptop](quality/screenshots/E1/clue-streetlight-1440.jpg)
 
+### Demo video (88 seconds)
+
+[![Desk demo video: the phone shows the case notebook with a pothole clue, and the panel beside it reads "One sentence, two results"](story/video/walk-the-plot-desk-demo.jpg)](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view)
+
+[Watch the video on Google Drive](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view) · [captions](story/video/walk-the-plot-desk-demo.srt) · [how it was made](story/video/build/README.md)
+
+A screen recording of the live desk demo, with Tara's real audio and an English narrator made with Bulbul. At a desk the Walk switch stands in for your feet and a recorded sample sentence stands in for a voice; the video says so on screen. The sentence goes through live Saaras and Prism. The street version in the [shot list](story/video/shot-list.md) has not been filmed yet.
+
 ## Try it
 
 | Where | How |
 | --- | --- |
 | Public link | <https://walktheplot.stubdevs.in>. On a phone, choose **Start walking** |
 | Desk demo | <https://walktheplot.stubdevs.in/demo>. No permissions or sign-up, about a minute. The story is in Hinglish; an English browser is offered Hinglish first |
-| Demo video | **TODO (person):** add the link. The [shot list](story/video/shot-list.md) is ready |
+| Demo video | [88-second desk demo](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view) (see [above](#demo-video-88-seconds)) |
 | On your machine, no Sarvam key | [Run it locally](#run-it-locally), then open <http://localhost:8090> |
 
 At a desk, choose **Try at your desk**. A Walk/Stop switch stands in for your feet, a sample street stands in for your location, and there is one question. It needs no permissions and no sign-up.
@@ -30,16 +38,19 @@ At a desk, choose **Try at your desk**. A Walk/Stop switch stands in for your fe
 
 **Works, checked today**
 
+- The app is live at <https://walktheplot.stubdevs.in> on our server, with HTTPS. On the live site the desk demo runs end to end with live Sarvam: Saaras heard the sample sentence as "यहाँ बड़ा गड्ढा है और street light भी बंद है।", and Prism turned it into a pothole clue and two report drafts (pothole and broken streetlight).
 - With the Docker Compose stack and **no Sarvam key** (fake speech), a scripted browser finished the desk demo and the full walk with every permission denied, using taps. It then reviewed a report, placed the pin, confirmed it, opened the Hindi complaint and saw the report on the public map.
 - The automated tests and the lint check pass. See [Test results](#test-results).
+- The [release gate](quality/security/release-gate.md) passes on the local Docker stack: no open Critical or High findings. The checks were a ZAP baseline scan, 36 manual security checks and a load test with 50 walkers at once.
 
 **Not done yet**
 
 - No test on a real phone or a real street, so step detection is proven only on synthetic sensor recordings.
 - No accuracy result for real voices. Live Saaras and Prism got [48 of 50 clips right](quality/reports/accuracy-2026-12-26.md), but the clips are computer-generated speech. The first run got 41 right; we then improved our rules and ran the same clips again, so expect a lower score on new speech.
 - No five-person test, and no Hindi speaker has approved the story clips.
-- No public deployment on the real server.
-- The desk demo answers with a recorded Hindi sentence, made with Bulbul. Without a key, the server's fake speech supplies the transcript, so the demo shows the flow and **not** speech recognition. We have not played the whole demo with live Saaras yet.
+- The desk demo answers with a recorded Hindi sentence, made with Bulbul, not a person's voice. On the live site that sentence goes through live Saaras and Prism. Without a key (local stack), the server's fake speech supplies the transcript, so the demo shows only the flow.
+- The live site runs the build from 45b7f77. The strict content security policy added in G3 is not deployed yet.
+- The Android download link on the live site does not serve a real APK yet.
 - The story exists only in Hindi (`hi-IN`). The interface is in English and Hinglish.
 
 ## How it works
@@ -160,20 +171,22 @@ Results from 26 December 2026.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| App unit tests | `cd app && pnpm test` | 319 Vitest and 42 node:test tests pass |
+| App unit tests | `cd app && pnpm test` | 337 Vitest and 42 node:test tests pass |
 | App in a browser, sample data | `cd app && pnpm test:e2e` | 52 of 52 pass in Chromium |
-| Server unit, database, API and architecture tests | `cd server && ./mvnw -B verify` | 554 run: 546 pass, 8 live Sarvam tests skipped |
+| Server unit, database, API and architecture tests | `cd server && ./mvnw -B verify` | 562 run: 554 pass, 8 live Sarvam tests skipped |
 | API and pack contracts | `cd contracts && pnpm test` | 15 of 15 pass |
 | Story tools | `node --test story/tools/*.test.mjs` | 16 of 16 pass |
 | Story pack | `cd app && pnpm validate:pack ../story/packs/gayab-ghanti-hi/v1/pack.json` | Valid |
 | App build | `cd app && pnpm build` | Builds |
 | App lint | `cd app && pnpm lint` | Passes |
 | Live speech accuracy | [Report and clips](quality/reports/accuracy-2026-12-26.md) | 48 of 50 generated clips right, 95% of answers within 0.86 s on the server. One garbage answer became a pothole. **Not run** with real voices |
+| Security: ZAP baseline and manual checks | [`quality/security/manual-checks.sh`](quality/security/manual-checks.sh) | ZAP: 0 failures, one Low finding accepted. Manual: 36 of 36 pass. Local stack only, not yet run against the live site |
+| Load: 50 walkers at once, Sarvam faked | [`quality/load/`](quality/load/README.md) | 709 whole walks, 0 failed requests. Our server's share of an answer was 12.8 ms at p95 |
 | Real phone, street and five-person tests | By hand | **Not run** |
 
 Before the browser tests, install the browser once with `pnpm exec playwright install chromium` (not re-run for this README).
 
-Other evidence: [failure drill](quality/drills/2026-12-26.md) (server side only) · [security scans](quality/security/scans-2026-12-26.md) (one High finding was open: the web container runs as root) · [backup and restore](quality/reports/backup-restore.md) (local only) · [release APK check](quality/reports/apk-release-2026-12-26.md).
+Other evidence: [failure drill](quality/drills/2026-12-26.md) (server side only) · [security scans](quality/security/scans-2026-12-26.md) (the High finding, a root web container, is fixed) · [release gate](quality/security/release-gate.md) · [device matrix](quality/devices/matrix.md) · [backup and restore](quality/reports/backup-restore.md) (local only) · [release APK check](quality/reports/apk-release-2026-12-26.md).
 
 ## Android and deployment
 
@@ -184,7 +197,7 @@ cd app && pnpm build && npx cap sync android
 cd android && ./gradlew assembleDebug
 ```
 
-Server setup, backup, rollback and release APK steps are in [`ops/README.md`](ops/README.md). They are **not yet tested on the real server**, and the GitHub Actions deploy job it mentions is not in this repo yet.
+Server setup, backup, rollback and release APK steps are in [`ops/README.md`](ops/README.md). The [Deploy workflow](.github/workflows/deploy.yml) builds both images, pushes them to GHCR and starts them on the server; the live site was deployed with it on 26 December. It runs when started by hand, or on every push to `main` once the `DEPLOY_ENABLED` repository variable is `true`.
 
 ## Privacy and safety
 
