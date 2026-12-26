@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Rejects AI-attribution lines in commit messages.
+msg_file="$1"
+pattern='(Co-Authored-By:.*(Claude|Anthropic|Copilot|GPT|OpenAI|Gemini|Cursor|Codex|noreply@anthropic))|Generated (with|by) (Claude|AI|Copilot|ChatGPT)|🤖|claude\.(ai|com)/code'
+if grep -iqE "$pattern" "$msg_file"; then
+  echo "commit-msg: AI attribution is not allowed in commit messages (see AGENT.md section 6)." >&2
+  grep -inE "$pattern" "$msg_file" >&2
+  exit 1
+fi

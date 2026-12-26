@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.*
+!.env.example
+!ops/.env.production.example
+*.keystore
+*.jks
+keystore.properties
+
+# Build output
+node_modules/
+dist/
+target/
+coverage/
+playwright-report/
+test-results/
+app/android/**/build/
+app/android/.gradle/
+app/android/local.properties
+.gradle/
+
+# Private or large media
+quality/answers/audio/
+story/samples/
+
+# Worktrees and local tools
+.claude/settings.local.json
+.idea/
+.vscode/
+*.iml
+.DS_Store
+*.log

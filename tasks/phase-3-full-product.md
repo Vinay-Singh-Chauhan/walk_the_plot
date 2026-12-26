@@ -1,0 +1,79 @@
+# Phase 3: Full product (27 Dec 21:00 → 28 Dec 13:00 IST)
+
+**Gate 3 (28 Dec 13:00): FEATURE FREEZE.** One walk creates the correct reports, a laptop user finishes the desk demo in 90 s, and the signed APK installs on a clean phone. After this, fixes only.
+
+All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it only if B5 is done and the critical path is on time.
+
+---
+
+### A3 · Signed Android app and download page
+- **Lane:** A · **Owner:** P1 · **Status:** TODO
+- **Needs:** A1. **Person input:** the release keystore, stored outside the repo
+- **Writes in:** `app/android/`, `ops/`, `app/src/screens/download/`
+- **Requirements:** X7
+- **Steps:** a release build config that reads the keystore path and passwords from env (never committed); minify; backup and cleartext off; network security config allows only our domain; the APK is served at `https://$DOMAIN/download/walk-the-plot.apk`, with a download page (QR + install steps) in the app's visual style; a script `ops/build-apk.sh`.
+- **Done when:** a teammate installs it on a clean Android phone and starts a walk without our help.
+- **Verify:** `ops/build-apk.sh && apksigner verify --print-certs app/android/app/build/outputs/apk/release/*.apk`
+
+### B5 · Reports, complaint and map endpoints
+- **Lane:** B · **Owner:** P1 · **Status:** TODO
+- **Needs:** B3, C3
+- **Writes in:** `server/**/report/`
+- **Requirements:** R1–R6, PRD "Aggregates"
+- **Steps:** drafts are created from `AnswerAccepted` in the same transaction; `PATCH /reports/{id}` (edit type, move pin, note, confirm, delete; walker-only; optimistic version → 409); `POST /reports/{id}/complaint` (facts built in code, LineWriter or template, Hindi or English); `GET /reports?bbox=` (CONFIRMED/FIXED, non-demo, at most 200, no token, name, route or exact time; labelled "reported by a walker").
+- **Done when:** drafts stay private, confirmed reports appear on the map, and demo reports never do.
+- **Verify:** `cd server && ./mvnw -B verify -Dtest='*Report*,*Complaint*,*Map*'`
+
+### B6 · Short-lived handoff link (X6, P1)
+- **Lane:** B · **Owner:** P1 · **Status:** TODO
+- **Needs:** B4
+- **Writes in:** `server/**/handoff/`
+- **Requirements:** X6
+- **Steps:** `POST /walks/{id}/handoff` → one-use code, valid 24 h; `POST /handoffs/redeem` → a token limited to that walk; revoke; limit 10/h/IP.
+- **Done when:** it expires, can be revoked, and works once.
+- **Verify:** `cd server && ./mvnw -B test -Dtest='*Handoff*'`
+
+### C5 · Daily ₹150 spending cap and failure drill
+- **Lane:** C · **Owner:** P1 · **Status:** TODO
+- **Needs:** C4
+- **Writes in:** `server/**/understanding/adapter/out/sarvam/support/`, `quality/drills/`
+- **Requirements:** BRD "Cost", "When the cap is reached"
+- **Steps:** `SARVAM_DAILY_CAP_INR=150` (resets at IST midnight); alerts in the logs at 50%, 80% and 100%; turn off echo lines first (`FEATURE_ECHO`), keep answer understanding longest; at the cap, return NEEDS_TAP at once. Drill: block Sarvam (bad host or key), the network, mic, motion and location, one at a time, and finish the walk each time.
+- **Done when:** the walk finishes with Sarvam blocked. Drill results are written to `quality/drills/<date>.md`.
+- **Verify:** `cd server && ./mvnw -B test -Dtest='*SpendCap*'`; the drill report
+
+### D6 · Desk demo and QR handoff
+- **Lane:** D · **Owner:** P2 · **Status:** TODO
+- **Needs:** D4
+- **Writes in:** `app/src/demo/`
+- **Requirements:** D1, D2, D3, X5
+- **Steps:** a demo `MotionSource` (Walk/Stop switch) and a demo `Recorder` (sample voice answer, or the real mic if allowed); a sample street location; the 90 s demo pack with one question; the transcript, clue and report shown side by side; demo walks are flagged `is_demo`; at the end, a QR code (`qrcode`) opens the phone's start screen.
+- **Done when:** a laptop user with every permission denied finishes it in 90 s.
+- **Verify:** `cd app && pnpm test:e2e -- desk-demo` (Playwright, all permissions denied)
+
+### E4 · Review, Map and laptop layouts
+- **Lane:** E · **Owner:** P2 · **Status:** TODO
+- **Needs:** E1
+- **Writes in:** `app/src/screens/review/`, `app/src/screens/map/`, `app/src/screens/complaint/`, layout files in `app/src/ui/`
+- **Requirements:** U5, R3–R6, W7
+- **Steps:** Review (case cards: edit type, drag the pin on a Leaflet map with OSM tiles, delete, confirm; a pin can be placed by hand if location was denied or worse than 50 m); Complaint (editable text, copy, `navigator.share` or Capacitor Share); Map (lamps mark confirmed reports, type, date, share); a wide laptop layout for every screen; empty, loading, error and offline states. Build against mocks, then switch to the real API.
+- **Done when:** every state works with mocks and with the real API, matching the visual style.
+- **Verify:** `cd app && pnpm test:e2e -- review map`; screenshots in `quality/screenshots/E4/`
+
+### F3 · README, captions and video script
+- **Lane:** F · **Owner:** P2 · **Status:** TODO
+- **Needs:** F2
+- **Writes in:** `README.md`, `story/video/`
+- **Requirements:** T13, BRD "90-second video", submission checklist
+- **Steps:** bring `README.md` up to date with the real commands, the screenshots, the job of each Sarvam product, the architecture, real test results (including failures) and the privacy note (including Sarvam's audio retention, checked in their docs); a video shot list and captions file in `story/video/`.
+- **Done when:** a new developer can run the project from the README alone (another agent tries it in a fresh clone).
+- **Verify:** fresh clone → follow the README → the app runs
+
+### G3 · VAPT checks, load test and device tests
+- **Lane:** G · **Owner:** P1 · **Status:** TODO
+- **Needs:** B5, C5, D6
+- **Writes in:** `quality/security/`, `quality/load/`, `quality/devices/`
+- **Requirements:** PRD "Security and VAPT", "Release gate"
+- **Steps:** ZAP baseline against staging; manual checks of ownership (two users), uploads (fake, huge, broken), limits, CORS, injection in note and transcript, and report privacy; APK inspection for secrets, permissions, debug mode and cleartext (`apkanalyzer`, `strings | grep sk_`); a k6 or Gatling load test against our server only, with Sarvam faked; a device matrix (Android, iPhone web, laptop).
+- **Done when:** the release gate passes (no Critical or High findings; every Medium has an owner), with evidence in `quality/security/`.
+- **Verify:** read `quality/security/release-gate.md`

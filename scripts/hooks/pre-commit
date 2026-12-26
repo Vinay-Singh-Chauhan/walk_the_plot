@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Rejects staged changes that look like a Sarvam API key, or a staged .env file.
+if git diff --cached --name-only | grep -qE '(^|/)\.env$'; then
+  echo "pre-commit: .env must never be committed." >&2
+  exit 1
+fi
+if git diff --cached -U0 --no-color | grep -E '^\+' | grep -qE 'sk_[A-Za-z0-9_]{20,}'; then
+  echo "pre-commit: staged changes contain something that looks like a Sarvam API key (sk_...)." >&2
+  exit 1
+fi

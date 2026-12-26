@@ -1,0 +1,60 @@
+# Phase 4: Win it (28 Dec 13:00 → 29 Dec 20:00 IST)
+
+**Fix-only after the freeze.** No new features. Every bug has one owner. **Submit by 29 Dec 20:00**, four hours before Sarvam closes at 30 Dec 00:00.
+
+---
+
+### W1 · Final polish on real phones (U6)
+- **Lane:** E · **Owner:** P2 · **Status:** TODO
+- **Needs:** Gate 3
+- **Writes in:** `app/src/ui/`, `app/src/screens/`
+- **Requirements:** U6, BRD "Rules for every screen"
+- **Steps:** check every screen and state on Android (app + Chrome), iPhone (Safari) and a laptop, looking for overlaps, jumps, cut-off text, slow screens, taps slower than 100 ms, contrast and reduced motion.
+- **Done when:** no visual defects remain open.
+- **Verify:** screenshots in `quality/screenshots/W1/` and the device checklist in `quality/devices/`
+
+### W2 · Five-person quality gate
+- **Lane:** G · **Owner:** P1 · **Status:** TODO
+- **Needs:** Gate 3
+- **Writes in:** `quality/user-tests/`
+- **Steps:** 5 people who haven't seen the app use it; record the results against the BRD quality gate (look and feel 8/10 or higher for 4 of 5, starts unaided for 4 of 5, wants the next case for 4 of 5, nobody thinks the listening state is frozen).
+- **Done when:** results are recorded honestly. Failed checks become W3 bugs.
+- **Verify:** `quality/user-tests/results.md`
+
+### W3 · Fix-only bug list
+- **Lane:** all · **Owner:** P1 + P2 · **Status:** TODO
+- **Needs:** W1, W2 findings
+- **Writes in:** the owning lane's folders
+- **Steps:** list the bugs in `quality/bugs.md`, one owner each, and commit as `W3-<n>: <fix>`. Fix failed quality checks before anything else.
+- **Done when:** no open P0 bugs.
+
+### W4 · Film the 90-second video
+- **Lane:** F · **Owner:** P2 · **Status:** TODO
+- **Needs:** Gate 3 (filming can run alongside the fixes, using a separate copy)
+- **Writes in:** `story/video/`
+- **Steps:** follow the shot list in the BRD "90-second video"; one take on a real street where possible; captions; upload publicly; put the link in the README.
+- **Done when:** the video is public, with captions.
+
+### W5 · Clean-device and privacy check
+- **Lane:** G · **Owner:** P1 · **Status:** TODO
+- **Needs:** W3
+- **Writes in:** `quality/`
+- **Steps:** the public link in a private window on Android, iPhone and a laptop; the APK on a clean phone; the desk demo with every permission denied; no secret in git history, web files or the APK (`gitleaks detect --log-opts="--all"`); the privacy note matches what the app actually does.
+- **Done when:** every item in the BRD submission checklist is ticked.
+
+### W6 · Tag and submit
+- **Lane:** K · **Owner:** P1 · **Status:** TODO
+- **Needs:** W4, W5
+- **Steps:** `git tag v1.0.0 && git push origin v1.0.0`; fill in the Sarvam submission form (from Discord) with every teammate, the problem statement, the track (confirm the name), the repo, the live link, the APK link and the video; a final leaderboard update and social post.
+- **Done when:** submitted by **29 Dec 20:00 IST**.
+
+---
+
+## Daily, both people (26, 27, 28, 29 Dec)
+
+- [ ] Real progress pushed to the public repo (points are given per commit day)
+- [ ] Leaderboard update before midnight (email registered on Luma)
+- [ ] 1–2 good social clips: @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+- [ ] Same team name everywhere
+- [ ] Check Discord for the final submission rules and the track name
+- [ ] Product feedback form (+10 points, once)
