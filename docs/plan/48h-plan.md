@@ -128,7 +128,7 @@ K0 ─┬─ K1 ─┬─ A1 ─ A2 ─ A3
 | --- | --- |
 | Stack | Java 21 + Spring Boot 4.x (hexagonal modular monolith) + PostgreSQL/Flyway; React + TypeScript + Vite + Capacitor 8 |
 | Git | Commit **straight to `main`** when each task is done, with the card ID in the message. **No AI attribution** anywhere |
-| Hosting | Our VPS (shared with mdify), one subdomain serving app and `/api` from one origin; Docker Compose bound to `127.0.0.1`; host nginx + certbot for TLS; GitHub Actions → GHCR → SSH deploy, copying mdify's workflow |
+| Hosting | **Web app on Vercel first** (GitHub integration, root `app/`, deployed right after K1). Later, when the subdomain is supplied: our VPS (shared with mdify), one subdomain serving app and `/api` from one origin; Docker Compose bound to `127.0.0.1`; host nginx + certbot for TLS; GitHub Actions → GHCR → SSH deploy, copying mdify's workflow |
 | UI | `hallmark` + `frontend-design` skills; original layered SVG/CSS art; palette and fonts from the BRD |
 | Story | Agents draft the script and generate `bulbul:v4-flash` audio; a Hindi speaker approves every clip |
 | Android | Signed APK is P0 |
@@ -148,3 +148,4 @@ K0 ─┬─ K1 ─┬─ A1 ─ A2 ─ A3
 | Android build stalls | No debug APK by Gate 1 | Web flow first; return to the APK within 2 hours |
 | Sleep debt | Gate slips | Hand overnight cards to agents with clear Verify commands; people sleep in shifts |
 | Track name unknown | — | Confirm on Discord before the 29 Dec submission |
+| API host undecided while on Vercel | Gate 1 needs a real answer round-trip | Decide by 26 Dec evening: VPS by IP behind a Vercel rewrite, a managed backend, or mocks until the domain arrives |

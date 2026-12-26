@@ -834,6 +834,8 @@ Return: summary, files changed, tests run with results, risks and next card unbl
 - [x] Lanes: Person 1 runs A, B, C and G; Person 2 runs D, E and F.
 - [x] Daily Sarvam spending cap: ₹150.
 - [x] Sarvam key: only in each machine's gitignored `.env` and the VPS environment.
+- [x] First web deploy: Vercel via the GitHub integration (root `app/`), right after K1; the VPS follows once the subdomain is supplied.
+- [ ] Where does the API run while the web app is on Vercel and before the subdomain exists?
 - [ ] Where will the Android signing key be stored? (Never in the repo.)
 - [ ] Does every teammate have permission from their employer to join, where needed?
 

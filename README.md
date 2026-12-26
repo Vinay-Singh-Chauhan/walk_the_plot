@@ -172,6 +172,19 @@ The release APK is published at `https://<domain>/download/walk-the-plot.apk`. i
 
 ## Deployment
 
+### Web app on Vercel (first deploy, after K1)
+
+The Vercel project imports this repo with **Root Directory `app`** and production branch `main`. Every push to `main` deploys, and other branches get preview links. `app/vercel.json` holds the build settings and the SPA rewrite.
+
+| Vercel env var | Purpose |
+| --- | --- |
+| `VITE_API_BASE` | API base URL (empty means same origin) |
+| `VITE_USE_MOCKS` | `true` serves the mocked API (MSW) until a real API is reachable |
+
+The Sarvam key is **never** set in Vercel. It belongs to the server only.
+
+### API and full stack on the VPS (once the subdomain is supplied)
+
 *(after A1)* This copies the deploy flow used in our mdify project.
 
 ```text

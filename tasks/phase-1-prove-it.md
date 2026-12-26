@@ -7,6 +7,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 ---
 
 ### A1 · VPS deploy with HTTPS, and the Android debug app
+> **Hosting order:** the web app goes on **Vercel first** (set up in K1). Its `*.vercel.app` HTTPS link is the public link for Gate 1 sensor tests. The VPS steps below run **once the subdomain is supplied**. Where the API runs before then is an **open question** (see the technical solution). Keep the app's API base configurable (`VITE_API_BASE`) so either answer works without code changes.
 - **Lane:** A · **Owner:** P1 · **Status:** TODO
 - **Needs:** K1. **Person input:** the subdomain (DNS A record pointing at the VPS), SSH access, and the GitHub environment secrets below set on the `walk_the_plot` repo
 - **Writes in:** `ops/`, `app/android/`
@@ -17,7 +18,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
   3. Secrets in the `production` environment: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_PORT`, `GIT_TOKEN_DEPLOY`, `SARVAM_API_KEY`, `DB_PASSWORD`, `DOMAIN`, `WEB_PORT` (default 8090; it must not clash with mdify's 8000).
   4. Host nginx: `ops/nginx/walk-the-plot.conf`, a server block for `$DOMAIN` that proxies to `127.0.0.1:$WEB_PORT` with `client_max_body_size 2m`, `X-Forwarded-*` headers and HSTS. Install it once with `sudo certbot --nginx -d $DOMAIN`. Document the one-time steps in `ops/README.md`. Don't touch mdify's config.
   5. Rollback: `ops/rollback.sh <sha>` pins both images to a previous SHA tag.
-  6. CORS allows exactly `https://$DOMAIN` and `https://localhost` (Capacitor). Debug APK pointed at `https://$DOMAIN` (`server.androidScheme: https`). A `/debug` page shows motion samples, mic level and GPS accuracy.
+  6. CORS allows exactly `https://$DOMAIN`, the Vercel production URL, and `https://localhost` (Capacitor). Debug APK pointed at `https://$DOMAIN` (`server.androidScheme: https`). A `/debug` page shows motion samples, mic level and GPS accuracy.
 - **Done when:** the same `/debug` page works on the public HTTPS link and in the debug APK on one Android phone.
 - **Verify:** `curl -s https://$DOMAIN/api/v1/health`; install `app-debug.apk`, open `/debug`, and see live motion, mic and GPS.
 
