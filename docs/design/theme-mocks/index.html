@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Walk the Plot theme mocks</title>
+<meta name="claude:search" content="A comparison page of phone app theme mocks. It shows the Walk, Clue found and Welcome screens at 360 px in the current look and five others: mystery at dusk, a pre-dawn dark mode, slice-of-life anime, Indian pulp comic and truck art. Rows are themes and columns are screens. A design board or mood comparison.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17131f);--ink:light-dark(#2b2138,#f4ecf7);--soft:light-dark(#5d5069,#b9adc6);--now:light-dark(#ebe4f7,#2a2140);--link:light-dark(#4e3e8c,#c9b9f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+header,section{padding:32px max(16px,calc((100vw - 1240px)/2))}
+h1,h2{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.5vw,44px)}h2{font-size:26px}
+header p{max-width:66ch;margin:10px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
+nav a{color:var(--link);font-weight:700;padding:10px 0}
+section{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px 36px;align-items:start}
+#current{background:var(--now)}
+.about{position:sticky;top:24px}
+.about p{margin:10px 0 0}.about .watch{color:var(--soft)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.shots a{display:block;border-radius:22px;overflow:hidden;box-shadow:0 4px 20px #2b213838}
+.shots a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:360/780}
+.shots span{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
+@media(max-width:860px){section{grid-template-columns:minmax(0,1fr)}.about{position:static}.shots{gap:10px}.shots a{border-radius:12px}}
+@media(max-width:520px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}.shots li{flex:0 0 72%;scroll-snap-align:start}}
+</style>
+</head>
+<body>
+<header>
+<h1>Four themes and a dark mode, beside the current look</h1>
+<p>Every screen is 360 px wide. The first row is the real app; the rows below are static mocks that all share the same words and buttons. Tara's lines use the lyrics-style captions: the spoken line in full, with the lines before and after in a softer colour. The app itself uses none of these themes. Tap a picture to open it at full size.</p>
+<nav id="nav" aria-label="Themes"></nav>
+</header>
+<div id="rows"></div>
+<script>
+{
+const rows=[
+['current','Current look','Warm cream street with lavender buttons. The lyrics captions on Walk are the ones built for the app.','Friendly and clear, but it says "neighbourhood" more than "mystery".'],
+['dusk','Cozy mystery at dusk','Sunset sky, lit windows, one cat. The lane becomes a place where something happened.','Best match for a detective story. A dark panel is harder to read in strong midday sun.'],
+['predawn','Pre-dawn dark mode','The dusk lane before the first bell: most windows out, mist, a few lamps. For night walks and saving battery on OLED phones.','Pairs with dusk as its dark mode. Too dim to be the only theme.'],
+['anime','Slice-of-life anime','Blue sky, tall clouds, washing on the line, clean outlines and flat shade.','The easiest in daylight, and cheerful. The least mysterious of them all.'],
+['comic','Indian pulp detective comic','Heavy ink, halftone dots, a red sun, and Tara in a speech bubble.','The boldest in a video or a thumbnail. Every other screen needs redrawing to match.'],
+['truck','Truck art accents','The current cream look with painted borders, a peacock tailgate and a "Dheere chalo" plate.','The most Indian, and closest to the app we have. The borders take 36 px of width on a small phone.']];
+const shots=[['walk','Walk'],['clue','Clue found'],['welcome','Welcome']];
+document.getElementById('nav').innerHTML=rows.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('');
+document.getElementById('rows').innerHTML=rows.map(([id,name,what,watch],n)=>`<section id="${id}"><div class="about"><h2>${name}</h2><p>${what}</p><p class="watch">${watch}</p></div><ul class="shots">${shots.map(([s,label])=>`<li><a href="png/${id}-${s}.png"><img src="png/${id}-${s}.png" width="720" height="1560" alt="${label} screen, ${name}"${n>1?' loading="lazy"':''}></a><span>${label}</span></li>`).join('')}</ul></section>`).join('');
+}
+</script>
+</body>
+</html>
