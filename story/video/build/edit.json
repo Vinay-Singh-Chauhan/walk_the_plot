@@ -1,0 +1,164 @@
+{
+  "about": "Edit decision list for the desk-demo cut of the 90-second video. Times under 'capture' are seconds from the start of the capture (see out/capture/timeline.json marks). Narration is Bulbul v4-flash, speaker shubh_en_narration, en-IN. Card segments ('card') show a still capture frame ('still', capture seconds) in the phone.",
+  "narrator": {
+    "speaker": "shubh_en_narration",
+    "language": "en-IN",
+    "pace": 1.0
+  },
+  "segments": [
+    {
+      "id": "title",
+      "card": "title",
+      "seconds": 10.8,
+      "still": 0.5
+    },
+    {
+      "id": "welcome",
+      "capture": [
+        0.4,
+        10.0
+      ]
+    },
+    {
+      "id": "walk",
+      "capture": [
+        10.0,
+        26.4
+      ]
+    },
+    {
+      "id": "result",
+      "capture": [
+        26.4,
+        31.95
+      ],
+      "holdAfter": 7.6
+    },
+    {
+      "id": "twist",
+      "capture": [
+        31.95,
+        50.8
+      ]
+    },
+    {
+      "id": "closed",
+      "capture": [
+        50.8,
+        54.6
+      ]
+    },
+    {
+      "id": "review",
+      "capture": [
+        56.9,
+        64.0
+      ]
+    },
+    {
+      "id": "end",
+      "card": "end",
+      "seconds": 8.0,
+      "still": 52.0
+    }
+  ],
+  "narration": [
+    {
+      "id": "n1",
+      "at": "title+0.6",
+      "text": "We walk past the same broken things every day. Potholes. Garbage. Dark streetlights. Almost nobody reports them."
+    },
+    {
+      "id": "n2",
+      "at": "welcome+0.3",
+      "text": "Walk the Plot is a detective story powered by your feet. Inspector Tara asks what you see, and you answer aloud."
+    },
+    {
+      "id": "n3",
+      "at": "result+5.7",
+      "text": "One sentence, two results. The case moves forward, and the street gets two report drafts."
+    },
+    {
+      "id": "n4",
+      "at": "review+0.8",
+      "text": "Nothing goes public until the walker checks each draft and confirms it."
+    },
+    {
+      "id": "n5",
+      "at": "end+0.5",
+      "text": "Walk the Plot. Walk to move the story. Talk to fix your street."
+    }
+  ],
+  "panels": [
+    {
+      "at": "welcome+0",
+      "until": "walk+1.6",
+      "kicker": "The idea",
+      "title": "A detective story that moves only while you walk.",
+      "body": "Answer Inspector Tara aloud. Every answer is a clue for her case and a report draft for your street."
+    },
+    {
+      "at": "walk+1.6",
+      "until": "walk+8.2",
+      "kicker": "Desk demo · live site",
+      "title": "At a desk, the Walk switch stands in for your feet.",
+      "tara": "“Hello, assistant. I'm Inspector Tara. The community hall's brass bell is missing. Let's look for clues from your desk.”"
+    },
+    {
+      "at": "walk+8.2",
+      "until": "walk+12.3",
+      "kicker": "Tara asks",
+      "title": "What's the road ahead like?",
+      "tara": "“The thief ran off with a cart. What's the road ahead like?”"
+    },
+    {
+      "at": "walk+12.3",
+      "until": "result+0",
+      "kicker": "The answer",
+      "title": "A recorded sample answer plays here, in place of a voice.",
+      "body": "“यहाँ बड़ा गड्ढा है, और स्ट्रीट लाइट भी बंद है।”\nThere's a big pothole here, and the streetlight is off too."
+    },
+    {
+      "at": "result+0",
+      "until": "result+5.7",
+      "kicker": "Saaras hears · Prism decides",
+      "title": "Pothole: a clue. Pothole and broken streetlight: two drafts.",
+      "tara": "“A pothole! The cart must have got stuck here. Look at the wheel marks. This case isn't simple.”"
+    },
+    {
+      "at": "result+5.7",
+      "until": "twist+0",
+      "kicker": "One sentence, two results",
+      "title": "The story moves. The street gets a report.",
+      "body": "Live Saaras v4 transcribed the answer. Prism found a pothole and a broken streetlight. Demo drafts stay off the public map."
+    },
+    {
+      "at": "twist+0",
+      "until": "twist+12.2",
+      "kicker": "The twist · Bulbul voices Tara",
+      "title": "Nobody stole the bell.",
+      "tara": "“Ramu Kaka took it for repair, because it had been broken for months. Things don't break in a day. We stop looking.”"
+    },
+    {
+      "at": "twist+12.2",
+      "until": "review+0",
+      "kicker": "Case closed",
+      "title": "Your answer changed the case and made a report.",
+      "tara": "“See, one thing you said changed the case and made a report. Try the full walk on your phone.”"
+    },
+    {
+      "at": "review+0",
+      "until": "end+0",
+      "kicker": "Review before sharing",
+      "title": "Nothing is public until you confirm it.",
+      "body": "Check the type and the pin. Confirmed reports go on a shared map, and Sarvam 105B drafts a complaint in Hindi or English."
+    }
+  ],
+  "sfx": [
+    {
+      "at": "closed+0.2",
+      "file": "app/public/packs/gayab-ghanti-demo-hi/v1/sfx/bell.wav",
+      "volume": 0.8
+    }
+  ]
+}

@@ -35,3 +35,6 @@ story/samples/
 # Release APK and its metadata: built by ops/build-apk.sh --publish, never committed
 app/public/download/walk-the-plot.apk
 app/public/download/walk-the-plot.json
+
+# Video build output (large)
+story/video/build/out/
