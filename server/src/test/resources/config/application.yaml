@@ -1,0 +1,5 @@
+# TEST ONLY, layered over src/main/resources/application.yaml (Spring Boot reads classpath:/config/ too).
+# db/testmigration holds a stand-in for the walk module's V1 tables until V1 lands on main.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/testmigration
