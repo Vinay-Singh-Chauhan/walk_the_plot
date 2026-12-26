@@ -100,7 +100,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd app && pnpm test -- ui`; screenshots in `quality/screenshots/E1/`
 
 ### E2 · Welcome, Permissions and Walk screens
-- **Lane:** E · **Owner:** P2 · **Status:** TODO
+- **Lane:** E · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 15:19 IST
 - **Needs:** K3 (and E1; the same agent can do E1 then E2)
 - **Writes in:** `app/src/screens/welcome/`, `app/src/screens/permissions/`, `app/src/screens/walk/`
 - **Requirements:** U4, W1, W2, W6, BRD "Main journey" steps 1–4

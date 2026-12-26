@@ -72,7 +72,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd app && pnpm test -- offline`
 
 ### E3 · Listening, Clue found and Case closed screens
-- **Lane:** E · **Owner:** P2 · **Status:** TODO
+- **Lane:** E · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 15:19 IST
 - **Needs:** E1
 - **Writes in:** `app/src/screens/listening/`, `app/src/screens/clue/`, `app/src/screens/case-closed/`, `app/src/screens/tap-answer/`
 - **Requirements:** U4, U5, S6, BRD "Screens"

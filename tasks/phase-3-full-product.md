@@ -52,7 +52,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Verify:** `cd app && pnpm test:e2e -- desk-demo` (Playwright, all permissions denied)
 
 ### E4 · Review, Map and laptop layouts
-- **Lane:** E · **Owner:** P2 · **Status:** TODO
+- **Lane:** E · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 15:19 IST
 - **Needs:** E1
 - **Writes in:** `app/src/screens/review/`, `app/src/screens/map/`, `app/src/screens/complaint/`, layout files in `app/src/ui/`
 - **Requirements:** U5, R3–R6, W7
