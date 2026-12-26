@@ -91,7 +91,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd app && pnpm test -- audio`, then a manual check on the `/debug` page in both builds
 
 ### E1 · Shared components and the moving lane
-- **Lane:** E · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 14:00 IST
+- **Lane:** E · **Owner:** P2 · **Status:** DONE (this commit)
 - **Needs:** K3
 - **Writes in:** `app/src/ui/`
 - **Requirements:** U2, U3
