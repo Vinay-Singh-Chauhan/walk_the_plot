@@ -1,0 +1,11 @@
+# Fixed complaint in English, used when the AI text fails our checks, and for any language without its own file.
+# Only these slots are filled: {date} {type} {place} {fix} {noteLine}; {note} only inside note.line.
+type.POTHOLE = a pothole on the road
+type.GARBAGE = a pile of garbage
+type.STREETLIGHT = a broken streetlight
+fix.POTHOLE = repair the pothole
+fix.GARBAGE = clear the garbage
+fix.STREETLIGHT = repair the streetlight
+date.pattern = d MMMM yyyy
+note.line = Note from the walker: {note}
+body = Dear Sir or Madam, on {date}, {type} was seen at this location: {place}. {noteLine} Please inspect the location and {fix}. Thank you.

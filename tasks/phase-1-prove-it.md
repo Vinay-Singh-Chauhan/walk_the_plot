@@ -23,7 +23,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `curl -s https://$DOMAIN/api/v1/health`; install `app-debug.apk`, open `/debug`, and see live motion, mic and GPS.
 
 ### B1 · Walk and StreetReport domain rules
-- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST · report side DONE (this commit)
 - **Needs:** K2
 - **Writes in:** `server/src/main/java/com/walktheplot/*/domain/`, matching tests
 - **Requirements:** PRD "Domain design"

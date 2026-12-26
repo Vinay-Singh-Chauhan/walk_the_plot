@@ -1,0 +1,11 @@
+# Fixed complaint in Hindi, used when the AI text fails our checks. See ComplaintTemplate for the keys.
+# Only these slots are filled: {date} {type} {place} {fix} {noteLine}; {note} only inside note.line.
+type.POTHOLE = सड़क पर एक गड्ढा
+type.GARBAGE = कचरे का ढेर
+type.STREETLIGHT = एक खराब स्ट्रीटलाइट
+fix.POTHOLE = गड्ढे की मरम्मत
+fix.GARBAGE = कचरे की सफ़ाई
+fix.STREETLIGHT = स्ट्रीटलाइट की मरम्मत
+date.pattern = d MMMM yyyy
+note.line = नोट: {note}।
+body = महोदय, {date} को {type} देखा गया। स्थान: {place}। {noteLine} कृपया इस स्थान का निरीक्षण करवाकर {fix} करवाएँ। धन्यवाद।
