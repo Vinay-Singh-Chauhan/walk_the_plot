@@ -90,7 +90,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd app && pnpm validate:pack ../story/packs/gayab-ghanti-hi/v1/pack.json`
 
 ### G2 · Accuracy report and contract tests
-- **Lane:** G · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** G · **Owner:** P1 · **Status:** IN PROGRESS (runner and contract checks done; the live accuracy run waits for the user to run it with the key, command in quality/reports/accuracy-2026-12-26.md)
 - **Needs:** G1, C2 (C1 for the live run)
 - **Writes in:** `quality/`
 - **Requirements:** S4 target (27 of 30)
