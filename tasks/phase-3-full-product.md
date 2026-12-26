@@ -34,7 +34,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*Handoff*'`
 
 ### C5 · Daily ₹150 spending cap and failure drill
-- **Lane:** C · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** C · **Owner:** P1 · **Status:** DONE (this commit)
 - **Needs:** C4
 - **Writes in:** `server/**/understanding/adapter/out/sarvam/support/`, `quality/drills/`
 - **Requirements:** BRD "Cost", "When the cap is reached"
