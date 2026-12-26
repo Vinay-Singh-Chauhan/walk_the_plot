@@ -1,0 +1,71 @@
+package com.walktheplot.walk.application;
+
+import com.walktheplot.shared.domain.Language;
+import com.walktheplot.shared.domain.WalkId;
+import com.walktheplot.walk.application.port.out.ContentCatalog;
+import com.walktheplot.walk.application.port.out.WalkRepository;
+import com.walktheplot.walk.domain.StoryPack;
+import com.walktheplot.walk.domain.TokenHash;
+import com.walktheplot.walk.domain.Walk;
+import java.security.SecureRandom;
+import java.time.Clock;
+import java.util.Base64;
+import java.util.Objects;
+import java.util.Optional;
+
+/** Starts a walk: picks the pack for the language, makes a 256-bit token, stores only its hash. */
+public final class StartWalk {
+    private static final int TOKEN_BYTES = 32;
+
+    private final WalkRepository walks;
+    private final ContentCatalog catalog;
+    private final Language defaultLanguage;
+    private final SecureRandom random;
+    private final Clock clock;
+
+    public StartWalk(WalkRepository walks, ContentCatalog catalog, Language defaultLanguage, SecureRandom random,
+                     Clock clock) {
+        this.walks = walks;
+        this.catalog = catalog;
+        this.defaultLanguage = Objects.requireNonNull(defaultLanguage, "default language");
+        this.random = random;
+        this.clock = clock;
+    }
+
+    public record Command(boolean demo, Optional<Language> language) {
+        public Command {
+            language = language == null ? Optional.empty() : language;
+        }
+    }
+
+    /** The raw token appears here once and is never stored or logged. */
+    public record StartedWalk(WalkId walkId, String token, String packUrl, String packId, int packVersion,
+                              boolean demo) {
+        @Override
+        public String toString() {
+            return "StartedWalk[" + walkId + ", token=redacted, " + packId + " v" + packVersion + "]";
+        }
+    }
+
+    public StartedWalk handle(Command command) {
+        Language language = command.language().orElse(defaultLanguage);
+        StoryPack pack = catalog.current(language).orElseThrow(() -> new NoPackForLanguageException(language));
+        String token = newToken();
+        Walk walk = Walk.start(WalkId.random(), TokenHash.of(token), pack, command.demo(), clock.instant());
+        walks.insert(walk);
+        return new StartedWalk(walk.id(), token, catalog.publicUrl(pack), pack.packId(), pack.version(), walk.demo());
+    }
+
+    private String newToken() {
+        byte[] bytes = new byte[TOKEN_BYTES];
+        random.nextBytes(bytes);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+    }
+
+    /** No content pack is installed for the language. */
+    public static final class NoPackForLanguageException extends RuntimeException {
+        public NoPackForLanguageException(Language language) {
+            super("no content pack for " + language);
+        }
+    }
+}

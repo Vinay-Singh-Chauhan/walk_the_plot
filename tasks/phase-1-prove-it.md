@@ -33,7 +33,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*Domain*,*Arch*'`
 
 ### B2 · SubmitAnswer use case with fake ports
-- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** B · **Owner:** P1 · **Status:** DONE (this commit)
 - **Needs:** K2 (B1 may land in parallel; the same agent may do B1 then B2)
 - **Writes in:** `server/src/main/java/com/walktheplot/*/application/`, tests, `server/src/test/**/fakes/`
 - **Requirements:** S4, S5, S6, PRD "Voice pipeline"
