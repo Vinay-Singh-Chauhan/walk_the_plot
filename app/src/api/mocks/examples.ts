@@ -277,5 +277,30 @@ export const samplePack: ContentPack = {
         "sha256": "9942c42d94a8be0a7e6066c753827b037b91007cca24424b3df1e7db84cdd365"
       }
     }
-  ]
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/sample/stop_1.mp3",
+        "caption": "Ruk kyun gaye?",
+        "durationMs": 1400,
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/sample/think_1.mp3",
+        "caption": "Hmm... sochne do.",
+        "durationMs": 1600,
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "audio/sample/chime.mp3",
+      "durationMs": 600,
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  }
 };

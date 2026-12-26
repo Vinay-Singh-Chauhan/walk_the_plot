@@ -40,6 +40,28 @@ export interface EndingBeat extends BeatBase {
 
 export type Beat = NarrationBeat | QuestionBeat | EndingBeat;
 
+/** A sound effect without speech. */
+export interface PackSound {
+  file: string;
+  durationMs: number;
+  sha256: string;
+}
+
+/** Clips used outside the beat graph; each list holds variants. */
+export interface PackLines {
+  stop?: PackAudio[];
+  thinking?: PackAudio[];
+  safety?: PackAudio[];
+  retry?: PackAudio[];
+  tapPrompt?: PackAudio[];
+}
+
+export interface PackSfx {
+  chime?: PackSound;
+  bell?: PackSound;
+  footsteps?: PackSound;
+}
+
 export interface ContentPack {
   packId: string;
   version: number;
@@ -50,4 +72,6 @@ export interface ContentPack {
   evaluator: EvaluatorType;
   firstBeat: string;
   beats: Beat[];
+  lines?: PackLines;
+  sfx?: PackSfx;
 }

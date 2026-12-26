@@ -5,7 +5,15 @@
   "description": "A story the player can run: beats, questions, clues and captions. Graph rules (every next resolves, every path reaches ENDING, no cycles) are checked by tools/validate-pack.mjs. A published version never changes; fixes create a new version.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["packId", "version", "language", "mode", "evaluator", "firstBeat", "beats"],
+  "required": [
+    "packId",
+    "version",
+    "language",
+    "mode",
+    "evaluator",
+    "firstBeat",
+    "beats"
+  ],
   "properties": {
     "packId": {
       "type": "string",
@@ -26,7 +34,9 @@
     },
     "mode": {
       "type": "string",
-      "enum": ["STREET_STORY"]
+      "enum": [
+        "STREET_STORY"
+      ]
     },
     "evaluator": {
       "$ref": "#/$defs/EvaluatorType"
@@ -37,27 +47,56 @@
     "beats": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/Beat" }
+      "items": {
+        "$ref": "#/$defs/Beat"
+      }
+    },
+    "lines": {
+      "$ref": "#/$defs/Lines"
+    },
+    "sfx": {
+      "$ref": "#/$defs/Sfx"
     }
   },
   "allOf": [
     {
       "if": {
-        "properties": { "evaluator": { "const": "STREET" } },
-        "required": ["evaluator"]
+        "properties": {
+          "evaluator": {
+            "const": "STREET"
+          }
+        },
+        "required": [
+          "evaluator"
+        ]
       },
       "then": {
         "properties": {
           "beats": {
             "items": {
               "if": {
-                "properties": { "type": { "const": "QUESTION" } },
-                "required": ["type"]
+                "properties": {
+                  "type": {
+                    "const": "QUESTION"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
               },
               "then": {
-                "required": ["clues"],
+                "required": [
+                  "clues"
+                ],
                 "properties": {
-                  "clues": { "required": ["POTHOLE", "GARBAGE", "STREETLIGHT", "CLEAR"] }
+                  "clues": {
+                    "required": [
+                      "POTHOLE",
+                      "GARBAGE",
+                      "STREETLIGHT",
+                      "CLEAR"
+                    ]
+                  }
                 }
               }
             }
@@ -70,15 +109,27 @@
     "EvaluatorType": {
       "type": "string",
       "description": "EXAM is reserved; build only STREET now.",
-      "enum": ["STREET", "EXAM"]
+      "enum": [
+        "STREET",
+        "EXAM"
+      ]
     },
     "BeatType": {
       "type": "string",
-      "enum": ["NARRATION", "QUESTION", "ENDING"]
+      "enum": [
+        "NARRATION",
+        "QUESTION",
+        "ENDING"
+      ]
     },
     "ClueKey": {
       "type": "string",
-      "enum": ["POTHOLE", "GARBAGE", "STREETLIGHT", "CLEAR"]
+      "enum": [
+        "POTHOLE",
+        "GARBAGE",
+        "STREETLIGHT",
+        "CLEAR"
+      ]
     },
     "BeatId": {
       "type": "string",
@@ -87,7 +138,12 @@
     "Audio": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["file", "caption", "durationMs", "sha256"],
+      "required": [
+        "file",
+        "caption",
+        "durationMs",
+        "sha256"
+      ],
       "properties": {
         "file": {
           "type": "string",
@@ -111,46 +167,196 @@
     "Clues": {
       "type": "object",
       "description": "Recorded clue clips per clue key. Several clips per key avoid repeats.",
-      "propertyNames": { "$ref": "#/$defs/ClueKey" },
+      "propertyNames": {
+        "$ref": "#/$defs/ClueKey"
+      },
       "additionalProperties": {
         "type": "array",
         "minItems": 1,
-        "items": { "$ref": "#/$defs/Audio" }
+        "items": {
+          "$ref": "#/$defs/Audio"
+        }
       }
     },
     "Beat": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "type", "audio"],
+      "required": [
+        "id",
+        "type",
+        "audio"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/BeatId" },
-        "type": { "$ref": "#/$defs/BeatType" },
-        "audio": { "$ref": "#/$defs/Audio" },
-        "next": { "$ref": "#/$defs/BeatId" },
+        "id": {
+          "$ref": "#/$defs/BeatId"
+        },
+        "type": {
+          "$ref": "#/$defs/BeatType"
+        },
+        "audio": {
+          "$ref": "#/$defs/Audio"
+        },
+        "next": {
+          "$ref": "#/$defs/BeatId"
+        },
         "question": {
           "type": "string",
           "minLength": 1,
           "description": "Question text sent to the evaluator (QUESTION beats only)."
         },
-        "clues": { "$ref": "#/$defs/Clues" }
+        "clues": {
+          "$ref": "#/$defs/Clues"
+        }
       },
       "allOf": [
         {
-          "if": { "properties": { "type": { "const": "ENDING" } } },
-          "then": { "not": { "anyOf": [{ "required": ["next"] }, { "required": ["clues"] }, { "required": ["question"] }] } }
-        },
-        {
-          "if": { "properties": { "type": { "const": "NARRATION" } } },
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ENDING"
+              }
+            }
+          },
           "then": {
-            "required": ["next"],
-            "not": { "anyOf": [{ "required": ["clues"] }, { "required": ["question"] }] }
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "next"
+                  ]
+                },
+                {
+                  "required": [
+                    "clues"
+                  ]
+                },
+                {
+                  "required": [
+                    "question"
+                  ]
+                }
+              ]
+            }
           }
         },
         {
-          "if": { "properties": { "type": { "const": "QUESTION" } } },
-          "then": { "required": ["next"] }
+          "if": {
+            "properties": {
+              "type": {
+                "const": "NARRATION"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "next"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "clues"
+                  ]
+                },
+                {
+                  "required": [
+                    "question"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "QUESTION"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "next"
+            ]
+          }
         }
       ]
+    },
+    "AudioList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/Audio"
+      }
+    },
+    "SoundFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "durationMs",
+        "sha256"
+      ],
+      "description": "A sound effect without speech, so no caption.",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "Path relative to the pack, for example audio/sample/b1.mp3.",
+          "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9_./-]+\\.(mp3|m4a|ogg|opus|wav)$"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "Lines": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Clips the player uses outside the beat graph. Each list holds variants; the player avoids repeating one back to back.",
+      "properties": {
+        "stop": {
+          "$ref": "#/$defs/AudioList",
+          "description": "'Ruk kyun gaye?' lines, played once per stop (STOPPED state)."
+        },
+        "thinking": {
+          "$ref": "#/$defs/AudioList",
+          "description": "Fillers played while the answer is processed (THINKING state)."
+        },
+        "safety": {
+          "$ref": "#/$defs/AudioList",
+          "description": "Safety line before the walk starts."
+        },
+        "retry": {
+          "$ref": "#/$defs/AudioList",
+          "description": "Ask-again lines after an UNCLEAR answer."
+        },
+        "tapPrompt": {
+          "$ref": "#/$defs/AudioList",
+          "description": "Lines that introduce the tap answers (TAP_ANSWER state)."
+        }
+      }
+    },
+    "Sfx": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chime": {
+          "$ref": "#/$defs/SoundFile",
+          "description": "Marks when to speak (end of ASKING)."
+        },
+        "bell": {
+          "$ref": "#/$defs/SoundFile"
+        },
+        "footsteps": {
+          "$ref": "#/$defs/SoundFile"
+        }
+      }
     }
   }
 }

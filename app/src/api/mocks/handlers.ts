@@ -165,6 +165,12 @@ function packAudioDurations(): Map<string, number> {
       }
     }
   }
+  for (const clips of Object.values(ex.samplePack.lines ?? {})) {
+    for (const clip of clips ?? []) durations.set(clip.file, clip.durationMs);
+  }
+  for (const sound of Object.values(ex.samplePack.sfx ?? {})) {
+    if (sound) durations.set(sound.file, sound.durationMs);
+  }
   return durations;
 }
 

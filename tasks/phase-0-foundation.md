@@ -8,7 +8,7 @@ K1, K2 and K3 run **in parallel** after K0. F1 (in phase 1) may start writing th
 
 ### K0 · Plan, docs rename, coordination files
 - **Lane:** K · **Owner:** P1
-- **Status:** DONE (this commit)
+- **Status:** DONE (569d01c)
 - **Needs:** none
 - **Writes in:** `docs/`, `tasks/`, `AGENT.md`, `CLAUDE.md`, `AGENTS.md`, `README.md`, `.gitignore`, `.env.example`, `.claude/`, `scripts/`
 - **Done when:** docs renamed to Walk the Plot, the 48-hour plan and all phase cards exist, hooks installed, and nothing secret is committed.
@@ -42,7 +42,7 @@ K1, K2 and K3 run **in parallel** after K0. F1 (in phase 1) may start writing th
 
 ### K2 · Contracts: OpenAPI, content-pack schema, enums, examples, generated types, mocks
 - **Lane:** K · **Owner:** P1 (P2 reviews)
-- **Status:** DONE (this commit)
+- **Status:** DONE (29d6e20)
 - **Needs:** K0
 - **Writes in:** `contracts/`, `app/src/api/` (generated types + MSW handlers only)
 - **Requirements:** PRD "Contracts to freeze first", BRD "APIs", "Data", "Walk states"

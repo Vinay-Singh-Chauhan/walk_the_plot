@@ -111,6 +111,20 @@ describe('validate-pack', () => {
     assert.match(schemaError, /sha256/);
     assert.match(schemaError, /caption/);
   });
+
+  test('accepts lines and sfx, and rejects unknown line kinds and empty lists', () => {
+    const pack = samplePack();
+    assert.ok(pack.lines?.stop?.length && pack.sfx?.chime, 'sample pack should show lines and sfx');
+    assert.deepEqual(validatePack(pack), []);
+
+    const unknown = samplePack();
+    unknown.lines.shout = unknown.lines.stop;
+    assert.ok(validatePack(unknown).length > 0);
+
+    const empty = samplePack();
+    empty.lines.thinking = [];
+    assert.ok(validatePack(empty).length > 0);
+  });
 });
 
 describe('generated app files are in sync', () => {
