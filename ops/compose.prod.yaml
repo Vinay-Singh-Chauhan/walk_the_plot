@@ -35,6 +35,8 @@ services:
       # The web container and the host nginx reach the server from Docker's private ranges; only
       # they may set X-Forwarded-For (rate limits key on the real client). See ops/README.md.
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1/32,::1/128,172.16.0.0/12,192.168.0.0/16,10.0.0.0/8}
+      # Judges often share one Wi-Fi address; the code default (PRD) is 30.
+      RATE_LIMIT_START_WALK: ${RATE_LIMIT_START_WALK:-120}
     depends_on:
       db:
         condition: service_healthy

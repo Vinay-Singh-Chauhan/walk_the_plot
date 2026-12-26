@@ -70,7 +70,8 @@ stay backward compatible, so a rollback never needs a database restore.
 
 ## Request limits and client addresses
 
-The server limits per client IP (technical solution, "Starting limits"): start walk 30 an hour,
+The server limits per client IP (technical solution, "Starting limits"): start walk 30 an hour
+(120 in production through `RATE_LIMIT_START_WALK`, for judges sharing one Wi-Fi address),
 voice answers 30 a minute, map 60 a minute, handoff redeem 10 an hour. The 8 voice answers per walk
 are enforced by the walk module. Over the limit the server returns `429` problem+json with
 `Retry-After`.

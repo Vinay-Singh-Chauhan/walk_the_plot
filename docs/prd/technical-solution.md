@@ -658,12 +658,12 @@ The largest risks are exposed location data, a leaked Sarvam key and someone spe
 
 | Action | Limit |
 | --- | --- |
-| Start a walk | 30 an hour per IP address |
+| Start a walk | 30 an hour per IP address (code default); **120 in production** for the judging window, where many people share one Wi-Fi address |
 | Voice answers | 8 per walk and 30 a minute per IP address |
 | Public map | 60 requests a minute per IP address |
 | Redeem a handoff code | 10 attempts an hour per IP address |
 
-Many users can share one mobile network address, so watch blocked requests and raise limits if real users are affected.
+Many users can share one mobile network address, so watch blocked requests and raise limits if real users are affected. The walk-start and voice-answer limits are set by `RATE_LIMIT_START_WALK` and `RATE_LIMIT_VOICE_ANSWER` without a rebuild.
 
 ### VAPT steps
 
