@@ -105,6 +105,7 @@ describe('Street', () => {
     expect(container.querySelector('.wtp-street')).toHaveClass('wtp-street--still');
   });
 
+  // 660 frames take about a second on a laptop, and longer than the default limit on a busy CI machine.
   it('sends passed items to the far end, behind everything else, so the street never empties', () => {
     const raf = stubFrames();
     const { container } = render(<Street walking cadenceSpm={120} />);
@@ -123,7 +124,7 @@ describe('Street', () => {
       );
       expect(shown.length).toBeGreaterThanOrEqual(6);
     }
-  });
+  }, 30_000);
 
   it('stops dead when walking is false or cadence is 0', () => {
     const rafSpy = vi.fn(() => 1);
