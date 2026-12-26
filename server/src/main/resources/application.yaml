@@ -115,8 +115,9 @@ wtp:
     enabled: ${RATE_LIMIT_ENABLED:true}
     # Only these peers may set X-Forwarded-For. Production adds the Docker network (ops/compose.prod.yaml).
     trusted-proxies: ${TRUSTED_PROXIES:127.0.0.1/32,::1/128}
-    start-walk: { capacity: 30, period: 1h }
-    voice-answer: { capacity: 30, period: 1m }
+    # PRD defaults. Raise through env (no rebuild) when many people share one Wi-Fi address, e.g. judging.
+    start-walk: { capacity: "${RATE_LIMIT_START_WALK:30}", period: 1h }
+    voice-answer: { capacity: "${RATE_LIMIT_VOICE_ANSWER:30}", period: 1m }
     map: { capacity: 60, period: 1m }
     handoff-redeem: { capacity: 10, period: 1h }
   cors:

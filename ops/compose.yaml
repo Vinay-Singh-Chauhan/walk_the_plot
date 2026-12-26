@@ -39,6 +39,8 @@ services:
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8090}
       VERCEL_ORIGIN: ${VERCEL_ORIGIN:-}
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1/32,::1/128,172.16.0.0/12,192.168.0.0/16,10.0.0.0/8}
+      RATE_LIMIT_START_WALK: ${RATE_LIMIT_START_WALK:-30}
+      RATE_LIMIT_VOICE_ANSWER: ${RATE_LIMIT_VOICE_ANSWER:-30}
     depends_on:
       db:
         condition: service_healthy
