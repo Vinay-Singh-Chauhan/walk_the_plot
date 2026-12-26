@@ -41,7 +41,8 @@ the same host; nothing below touches its config or its port 8000).
 6. **Secrets (repo owner only):** on GitHub, *Settings → Environments → New environment*
    `production`, then add the secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_PORT`,
    `GIT_TOKEN_DEPLOY` (a token with `read:packages`), `SARVAM_API_KEY`, `DB_PASSWORD` (no single
-   quote) and `DOMAIN`. Optional repository variables: `WEB_PORT`, `VERCEL_ORIGIN`,
+   quote) and `DOMAIN`. Optional repository variables: `GHCR_USER` (whose token `GIT_TOKEN_DEPLOY` is,
+   when that is not the repo owner), `WEB_PORT`, `VERCEL_ORIGIN`,
    `RATE_LIMIT_START_WALK`, `SARVAM_DAILY_CAP_INR`, `FEATURE_ECHO`, `FEATURE_HANDOFF`,
    `FEATURE_MAP_PUBLISH`. The deploy job (`.github/workflows/deploy.yml`) writes `.env.prod` with
    `chmod 600`, backs up the database, pulls the images tagged with the commit and checks health.

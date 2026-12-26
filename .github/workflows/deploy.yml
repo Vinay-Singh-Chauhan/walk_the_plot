@@ -7,7 +7,7 @@ name: Deploy
 #
 # production environment secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY, VPS_PORT, GIT_TOKEN_DEPLOY
 #   (a token that can read this repo's GHCR packages), SARVAM_API_KEY, DB_PASSWORD, DOMAIN
-# optional variables: WEB_PORT (8090), VERCEL_ORIGIN, RATE_LIMIT_START_WALK (120),
+# optional variables: GHCR_USER (owner of GIT_TOKEN_DEPLOY; defaults to the repo owner), WEB_PORT (8090), VERCEL_ORIGIN, RATE_LIMIT_START_WALK (120),
 #   SARVAM_DAILY_CAP_INR (150), FEATURE_ECHO (true), FEATURE_HANDOFF (false), FEATURE_MAP_PUBLISH (true)
 
 on:
@@ -108,6 +108,7 @@ jobs:
         uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         env:
           GHCR_OWNER: ${{ needs.build.outputs.owner }}
+          GHCR_USER: ${{ vars.GHCR_USER || needs.build.outputs.owner }}
           IMAGE_TAG: ${{ github.sha }}
           GIT_TOKEN_DEPLOY: ${{ secrets.GIT_TOKEN_DEPLOY }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
@@ -126,7 +127,7 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT }}
           command_timeout: 15m
-          envs: GHCR_OWNER,IMAGE_TAG,GIT_TOKEN_DEPLOY,SARVAM_API_KEY,DB_PASSWORD,DOMAIN,WEB_PORT,VERCEL_ORIGIN,RATE_LIMIT_START_WALK,SARVAM_DAILY_CAP_INR,FEATURE_ECHO,FEATURE_HANDOFF,FEATURE_MAP_PUBLISH
+          envs: GHCR_OWNER,GHCR_USER,IMAGE_TAG,GIT_TOKEN_DEPLOY,SARVAM_API_KEY,DB_PASSWORD,DOMAIN,WEB_PORT,VERCEL_ORIGIN,RATE_LIMIT_START_WALK,SARVAM_DAILY_CAP_INR,FEATURE_ECHO,FEATURE_HANDOFF,FEATURE_MAP_PUBLISH
           script: |
             set -euo pipefail
             cd ~/walk-the-plot
@@ -165,7 +166,7 @@ jobs:
               ./backup.sh
             fi
 
-            echo "$GIT_TOKEN_DEPLOY" | docker login ghcr.io -u "$GHCR_OWNER" --password-stdin
+            echo "$GIT_TOKEN_DEPLOY" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
             compose pull server web
             compose up -d
             docker logout ghcr.io >/dev/null
