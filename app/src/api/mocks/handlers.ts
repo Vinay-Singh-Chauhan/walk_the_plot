@@ -93,11 +93,7 @@ function acceptAnswer(walk: MockWalk, result: S['AnswerResult']) {
   return HttpResponse.json(result);
 }
 
-function withFreshIds(
-  base: S['AnswerResult'],
-  clientAnswerId: string,
-  beatId: string,
-): S['AnswerResult'] {
+function withFreshIds(base: S['AnswerResult'], clientAnswerId: string, beatId: string): S['AnswerResult'] {
   return {
     ...base,
     answerId: crypto.randomUUID(),
@@ -211,7 +207,8 @@ export const handlers = [
     if (typeof clientAnswerId !== 'string' || !UUID.test(clientAnswerId)) {
       return problem(400, 'INVALID_CLIENT_ANSWER_ID', 'clientAnswerId must be a UUID');
     }
-    if (typeof beatId !== 'string' || !BEAT_ID.test(beatId)) return problem(400, 'INVALID_BEAT_ID', 'beatId is invalid');
+    if (typeof beatId !== 'string' || !BEAT_ID.test(beatId))
+      return problem(400, 'INVALID_BEAT_ID', 'beatId is invalid');
     if (!(audio instanceof Blob) || audio.size === 0) return problem(400, 'AUDIO_MISSING', 'audio is missing');
     if (audio.size > 1024 * 1024) return problem(413, 'AUDIO_TOO_LARGE', 'Audio is larger than 1 MB');
     await delay(ANSWER_DELAY_MS);

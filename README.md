@@ -89,8 +89,8 @@ walk-the-plot/
 | --- | --- | --- |
 | Java (JDK) | 21 | `java --version` |
 | Maven | 3.9+ (or use `./mvnw`) | `mvn --version` |
-| Node.js | 22 LTS | `node --version` |
-| pnpm | 9+ | `pnpm --version` |
+| Node.js | 22 LTS (22.13+) | `node --version` |
+| pnpm | 12 (pinned by `packageManager`; run `corepack enable`) | `pnpm --version` |
 | Docker + Compose | 24+ / v2+ | `docker compose version` |
 | Android SDK + platform tools | API 35+, set `ANDROID_HOME` | `adb --version` |
 | A Sarvam API key | from [indus.sarvam.ai](https://indus.sarvam.ai) | — |
@@ -112,6 +112,7 @@ cp .env.example .env
 
 # 3. Dependencies (after K1)
 (cd app && pnpm install)
+(cd contracts && pnpm install)   # validate:pack and gen:api use it
 (cd server && ./mvnw -B -q dependency:go-offline)
 ```
 
@@ -123,11 +124,8 @@ cp .env.example .env
 # App only, against mocked API replies (no server or key needed)
 cd app && pnpm dev:mock            # http://localhost:5173
 
-# Database only
-docker compose -f ops/compose.yaml up -d postgres
-
-# Server (reads .env)
-cd server && set -a && . ../.env && set +a && ./mvnw spring-boot:run   # http://localhost:8080/api/v1/health
+# Server (reads .env) with a throwaway PostgreSQL from Testcontainers (Compose never publishes Postgres)
+cd server && set -a && . ../.env && set +a && ./mvnw spring-boot:test-run   # http://localhost:8080/api/v1/health
 
 # App against the local server
 cd app && pnpm dev                 # proxies /api to :8080
@@ -180,6 +178,7 @@ The Vercel project imports this repo with **Root Directory `app`** and productio
 | --- | --- |
 | `VITE_API_BASE` | API base URL (empty means same origin) |
 | `VITE_USE_MOCKS` | `true` serves the mocked API (MSW) until a real API is reachable |
+| `ENABLE_EXPERIMENTAL_COREPACK` | `1`, so Vercel uses the pnpm version pinned in `app/package.json` |
 
 The Sarvam key is **never** set in Vercel. It belongs to the server only.
 

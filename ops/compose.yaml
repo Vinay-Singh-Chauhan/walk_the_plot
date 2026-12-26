@@ -1,0 +1,78 @@
+# Local full stack: PostgreSQL, the Spring server and the web app (nginx serving the build + /api proxy).
+#   docker compose -f ops/compose.yaml --env-file .env up --build   ->  http://localhost:8090
+# Postgres is never published to the host. Only the web container is.
+
+name: walk-the-plot
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: walktheplot
+      POSTGRES_USER: ${DB_USER:-walktheplot}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-walktheplot}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - wtp_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  server:
+    build:
+      context: ../server
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/walktheplot
+      DB_USER: ${DB_USER:-walktheplot}
+      DB_PASSWORD: ${DB_PASSWORD:-walktheplot}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_BASE_URL: ${SARVAM_BASE_URL:-https://api.sarvam.ai}
+      SARVAM_DAILY_CAP_INR: ${SARVAM_DAILY_CAP_INR:-150}
+      TARA_SPEAKER: ${TARA_SPEAKER:-}
+      FEATURE_ECHO: ${FEATURE_ECHO:-true}
+      FEATURE_HANDOFF: ${FEATURE_HANDOFF:-false}
+      FEATURE_MAP_PUBLISH: ${FEATURE_MAP_PUBLISH:-true}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8090}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - wtp_net
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/v1/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+
+  web:
+    build:
+      context: ../app
+      args:
+        VITE_API_BASE: ""
+        VITE_USE_MOCKS: "false"
+    ports:
+      - "${WEB_PORT:-8090}:80"
+    depends_on:
+      server:
+        condition: service_healthy
+    networks:
+      - wtp_net
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+networks:
+  wtp_net:
+    driver: bridge
+
+volumes:
+  db_data:
+    name: wtp_dev_db_data

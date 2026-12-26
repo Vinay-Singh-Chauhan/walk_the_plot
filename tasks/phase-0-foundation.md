@@ -17,7 +17,7 @@ K1, K2 and K3 run **in parallel** after K0. F1 (in phase 1) may start writing th
 
 ### K1 · Repository scaffold, CI and Compose
 - **Lane:** A/K · **Owner:** P1
-- **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 13:33 IST
+- **Status:** DONE (this commit)
 - **Needs:** K0
 - **Writes in:** `server/` (skeleton only), `app/` (skeleton only), `ops/`, `.github/`, root config files
 - **Requirements:** T1, X1

@@ -232,7 +232,7 @@ function handlePause(
   state: WalkState,
   reason: 'USER' | 'CALL' | 'BACKGROUND',
 ): WalkTransition {
-  if (state.status === 'PAUSED') return noop(state);
+  if (state.status === 'PAUSED' || state.status === 'ENDING') return noop(state);
   const nextState: WalkState = {
     ...state,
     status: 'PAUSED',

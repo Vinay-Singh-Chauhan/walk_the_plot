@@ -1,0 +1,14 @@
+dist
+android
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+public/mockServiceWorker.js
+src/api/schema.d.ts
+src/api/mocks/examples.ts
+# Owned by the D2 and K3 lanes and not yet formatted with this config.
+# The owning lane runs `pnpm format` on its folder, then removes the line here.
+src/walk/state/
+src/ui/tokens/
+src/ui/art/
