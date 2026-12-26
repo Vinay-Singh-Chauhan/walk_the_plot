@@ -464,6 +464,15 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
+        /** @description The server cannot serve this right now, for example `PACK_UNAVAILABLE` when the default story pack is missing. Safe to retry later. */
+        ServiceUnavailable: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
         /** @description Rate limit reached */
         TooManyRequests: {
             headers: {
@@ -528,7 +537,17 @@ export interface operations {
                     "application/json": components["schemas"]["WalkStart"];
                 };
             };
+            /** @description `LANGUAGE_INVALID` (not a BCP 47 tag such as hi-IN) or `LANGUAGE_NOT_AVAILABLE` (no story pack in that language), as problem+json. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
             429: components["responses"]["TooManyRequests"];
+            503: components["responses"]["ServiceUnavailable"];
         };
     };
     submitVoiceAnswer: {
@@ -658,6 +677,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Summary"];
+                };
+            };
+            /** @description `BODY_MISSING`, `FINISH_FIELDS_MISSING`, `STEPS_INVALID` or `ACTIVE_SECONDS_INVALID`, as problem+json. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
             401: components["responses"]["Unauthorized"];

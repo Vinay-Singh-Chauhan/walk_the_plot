@@ -62,8 +62,18 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/WalkStart'
+        '400':
+          description: >-
+            `LANGUAGE_INVALID` (not a BCP 47 tag such as hi-IN) or `LANGUAGE_NOT_AVAILABLE` (no story
+            pack in that language), as problem+json.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
 
   /walks/{id}/answers:
     parameters:
@@ -203,6 +213,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Summary'
+        '400':
+          description: >-
+            `BODY_MISSING`, `FINISH_FIELDS_MISSING`, `STEPS_INVALID` or `ACTIVE_SECONDS_INVALID`, as
+            problem+json.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
         '401':
           $ref: '#/components/responses/Unauthorized'
 
@@ -423,6 +441,14 @@ components:
             $ref: '#/components/schemas/Problem'
     UnsupportedMediaType:
       description: Audio type is not accepted
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    ServiceUnavailable:
+      description: >-
+        The server cannot serve this right now, for example `PACK_UNAVAILABLE` when the default story
+        pack is missing. Safe to retry later.
       content:
         application/problem+json:
           schema:

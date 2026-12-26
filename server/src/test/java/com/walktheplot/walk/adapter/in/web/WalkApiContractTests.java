@@ -252,15 +252,11 @@ class WalkApiContractTests {
         assertThat(hindi.status()).isEqualTo(201);
         assertThat(hindi.json().get("language").asText()).isEqualTo("hi-IN");
 
-        // The contract text promises 400 here but lists no 400 response yet; check the Problem body only.
+        // The contract lists these 400s, so call() also checks the status against openapi.yaml.
         for (var bad : List.of(new String[] {"bn-IN", "LANGUAGE_NOT_AVAILABLE"},
             new String[] {"hindi", "LANGUAGE_INVALID"})) {
-            MockHttpServletResponse response = mvc.perform(post("/api/v1/walks")
-                .contentType(MediaType.APPLICATION_JSON).content("{\"language\":\"" + bad[0] + "\"}"))
-                .andReturn().getResponse();
-            OpenApiContract.assertMatchesSchema("Problem", response.getContentAsByteArray());
-            assertProblem(new Reply(response.getStatus(), response.getContentType(),
-                response.getContentAsByteArray(), response), 400, bad[1]);
+            assertProblem(call("post", "/walks", post("/api/v1/walks").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"language\":\"" + bad[0] + "\"}")), 400, bad[1]);
         }
     }
 
@@ -429,19 +425,15 @@ class WalkApiContractTests {
         assertThat(body.get("reports").findValues("lat")).anyMatch(JsonNode::isNull);
     }
 
-    /** The contract lists no 400 for finish (follow-up); the body still follows the Problem schema. */
+    /** The contract lists this 400, so finish() checks the status and body against openapi.yaml. */
     @Test
     void a_finish_without_numbers_is_400() throws Exception {
         Walk walk = startWalk(false);
 
         for (var bad : List.of(new String[] {"{\"steps\":10}", "FINISH_FIELDS_MISSING"},
-            new String[] {"{\"steps\":-1,\"activeSeconds\":3}", "STEPS_INVALID"})) {
-            MockHttpServletResponse response = mvc.perform(post("/api/v1/walks/{id}/finish", walk.id())
-                .header("X-Walk-Token", walk.token()).contentType(MediaType.APPLICATION_JSON).content(bad[0]))
-                .andReturn().getResponse();
-            OpenApiContract.assertMatchesSchema("Problem", response.getContentAsByteArray());
-            assertProblem(new Reply(response.getStatus(), response.getContentType(),
-                response.getContentAsByteArray(), response), 400, bad[1]);
+            new String[] {"{\"steps\":-1,\"activeSeconds\":3}", "STEPS_INVALID"},
+            new String[] {"{\"steps\":10,\"activeSeconds\":-4}", "ACTIVE_SECONDS_INVALID"})) {
+            assertProblem(finish(walk, walk.token(), bad[0]), 400, bad[1]);
         }
     }
 

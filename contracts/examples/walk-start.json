@@ -1,7 +1,7 @@
 {
   "walkId": "6f1c2b7e-3a4d-4e5f-9a1b-2c3d4e5f6a7b",
   "token": "mock-walk-token-not-a-secret-000000000000",
-  "packUrl": "/packs/sample-hi/1/pack.json",
+  "packUrl": "/packs/sample-hi/v1/pack.json",
   "packId": "sample-hi",
   "packVersion": 1,
   "isDemo": false
