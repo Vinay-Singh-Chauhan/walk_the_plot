@@ -23,6 +23,7 @@
 		<bucket4j.version>8.23.0</bucket4j.version>
 		<archunit.version>1.5.1</archunit.version>
 		<wiremock.version>3.13.3</wiremock.version>
+		<json-schema-validator.version>1.5.9</json-schema-validator.version>
 		<maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
 	</properties>
 
@@ -123,6 +124,13 @@
 			<groupId>org.wiremock</groupId>
 			<artifactId>wiremock-jetty12</artifactId>
 			<version>${wiremock.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<!-- Contract tests: response bodies against contracts/openapi.yaml (OpenAPI 3.1 = JSON Schema 2020-12) -->
+		<dependency>
+			<groupId>com.networknt</groupId>
+			<artifactId>json-schema-validator</artifactId>
+			<version>${json-schema-validator.version}</version>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
