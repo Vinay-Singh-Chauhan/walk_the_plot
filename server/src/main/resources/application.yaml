@@ -41,6 +41,39 @@ wtp:
   sarvam:
     base-url: ${SARVAM_BASE_URL:https://api.sarvam.ai}
     api-key: ${SARVAM_API_KEY:}
+    # Daily Sarvam spending cap in rupees, reset at IST midnight (C5).
+    daily-cap-inr: ${SARVAM_DAILY_CAP_INR:150}
+    # Pay-as-you-go prices before GST (docs.sarvam.ai pricing, 26 Dec 2026). Change here when Sarvam does.
+    prices:
+      speech-to-text-per-minute: 0.49
+      text-to-speech-per-thousand-chars: 2.00
+      chat-input-per-million-tokens: 10
+      chat-output-per-million-tokens: 25
+      decision-input-per-million-tokens: 4
+    # Our ceilings, below Sarvam's account limits (150, 120, 60 and 150 a minute).
+    per-minute-limits:
+      speech-to-text: 140
+      decision: 110
+      chat: 55
+      text-to-speech: 140
+    # The shared client's ceiling for one 105B call; the complaint may use up to 3 s.
+    chat:
+      timeout: 3s
+    # Sarvam 105B for echo lines and complaints (C3).
+    writer:
+      model: sarvam-105b-conversations
+      temperature: 0.2
+      echo-max-tokens: 400
+      complaint-max-tokens: 800
+      echo-budget: 2s
+      complaint-budget: 3s
+    # Bulbul for live echo lines; always name the model (the API default is bulbul:v3).
+    voice:
+      model: bulbul:v4-flash
+  tara:
+    speaker: ${TARA_SPEAKER:ishita_enhi_companion}
+  features:
+    echo: ${FEATURE_ECHO:true}
 
 ---
 # A2: request limits, CORS and structured logs (bootstrap/adapter/config). A separate YAML document,
