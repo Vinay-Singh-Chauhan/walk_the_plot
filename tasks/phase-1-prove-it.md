@@ -82,7 +82,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd app && pnpm test -- state --coverage`
 
 ### D3 · Recorder with chime, silence stop and 12 s limit
-- **Lane:** D · **Owner:** P2 · **Status:** TODO
+- **Lane:** D · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 14:00 IST
 - **Needs:** K1
 - **Writes in:** `app/src/platform/audio/`
 - **Requirements:** S2, S3, X2
@@ -91,7 +91,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd app && pnpm test -- audio`, then a manual check on the `/debug` page in both builds
 
 ### E1 · Shared components and the moving lane
-- **Lane:** E · **Owner:** P2 · **Status:** TODO
+- **Lane:** E · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 14:00 IST
 - **Needs:** K3
 - **Writes in:** `app/src/ui/`
 - **Requirements:** U2, U3
