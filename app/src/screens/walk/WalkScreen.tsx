@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react';
+import { useState, type ReactElement, type ReactNode } from 'react';
 import type { Translator } from '../../i18n/index.ts';
 import { splitCaption } from '../../story/index.ts';
 import {
@@ -61,6 +61,8 @@ export interface WalkScreenProps {
   readonly interruptedByCall?: boolean;
   readonly stopPromptText?: string;
   readonly confirmEnd?: boolean;
+  /** The button that changes the look of the app. */
+  readonly themeControl?: ReactNode;
   readonly reducedMotion?: boolean;
   /** Debug label (e.g. timing readout) stays hidden unless explicitly passed. */
   readonly debugLabel?: string;
@@ -149,6 +151,7 @@ export function WalkScreen({
   interruptedByCall = false,
   stopPromptText,
   confirmEnd = false,
+  themeControl,
   reducedMotion,
   debugLabel,
   className,
@@ -194,6 +197,7 @@ export function WalkScreen({
           </div>
         </div>
       </div>
+      {themeControl}
 
       <div className="wtp-walk-hud-right">
         <span className={`wtp-pill wtp-pill--${badge.tone} wtp-walk-status-pill`} role="status">

@@ -89,6 +89,17 @@
   white-space: nowrap;
 }
 
+/* On a wide screen the look button goes last; on a phone it shares the first row with the case badge. */
+@media (min-width: 520px) {
+  .wtp-walk-hud .wtp-theme-btn {
+    order: 1;
+  }
+
+  .wtp-walk-hud-right {
+    margin-inline-start: auto;
+  }
+}
+
 /* Bottom dock */
 .wtp-walk-shell .wtp-shell-glass {
   gap: var(--wtp-space-2);

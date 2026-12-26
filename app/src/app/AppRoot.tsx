@@ -8,6 +8,7 @@ import { PageBoundary } from './PageBoundary.tsx';
 import { PermissionsPage } from './pages/PermissionsPage.tsx';
 import { WalkPage } from './pages/WalkPage.tsx';
 import { WelcomePage } from './pages/WelcomePage.tsx';
+import { matchSystemBars } from '../platform/bars/index.ts';
 import { isAndroidApp } from '../platform/pocket/index.ts';
 import type { Router } from './router.ts';
 import type { Route } from './routes.ts';
@@ -18,6 +19,7 @@ import { StoryLanguageSheet } from './StoryLanguageSheet.tsx';
 import { useOnline } from './useOnline.ts';
 import { useOwedWalks } from './useOwedWalks.ts';
 import { useStartWalk } from './useStartWalk.ts';
+import { THEMES, useTheme } from '../ui/index.ts';
 import './app.css';
 
 // Leaflet and the QR code library stay out of the first bundle.
@@ -75,6 +77,9 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
   useEffect(() => {
     document.documentElement.lang = t.meta.bcp47;
   }, [t]);
+
+  const theme = useTheme();
+  useEffect(() => matchSystemBars(THEMES.some(({ id, dark }) => id === theme && dark)), [theme]);
 
   // The network may be gone when the walk ends, so fetch the pages that follow it while it starts.
   const walkId = session?.walk.walkId;

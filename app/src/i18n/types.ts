@@ -75,6 +75,18 @@ export interface MessageCatalog {
     readonly languageLabel: string;
     readonly switchLanguage: string;
   };
+  readonly theme: {
+    readonly title: string;
+    readonly open: string;
+    readonly morning: string;
+    readonly morningHint: string;
+    readonly dusk: string;
+    readonly duskHint: string;
+    readonly predawn: string;
+    readonly predawnHint: string;
+    readonly comic: string;
+    readonly comicHint: string;
+  };
   readonly welcome: {
     readonly eyebrow: string;
     readonly title: string;

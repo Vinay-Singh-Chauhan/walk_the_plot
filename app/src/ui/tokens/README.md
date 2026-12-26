@@ -45,6 +45,13 @@ Until those packages are installed, `--wtp-font-display` and `--wtp-font-body` f
 | Plum ink | `--wtp-plum` | `#3B2F4A` | Primary ink across all cream and pastel surfaces |
 | Alert coral | `--wtp-coral` | `#FF6B4A` | Problems ONLY (broken lamps, potholes, mic off, errors); use `--wtp-coral-ink` (`#B53017`) for text (5.70:1 on cream) |
 
+## Themes
+
+Morning is the default and lives in `tokens.css`. Dusk, Pre-dawn and Indian comic give the same tokens new values in [`themes.css`](themes.css), chosen by `data-theme` on `<html>`. Names keep the Morning words: `plum` is always the ink, `cream` and `paper` the panels. The street art is recoloured from the same SVG files in `ui/theme/paintArt.ts`.
+
+- For text on a filled button use `--wtp-on-accent` or `--wtp-on-danger`, never `--wtp-white`.
+- `ui/theme/theme.test.ts` checks 4.5:1 contrast in every theme.
+
 ## Reduced motion, grain & vignette
 
 - `@media (prefers-reduced-motion: reduce)` and `:root[data-reduced-motion='true']` collapse durations and freeze the 2.5D street perspective loop, substituting calm cross-fades (`240ms`).

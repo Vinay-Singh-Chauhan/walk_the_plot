@@ -63,6 +63,7 @@
 
   /* Watercolour atmosphere, grain & vignette */
   --wtp-sky-gradient: linear-gradient(180deg, #dce4f2 0%, #efe9e8 42%, #fbf5ee 68%, #f7cdb0 100%);
+  --wtp-header-gradient: var(--wtp-sky-gradient);
   --wtp-voice-ribbon-gradient: linear-gradient(90deg, #7c6bc4 0%, #b8a4e3 34%, #f7cdb0 68%, #f2994a 100%);
   --wtp-vignette-cream: radial-gradient(ellipse 86% 82% at 50% 46%, rgba(251, 245, 238, 0) 62%, rgba(251, 245, 238, 0.42) 88%, rgba(251, 245, 238, 0.8) 100%);
   --wtp-vignette-bottom: linear-gradient(180deg, rgba(251, 245, 238, 0) 0%, rgba(251, 245, 238, 0.65) 68%, #fbf5ee 100%);
@@ -81,12 +82,16 @@
   --wtp-text-dim: var(--wtp-plum-muted);
   --wtp-accent: var(--wtp-lavender-deep);
   --wtp-accent-btn: var(--wtp-lavender-btn);
-  --wtp-accent-ink: var(--wtp-white);
+  --wtp-accent-ink: var(--wtp-on-accent);
   --wtp-lamp-glow: var(--wtp-orange);
   --wtp-ok: var(--wtp-sage-ink);
   --wtp-alert: var(--wtp-coral);
   --wtp-alert-ink: var(--wtp-coral-ink);
   --wtp-focus-ring: var(--wtp-lavender-btn);
+  --wtp-on-accent: var(--wtp-white);
+  --wtp-danger-btn: var(--wtp-coral-ink);
+  --wtp-danger-btn-hover: var(--wtp-plum-deep);
+  --wtp-on-danger: var(--wtp-white);
 
   /* Typography */
   --wtp-font-display: 'Baloo 2', 'Noto Sans Devanagari', 'Kohinoor Devanagari', ui-rounded, system-ui, sans-serif;

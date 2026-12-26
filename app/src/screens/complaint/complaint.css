@@ -4,7 +4,7 @@
 .wtp-complaint-shell .wtp-shell-stage {
   height: auto;
   min-height: 0;
-  background-image: var(--wtp-sky-gradient);
+  background-image: var(--wtp-header-gradient);
   border-bottom: 1.5px solid var(--wtp-cream-line);
 }
 

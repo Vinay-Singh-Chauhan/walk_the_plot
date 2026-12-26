@@ -1,0 +1,80 @@
+.wtp-theme-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--wtp-touch-min);
+  height: var(--wtp-touch-min);
+  padding: 0;
+  border: 1.5px solid var(--wtp-cream-line);
+  border-radius: var(--wtp-radius-pill);
+  background-color: var(--wtp-paper);
+  color: var(--wtp-lavender-ink);
+  box-shadow: var(--wtp-shadow-panel);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wtp-theme-btn:active {
+  transform: scale(0.96);
+}
+
+.wtp-theme-list {
+  display: grid;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-theme-option {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: var(--wtp-space-3);
+  width: 100%;
+  min-height: var(--wtp-touch-lg);
+  padding: var(--wtp-space-2) var(--wtp-space-3) var(--wtp-space-2) var(--wtp-space-2);
+  border: 2px solid var(--wtp-cream-line);
+  border-radius: var(--wtp-radius-md);
+  background-color: var(--wtp-cream);
+  color: var(--wtp-plum);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.wtp-theme-option[aria-pressed='true'] {
+  border-color: var(--wtp-lavender-btn);
+  background-color: var(--wtp-lavender-wash);
+}
+
+/* A tiny street: sky, a wall, and a lit window. */
+.wtp-theme-swatch {
+  flex-shrink: 0;
+  width: 60px;
+  height: 48px;
+  border-radius: var(--wtp-radius-sm);
+  border: 1.5px solid var(--wtp-sandstone-deep);
+  background:
+    linear-gradient(var(--light), var(--light)) 78% 72% / 10px 14px no-repeat,
+    linear-gradient(var(--wall), var(--wall)) 100% 100% / 28px 32px no-repeat,
+    var(--sky);
+}
+
+.wtp-theme-copy {
+  flex: 1 1 auto;
+  display: grid;
+  min-width: 0;
+}
+
+.wtp-theme-name {
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-lg);
+  font-weight: var(--wtp-weight-bold);
+  line-height: var(--wtp-leading-tight);
+}
+
+.wtp-theme-hint {
+  font-size: var(--wtp-text-sm);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-plum-soft);
+}

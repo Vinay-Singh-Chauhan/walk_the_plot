@@ -1,6 +1,7 @@
 // Dev-only preview of every E2-E4 screen state, for screenshots and design review:
 //   pnpm dev, then open /src/screens/preview.html?screen=walk-playing&lang=hi
 // Not part of the production build (only index.html is built).
+import { restoreTheme } from '../ui/index.ts';
 import { StrictMode, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createTranslator } from '../i18n/index.ts';
@@ -15,6 +16,7 @@ import { TapAnswerScreen } from './tap-answer/index.ts';
 import { WalkScreen } from './walk/index.ts';
 import { WelcomeScreen } from './welcome/index.ts';
 
+restoreTheme();
 const params = new URLSearchParams(window.location.search);
 const t = createTranslator(params.get('lang') ?? 'en');
 const noop = () => undefined;

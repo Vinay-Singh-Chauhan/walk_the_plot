@@ -104,7 +104,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Done when:** the team can pick a direction from `docs/design/theme-mocks/index.html`.
 
 ### U8 · Theme picker: Morning, Dusk, Pre-dawn, Indian comic
-- **Lane:** E · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 22:05 IST
+- **Lane:** E · **Owner:** P2 · **Status:** DONE (this commit; not yet seen on a real phone)
 - **Needs:** U7
 - **Writes in:** `app/src/ui/`, `app/src/app/`, `app/src/i18n/`, `app/src/screens/`, `app/e2e/`, `quality/screenshots/U8/`
 - **Steps:** turn three of the U7 mocks into real themes that recolour every screen and the moving street; a theme button on Welcome and Walk; keep the choice on the device; Morning (the current look) stays the default.

@@ -1,16 +1,20 @@
 import { artAssets, svgToDataUri, type ClueIconKey, type LampState, type TaraMood } from './art/index.ts';
+import { paintArt } from './theme/paintArt.ts';
+import { DEFAULT_THEME, type ThemeId } from './theme/themes.ts';
 
 export type ArtAssetKey = keyof typeof artAssets;
 
-const uriCache = new Map<ArtAssetKey, string>();
+const uriCache = new Map<string, string>();
 
-export function getArtDataUri(key: ArtAssetKey): string {
-  const cached = uriCache.get(key);
+/** Each picture is painted once per theme, the first time that theme shows it. */
+export function getArtDataUri(key: ArtAssetKey, theme: ThemeId = DEFAULT_THEME): string {
+  const cacheKey = `${theme}/${key}`;
+  const cached = uriCache.get(cacheKey);
   if (cached) {
     return cached;
   }
-  const uri = svgToDataUri(artAssets[key].svg);
-  uriCache.set(key, uri);
+  const uri = svgToDataUri(paintArt(key, artAssets[key].svg, theme));
+  uriCache.set(cacheKey, uri);
   return uri;
 }
 
@@ -45,11 +49,11 @@ export const artUris: Readonly<Record<ArtAssetKey, string>> = {
   groundPaving: getArtDataUri('groundPaving'),
 };
 
-export const taraMoodUris: Readonly<Record<TaraMood, string>> = {
-  curious: artUris.taraCurious,
-  listening: artUris.taraListening,
-  thinking: artUris.taraThinking,
-  pleased: artUris.taraPleased,
+export const taraMoodArt: Readonly<Record<TaraMood, ArtAssetKey>> = {
+  curious: 'taraCurious',
+  listening: 'taraListening',
+  thinking: 'taraThinking',
+  pleased: 'taraPleased',
 };
 
 export const clueIconUris: Readonly<Record<ClueIconKey, string>> = {

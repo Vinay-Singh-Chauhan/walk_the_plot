@@ -30,7 +30,7 @@
   height: 100%;
   padding: var(--wtp-space-6);
   text-align: center;
-  background-image: var(--wtp-sky-gradient);
+  background-image: var(--wtp-header-gradient);
   color: var(--wtp-plum);
 }
 
@@ -229,7 +229,7 @@
 .wtp-map-filter-btn[aria-pressed='true'] {
   background-color: var(--wtp-lavender-btn);
   border-color: var(--wtp-lavender-btn);
-  color: var(--wtp-white);
+  color: var(--wtp-on-accent);
 }
 
 .wtp-map-notices {

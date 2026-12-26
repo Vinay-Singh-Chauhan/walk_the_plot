@@ -175,7 +175,16 @@ importers:
       '@fontsource/baloo-2':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/bangers':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/kalam':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/mukta':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/yeseva-one':
         specifier: ^5.3.1
         version: 5.3.1
       idb:
@@ -471,8 +480,17 @@ packages:
   '@fontsource/baloo-2@5.3.1':
     resolution: {integrity: sha512-2rhPp7Ael9UFdXDTN5jTXfc4EiLUSzR6XsTBlE4o5n500mzcgb+BOVN9O7w7cx4I9mPg3+K3eVYbCEJJoQZRLA==}
 
+  '@fontsource/bangers@6.0.0':
+    resolution: {integrity: sha512-FT12pfxZU8C5iozm1qV185nTWjH67jqfChPcXu8YtE4+NgfgZOuUcis+AkAI8RNrLQYEe4R6cRSQ1JVSJ7GWyw==}
+
+  '@fontsource/kalam@6.0.0':
+    resolution: {integrity: sha512-qV6+Zc2RP8VnBJzlouNwpksFGiatWH66DVt7Vi0jdHjKPt+xi0UfgBGI02e6TkQ9CeWJ/UIrTkQxpbOzc8TI/Q==}
+
   '@fontsource/mukta@5.3.1':
     resolution: {integrity: sha512-sBs+y62PNRLg0fZ0EhwN+nWf4y1RBZae/yCRcfkDPH9j/uOFGzwW96Co8NMuy6ySn6s+9fWjTlCkg0o5ouMyNw==}
+
+  '@fontsource/yeseva-one@5.3.1':
+    resolution: {integrity: sha512-5jJKI3DefoqN04lPa2GrsdmqORHp2Q/CGyBk06zdThdqOIURTzFvVNn311WJX9BFFrI0NVEvSyYYfxhG7y3EVQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2407,7 +2425,13 @@ snapshots:
 
   '@fontsource/baloo-2@5.3.1': {}
 
+  '@fontsource/bangers@6.0.0': {}
+
+  '@fontsource/kalam@6.0.0': {}
+
   '@fontsource/mukta@5.3.1': {}
+
+  '@fontsource/yeseva-one@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

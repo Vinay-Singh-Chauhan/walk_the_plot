@@ -3,6 +3,7 @@ import type { LocaleMeta, Translator } from '../../i18n/index.ts';
 import { markWalkEnded, type OfflineStore, type SavedWalkProgress } from '../../offline/index.ts';
 import { WelcomeScreen } from '../../screens/welcome/index.ts';
 import { loadResumeOffer } from '../session.ts';
+import { ThemePicker } from '../ThemePicker.tsx';
 import type { StartWalk } from '../useStartWalk.ts';
 
 export interface WelcomePageProps {
@@ -54,6 +55,7 @@ export function WelcomePage({
       onResumeWalk={saved ? () => onResume(saved) : undefined}
       onDiscardResume={startFresh}
       onOpenDownload={onOpenDownload}
+      themeControl={<ThemePicker t={t} />}
       loading={starter.busy}
       loadingAction={starter.busy ? 'walk' : null}
       offline={!online}

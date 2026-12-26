@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { ClueIconKey, TaraMood } from './art/index.ts';
-import { artUris, lampStateUris } from './artUris.ts';
+import { getArtDataUri } from './artUris.ts';
 import { ClueIcon } from './Icon.tsx';
 import { DockHeightContext } from './shellViewport.ts';
 import {
@@ -31,6 +31,7 @@ import {
   type StreetItem,
   type Viewport,
 } from './streetScene.ts';
+import { useTheme, type ThemeId } from './theme/index.ts';
 import { useReducedMotion } from './useReducedMotion.ts';
 
 export interface StreetProps {
@@ -53,9 +54,9 @@ export interface StreetProps {
 const isDarkLamp = (item: StreetItem, darkLamp: boolean): boolean =>
   item.kind === 'lamp' && darkLamp && (item.slotIdx ?? 0) % 2 === 0;
 
-function artUriFor(item: StreetItem, darkLamp: boolean): string {
-  if (item.kind === 'lamp') return isDarkLamp(item, darkLamp) ? lampStateUris.dark : lampStateUris.glow;
-  return artUris[item.art];
+function artUriFor(item: StreetItem, darkLamp: boolean, theme: ThemeId): string {
+  if (item.kind !== 'lamp') return getArtDataUri(item.art, theme);
+  return getArtDataUri(isDarkLamp(item, darkLamp) ? 'propLampDark' : 'propLampGlow', theme);
 }
 
 // Farther things sit lower in the stack. Everything approaches at the same speed, so the order
@@ -64,8 +65,6 @@ const TOP_LAYER = 1_000_000;
 const INITIAL_LAYERS: readonly number[] = STREET_ITEMS.map(
   (item) => TOP_LAYER - STREET_ITEMS.filter((other) => other.z < item.z).length,
 );
-
-const paving = { backgroundImage: `url("${artUris.groundPaving}")` };
 
 const lengthInUnits = (metres: number): string => `calc(var(--wtp-street-unit) * ${metres})`;
 
@@ -103,6 +102,7 @@ export function Street({
   ariaLabel,
   className,
 }: StreetProps): ReactElement {
+  const theme = useTheme();
   const isReduced = useReducedMotion(reducedMotion);
   const effectiveCadence = clampCadence(cadenceSpm);
   const isMoving = walking && !isReduced && effectiveCadence > 0;
@@ -247,7 +247,12 @@ export function Street({
         aria-hidden="true"
       >
         <div ref={worldRef} className="wtp-street-world">
-          <img src={artUris.horizonBackdrop} alt="" className="wtp-street-horizon-img" draggable={false} />
+          <img
+            src={getArtDataUri('horizonBackdrop', theme)}
+            alt=""
+            className="wtp-street-horizon-img"
+            draggable={false}
+          />
 
           <div className="wtp-street-birds">
             {(['a', 'b', 'c'] as const).map((bird) => (
@@ -262,7 +267,7 @@ export function Street({
             ref={groundRef}
             className="wtp-street-ground"
             style={{
-              ...paving,
+              backgroundImage: `url("${getArtDataUri('groundPaving', theme)}")`,
               width: lengthInUnits(GROUND_WIDTH_M),
               height: lengthInUnits(GROUND_LENGTH_M),
               backgroundSize: `100% ${lengthInUnits(GROUND_TILE_M)}`,
@@ -300,7 +305,7 @@ export function Street({
                   >
                     {dark ? <span className="wtp-street-dark-pool" /> : null}
                     <img
-                      src={artUriFor(item, darkLamp)}
+                      src={artUriFor(item, darkLamp, theme)}
                       alt=""
                       className={item.flip ? 'wtp-street-item-img wtp-street-item-img--flip' : 'wtp-street-item-img'}
                       draggable={false}
@@ -317,7 +322,7 @@ export function Street({
       <div className="wtp-street-vignette" aria-hidden="true" />
       <div className="wtp-street-vignette-bottom" aria-hidden="true" />
       <div className="wtp-street-arch" aria-hidden="true">
-        <img src={artUris.archFrame} alt="" className="wtp-street-arch-img" draggable={false} />
+        <img src={getArtDataUri('archFrame', theme)} alt="" className="wtp-street-arch-img" draggable={false} />
       </div>
       <div className="wtp-street-grain" aria-hidden="true" />
 

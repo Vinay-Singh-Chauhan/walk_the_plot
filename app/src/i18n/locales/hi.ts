@@ -32,6 +32,18 @@ export const hiCatalog: MessageCatalog = {
     languageLabel: 'Bhasha',
     switchLanguage: 'Bhasha badlo',
   },
+  theme: {
+    title: 'Look chuno',
+    open: 'Look badlo. Abhi: {name}',
+    morning: 'Subah',
+    morningHint: 'Halke watercolour rang. Dhoop mein sabse saaf.',
+    dusk: 'Shaam',
+    duskHint: 'Garam lamp aur baingani aasmaan, shaam ki walk ke liye.',
+    predawn: 'Bhor se pehle',
+    predawnHint: 'Gehra aur shaant, sooraj nikalne se pehle ke liye.',
+    comic: 'Desi comic',
+    comicHint: 'Mote ink ke rang, laal aur peela, jasoosi comic jaisa.',
+  },
   welcome: {
     eyebrow: 'Case 1 · Audio walk',
     title: 'Chalo, kahani aage badhe.',

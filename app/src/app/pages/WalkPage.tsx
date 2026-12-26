@@ -8,6 +8,7 @@ import { TapAnswerScreen } from '../../screens/tap-answer/index.ts';
 import { WalkScreen } from '../../screens/walk/index.ts';
 import { useWalk, type WalkAccess, type WalkEndInfo } from '../../walk/controller/index.ts';
 import type { LiveSession } from '../session.ts';
+import { ThemePicker } from '../ThemePicker.tsx';
 import { StatusScreen } from '../StatusScreen.tsx';
 import { chooseWalkScreen, formatClock } from '../walkView.ts';
 
@@ -155,6 +156,7 @@ function LiveWalk({ t, api, session, access, onEnded, onHome }: WalkPageProps): 
           onStart={view.phase === 'ready' ? actions.start : undefined}
           onResume={actions.resume}
           confirmEnd
+          themeControl={<ThemePicker t={t} />}
           wakeLockActive={view.phase === 'active' ? view.wakeLockActive : undefined}
           screenOffWorks={view.screenOffWorks}
           offline={!view.online}

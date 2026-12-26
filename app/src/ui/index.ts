@@ -1,8 +1,9 @@
 import './fonts.css';
 import './tokens/tokens.css';
+import './tokens/themes.css';
 import './ui.css';
 
-export { artUris, clueIconUris, getArtDataUri, lampStateUris, taraMoodUris } from './artUris.ts';
+export { artUris, clueIconUris, getArtDataUri, lampStateUris } from './artUris.ts';
 export type { ArtAssetKey } from './artUris.ts';
 
 export { Button } from './Button.tsx';
@@ -34,6 +35,9 @@ export type { StreetProps } from './Street.tsx';
 
 export { ScreenShell } from './ScreenShell.tsx';
 export type { ScreenShellProps, ScreenShellVariant } from './ScreenShell.tsx';
+
+export { DEFAULT_THEME, THEMES, getTheme, restoreTheme, setTheme, useTheme } from './theme/index.ts';
+export type { ThemeId, ThemeInfo } from './theme/index.ts';
 
 export { useReducedMotion } from './useReducedMotion.ts';
 

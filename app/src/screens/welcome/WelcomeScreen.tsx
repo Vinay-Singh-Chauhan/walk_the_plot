@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { LOCALE_METADATA, type LocaleMeta, type Translator } from '../../i18n/index.ts';
 import { BrandBell, Button, CaseCard, Icon, ScreenShell, Street, Toast } from '../../ui/index.ts';
 import './welcome.css';
@@ -23,6 +23,8 @@ export interface WelcomeScreenProps {
   readonly onResumeWalk?: () => void;
   readonly onDiscardResume?: () => void;
   readonly onOpenDownload?: () => void;
+  /** The button that changes the look of the app. */
+  readonly themeControl?: ReactNode;
   readonly loading?: boolean;
   readonly loadingAction?: 'walk' | 'demo' | 'resume' | null;
   readonly offline?: boolean;
@@ -46,6 +48,7 @@ export function WelcomeScreen({
   onResumeWalk,
   onDiscardResume,
   onOpenDownload,
+  themeControl,
   loading = false,
   loadingAction = null,
   offline = false,
@@ -71,6 +74,7 @@ export function WelcomeScreen({
           <p className="wtp-welcome-brand-eyebrow">{t('welcome.eyebrow')}</p>
         </div>
       </div>
+      {themeControl}
 
       {locales.length > 0 ? (
         <div className="wtp-welcome-lang-wrap" role="group" aria-label={t('common.languageLabel')}>

@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import type { ClueIconKey, TaraMood } from './art/index.ts';
-import { artUris, clueIconUris, taraMoodUris } from './artUris.ts';
+import { artUris, clueIconUris, getArtDataUri, taraMoodArt } from './artUris.ts';
+import { useTheme } from './theme/index.ts';
 
 export type IconName =
   | 'pause'
@@ -22,7 +23,8 @@ export type IconName =
   | 'volume'
   | 'globe'
   | 'qr'
-  | 'arrow-left';
+  | 'arrow-left'
+  | 'palette';
 
 export interface IconProps {
   name: IconName;
@@ -149,6 +151,14 @@ const iconPaths: Readonly<Record<IconName, ReactElement>> = {
     </>
   ),
   'arrow-left': <path d="M19 12H5.5M11.5 5.5 5 12l6.5 6.5" />,
+  palette: (
+    <>
+      <path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.5 0 2-1 1.6-2.1-.5-1.5.3-2.9 2-2.900h2.100a2.8 2.8 0 0 0 2.8-2.800C20.5 7.3 16.7 3.5 12 3.500Z" />
+      <circle cx="8" cy="11.5" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="11" cy="7.8" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="15.4" cy="8.6" r="1.1" fill="currentColor" stroke="none" />
+    </>
+  ),
 };
 
 export function Icon({ name, size = 22, label, className }: IconProps): ReactElement {
@@ -202,10 +212,11 @@ export interface TaraAvatarProps {
 }
 
 export function TaraAvatar({ mood = 'curious', size = 68, alt = '', className }: TaraAvatarProps): ReactElement {
+  const theme = useTheme();
   const height = Math.round(size * 1.25);
   return (
     <img
-      src={taraMoodUris[mood]}
+      src={getArtDataUri(taraMoodArt[mood], theme)}
       width={size}
       height={height}
       alt={alt}

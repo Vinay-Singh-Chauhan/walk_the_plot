@@ -1,0 +1,320 @@
+/**
+ * The three extra looks. Each one gives the tokens in tokens.css new values, so every screen follows.
+ * Token names keep the morning palette's words: "plum" is always the ink, "cream" and "paper" the panels.
+ * Contrast is checked in themes.test.ts.
+ */
+
+:root[data-theme='dusk'] {
+  --wtp-cream: #2b2046;
+  --wtp-paper: #3a2b58;
+  --wtp-cream-warm: #443264;
+  --wtp-cream-deep: #524074;
+  --wtp-cream-line: #6a4c78;
+  --wtp-sandstone: #5a3d64;
+  --wtp-sandstone-deep: #8a5c7a;
+  --wtp-sandstone-shadow: #4a3050;
+  --wtp-haze-blue: #4a4478;
+  --wtp-haze-wash: #3d3360;
+
+  --wtp-plum: #fff1de;
+  --wtp-plum-deep: #120a24;
+  --wtp-plum-soft: #dcc5d2;
+  --wtp-plum-muted: #ccb3c5;
+
+  --wtp-lavender: #a582c4;
+  --wtp-lavender-deep: #cba6e8;
+  --wtp-lavender-btn: #ffc27a;
+  --wtp-lavender-ink: #ffb48f;
+  --wtp-lavender-wash: #4a3468;
+  --wtp-lavender-glow: rgba(203, 166, 232, 0.24);
+  --wtp-peach: #e8a07c;
+  --wtp-peach-wash: #4c3358;
+  --wtp-peach-glow: rgba(232, 128, 96, 0.3);
+  --wtp-orange: #f0a050;
+  --wtp-orange-bright: #ffc27a;
+  --wtp-orange-ink: #ffc98a;
+  --wtp-orange-wash: #57384a;
+  --wtp-sage: #8fb27a;
+  --wtp-sage-ink: #c4e0a8;
+  --wtp-sage-wash: #3a4458;
+  --wtp-coral: #ff7d62;
+  --wtp-coral-ink: #ffb3a2;
+  --wtp-coral-wash: #5e2c48;
+
+  --wtp-on-accent: #3a1f33;
+  --wtp-danger-btn: #b8483d;
+  --wtp-danger-btn-hover: #963730;
+  --wtp-on-danger: #fff8f0;
+
+  --wtp-sky-gradient: linear-gradient(180deg, #2a1f50 0%, #6d3f72 38%, #d9705c 72%, #ffc583 100%);
+  --wtp-header-gradient: linear-gradient(180deg, #2a1f50 0%, #4a2f60 60%, #633a5e 100%);
+  --wtp-vignette-cream: radial-gradient(ellipse 86% 82% at 50% 46%, rgba(20, 12, 38, 0) 58%, rgba(20, 12, 38, 0.35) 88%, rgba(20, 12, 38, 0.7) 100%);
+  --wtp-vignette-bottom: linear-gradient(180deg, rgba(29, 20, 51, 0) 0%, rgba(29, 20, 51, 0.65) 68%, #1d1433 100%);
+  --wtp-grain-opacity: 0.3;
+
+  --wtp-font-display: 'Yeseva One', 'Baloo 2', 'Noto Sans Devanagari', ui-serif, Georgia, serif;
+
+  --wtp-shadow-panel: 0 10px 28px rgba(12, 6, 26, 0.45);
+  --wtp-shadow-notebook: 0 12px 28px rgba(12, 6, 26, 0.5);
+  --wtp-shadow-button: 0 3px 0 rgba(12, 6, 26, 0.4);
+
+  color-scheme: dark;
+}
+
+:root[data-theme='predawn'] {
+  --wtp-cream: #080d18;
+  --wtp-paper: #0f1828;
+  --wtp-cream-warm: #152136;
+  --wtp-cream-deep: #1b2a42;
+  --wtp-cream-line: #263a55;
+  --wtp-sandstone: #1b2a42;
+  --wtp-sandstone-deep: #35506f;
+  --wtp-sandstone-shadow: #101a2b;
+  --wtp-haze-blue: #1b2a42;
+  --wtp-haze-wash: #121d30;
+
+  --wtp-plum: #d9e4ef;
+  --wtp-plum-deep: #020409;
+  --wtp-plum-soft: #a9bacb;
+  --wtp-plum-muted: #93a7bb;
+
+  --wtp-lavender: #45688a;
+  --wtp-lavender-deep: #7fb0c4;
+  --wtp-lavender-btn: #d99f62;
+  --wtp-lavender-ink: #9accda;
+  --wtp-lavender-wash: #14263a;
+  --wtp-lavender-glow: rgba(127, 176, 196, 0.18);
+  --wtp-peach: #a8795a;
+  --wtp-peach-wash: #1c2434;
+  --wtp-peach-glow: rgba(90, 100, 130, 0.22);
+  --wtp-orange: #c98a4a;
+  --wtp-orange-bright: #e0a868;
+  --wtp-orange-ink: #e6b47c;
+  --wtp-orange-wash: #2a2322;
+  --wtp-sage: #5f8a66;
+  --wtp-sage-ink: #a5cda4;
+  --wtp-sage-wash: #13261f;
+  --wtp-coral: #c96050;
+  --wtp-coral-ink: #f0a595;
+  --wtp-coral-wash: #331a1e;
+
+  --wtp-on-accent: #1a1008;
+  --wtp-danger-btn: #6e2c2c;
+  --wtp-danger-btn-hover: #572121;
+  --wtp-on-danger: #ffe1d8;
+
+  --wtp-sky-gradient: linear-gradient(180deg, #050914 0%, #0c1930 45%, #1d3a52 82%, #6d6577 100%);
+  --wtp-header-gradient: linear-gradient(180deg, #050914 0%, #0c1930 60%, #16293e 100%);
+  --wtp-vignette-cream: radial-gradient(ellipse 86% 82% at 50% 46%, rgba(3, 5, 11, 0) 56%, rgba(3, 5, 11, 0.45) 88%, rgba(3, 5, 11, 0.8) 100%);
+  --wtp-vignette-bottom: linear-gradient(180deg, rgba(5, 8, 15, 0) 0%, rgba(5, 8, 15, 0.7) 68%, #05080f 100%);
+  --wtp-grain-opacity: 0.2;
+
+  --wtp-font-display: 'Yeseva One', 'Baloo 2', 'Noto Sans Devanagari', ui-serif, Georgia, serif;
+
+  --wtp-shadow-panel: none;
+  --wtp-shadow-notebook: none;
+  --wtp-shadow-button: none;
+  --wtp-shadow-lamp: none;
+  --wtp-shadow-coral: none;
+
+  color-scheme: dark;
+}
+
+:root[data-theme='comic'] {
+  --wtp-cream: #f8edd2;
+  --wtp-paper: #fffaf0;
+  --wtp-cream-warm: #fbe9b8;
+  --wtp-cream-deep: #e6cf9c;
+  --wtp-cream-line: #17130f;
+  --wtp-sandstone: #ffe27a;
+  --wtp-sandstone-deep: #17130f;
+  --wtp-sandstone-shadow: #17130f;
+  --wtp-haze-blue: #cfe6dc;
+  --wtp-haze-wash: #fff3cf;
+
+  --wtp-plum: #17130f;
+  --wtp-plum-deep: #17130f;
+  --wtp-plum-soft: #4a3f33;
+  --wtp-plum-muted: #54483a;
+
+  --wtp-lavender: #17130f;
+  --wtp-lavender-deep: #1f7f7c;
+  --wtp-lavender-btn: #c5321f;
+  --wtp-lavender-ink: #a5261a;
+  --wtp-lavender-wash: #ffe27a;
+  --wtp-lavender-glow: rgba(210, 59, 44, 0.24);
+  --wtp-peach: #f0a02c;
+  --wtp-peach-wash: #fff3cf;
+  --wtp-peach-glow: rgba(246, 196, 69, 0.3);
+  --wtp-orange: #e08a1c;
+  --wtp-orange-bright: #f0a02c;
+  --wtp-orange-ink: #853f00;
+  --wtp-orange-wash: #ffe6a3;
+  --wtp-sage: #1f7f7c;
+  --wtp-sage-ink: #0d5754;
+  --wtp-sage-wash: #cfe8dd;
+  --wtp-coral: #d23b2c;
+  --wtp-coral-ink: #a5261a;
+  --wtp-coral-wash: #ffdccf;
+
+  --wtp-on-accent: #fffaf0;
+  --wtp-danger-btn: #17130f;
+  --wtp-danger-btn-hover: #3a2f24;
+  --wtp-on-danger: #ffe27a;
+
+  --wtp-sky-gradient: linear-gradient(180deg, #f6c445 0%, #f6c445 60%, #f0a02c 100%);
+  --wtp-voice-ribbon-gradient: linear-gradient(90deg, #1f7f7c 0%, #1f7f7c 34%, #f0a02c 34%, #f0a02c 68%, #d23b2c 68%, #d23b2c 100%);
+  --wtp-vignette-cream: none;
+  --wtp-vignette-bottom: none;
+  --wtp-grain-opacity: 0;
+
+  --wtp-font-display: 'Bangers', 'Kalam', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --wtp-font-body: 'Kalam', 'Noto Sans Devanagari', system-ui, sans-serif;
+
+  --wtp-radius-xs: 0;
+  --wtp-radius-sm: 0;
+  --wtp-radius-md: 0;
+  --wtp-radius-lg: 0;
+  --wtp-radius-xl: 0;
+  --wtp-radius-pill: 0;
+
+  --wtp-shadow-panel: 4px 4px 0 #17130f;
+  --wtp-shadow-notebook: 5px 5px 0 #17130f;
+  --wtp-shadow-button: 3px 3px 0 #17130f;
+  --wtp-shadow-lamp: none;
+  --wtp-shadow-coral: 4px 4px 0 #17130f;
+}
+
+/* These display faces have one weight; a faked bold would smear them. */
+:root[data-theme] {
+  font-synthesis-weight: none;
+}
+
+/* ---------- The street under each sky ---------- */
+:root[data-theme='dusk'] .wtp-street-camera {
+  --wtp-peach-wash: #a8606a;
+  --wtp-peach-glow: rgba(168, 96, 106, 0.4);
+  --wtp-cream-deep: #7c5168;
+  --wtp-sandstone: #46305a;
+  --wtp-sandstone-deep: #7d4a6a;
+  --wtp-sandstone-shadow: #2f2048;
+  --wtp-peach: #6b4060;
+  --wtp-lavender: #523468;
+  --wtp-haze-blue: #46345f;
+  --wtp-plum-soft: #2a1f45;
+}
+
+:root[data-theme='predawn'] .wtp-street-camera {
+  --wtp-peach-wash: #23394e;
+  --wtp-peach-glow: rgba(35, 57, 78, 0.4);
+  --wtp-cream-deep: #1b2a42;
+  --wtp-sandstone: #0e1727;
+  --wtp-sandstone-deep: #263a56;
+  --wtp-sandstone-shadow: #0a1220;
+  --wtp-peach: #1b2942;
+  --wtp-lavender: #162239;
+  --wtp-haze-blue: #1a2740;
+  --wtp-plum-soft: #0b1322;
+}
+
+:root[data-theme='comic'] .wtp-street-camera {
+  --wtp-peach-wash: #f3e6c8;
+  --wtp-peach-glow: transparent;
+  --wtp-cream-deep: #f3e6c8;
+  --wtp-sandstone: #e6cf9c;
+  --wtp-peach: #a5261a;
+  --wtp-lavender: #155f5c;
+  --wtp-haze-blue: #c9801c;
+  --wtp-plum-soft: #17130f;
+}
+
+:root:is([data-theme='dusk'], [data-theme='predawn']) .wtp-street-light {
+  opacity: 0.12;
+}
+
+/* ---------- Indian comic: ink lines, panel edge, flat walls, speech balloon ---------- */
+:root[data-theme='comic'] :is(.wtp-street-haze, .wtp-street-light, .wtp-street-arch) {
+  display: none;
+}
+
+:root[data-theme='comic'] .wtp-street::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--wtp-z-arch);
+  border: 7px solid var(--wtp-plum);
+  pointer-events: none;
+}
+
+:root[data-theme='comic'] .wtp-street-cap {
+  background-image: none;
+  border-block-width: calc(var(--wtp-street-unit) * 0.06);
+}
+
+:root[data-theme='comic'] .wtp-street-cap--peach {
+  background-color: var(--wtp-peach);
+}
+
+:root[data-theme='comic'] .wtp-street-cap--lavender {
+  background-color: var(--wtp-lavender);
+}
+
+:root[data-theme='comic'] .wtp-street-cap--haze {
+  background-color: var(--wtp-haze-blue);
+}
+
+:root[data-theme='comic'] :is(.wtp-shell-glass, .wtp-case-card, .wtp-toast, .wtp-ribbon, .wtp-sheet, .wtp-btn) {
+  border: 3px solid var(--wtp-plum);
+}
+
+:root[data-theme='comic'] .wtp-pill {
+  border-color: var(--wtp-plum);
+}
+
+:root[data-theme='comic'] .wtp-btn {
+  font-size: var(--wtp-text-xl);
+  letter-spacing: 0.04em;
+}
+
+:root[data-theme='comic'] .wtp-caption {
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  gap: var(--wtp-space-4);
+  align-items: center;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-theme='comic'] .wtp-caption-avatar {
+  margin: 0;
+  background-color: var(--wtp-sandstone);
+  border: 3px solid var(--wtp-plum);
+}
+
+:root[data-theme='comic'] .wtp-caption-body {
+  position: relative;
+  padding: var(--wtp-space-2) var(--wtp-space-3);
+  background-color: var(--wtp-paper);
+  border: 3px solid var(--wtp-plum);
+  border-radius: 18px;
+}
+
+:root[data-theme='comic'] .wtp-caption-body::before {
+  content: '';
+  position: absolute;
+  left: -11px;
+  top: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  transform: rotate(45deg);
+  background-color: var(--wtp-paper);
+  border: solid var(--wtp-plum);
+  border-width: 0 0 3px 3px;
+}
+
+/* ---------- Street maps go dark with the page; the pins stay bright ---------- */
+:root:is([data-theme='dusk'], [data-theme='predawn']) .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.88) sepia(0.15);
+}

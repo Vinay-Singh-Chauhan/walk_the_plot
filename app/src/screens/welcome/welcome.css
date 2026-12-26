@@ -121,7 +121,7 @@
 .wtp-welcome-lang-btn--active {
   background-color: var(--wtp-lavender-btn);
   border-color: var(--wtp-lavender-btn);
-  color: var(--wtp-white);
+  color: var(--wtp-on-accent);
 }
 
 .wtp-welcome-lang-btn--active:hover {

@@ -79,7 +79,7 @@
 
 .wtp-btn--primary {
   background-color: var(--wtp-lavender-btn);
-  color: var(--wtp-white);
+  color: var(--wtp-on-accent);
   border-color: var(--wtp-lavender-btn);
 }
 
@@ -99,14 +99,14 @@
 }
 
 .wtp-btn--danger {
-  background-color: var(--wtp-coral-ink);
-  color: var(--wtp-white);
-  border-color: var(--wtp-coral-ink);
+  background-color: var(--wtp-danger-btn);
+  color: var(--wtp-on-danger);
+  border-color: var(--wtp-danger-btn);
 }
 
 .wtp-btn--danger:hover:not(:disabled) {
-  background-color: var(--wtp-plum-deep);
-  border-color: var(--wtp-plum-deep);
+  background-color: var(--wtp-danger-btn-hover);
+  border-color: var(--wtp-danger-btn-hover);
 }
 
 .wtp-btn:active:not(:disabled),

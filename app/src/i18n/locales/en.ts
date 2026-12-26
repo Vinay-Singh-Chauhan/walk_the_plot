@@ -32,6 +32,18 @@ export const enCatalog: MessageCatalog = {
     languageLabel: 'Language',
     switchLanguage: 'Switch language',
   },
+  theme: {
+    title: 'Choose a look',
+    open: 'Change the look. Now: {name}',
+    morning: 'Morning',
+    morningHint: 'Soft watercolour. Easiest to read in the sun.',
+    dusk: 'Dusk',
+    duskHint: 'Warm lamps and a purple sky, for evening walks.',
+    predawn: 'Pre-dawn',
+    predawnHint: 'Very dark and calm, for before sunrise.',
+    comic: 'Indian comic',
+    comicHint: 'Bold ink, red and yellow, like a pulp detective story.',
+  },
   welcome: {
     eyebrow: 'Case 1 · Audio walk',
     title: 'Walk to move the story.',
