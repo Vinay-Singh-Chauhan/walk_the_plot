@@ -7,8 +7,9 @@ import java.util.Map;
 
 /**
  * Keeps our own calls below Sarvam's per-account request limits (wtp.sarvam.per-minute-limits),
- * so we stop before Sarvam answers 429. One fixed window per calendar minute, in memory: right for
- * one server; move to Redis when there are two.
+ * so we stop before Sarvam answers 429. Calls are counted when they are recorded, so asking whether
+ * a call is allowed (which several layers may do for the same call) never uses up the limit. One
+ * fixed window per calendar minute, in memory: right for one server; move to Redis when there are two.
  */
 public final class PerMinuteGuard {
 
@@ -30,24 +31,33 @@ public final class PerMinuteGuard {
         }
     }
 
-    /** Takes one request slot for this minute; false when the product's limit is used up. */
-    public boolean tryAcquire(SarvamProduct product) {
+    /** True while the product has used fewer calls than its limit this minute. Takes nothing. */
+    public boolean hasRoom(SarvamProduct product) {
         Integer limit = limits.get(product);
         if (limit == null) {
             return true;
         }
-        long minute = clock.millis() / 60_000L;
         Window window = windows.get(product);
         synchronized (window) {
-            if (window.minute != minute) {
-                window.minute = minute;
-                window.used = 0;
-            }
-            if (window.used >= limit) {
-                return false;
-            }
+            roll(window);
+            return window.used < limit;
+        }
+    }
+
+    /** Counts one call made this minute. */
+    public void count(SarvamProduct product) {
+        Window window = windows.get(product);
+        synchronized (window) {
+            roll(window);
             window.used++;
-            return true;
+        }
+    }
+
+    private void roll(Window window) {
+        long minute = clock.millis() / 60_000L;
+        if (window.minute != minute) {
+            window.minute = minute;
+            window.used = 0;
         }
     }
 }

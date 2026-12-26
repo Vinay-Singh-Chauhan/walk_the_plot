@@ -261,7 +261,10 @@ class SpendCapBudgetTests {
             new PerMinuteGuard(Map.of(SarvamProduct.CHAT, 2), clock), clock);
 
         assertThat(budget.allows(SarvamProduct.CHAT)).isTrue();
+        assertThat(budget.allows(SarvamProduct.CHAT)).as("asking again uses nothing").isTrue();
+        budget.recordChat(100, 10);
         assertThat(budget.allows(SarvamProduct.CHAT)).isTrue();
+        budget.recordChat(100, 10);
         assertThat(budget.allows(SarvamProduct.CHAT)).isFalse();
         assertThat(budget.allows(SarvamProduct.SPEECH_TO_TEXT)).isTrue();
 

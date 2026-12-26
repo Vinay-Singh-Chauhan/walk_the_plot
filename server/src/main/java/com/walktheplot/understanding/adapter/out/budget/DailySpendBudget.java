@@ -18,7 +18,7 @@ import org.slf4j.LoggerFactory;
  *   <li>From 80% of the cap: no 105B and no Bulbul, so echo lines go first.</li>
  *   <li>At 100%: nothing, so answers turn into taps at once and the story keeps playing recorded audio.</li>
  *   <li>Echo turned off (FEATURE_ECHO=false): no Bulbul.</li>
- *   <li>Always: a per-minute guard below Sarvam's account request limits.</li>
+ *   <li>Always: a per-minute guard below Sarvam's account request limits, counted on {@link #record}.</li>
  * </ul>
  *
  * Spend is kept in memory for speed and written through to the ledger, which is read back at the
@@ -55,6 +55,7 @@ public final class DailySpendBudget implements UsageBudget {
         this.clock = Objects.requireNonNull(clock, "clock");
     }
 
+    /** A pure check: asking twice for the same call is safe. */
     @Override
     public boolean allows(SarvamProduct product) {
         if (product == SarvamProduct.TEXT_TO_SPEECH && !echoEnabled) {
@@ -67,7 +68,7 @@ public final class DailySpendBudget implements UsageBudget {
         if (percent >= ECHO_OFF_PERCENT && (product == SarvamProduct.CHAT || product == SarvamProduct.TEXT_TO_SPEECH)) {
             return false;
         }
-        return perMinute.tryAcquire(product);
+        return perMinute.hasRoom(product);
     }
 
     @Override
@@ -94,6 +95,7 @@ public final class DailySpendBudget implements UsageBudget {
     }
 
     private void add(SarvamProduct product, long units, BigDecimal inr) {
+        perMinute.count(product);
         LocalDate today;
         int crossed = 0;
         synchronized (lock) {
