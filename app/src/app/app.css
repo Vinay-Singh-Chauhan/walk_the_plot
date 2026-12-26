@@ -1,0 +1,12 @@
+body {
+  margin: 0;
+}
+
+.wtp-app-notice {
+  position: fixed;
+  inset-inline: var(--wtp-space-4);
+  bottom: calc(var(--wtp-space-4) + env(safe-area-inset-bottom));
+  z-index: var(--wtp-z-toast);
+  max-width: 30rem;
+  margin-inline: auto;
+}

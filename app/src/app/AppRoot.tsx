@@ -1,0 +1,222 @@
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
+import { LOCALE_STORAGE_KEY, createTranslator, pickInitialLocale, type LocaleMeta } from '../i18n/index.ts';
+import type { PermissionKind } from '../screens/permissions/index.ts';
+import type { AccessState, WalkAccess, WalkEndInfo } from '../walk/controller/index.ts';
+import { NO_ACCESS_ASKED } from './access.ts';
+import { DemoEntry } from './pages/DemoEntry.tsx';
+import { PermissionsPage } from './pages/PermissionsPage.tsx';
+import { WalkPage } from './pages/WalkPage.tsx';
+import { WelcomePage } from './pages/WelcomePage.tsx';
+import type { Router } from './router.ts';
+import type { Route } from './routes.ts';
+import { createServices, type AppServices } from './services.ts';
+import { resumeSession, type LiveSession } from './session.ts';
+import { StatusScreen } from './StatusScreen.tsx';
+import { StoryLanguageSheet } from './StoryLanguageSheet.tsx';
+import { useOnline } from './useOnline.ts';
+import { useStartWalk } from './useStartWalk.ts';
+import './app.css';
+
+// Leaflet and the QR code library stay out of the first bundle.
+const ReviewPage = lazy(() => import('./pages/ReviewPage.tsx').then((m) => ({ default: m.ReviewPage })));
+const ComplaintPage = lazy(() => import('./pages/ComplaintPage.tsx').then((m) => ({ default: m.ComplaintPage })));
+const MapPage = lazy(() => import('./pages/MapPage.tsx').then((m) => ({ default: m.MapPage })));
+const DownloadScreen = lazy(() =>
+  import('../screens/download/DownloadScreen.tsx').then((m) => ({ default: m.DownloadScreen })),
+);
+
+const HOME: Route = { name: 'welcome' };
+
+function useRoute(router: Router): Route {
+  // Plain state rather than useSyncExternalStore: a route and its session must land in the same render.
+  const [route, setRoute] = useState(router.current);
+  useEffect(
+    () =>
+      router.subscribe(() => {
+        setRoute(router.current());
+        document.documentElement.scrollTop = 0;
+      }),
+    [router],
+  );
+  return route;
+}
+
+function Redirect({ router, to }: { readonly router: Router; readonly to: Route }): null {
+  // Child effects run first: wait until useRoute has subscribed.
+  useEffect(() => queueMicrotask(() => router.navigate(to, { replace: true })), [router, to]);
+  return null;
+}
+
+export interface AppRootProps {
+  readonly services?: AppServices;
+}
+
+export function AppRoot({ services: given }: AppRootProps): ReactElement {
+  const [services] = useState(() => given ?? createServices());
+  const { api, store, router, storage } = services;
+  const route = useRoute(router);
+  const online = useOnline();
+  const [locale, setLocale] = useState(() => pickInitialLocale());
+  const t = useMemo(() => createTranslator(locale), [locale]);
+  const [session, setSession] = useState<LiveSession | null>(null);
+  const [access, setAccess] = useState<WalkAccess>(NO_ACCESS_ASKED);
+
+  // Leaving a walk unmounts it. Forgetting the session makes "forward" behave like a refresh: resume from saved.
+  if (route.name === 'welcome' && session && !session.ended) setSession(null);
+
+  useEffect(() => {
+    document.documentElement.lang = t.meta.bcp47;
+  }, [t]);
+
+  const go = useCallback((name: Exclude<Route['name'], 'complaint'>) => router.navigate({ name }), [router]);
+  const goHome = useCallback(() => router.navigate(HOME, { replace: true }), [router]);
+
+  const onStarted = useCallback(
+    (started: LiveSession) => {
+      const here = router.current().name;
+      // The user may have moved on while the request was running.
+      if (here !== (started.walk.isDemo ? 'demo' : 'welcome')) return;
+      setSession(started);
+      if (!started.walk.isDemo) go('permissions');
+    },
+    [router, go],
+  );
+  const starter = useStartWalk(services, t.meta.bcp47, onStarted);
+
+  const selectLocale = (next: LocaleMeta<string>) => {
+    try {
+      storage?.setItem(LOCALE_STORAGE_KEY, next.code);
+    } catch {
+      // The choice still holds until the page closes.
+    }
+    router.dropQuery('lang', 'locale');
+    starter.reset();
+    setLocale(next.code);
+  };
+
+  const onEnded = useCallback(
+    (info: WalkEndInfo) => {
+      setSession((current) => (current ? { ...current, ended: info } : current));
+      // "The mystery is solved" is only true for a finished story.
+      if (info.reason !== 'COMPLETED') router.navigate({ name: 'review' }, { replace: true });
+    },
+    [router],
+  );
+
+  const leaveDemo = () => {
+    starter.clear();
+    goHome();
+  };
+
+  const page = (): ReactElement => {
+    switch (route.name) {
+      case 'welcome':
+        return (
+          <WelcomePage
+            t={t}
+            store={store}
+            online={online}
+            starter={starter}
+            onSelectLocale={selectLocale}
+            onStartDemo={() => {
+              setSession(null);
+              starter.clear();
+              go('demo');
+            }}
+            onResume={(progress) => {
+              const resumed = resumeSession(progress, storage);
+              setSession(resumed);
+              go(resumed.walk.isDemo ? 'demo' : 'permissions');
+            }}
+            onOpenDownload={() => go('download')}
+          />
+        );
+      case 'permissions':
+        if (!session || session.ended) return <Redirect router={router} to={HOME} />;
+        return (
+          <PermissionsPage
+            t={t}
+            access={access}
+            online={online}
+            onAccess={(kind: PermissionKind, state: AccessState) =>
+              setAccess((current) => ({ ...current, [kind]: state }))
+            }
+            onConfirm={() => router.navigate({ name: 'walk' }, { replace: true })}
+            onBack={() => router.back(HOME)}
+          />
+        );
+      case 'walk':
+      case 'demo': {
+        const demo = route.name === 'demo';
+        if (!session || session.walk.isDemo !== demo) {
+          return demo ? (
+            <DemoEntry t={t} starter={starter} onBack={leaveDemo} />
+          ) : (
+            <Redirect router={router} to={HOME} />
+          );
+        }
+        return (
+          <WalkPage
+            t={t}
+            api={api}
+            session={session}
+            access={access}
+            online={online}
+            onEnded={onEnded}
+            onReview={() => go('review')}
+            onOpenMap={() => go('map')}
+            onRestart={() => {
+              setSession(null);
+              if (!demo) goHome();
+            }}
+            onHome={goHome}
+          />
+        );
+      }
+      case 'review':
+        return (
+          <ReviewPage
+            t={t}
+            api={api}
+            store={store}
+            session={session}
+            online={online}
+            onOpenComplaint={(reportId) => router.navigate({ name: 'complaint', reportId })}
+            onOpenMap={() => go('map')}
+            onBack={() => router.back(HOME)}
+          />
+        );
+      case 'complaint':
+        return (
+          <ComplaintPage
+            key={route.reportId}
+            t={t}
+            api={api}
+            store={store}
+            session={session}
+            reportId={route.reportId}
+            online={online}
+            onBack={() => router.back({ name: 'review' })}
+          />
+        );
+      case 'map':
+        return <MapPage t={t} api={api} online={online} onBack={() => router.back(HOME)} />;
+      case 'download':
+        return <DownloadScreen />;
+    }
+  };
+
+  return (
+    <>
+      <Suspense fallback={<StatusScreen t={t} />}>{page()}</Suspense>
+      {starter.offer && route.name === (starter.offer.demo ? 'demo' : 'welcome') ? (
+        <StoryLanguageSheet
+          t={t}
+          locale={starter.offer.locale}
+          onAccept={starter.acceptOffer}
+          onClose={starter.offer.demo ? leaveDemo : starter.clear}
+        />
+      ) : null}
+    </>
+  );
+}
