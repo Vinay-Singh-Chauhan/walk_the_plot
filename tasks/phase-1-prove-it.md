@@ -52,7 +52,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*Saaras*'` and `./mvnw -B test -Plive -Dtest='*SaarasLive*'` (needs `.env`)
 
 ### C2 · Prism adapter and decision rules
-- **Lane:** C · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** C · **Owner:** P1 · **Status:** DONE (this commit)
 - **Needs:** K2
 - **Writes in:** `server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/decision/`, `.../understanding/domain/` (DecisionPolicy), tests
 - **Requirements:** S4, S5, R1, PRD "Prism request" and "Decision order"
