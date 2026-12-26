@@ -176,29 +176,37 @@ P0 must ship for the hackathon. P1 ships only when all P0 items in its phase pas
 
 **The UI must be beautiful, engaging and polished. This is P0, and a feature with an unfinished screen is not done.** If time runs short, we cut features, not quality.
 
-### Visual idea: the lane comes alive
+### Visual idea: you are walking down the street (first-person)
 
-The main screen is an illustrated Indian lane at dusk. **It moves with the user’s real steps.** When they stop, the lane stops. When they report a broken light, a lamp in the lane goes dark and a clue glows beneath it. The user’s walk builds the picture they see at the end.
+The main screen is a **first-person view of an Indian street**, as if the user is walking down it. The road runs to a vanishing point. Lamps, buildings, shop fronts, trees and people come towards the user and slide past on both sides. **It moves with the user's real steps**, faster with a brisker pace. When they stop, the street stops. When they report a broken light, the next lamp they pass is dark and a clue glows beneath it. At the end, the walk appears as the street they travelled.
+
+**Art reference (decided by the product owner, 26 Dec):** a soft, warm, hand-painted watercolour style with pastel light, gentle grain and soft edges that fade into a cream vignette.
+- **Indian architecture:** cusped and scalloped arches that frame the view, sandstone pillars, a temple gopuram, and monuments (an India Gate-like arch) in the hazy distance.
+- **Greenery:** vines and leaves hanging into the top corners, potted plants, palms.
+- **People:** warm, friendly and expressive. They are elders, parents and children in sarees, kurtas and everyday clothes, never caricatures.
+- **Voice:** a flowing voice ribbon, lavender blending into orange, and script glyphs (अ, అ, A) in soft circles. These suit the listening state and the 12-language future.
 
 | Element | Direction |
 | --- | --- |
-| Mood | Warm, mysterious and playful; never scary or gloomy |
-| Colours | Night `#14182B`, lamp `#FFB547`, paper `#FFF4DE`, painted-door teal `#2FB8A6`, alert coral `#FF6B4A` |
+| Mood | Warm, gentle, curious and playful; golden-hour light, never gloomy or scary |
+| Colours | Cream `#FBF5EE` (ground), lavender `#B8A4E3`, deep lavender `#7C6BC4`, peach `#F7CDB0`, warm orange `#F2994A`, sandstone `#E8D2B5`, sage leaf `#7FA36B`, haze blue `#DCE4F2`, plum ink `#3B2F4A` (text). Lamps glow warm orange; alert coral `#FF6B4A` is only for problems |
 | Type | Baloo 2 for titles, Mukta for text; both support Hindi and English |
-| Illustration | One original hand-painted style for lane, clues and Tara |
-| Tara | A recognisable silhouette with four moods: curious, listening, thinking, pleased |
+| Illustration | One original watercolour-like style (layered SVG with soft gradients and grain) for the street, people, clues and Tara |
+| Tara | A recognisable, warm character with four moods: curious, listening, thinking, pleased |
 | Sound | Footsteps, a soft chime and a bell, always quieter than Tara |
+
+Text on pastel must still meet 4.5:1 contrast. Use plum ink on cream, and white on deep lavender or orange only where it passes.
 
 ### Screens
 
 | Screen | What makes it special | Must include |
 | --- | --- | --- |
-| Welcome | The lane lights up as the page opens | Promise, Start walking, Try at your desk |
+| Welcome | An arch opens onto the street as the page opens | Promise, Start walking, Try at your desk |
 | Permissions | Tara asks for each one in character | Plain reason and a way to continue without it |
-| Walk | The lane moves with real steps | Captions, Pause, End |
-| Listening | A lamp glows with the user’s voice level | Clear “speak now” cue, tap to finish |
+| Walk | First-person street that moves with real steps | Captions, Pause, End |
+| Listening | A lavender-to-orange voice ribbon flows with the user’s voice level | Clear “speak now” cue, tap to finish |
 | Clue found | The clue drops into a case notebook, with a small vibration where supported | Problem type and a tick |
-| Case closed | The bell rings, and the walk appears as a finished lane | Steps, clues, next-case hook |
+| Case closed | The bell rings, and the walk appears as the street the user travelled | Steps, clues, next-case hook |
 | Review | Reports look like case cards | Edit, move pin, delete, confirm |
 | Map | Lamps mark confirmed reports | Type, date, share complaint |
 
@@ -219,7 +227,7 @@ The main screen is an illustrated Indian lane at dusk. **It moves with the user�
 | --- | --- | --- | --- | --- |
 | U1 | Approve the Walk screen design before building others | P0 | 0 | The team agrees on one finished mock-up |
 | U2 | Shared colours, type, buttons and motion | P0 | 1 | No screen uses one-off styles |
-| U3 | Lane that moves with steps | P0 | 1 | It starts and stops with the story |
+| U3 | First-person street that moves with steps | P0 | 1 | It starts and stops with the story and stays smooth on a mid-range Android phone |
 | U4 | Welcome, Walk, Listening and Clue screens finished | P0 | 1 | All states are designed and checked on a phone |
 | U5 | Case closed, Review, Map and desk demo finished | P0 | 2 | They match the same visual style |
 | U6 | Final polish on real phones | P0 | 3 | No overlaps, jumps, cut text or slow screens |
