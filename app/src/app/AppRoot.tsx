@@ -29,6 +29,7 @@ const MapPage = lazy(() => importMap().then((m) => ({ default: m.MapPage })));
 const DownloadScreen = lazy(() =>
   import('../screens/download/DownloadScreen.tsx').then((m) => ({ default: m.DownloadScreen })),
 );
+const DebugScreen = lazy(() => import('../screens/debug/DebugScreen.tsx').then((m) => ({ default: m.DebugScreen })));
 
 const HOME: Route = { name: 'welcome' };
 
@@ -216,6 +217,8 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
         return <MapPage t={t} api={api} online={online} onBack={() => router.back(HOME)} />;
       case 'download':
         return <DownloadScreen />;
+      case 'debug':
+        return <DebugScreen />;
     }
   };
 

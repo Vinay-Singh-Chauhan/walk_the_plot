@@ -14,6 +14,7 @@ describe('routes', () => {
     { name: 'map' },
     { name: 'demo' },
     { name: 'download' },
+    { name: 'debug' },
   ];
 
   it.each(routes)('round-trips $name', (route) => {

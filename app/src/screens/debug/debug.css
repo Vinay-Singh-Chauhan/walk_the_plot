@@ -1,0 +1,193 @@
+/*
+ * /debug sensor check. Tokens only (app/src/ui/tokens/tokens.css). Plain cards on cream: this is a
+ * tool page, so the readouts are the one strong element (large tabular numbers).
+ */
+
+.dbg {
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: calc(var(--wtp-space-8) + var(--wtp-safe-top))
+    max(calc(var(--wtp-space-5) + var(--wtp-safe-right)), calc((100% - 68rem) / 2))
+    calc(var(--wtp-space-10) + var(--wtp-safe-bottom))
+    max(calc(var(--wtp-space-5) + var(--wtp-safe-left)), calc((100% - 68rem) / 2));
+  color: var(--wtp-text);
+  background: var(--wtp-bg);
+  font-family: var(--wtp-font-body);
+  font-size: var(--wtp-text-base);
+  line-height: var(--wtp-leading-body);
+}
+
+.dbg__intro {
+  max-width: var(--wtp-measure-max);
+  margin-bottom: var(--wtp-space-6);
+}
+
+.dbg__title {
+  margin: 0 0 var(--wtp-space-2);
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-2xl);
+  font-weight: var(--wtp-weight-bold);
+  line-height: var(--wtp-leading-tight);
+}
+
+.dbg__lede {
+  margin: 0;
+  color: var(--wtp-text-muted);
+}
+
+.dbg__warning {
+  margin: var(--wtp-space-4) 0 0;
+  padding: var(--wtp-space-3) var(--wtp-space-4);
+  border-radius: var(--wtp-radius-md);
+  color: var(--wtp-coral-ink);
+  background: var(--wtp-coral-wash);
+}
+
+.dbg__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wtp-space-5);
+}
+
+@media (min-width: 56rem) {
+  .dbg__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dbg__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-4);
+  padding: var(--wtp-space-5);
+  border: 1px solid var(--wtp-border);
+  border-radius: var(--wtp-radius-lg);
+  background: var(--wtp-surface);
+  box-shadow: var(--wtp-shadow-panel);
+}
+
+.dbg__panel--live {
+  border-color: var(--wtp-border-strong);
+}
+
+.dbg__panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--wtp-space-3);
+}
+
+.dbg__panel-title {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-lg);
+  font-weight: var(--wtp-weight-semibold);
+}
+
+.dbg__status {
+  padding: var(--wtp-space-1) var(--wtp-space-3);
+  border-radius: var(--wtp-radius-pill);
+  font-size: var(--wtp-text-sm);
+  font-weight: var(--wtp-weight-semibold);
+  color: var(--wtp-text-muted);
+  background: var(--wtp-cream-deep);
+}
+
+.dbg__panel--live .dbg__status {
+  color: var(--wtp-sage-ink);
+  background: var(--wtp-sage-wash);
+}
+
+.dbg__panel--denied .dbg__status,
+.dbg__panel--error .dbg__status,
+.dbg__panel--unsupported .dbg__status {
+  color: var(--wtp-coral-ink);
+  background: var(--wtp-coral-wash);
+}
+
+.dbg__help {
+  margin: 0;
+  color: var(--wtp-text-muted);
+}
+
+.dbg__readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wtp-space-3) var(--wtp-space-4);
+  margin: 0;
+}
+
+.dbg__readout dt {
+  font-size: var(--wtp-text-sm);
+  color: var(--wtp-text-muted);
+}
+
+.dbg__readout dd {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-xl);
+  font-weight: var(--wtp-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.dbg__unit {
+  font-family: var(--wtp-font-body);
+  font-size: var(--wtp-text-sm);
+  font-weight: var(--wtp-weight-regular);
+  color: var(--wtp-text-muted);
+}
+
+.dbg__meter {
+  height: var(--wtp-space-4);
+  overflow: hidden;
+  border-radius: var(--wtp-radius-pill);
+  background: var(--wtp-cream-deep);
+}
+
+.dbg__meter-fill {
+  height: 100%;
+  transform-origin: left center;
+  background: var(--wtp-voice-ribbon-gradient);
+  transition: transform var(--wtp-duration-fast) var(--wtp-ease-out);
+}
+
+.dbg__verdict {
+  margin: 0;
+  font-weight: var(--wtp-weight-semibold);
+}
+
+.dbg__verdict--good {
+  color: var(--wtp-sage-ink);
+}
+
+.dbg__verdict--slow,
+.dbg__verdict--waiting {
+  color: var(--wtp-orange-ink);
+}
+
+.dbg__actions {
+  margin-top: auto;
+}
+
+.dbg__back {
+  margin: var(--wtp-space-8) 0 0;
+}
+
+.dbg__back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--wtp-touch-min);
+  color: var(--wtp-lavender-ink);
+  font-weight: var(--wtp-weight-semibold);
+}
+
+.dbg__back a:focus-visible {
+  outline: var(--wtp-focus-width) solid var(--wtp-focus-ring);
+  outline-offset: var(--wtp-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dbg__meter-fill {
+    transition: none;
+  }
+}

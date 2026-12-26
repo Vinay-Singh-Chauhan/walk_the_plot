@@ -1,5 +1,8 @@
 import { DOWNLOAD_ROUTE } from '../screens/download/index.ts';
 
+/** Sensor check page (A1); kept here so the router does not pull in the page's code. */
+export const DEBUG_PATH = '/debug';
+
 export type Route =
   | { readonly name: 'welcome' }
   | { readonly name: 'permissions' }
@@ -8,7 +11,8 @@ export type Route =
   | { readonly name: 'complaint'; readonly reportId: string }
   | { readonly name: 'map' }
   | { readonly name: 'demo' }
-  | { readonly name: 'download' };
+  | { readonly name: 'download' }
+  | { readonly name: 'debug' };
 
 const STATIC_PATHS = {
   welcome: '/',
@@ -18,6 +22,7 @@ const STATIC_PATHS = {
   map: '/map',
   demo: '/demo',
   download: DOWNLOAD_ROUTE,
+  debug: DEBUG_PATH,
 } as const;
 
 type StaticName = keyof typeof STATIC_PATHS;

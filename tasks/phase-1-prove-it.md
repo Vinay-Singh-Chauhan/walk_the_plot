@@ -8,7 +8,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 
 ### A1 · VPS deploy with HTTPS, and the Android debug app
 > **Hosting order:** the web app goes on **Vercel first** (set up in K1). Its `*.vercel.app` HTTPS link is the public link for Gate 1 sensor tests. The VPS steps below run **once the subdomain is supplied**. Where the API runs before then is an **open question** (see the technical solution). Keep the app's API base configurable (`VITE_API_BASE`) so either answer works without code changes.
-- **Lane:** A · **Owner:** P1 · **Status:** BLOCKED: VPS subdomain and GitHub production secrets from the user (web app is on Vercel meanwhile)
+- **Lane:** A · **Owner:** P1 · **Status:** BLOCKED: deploy workflow and /debug page are on main; waiting for the VPS subdomain, the one-time VPS steps and the GitHub production secrets
 - **Needs:** K1. **Person input:** the subdomain (DNS A record pointing at the VPS), SSH access, and the GitHub environment secrets below set on the `walk_the_plot` repo
 - **Writes in:** `ops/`, `app/android/`
 - **Requirements:** T1, X1, X2
