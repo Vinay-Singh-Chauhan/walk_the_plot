@@ -264,7 +264,7 @@ walk-the-plot/
   app/android/
   story/packs/
   quality/          answers, sensor recordings, load and security tests
-  ops/              Docker Compose, proxy, backup, deployment
+  ops/              Docker Compose (dev + prod), host nginx config, backup, deployment
 ```
 
 ### Server ports
@@ -732,8 +732,8 @@ Give each request an ID. Never log audio, transcripts, exact locations, tokens o
 
 ### Deployment
 
-1. CI builds one server image and one app build from the same commit.
-2. Staging deploys automatically after a merge.
+1. CI builds one server image and one web image from the same commit and pushes both to GHCR, tagged `latest` and with the commit SHA.
+2. The deploy job runs automatically after a push to `main`: copy the compose file, write `.env.prod` from GitHub environment secrets, pull, restart, and poll the health check.
 3. Smoke tests start a walk, submit a sample answer and finish it.
 4. A person approves production.
 5. Production keeps the previous image for quick rollback.
@@ -830,7 +830,7 @@ Return: summary, files changed, tests run with results, risks and next card unbl
 
 ## Open questions
 
-- [x] Hosting: our own VPS with Docker Compose and Caddy for automatic HTTPS. The host and domain are supplied at A1.
+- [x] Hosting: our VPS (shared with mdify). Docker Compose with the web container bound to `127.0.0.1`; host nginx + certbot terminates TLS for one subdomain that serves both the app and `/api`. GitHub Actions builds images to GHCR and deploys over SSH, with secrets in a GitHub environment, as in mdify. The subdomain is supplied at A1.
 - [x] Lanes: Person 1 runs A, B, C and G; Person 2 runs D, E and F.
 - [x] Daily Sarvam spending cap: ₹150.
 - [x] Sarvam key: only in each machine's gitignored `.env` and the VPS environment.

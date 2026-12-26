@@ -25,15 +25,15 @@ K1, K2 and K3 run **in parallel** after K0. F1 (in phase 1) may start writing th
   1. `server/`: Maven project with the Maven wrapper, Java 21, **the latest Spring Boot 4.x GA** (check start.spring.io and pin the version). Package `com.walktheplot` with modules `walk`, `understanding`, `report`, `handoff`, `bootstrap`, each with `domain/application/adapter`. Dependencies: web, validation, actuator, jdbc, flyway, postgresql, resilience4j, bucket4j, archunit, testcontainers, wiremock. Add `GET /api/v1/health` (it does not call Sarvam). Add an ArchUnit test: domain must not import Spring, SQL or adapters.
   2. `app/`: pnpm + Vite + React 19 + TypeScript (strict). Add Vitest, Playwright, ESLint and Prettier. Create the folders `walk/ story/ platform/ offline/ demo/ api/ ui/ screens/`. Add Capacitor 8 (`appId: app.walktheplot`, `appName: Walk the Plot`) and run `npx cap add android`. Android manifest: `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS`, fine and coarse location, microphone as optional hardware, cleartext off, backup off.
   3. Scripts in `app/package.json`: `dev`, `dev:mock`, `build`, `test`, `test:e2e`, `gen:api`, `validate:pack`, `lint`.
-  4. `ops/compose.yaml`: `postgres:17`, `server` (Dockerfile, multi-stage), and `caddy` (serves `app/dist`, proxies `/api` → server, `{$DOMAIN}` with automatic HTTPS; `localhost` for dev). `ops/Caddyfile`, `ops/server.Dockerfile`.
+  4. Docker, following the mdify layout: `ops/compose.yaml` (local dev: `postgres:17`, `server`, `web`) and `ops/compose.prod.yaml` (images from GHCR, `env_file: .env.prod`, healthchecks, `restart: unless-stopped`, named volumes, network `wtp_net`, and **`web` published only on `127.0.0.1:${WEB_PORT:-8090}`**, because host nginx + certbot terminates TLS). `server/Dockerfile` (multi-stage, JRE 21) and `app/Dockerfile` (build, then `nginx:alpine` with `app/nginx.conf`: SPA fallback, `/api/` proxied to `server:8080`, `client_max_body_size 2m`, gzip, security headers). Postgres is never published to the host.
   5. `.github/workflows/ci.yml`: server `./mvnw -B verify`; app `pnpm install --frozen-lockfile && pnpm lint && pnpm test && pnpm build`; gitleaks; semgrep; trivy fs; an **attribution check** that fails if a commit message in the push contains `Co-Authored-By:` naming an AI tool, "Generated with", or 🤖, or if code under `server/`, `app/src`, `ops/` contains them.
   6. Copy `.env.example` → `.env` in the developer docs; the server reads `SARVAM_API_KEY` from the environment only.
-- **Done when:** both builds pass locally and in CI, `docker compose up` serves the app at `https://localhost` with `/api/v1/health` returning 200, and the debug APK builds.
+- **Done when:** both builds pass locally and in CI, `docker compose up` serves the app at `http://localhost:8090` with `/api/v1/health` returning 200, and the debug APK builds.
 - **Verify:**
   ```bash
   (cd server && ./mvnw -B verify)
   (cd app && pnpm install && pnpm lint && pnpm test && pnpm build)
-  docker compose -f ops/compose.yaml up -d --build && curl -sk https://localhost/api/v1/health
+  docker compose -f ops/compose.yaml up -d --build && curl -s http://localhost:8090/api/v1/health
   (cd app && npx cap sync android && cd android && ./gradlew assembleDebug)
   ```
 

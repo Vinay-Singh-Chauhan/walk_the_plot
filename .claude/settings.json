@@ -1,7 +1,10 @@
 {
-  "includeCoAuthoredBy": false,
   "attribution": {
     "commit": "",
     "pr": ""
+  },
+  "includeCoAuthoredBy": false,
+  "enabledPlugins": {
+    "frontend-design@anthropic-plugin-directory": true
   }
 }

@@ -84,7 +84,8 @@ When you finish, give a summary, the files changed, the tests run with their res
 | Server tests | `cd server && ./mvnw verify` |
 | App tests | `cd app && pnpm test` |
 | App dev (mocks) | `cd app && pnpm dev:mock` |
-| Full stack | `docker compose -f ops/compose.yaml up --build` |
+| Full stack (local) | `docker compose -f ops/compose.yaml --env-file .env up --build` → http://localhost:8090 |
+| Deploy | push to `main` (GitHub Actions → GHCR → VPS), or *Actions → Deploy → Run workflow* |
 | Contracts → TS types | `cd app && pnpm gen:api` |
 | Validate story pack | `cd app && pnpm validate:pack` |
 | Android debug build | `cd app && pnpm build && npx cap sync android && (cd android && ./gradlew assembleDebug)` |

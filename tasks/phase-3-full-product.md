@@ -11,7 +11,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Needs:** A1. **Person input:** the release keystore, stored outside the repo
 - **Writes in:** `app/android/`, `ops/`, `app/src/screens/download/`
 - **Requirements:** X7
-- **Steps:** a release build config that reads the keystore path and passwords from env (never committed); minify; backup and cleartext off; network security config allows only our domain; the APK is served at `https://$DOMAIN/download/walk-the-plot.apk`, with a download page (QR + install steps) in the app's visual style; a script `ops/build-apk.sh`.
+- **Steps:** a release build config that reads the keystore path and passwords from env (never committed); minify; backup and cleartext off; network security config allows only our domain; the APK is built in CI (keystore from a GitHub secret, base64) or locally, then served by the `web` container at `https://$DOMAIN/download/walk-the-plot.apk`, with a download page (QR + install steps) in the app's visual style; a script `ops/build-apk.sh`.
 - **Done when:** a teammate installs it on a clean Android phone and starts a walk without our help.
 - **Verify:** `ops/build-apk.sh && apksigner verify --print-certs app/android/app/build/outputs/apk/release/*.apk`
 

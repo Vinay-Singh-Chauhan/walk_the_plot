@@ -403,7 +403,7 @@ The web and Android apps share one codebase and talk to one Spring Boot service.
 | Server | Java, Spring Boot | Sarvam calls, answers, reports, limits |
 | Database | PostgreSQL with Flyway | Walks, answers, reports |
 | Files | Static story audio on the server | Recorded beats and clues |
-| Hosting | Docker Compose behind HTTPS | Public link; phone sensors need a secure page |
+| Hosting | Docker Compose on our VPS behind nginx + certbot (HTTPS) | Public link; phone sensors need a secure page |
 
 The browser never receives the Sarvam key.
 

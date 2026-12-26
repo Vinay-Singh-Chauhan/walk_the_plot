@@ -11,7 +11,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Needs:** A1
 - **Writes in:** `ops/`, `server/src/main/resources/`, `server/**/bootstrap/`
 - **Requirements:** PRD "Starting limits", "Monitoring"
-- **Steps:** Bucket4j limits (start walk 30/h/IP, voice 8 per walk and 30/min/IP, map 60/min/IP, handoff redeem 10/h/IP); structured JSON logs with a request ID and **no** audio, transcript, location, token or key; actuator health (liveness + readiness, no Sarvam call); a nightly `pg_dump` with 7-day retention on the VPS, and one restore practised.
+- **Steps:** Bucket4j limits (start walk 30/h/IP, voice 8 per walk and 30/min/IP, map 60/min/IP, handoff redeem 10/h/IP); structured JSON logs with a request ID and **no** audio, transcript, location, token or key; actuator health (liveness + readiness, no Sarvam call); a nightly `pg_dump` with 7-day retention on the VPS (cron that runs `docker compose exec postgres pg_dump` into `~/walk-the-plot/backups`), and one restore practised.
 - **Done when:** a restored backup starts correctly, a flood test gets 429s, and a log scan finds no private data.
 - **Verify:** `ops/backup.sh && ops/restore.sh <file>` on staging; `cd server && ./mvnw -B test -Dtest='*RateLimit*,*LogRedaction*'`
 

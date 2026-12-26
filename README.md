@@ -60,8 +60,8 @@ Story audio is generated in advance with Bulbul and shipped as static files, so 
 | Database | PostgreSQL 17 |
 | Contracts | OpenAPI 3.1 (`contracts/openapi.yaml`), JSON Schema for content packs, generated TypeScript types |
 | Testing | JUnit 5, ArchUnit, Testcontainers, WireMock, Vitest, Playwright |
-| Hosting | Docker Compose on a VPS, Caddy with automatic HTTPS |
-| CI | GitHub Actions: builds, tests, gitleaks, semgrep, trivy, attribution check |
+| Hosting | Docker Compose on a VPS (bound to `127.0.0.1`), host nginx + certbot for HTTPS, images on GHCR |
+| CI/CD | GitHub Actions: builds, tests, gitleaks, semgrep, trivy, attribution check; deploy job builds images to GHCR and deploys over SSH |
 
 ## Repository layout
 
@@ -79,7 +79,7 @@ walk-the-plot/
   app/android/        Capacitor Android project                               (K1)
   story/              script, TTS tools, content packs and audio              (F1, F2)
   quality/            labelled answers, sensor recordings, security, load, screenshots
-  ops/                Docker Compose, Caddyfile, deploy, backup               (K1, A1)
+  ops/                compose.yaml (dev), compose.prod.yaml, host nginx config, backup, rollback   (K1, A1)
   scripts/            git hooks and helper scripts
 ```
 
@@ -95,7 +95,7 @@ walk-the-plot/
 | Android SDK + platform tools | API 35+, set `ANDROID_HOME` | `adb --version` |
 | A Sarvam API key | from [indus.sarvam.ai](https://indus.sarvam.ai) | — |
 
-Phone sensors and the microphone need **HTTPS**, so use `https://localhost` locally (Caddy) or the deployed domain.
+Phone sensors and the microphone need a **secure page**. `localhost` counts as secure on your laptop. On a phone, use the deployed HTTPS domain or a tunnel.
 
 ## Setup
 
@@ -133,10 +133,10 @@ cd server && set -a && . ../.env && set +a && ./mvnw spring-boot:run   # http://
 cd app && pnpm dev                 # proxies /api to :8080
 
 # Everything behind HTTPS, as in production
-docker compose -f ops/compose.yaml --env-file .env up --build   # https://localhost
+docker compose -f ops/compose.yaml --env-file .env up --build   # http://localhost:8090
 ```
 
-To test on a phone on the same Wi-Fi, use the deployed staging domain, or tunnel `https://localhost` (for example `cloudflared tunnel --url https://localhost`), because sensors need HTTPS.
+To test on a phone, use the deployed domain, or tunnel the local stack (for example `cloudflared tunnel --url http://localhost:8090`), because phone sensors need HTTPS.
 
 ## Tests and checks
 
@@ -172,15 +172,35 @@ The release APK is published at `https://<domain>/download/walk-the-plot.apk`. i
 
 ## Deployment
 
-*(after A1)*
+*(after A1)* This copies the deploy flow used in our mdify project.
 
-```bash
-cp ops/.env.production.example ops/.env.production   # fill in DOMAIN, DB, SARVAM_API_KEY on the VPS only
-ops/deploy.sh                                        # ssh + docker compose up; keeps the previous image for rollback
-ops/backup.sh                                        # nightly pg_dump, 7-day retention
+```text
+push to main ──► GitHub Actions
+                  ├─ build: server + web images ─► ghcr.io/<owner>/walk-the-plot-{server,web}:{latest,sha}
+                  └─ deploy (environment "production"):
+                       scp ops/compose.prod.yaml ─► VPS ~/walk-the-plot
+                       ssh: write .env.prod from secrets ─► docker login ghcr ─► pull ─► compose up -d ─► health check
+VPS: host nginx + certbot (HTTPS for $DOMAIN) ─► 127.0.0.1:$WEB_PORT (web: app + /api proxy) ─► server ─► postgres
 ```
 
-Caddy gets TLS certificates automatically for `DOMAIN`. Health check: `curl https://<domain>/api/v1/health`.
+**One-time VPS setup** (details in `ops/README.md`):
+
+```bash
+# on the VPS
+mkdir -p ~/walk-the-plot
+sudo cp walk-the-plot.conf /etc/nginx/sites-available/ && sudo ln -s /etc/nginx/sites-available/walk-the-plot.conf /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d $DOMAIN
+```
+
+**GitHub environment `production` secrets:** `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_PORT`, `GIT_TOKEN_DEPLOY` (a PAT with `read:packages`), `SARVAM_API_KEY`, `DB_PASSWORD`, `DOMAIN`, `WEB_PORT` (default `8090`; mdify uses `8000`).
+
+| Task | How |
+| --- | --- |
+| Deploy | Push to `main`, or *Actions → Deploy → Run workflow* |
+| Roll back | `ops/rollback.sh <commit-sha>` on the VPS (images are tagged by SHA) |
+| Backup | Nightly `pg_dump` cron into `~/walk-the-plot/backups`, kept 7 days |
+| Health | `curl https://$DOMAIN/api/v1/health` |
 
 ## Environment variables
 
@@ -193,7 +213,8 @@ See [`.env.example`](.env.example). The main ones:
 | `FEATURE_ECHO` | Live echo lines (turned off first when the budget is low) |
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | PostgreSQL connection |
 | `PUBLIC_ORIGIN` | Allowed CORS origin (the public site); `https://localhost` is always allowed for the Android app |
-| `DOMAIN` | Domain Caddy serves and gets certificates for |
+| `DOMAIN` | Public subdomain (host nginx + certbot) |
+| `WEB_PORT` | Port the web container publishes on `127.0.0.1` (default `8090`) |
 
 ## Working on this repo (people and agents)
 

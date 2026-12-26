@@ -8,10 +8,16 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 
 ### A1 · VPS deploy with HTTPS, and the Android debug app
 - **Lane:** A · **Owner:** P1 · **Status:** TODO
-- **Needs:** K1. **Person input:** VPS IP, SSH access and domain (DNS A record)
+- **Needs:** K1. **Person input:** the subdomain (DNS A record pointing at the VPS), SSH access, and the GitHub environment secrets below set on the `walk_the_plot` repo
 - **Writes in:** `ops/`, `app/android/`
 - **Requirements:** T1, X1, X2
-- **Steps:** `ops/deploy.sh` (ssh, `docker compose pull/up`, keeps the previous image for rollback); `ops/.env.production.example`; Caddy on the domain; CORS allows exactly `https://<domain>` and `https://localhost`; a debug APK pointed at the domain (`server.androidScheme: https`); a `/debug` page that shows motion samples, mic level and GPS accuracy.
+- **Steps (mirror `~/barrack/projects/mdify/mdify-repo/.github/workflows/deploy-backend.yml`):**
+  1. `.github/workflows/deploy.yml`, triggered on push to `main` (paths `server/**`, `app/**`, `story/packs/**`, `ops/**`) and `workflow_dispatch`. Job **build**: log in to GHCR with `GITHUB_TOKEN`, then buildx-push `ghcr.io/<owner>/walk-the-plot-server` and `ghcr.io/<owner>/walk-the-plot-web` tagged `latest` and `${{ github.sha }}`, with the gha cache. `<owner>` is the lower-case `github.repository_owner`.
+  2. Job **deploy** (`environment: production`): `appleboy/scp-action` copies `ops/compose.prod.yaml` to `~/walk-the-plot` on the VPS; `appleboy/ssh-action` writes `.env.prod` from secrets (`chmod 600`), logs in to GHCR with `GIT_TOKEN_DEPLOY`, pulls, runs `docker compose -f compose.prod.yaml up -d`, prunes images, then polls `http://127.0.0.1:${WEB_PORT}/api/v1/health` (18 tries, 15 s apart) and prints logs if it fails.
+  3. Secrets in the `production` environment: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_PORT`, `GIT_TOKEN_DEPLOY`, `SARVAM_API_KEY`, `DB_PASSWORD`, `DOMAIN`, `WEB_PORT` (default 8090; it must not clash with mdify's 8000).
+  4. Host nginx: `ops/nginx/walk-the-plot.conf`, a server block for `$DOMAIN` that proxies to `127.0.0.1:$WEB_PORT` with `client_max_body_size 2m`, `X-Forwarded-*` headers and HSTS. Install it once with `sudo certbot --nginx -d $DOMAIN`. Document the one-time steps in `ops/README.md`. Don't touch mdify's config.
+  5. Rollback: `ops/rollback.sh <sha>` pins both images to a previous SHA tag.
+  6. CORS allows exactly `https://$DOMAIN` and `https://localhost` (Capacitor). Debug APK pointed at `https://$DOMAIN` (`server.androidScheme: https`). A `/debug` page shows motion samples, mic level and GPS accuracy.
 - **Done when:** the same `/debug` page works on the public HTTPS link and in the debug APK on one Android phone.
 - **Verify:** `curl -s https://$DOMAIN/api/v1/health`; install `app-debug.apk`, open `/debug`, and see live motion, mic and GPS.
 
