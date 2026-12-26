@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  One JSON object per line on stdout (Logstash shape), read by `docker compose logs`.
+  Every member passes through LoggingRedactionCustomizer (logging.structured.json.customizer in
+  application.yaml): tokens, X-Walk-Token, keys, passwords, lat/lng and transcripts become
+  [REDACTED]. The request ID from RequestIdFilter appears as "requestId".
+  There is deliberately no plain-text appender: the redaction lives in the JSON writer.
+-->
+<configuration>
+	<include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+	<appender name="JSON" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder class="org.springframework.boot.logging.logback.StructuredLogEncoder">
+			<format>logstash</format>
+			<charset>UTF-8</charset>
+		</encoder>
+	</appender>
+
+	<root level="INFO">
+		<appender-ref ref="JSON"/>
+	</root>
+</configuration>

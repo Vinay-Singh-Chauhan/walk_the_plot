@@ -29,9 +29,37 @@ management:
       probes:
         enabled: true
       show-details: never
+      group:
+        # Liveness: the JVM is up. Readiness: we can serve (database reachable). Neither calls Sarvam.
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,db
 
 # Sarvam settings come from the environment only (see .env.example). Never put a key in this file.
 wtp:
   sarvam:
     base-url: ${SARVAM_BASE_URL:https://api.sarvam.ai}
     api-key: ${SARVAM_API_KEY:}
+
+---
+# A2: request limits, CORS and structured logs (bootstrap/adapter/config). A separate YAML document,
+# so other modules can add their own wtp.* settings above without touching these lines.
+wtp:
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    # Only these peers may set X-Forwarded-For. Production adds the Docker network (ops/compose.prod.yaml).
+    trusted-proxies: ${TRUSTED_PROXIES:127.0.0.1/32,::1/128}
+    start-walk: { capacity: 30, period: 1h }
+    voice-answer: { capacity: 30, period: 1m }
+    map: { capacity: 60, period: 1m }
+    handoff-redeem: { capacity: 10, period: 1h }
+  cors:
+    # Comma lists. https://localhost (the Android app) is always added in code.
+    public-origins: ${PUBLIC_ORIGIN:}
+    vercel-origins: ${VERCEL_ORIGIN:}
+
+logging:
+  structured:
+    json:
+      customizer: com.walktheplot.bootstrap.adapter.config.LoggingRedactionCustomizer

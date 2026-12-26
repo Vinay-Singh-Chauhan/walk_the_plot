@@ -7,7 +7,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 ---
 
 ### A2 · Request limits, logs, health checks, daily backup
-- **Lane:** A · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** A · **Owner:** P1 · **Status:** DONE (this commit)
 - **Needs:** A1
 - **Writes in:** `ops/`, `server/src/main/resources/`, `server/**/bootstrap/`
 - **Requirements:** PRD "Starting limits", "Monitoring"

@@ -37,6 +37,8 @@ services:
       FEATURE_HANDOFF: ${FEATURE_HANDOFF:-false}
       FEATURE_MAP_PUBLISH: ${FEATURE_MAP_PUBLISH:-true}
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8090}
+      VERCEL_ORIGIN: ${VERCEL_ORIGIN:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1/32,::1/128,172.16.0.0/12,192.168.0.0/16,10.0.0.0/8}
     depends_on:
       db:
         condition: service_healthy

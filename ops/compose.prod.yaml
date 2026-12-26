@@ -30,6 +30,9 @@ services:
       - .env.prod
     environment:
       DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-walktheplot}
+      # The web container and the host nginx reach the server from Docker's private ranges; only
+      # they may set X-Forwarded-For (rate limits key on the real client). See ops/README.md.
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1/32,::1/128,172.16.0.0/12,192.168.0.0/16,10.0.0.0/8}
     depends_on:
       db:
         condition: service_healthy
