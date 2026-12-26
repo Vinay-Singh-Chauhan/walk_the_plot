@@ -25,7 +25,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Verify:** `cd server && ./mvnw -B verify -Dtest='*Report*,*Complaint*,*Map*'`
 
 ### B6 · Short-lived handoff link (X6, P1)
-- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** B · **Owner:** P1 · **Status:** DONE (this commit)
 - **Needs:** B4
 - **Writes in:** `server/**/handoff/`
 - **Requirements:** X6
