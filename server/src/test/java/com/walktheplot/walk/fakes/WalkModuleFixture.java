@@ -104,7 +104,10 @@ public class WalkModuleFixture {
     public final SubmitTapAnswer submitTap =
         new SubmitTapAnswer(access, walks, catalog, reports, transactionRunner, clock);
     public final FinishWalk finishWalk = new FinishWalk(access, walks, summaries, clock);
-    public final GetWalkSummary getSummary = new GetWalkSummary(access, summaries);
+    /** Read-only handoff tokens this fake accepts, as "walkId:token". */
+    public final Set<String> handoffReadTokens = ConcurrentHashMap.newKeySet();
+    public final GetWalkSummary getSummary = new GetWalkSummary(access, walks,
+        (walkId, token) -> handoffReadTokens.contains(walkId + ":" + token), summaries);
 
     public EchoLines echoLines(boolean enabled) {
         return new EchoLines(enabled, budget, lineWriter, synthesizer, echoStore, task -> executor.execute(task));

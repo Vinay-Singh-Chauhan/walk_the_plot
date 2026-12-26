@@ -7,8 +7,8 @@ import java.util.Optional;
 /** Content packs the server knows, read from the pack JSON files. */
 public interface ContentCatalog {
 
-    /** The pack new walks in this language should play. */
-    Optional<StoryPack> current(Language language);
+    /** The pack new walks in this language should play; desk demo walks may get a shorter demo pack. */
+    Optional<StoryPack> current(Language language, boolean demo);
 
     /** A specific published version, for walks that already started on it. */
     Optional<StoryPack> find(String packId, int version);

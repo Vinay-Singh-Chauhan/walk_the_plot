@@ -24,4 +24,9 @@ public final class WalkTokenVerifier implements VerifyWalkToken {
     public boolean isDemo(WalkId walkId) {
         return walkId != null && walks.find(walkId).map(Walk::demo).orElse(false);
     }
+
+    @Override
+    public boolean isFinished(WalkId walkId) {
+        return walkId != null && walks.find(walkId).map(Walk::finished).orElse(false);
+    }
 }

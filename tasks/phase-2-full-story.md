@@ -25,7 +25,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd server && ./mvnw -B verify -Dtest='*Jdbc*,*Migration*'`
 
 ### B4 · Walk and answer endpoints
-- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** B · **Owner:** P1 · **Status:** DONE (this commit)
 - **Needs:** B2 (B3 for real storage; use the in-memory fakes until then)
 - **Writes in:** `server/**/adapter/in/web/`
 - **Requirements:** W1, S4–S6, PRD "API", "Voice answer request", "Error format"

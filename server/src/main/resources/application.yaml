@@ -128,3 +128,23 @@ logging:
   structured:
     json:
       customizer: com.walktheplot.bootstrap.adapter.config.LoggingRedactionCustomizer
+
+---
+# B2-B4: walk module settings (walk/adapter/config). A separate YAML document, like A2's above.
+wtp:
+  packs:
+    # Folder holding <packId>/v<version>/pack.json (classpath: or file:). New walks pick the first
+    # preferred pack for their language; desk demo walks try demo-preferred first.
+    location: ${PACKS_LOCATION:classpath:packs/}
+    default-language: ${PACKS_DEFAULT_LANGUAGE:hi-IN}
+    preferred: ${PACKS_PREFERRED:gayab-ghanti-hi,sample-hi}
+    demo-preferred: ${PACKS_DEMO_PREFERRED:gayab-ghanti-demo-hi}
+    url-template: /packs/{packId}/v{version}/pack.json
+  features:
+    echo: ${FEATURE_ECHO:false}
+
+spring:
+  servlet:
+    multipart:
+      # Keep uploads in memory: a recording never touches the disk (max-file-size above is 2MB).
+      file-size-threshold: 2MB

@@ -20,7 +20,7 @@ public class FixedCatalog implements ContentCatalog {
     private final List<StoryPack> packs = List.of(HINDI, TAMIL);
 
     @Override
-    public Optional<StoryPack> current(Language language) {
+    public Optional<StoryPack> current(Language language, boolean demo) {
         return packs.stream().filter(p -> p.language().equals(language)).findFirst();
     }
 

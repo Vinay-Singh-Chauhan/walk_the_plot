@@ -11,4 +11,9 @@ public interface VerifyWalkToken {
 
     /** True when the walk is a desk demo, so its reports must stay demo reports. */
     boolean isDemo(WalkId walkId);
+
+    /** True when the walk exists and has ended. False by default, so stand-ins stay closed. */
+    default boolean isFinished(WalkId walkId) {
+        return false;
+    }
 }

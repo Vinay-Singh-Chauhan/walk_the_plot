@@ -40,7 +40,7 @@ public final class StartWalk {
 
     /** The raw token appears here once and is never stored or logged. */
     public record StartedWalk(WalkId walkId, String token, String packUrl, String packId, int packVersion,
-                              boolean demo) {
+                              boolean demo, Language language) {
         @Override
         public String toString() {
             return "StartedWalk[" + walkId + ", token=redacted, " + packId + " v" + packVersion + "]";
@@ -49,11 +49,13 @@ public final class StartWalk {
 
     public StartedWalk handle(Command command) {
         Language language = command.language().orElse(defaultLanguage);
-        StoryPack pack = catalog.current(language).orElseThrow(() -> new NoPackForLanguageException(language));
+        StoryPack pack = catalog.current(language, command.demo())
+            .orElseThrow(() -> new NoPackForLanguageException(language, command.language().isPresent()));
         String token = newToken();
         Walk walk = Walk.start(WalkId.random(), TokenHash.of(token), pack, command.demo(), clock.instant());
         walks.insert(walk);
-        return new StartedWalk(walk.id(), token, catalog.publicUrl(pack), pack.packId(), pack.version(), walk.demo());
+        return new StartedWalk(walk.id(), token, catalog.publicUrl(pack), pack.packId(), pack.version(), walk.demo(),
+            pack.language());
     }
 
     private String newToken() {
@@ -62,10 +64,20 @@ public final class StartWalk {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
-    /** No content pack is installed for the language. */
+    /**
+     * No content pack is installed for the language. requested is true when the caller asked for that
+     * language (their mistake), false when the server default has no pack (our configuration).
+     */
     public static final class NoPackForLanguageException extends RuntimeException {
-        public NoPackForLanguageException(Language language) {
+        private final boolean requested;
+
+        public NoPackForLanguageException(Language language, boolean requested) {
             super("no content pack for " + language);
+            this.requested = requested;
+        }
+
+        public boolean requested() {
+            return requested;
         }
     }
 }

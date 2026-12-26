@@ -1,0 +1,120 @@
+{
+  "packId": "sample-hi",
+  "version": 1,
+  "title": "Sample: Gayab Ghanti (short)",
+  "language": "hi-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "B1",
+  "beats": [
+    {
+      "id": "B1",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/sample/b1.mp3",
+        "caption": "Namaste, assistant! Main Inspector Tara. Aaj ek ghanti gayab hai.",
+        "durationMs": 6200,
+        "sha256": "7e4b1f6e8c5ec566d24fb03a9e88af85220b3f53e8c940aeb5c13d0e91702e57"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "question": "Chor thela lekar bhaaga tha. Aage raasta kaisa hai?",
+      "audio": {
+        "file": "audio/sample/q1.mp3",
+        "caption": "Chor thela lekar bhaaga tha. Aage raasta kaisa hai?",
+        "durationMs": 4100,
+        "sha256": "a497c899e9e52f38ef50f2013dc3704ac1c0cc80bfb401bde75fffc058f356aa"
+      },
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/sample/q1_pothole_1.mp3",
+            "caption": "Gadda! Thela yahin atka hoga. Pahiye ka nishaan dekho.",
+            "durationMs": 4300,
+            "sha256": "12a3bac236e0755ccf9c11beee6bfd1db7c5d07a80989d2cb3b215c40ad45317"
+          },
+          {
+            "file": "audio/sample/q1_pothole_2.mp3",
+            "caption": "Gadda hai? Thela yahin phansa hoga.",
+            "durationMs": 3600,
+            "sha256": "ecf8f50fe6f9f6e61838069ce0e5d057f53e7e91497eb6f39365251edd368401"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/sample/q1_garbage_1.mp3",
+            "caption": "Kachre ke paas ruka tha. Saboot chhupane ki sabse aasaan jagah.",
+            "durationMs": 4800,
+            "sha256": "c535181c345f2f968721c4972fe560f4738eb60849bf1351e6b28752bb050c1e"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/sample/q1_light_1.mp3",
+            "caption": "Light band. Isiliye kisi ne chehra nahi dekha.",
+            "durationMs": 3900,
+            "sha256": "859ee334ab37686f4f097680a20d78391bd24da72229f1f47e663fda4b1610d3"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/sample/q1_clear_1.mp3",
+            "caption": "Raasta saaf hai. Matlab woh bina ruke nikal gaya.",
+            "durationMs": 4000,
+            "sha256": "4aed3507ec22cdddec6f98b6e2af5ab1c6fc784aec8a376aec6f557591167a18"
+          }
+        ]
+      },
+      "next": "B2"
+    },
+    {
+      "id": "B2",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/sample/b2.mp3",
+        "caption": "Ramu Kaka bhi gayab hain. Chalo, aage dekhte hain.",
+        "durationMs": 5400,
+        "sha256": "c46ceba800d3c5daa05b2de911411774b913a3c2b7af89334bb1b43f8036c81c"
+      },
+      "next": "END"
+    },
+    {
+      "id": "END",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/sample/end.mp3",
+        "caption": "Cheezein ek din mein nahi toot-ti. Hum dekhna band kar dete hain.",
+        "durationMs": 5800,
+        "sha256": "9942c42d94a8be0a7e6066c753827b037b91007cca24424b3df1e7db84cdd365"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/sample/stop_1.mp3",
+        "caption": "Ruk kyun gaye?",
+        "durationMs": 1400,
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/sample/think_1.mp3",
+        "caption": "Hmm... sochne do.",
+        "durationMs": 1600,
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "audio/sample/chime.mp3",
+      "durationMs": 600,
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  }
+}

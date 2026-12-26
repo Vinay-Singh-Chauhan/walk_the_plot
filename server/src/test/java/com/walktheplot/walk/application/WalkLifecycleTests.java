@@ -55,6 +55,8 @@ class WalkLifecycleTests {
         assertThat(hindi.packVersion()).isEqualTo(1);
         assertThat(hindi.packUrl()).isEqualTo("/packs/sample-hi/v1/pack.json");
         assertThat(hindi.demo()).isFalse();
+        assertThat(hindi.language()).isEqualTo(new Language("hi-IN"));
+        assertThat(tamil.language()).isEqualTo(new Language("ta-IN"));
         assertThat(tamil.packId()).isEqualTo("sample-ta");
         assertThat(tamil.demo()).isTrue();
         assertThat(fx.walks.find(tamil.walkId()).orElseThrow().language()).isEqualTo(new Language("ta-IN"));
@@ -64,7 +66,12 @@ class WalkLifecycleTests {
     @Test
     void a_language_without_a_pack_is_refused() {
         assertThatThrownBy(() -> fx.startWalk.handle(new StartWalk.Command(false, Optional.of(new Language("bn-IN")))))
-            .isInstanceOf(StartWalk.NoPackForLanguageException.class);
+            .isInstanceOfSatisfying(StartWalk.NoPackForLanguageException.class,
+                e -> assertThat(e.requested()).isTrue());
+        var noDefault = new StartWalk(fx.walks, fx.catalog, new Language("bn-IN"), new SecureRandom(), fx.clock);
+        assertThatThrownBy(() -> noDefault.handle(new StartWalk.Command(false, Optional.empty())))
+            .isInstanceOfSatisfying(StartWalk.NoPackForLanguageException.class,
+                e -> assertThat(e.requested()).isFalse());
         assertThatThrownBy(() -> new StartWalk(fx.walks, fx.catalog, null, new SecureRandom(), fx.clock))
             .isInstanceOf(NullPointerException.class);
     }
@@ -154,6 +161,23 @@ class WalkLifecycleTests {
             .isInstanceOf(WalkAccess.WalkAccessDeniedException.class);
     }
 
+    @Test
+    void a_read_only_handoff_token_opens_the_summary_but_cannot_finish_the_walk() {
+        var walk = fx.start(false);
+        fx.handoffReadTokens.add(walk.walkId() + ":read-token");
+
+        assertThat(fx.getSummary.handle(walk.walkId(), "read-token").walkId()).isEqualTo(walk.walkId());
+        assertThatThrownBy(() -> fx.finishWalk.handle(new FinishWalk.Command(walk.walkId(), "read-token",
+            new StepCount(1), 1))).isInstanceOf(WalkAccess.WalkAccessDeniedException.class);
+        assertThatThrownBy(() -> fx.getSummary.handle(walk.walkId(), "other-token"))
+            .isInstanceOf(WalkAccess.WalkAccessDeniedException.class);
+        assertThatThrownBy(() -> fx.getSummary.handle(walk.walkId(), null))
+            .isInstanceOf(WalkAccess.WalkAccessDeniedException.class);
+        fx.handoffReadTokens.add(WalkId.random() + ":x");
+        assertThatThrownBy(() -> fx.getSummary.handle(WalkId.random(), "x"))
+            .isInstanceOf(WalkAccess.WalkAccessDeniedException.class);
+    }
+
     // ---------- Echo audio ----------
 
     @Test
@@ -191,10 +215,26 @@ class WalkLifecycleTests {
         assertThat(verifier.isDemo(other.walkId())).isFalse();
         assertThat(verifier.isDemo(WalkId.random())).isFalse();
         assertThat(verifier.isDemo(null)).isFalse();
+        assertThat(verifier.isFinished(walk.walkId())).isFalse();
+        assertThat(verifier.isFinished(null)).isFalse();
+        assertThat(verifier.isFinished(WalkId.random())).isFalse();
 
         fx.finishWalk.handle(new FinishWalk.Command(walk.walkId(), walk.token(), new StepCount(1), 1));
+        assertThat(verifier.isFinished(walk.walkId())).isTrue();
         fx.clock.advance(Duration.ofHours(25));
         assertThat(verifier.owns(walk.walkId(), walk.token())).isFalse();
+        com.walktheplot.walk.application.port.in.VerifyWalkToken standIn = new com.walktheplot.walk.application.port.in.VerifyWalkToken() {
+            @Override
+            public boolean owns(WalkId walkId, String rawToken) {
+                return false;
+            }
+
+            @Override
+            public boolean isDemo(WalkId walkId) {
+                return false;
+            }
+        };
+        assertThat(standIn.isFinished(walk.walkId())).isFalse();
     }
 
     // ---------- Retention ----------
