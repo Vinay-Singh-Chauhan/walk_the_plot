@@ -19,7 +19,7 @@ test('edits, confirms and deletes drafts', async ({ page }) => {
   await card('Broken streetlight draft').getByRole('button', { name: 'Delete' }).click();
   await page.getByRole('button', { name: 'Delete draft' }).click();
   await expect(card('Broken streetlight draft')).toHaveCount(0);
-  await expect(card('Garbage draft')).toBeVisible();
+  await expect(card('Garbage report')).toBeVisible();
   await expect(page.getByText('0 to review')).toBeVisible();
 });
 

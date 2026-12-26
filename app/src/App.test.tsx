@@ -298,7 +298,7 @@ describe('Complaint page', () => {
     show();
     await screen.findByText('Reported on 26 Dec 2026');
     click('Write complaint');
-    await screen.findByText('Check the type and pin for each card before confirming.');
+    await screen.findByText('Confirm this report first, then write the complaint.');
     click('Write complaint');
     expect(await screen.findByDisplayValue('Please repair it.')).toBeInTheDocument();
     expect(createComplaint).toHaveBeenLastCalledWith(REPORT_ID, TOKEN, { language: 'en' }, expect.anything());
