@@ -30,6 +30,8 @@ services:
       - .env.prod
     environment:
       DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-walktheplot}
+      # Tara's voice for live lines; an empty value would turn live speech off.
+      TARA_SPEAKER: ${TARA_SPEAKER:-ishita_enhi_companion}
       # The web container and the host nginx reach the server from Docker's private ranges; only
       # they may set X-Forwarded-For (rate limits key on the real client). See ops/README.md.
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1/32,::1/128,172.16.0.0/12,192.168.0.0/16,10.0.0.0/8}
