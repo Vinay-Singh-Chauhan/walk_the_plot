@@ -19,6 +19,9 @@ export {
 } from './demoRecorder.ts';
 export type { DemoRecorderOptions, DemoRecorderTimers } from './demoRecorder.ts';
 
+export { SAMPLE_ANSWER_URL, SampleAnswerRecorder } from './sampleAnswer.ts';
+export type { SampleAnswerOptions } from './sampleAnswer.ts';
+
 export {
   DEFAULT_DEMO_PACK_SLUG,
   DEFAULT_DEMO_SCENARIOS,

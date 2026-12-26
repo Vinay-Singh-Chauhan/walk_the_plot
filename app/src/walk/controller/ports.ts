@@ -1,6 +1,6 @@
 import { api as sharedApi, type ApiClient } from '../../api/client.ts';
 import type { ContentPack } from '../../api/contentPack.ts';
-import { DemoMotionSource, DemoRecorder } from '../../demo/index.ts';
+import { DemoMotionSource, SampleAnswerRecorder } from '../../demo/index.ts';
 import { createOfflineStore, type OfflineStore } from '../../offline/index.ts';
 import {
   WebAudioPlayer,
@@ -137,7 +137,7 @@ export function createBrowserPorts(api: ApiClient = sharedApi): WalkPorts {
     fetchPack,
     createAudio: createBrowserAudio,
     createRecorder: () => new WebRecorder(),
-    createDemoRecorder: () => new DemoRecorder(),
+    createDemoRecorder: () => new SampleAnswerRecorder(),
     createSensorMotion: () => new WebMotionSource(),
     createSwitchMotion: () => new DemoMotionSource(),
     createWakeLock: () => new WakeLockManager(),
