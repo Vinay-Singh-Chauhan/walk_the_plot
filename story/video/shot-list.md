@@ -27,7 +27,7 @@ Follows "90-second video" in the [product requirements](../../docs/brd/product-r
 | 2 | Live Saaras and Prism turn this take's spoken sentence into a pothole **and** a streetlight | Film the tap answers and change cues 6 to 9: remove the spoken answer, and don't say "One sentence". A single tap gives one report, not two |
 | 3 | The report comes from the filmed walk, and its pin is on that street | Capture the local stack with an "Example data" label |
 
-Never use the no-key stack for the spoken answer. Its transcript comes from fake speech, and the desk demo sends only a tone.
+Never use the no-key stack for the spoken answer. Its transcript comes from fake speech, and the desk demo plays a recorded sentence, not a person.
 
 ## Notes for the edit
 

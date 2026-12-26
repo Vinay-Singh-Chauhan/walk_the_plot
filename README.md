@@ -28,7 +28,7 @@ At a desk, choose **Try at your desk**. A Walk/Stop switch stands in for your fe
 **Works, checked today**
 
 - With the Docker Compose stack and **no Sarvam key** (fake speech), a scripted browser finished the desk demo and the full walk with every permission denied, using taps. It then reviewed a report, placed the pin, confirmed it, opened the Hindi complaint and saw the report on the public map.
-- The automated tests pass, but the lint check does not. See [Test results](#test-results).
+- The automated tests and the lint check pass. See [Test results](#test-results).
 
 **Not done yet**
 
@@ -36,7 +36,7 @@ At a desk, choose **Try at your desk**. A Walk/Stop switch stands in for your fe
 - No accuracy result for live speech. The run of 50 labelled clips through Saaras and Prism is [ready but not run](quality/reports/accuracy-2026-12-26.md).
 - No five-person test, and no Hindi speaker has approved the story clips.
 - No public deployment on the real server.
-- The desk demo sends a short tone, not speech. Without a key, the server's fake speech supplies the transcript, so the demo shows the flow and **not** speech recognition. We have not tested it with live Saaras.
+- The desk demo answers with a recorded Hindi sentence, made with Bulbul. Without a key, the server's fake speech supplies the transcript, so the demo shows the flow and **not** speech recognition. We have not played the whole demo with live Saaras yet.
 - The story exists only in Hindi (`hi-IN`). The interface is in English and Hinglish.
 
 ## How it works
@@ -157,14 +157,14 @@ Results from 26 December 2026.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| App unit tests | `cd app && pnpm test` | 308 Vitest and 42 node:test tests pass |
-| App in a browser, sample data | `cd app && pnpm test:e2e` | 50 of 50 pass in Chromium |
+| App unit tests | `cd app && pnpm test` | 318 Vitest and 42 node:test tests pass |
+| App in a browser, sample data | `cd app && pnpm test:e2e` | 52 of 52 pass in Chromium |
 | Server unit, database, API and architecture tests | `cd server && ./mvnw -B verify` | 554 run: 546 pass, 8 live Sarvam tests skipped |
 | API and pack contracts | `cd contracts && pnpm test` | 15 of 15 pass |
 | Story tools | `node --test story/tools/*.test.mjs` | 16 of 16 pass |
 | Story pack | `cd app && pnpm validate:pack ../story/packs/gayab-ghanti-hi/v1/pack.json` | Valid |
 | App build | `cd app && pnpm build` | Builds |
-| App lint | `cd app && pnpm lint` | **Fails:** Prettier reports formatting in 8 files |
+| App lint | `cd app && pnpm lint` | Passes |
 | Live speech accuracy | [How to run it](quality/reports/accuracy-2026-12-26.md) | **Not run.** Target: 27 of 30 answers right |
 | Real phone, street and five-person tests | By hand | **Not run** |
 
