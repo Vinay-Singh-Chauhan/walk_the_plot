@@ -1,0 +1,12 @@
+{
+  "id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+  "type": "POTHOLE",
+  "lat": 28.6131,
+  "lng": 77.2297,
+  "accuracyM": 12.5,
+  "note": "Community hall ke gate ke saamne bada gadda",
+  "status": "CONFIRMED",
+  "isDemo": false,
+  "createdAt": "2026-12-26T18:42:10Z",
+  "version": 1
+}

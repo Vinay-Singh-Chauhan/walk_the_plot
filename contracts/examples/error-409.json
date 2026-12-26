@@ -1,0 +1,7 @@
+{
+  "type": "https://walktheplot.app/errors/answer-already-accepted",
+  "title": "This question already has an answer",
+  "status": 409,
+  "code": "ANSWER_ALREADY_ACCEPTED",
+  "requestId": "req_7f2"
+}

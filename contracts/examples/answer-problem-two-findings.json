@@ -1,0 +1,21 @@
+{
+  "answerId": "3d7f8a9b-1c2d-4e3f-8a4b-5c6d7e8f9a01",
+  "clientAnswerId": "9b2e4f6a-8c1d-4a3b-9e5f-7a6b5c4d3e21",
+  "beatId": "Q1",
+  "outcome": "PROBLEM",
+  "transcript": "bada gadda hai, light bhi band hai",
+  "findings": [
+    {
+      "type": "POTHOLE",
+      "confidence": 0.94,
+      "reportId": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed"
+    },
+    {
+      "type": "STREETLIGHT",
+      "confidence": 0.91,
+      "reportId": "2c8e7ace-ccfe-4c3e-8c6e-bc9eacce5cfe"
+    }
+  ],
+  "clueKey": "POTHOLE",
+  "echoAudioUrl": null
+}

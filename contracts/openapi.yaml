@@ -1,0 +1,782 @@
+openapi: 3.1.0
+info:
+  title: Walk the Plot API
+  version: 1.0.0
+  summary: Frozen contract between the Walk the Plot app and server.
+  description: |
+    Source of truth for the app and the server. Change it only after both people
+    agree: change the docs first, then this file, then regenerate the app types
+    and mocks in the same `K2:` commit.
+
+    Private calls send the walk token in the `X-Walk-Token` header, never in the URL.
+    Sarvam trouble is never an HTTP error: the answer endpoints return 200 with
+    outcome `NEEDS_TAP` so the story continues.
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+servers:
+  - url: /api/v1
+    description: Same origin as the app (VITE_API_BASE + /api/v1)
+tags:
+  - name: walks
+    description: Start, answer and finish a walk
+  - name: reports
+    description: Street reports, complaints and the public map
+  - name: handoffs
+    description: Private one-use link from one device to another (P1)
+  - name: system
+    description: Health
+security:
+  - walkToken: []
+paths:
+  /health:
+    get:
+      tags: [system]
+      operationId: getHealth
+      summary: Liveness check; never calls Sarvam
+      security: []
+      responses:
+        '200':
+          description: Server is up
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+
+  /walks:
+    post:
+      tags: [walks]
+      operationId: startWalk
+      summary: Start a walk; returns its ID, a token and the pack URL
+      security: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WalkStartRequest'
+      responses:
+        '201':
+          description: Walk created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalkStart'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /walks/{id}/answers:
+    parameters:
+      - $ref: '#/components/parameters/WalkId'
+    post:
+      tags: [walks]
+      operationId: submitVoiceAnswer
+      summary: Send a spoken answer for a question beat
+      description: |
+        Idempotent per `clientAnswerId`: a retry returns the saved result.
+        The server ignores any problem type sent by the app.
+        Sarvam trouble returns 200 with outcome `NEEDS_TAP`.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [audio, clientAnswerId, beatId]
+              properties:
+                audio:
+                  type: string
+                  format: binary
+                  description: Recorded answer, at most 1 MB and 30 seconds.
+                clientAnswerId:
+                  type: string
+                  format: uuid
+                beatId:
+                  $ref: '#/components/schemas/BeatId'
+                lat:
+                  type: number
+                  minimum: -90
+                  maximum: 90
+                lng:
+                  type: number
+                  minimum: -180
+                  maximum: 180
+                accuracyM:
+                  type: number
+                  minimum: 0
+            encoding:
+              audio:
+                contentType: audio/webm, audio/ogg, audio/mp4, audio/mpeg, audio/wav, audio/aac
+      responses:
+        '200':
+          description: Answer result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnswerResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /walks/{id}/answers/tap:
+    parameters:
+      - $ref: '#/components/parameters/WalkId'
+    post:
+      tags: [walks]
+      operationId: submitTapAnswer
+      summary: Send a tapped answer for a question beat
+      description: Idempotent per `clientAnswerId`. A tap that arrives first beats late speech.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TapAnswer'
+      responses:
+        '200':
+          description: Answer result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnswerResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /walks/{id}/answers/{answerId}/echo:
+    parameters:
+      - $ref: '#/components/parameters/WalkId'
+      - name: answerId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [walks]
+      operationId: getEchoAudio
+      summary: Live echo line audio for an answer, if one was made in time
+      responses:
+        '200':
+          description: Echo line audio
+          content:
+            audio/mpeg:
+              schema:
+                type: string
+                format: binary
+        '204':
+          description: No echo line; use the recorded clue
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /walks/{id}/finish:
+    parameters:
+      - $ref: '#/components/parameters/WalkId'
+    post:
+      tags: [walks]
+      operationId: finishWalk
+      summary: Save steps and active time; repeating returns the same result
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FinishRequest'
+      responses:
+        '200':
+          description: Walk summary; the same result if repeated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Summary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /walks/{id}/summary:
+    parameters:
+      - $ref: '#/components/parameters/WalkId'
+    get:
+      tags: [walks]
+      operationId: getWalkSummary
+      summary: Steps, clues and draft reports of a walk
+      responses:
+        '200':
+          description: Walk summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Summary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /walks/{id}/handoff:
+    parameters:
+      - $ref: '#/components/parameters/WalkId'
+    post:
+      tags: [handoffs]
+      operationId: createHandoff
+      summary: Create a one-use code, valid 24 hours, that opens this walk on another device (P1)
+      responses:
+        '201':
+          description: Handoff code created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Handoff'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /handoffs/redeem:
+    post:
+      tags: [handoffs]
+      operationId: redeemHandoff
+      summary: Redeem a one-use handoff code for a token limited to that walk (P1)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HandoffRedeemRequest'
+      responses:
+        '200':
+          description: Token limited to that walk
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HandoffRedeemed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /reports:
+    get:
+      tags: [reports]
+      operationId: listPublicReports
+      summary: Confirmed, non-demo reports inside a bounding box (at most 200)
+      security: []
+      parameters:
+        - name: bbox
+          in: query
+          required: true
+          description: minLng,minLat,maxLng,maxLat
+          schema:
+            type: string
+            pattern: '^-?\d{1,3}(\.\d+)?,-?\d{1,2}(\.\d+)?,-?\d{1,3}(\.\d+)?,-?\d{1,2}(\.\d+)?$'
+          examples:
+            delhi:
+              value: '77.20,28.60,77.25,28.65'
+      responses:
+        '200':
+          description: Public reports
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicReportList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /reports/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ReportId'
+    patch:
+      tags: [reports]
+      operationId: patchReport
+      summary: Edit, confirm or delete a draft (walker only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportPatch'
+      responses:
+        '200':
+          description: Updated report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /reports/{id}/complaint:
+    parameters:
+      - $ref: '#/components/parameters/ReportId'
+    post:
+      tags: [reports]
+      operationId: createComplaint
+      summary: Write complaint text from the report's confirmed facts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ComplaintRequest'
+      responses:
+        '200':
+          description: Complaint text the walker can edit before sharing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Complaint'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+components:
+  securitySchemes:
+    walkToken:
+      type: apiKey
+      in: header
+      name: X-Walk-Token
+      description: Random per-walk token returned by POST /walks. Never put it in a URL or a log.
+
+  parameters:
+    WalkId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    ReportId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  responses:
+    BadRequest:
+      description: The request is malformed or fails validation
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unauthorized:
+      description: Missing, wrong or expired walk token
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    NotFound:
+      description: Not found
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Conflict:
+      description: Conflicts with the current state (answer already accepted, walk finished, stale version, report not confirmed)
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    PayloadTooLarge:
+      description: Audio is larger than 1 MB
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    UnsupportedMediaType:
+      description: Audio type is not accepted
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    TooManyRequests:
+      description: Rate limit reached
+      headers:
+        Retry-After:
+          description: Seconds to wait before retrying
+          schema:
+            type: integer
+            minimum: 0
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+
+  schemas:
+    # ---------- Enums ----------
+    ProblemType:
+      type: string
+      enum: [POTHOLE, GARBAGE, STREETLIGHT]
+    ClueKey:
+      type: string
+      enum: [POTHOLE, GARBAGE, STREETLIGHT, CLEAR]
+    Outcome:
+      type: string
+      enum: [PROBLEM, CLEAR, UNCLEAR, NEEDS_TAP, STOP]
+    ReportStatus:
+      type: string
+      enum: [DRAFT, CONFIRMED, FIXED, DELETED]
+    BeatType:
+      type: string
+      enum: [NARRATION, QUESTION, ENDING]
+    EvaluatorType:
+      type: string
+      description: EXAM is reserved; build only STREET now.
+      enum: [STREET, EXAM]
+
+    # ---------- Shared ----------
+    BeatId:
+      type: string
+      pattern: '^[A-Za-z0-9_-]{1,40}$'
+    Problem:
+      type: object
+      description: RFC 9457 problem details. Never contains a stack trace, SQL detail or Sarvam error.
+      required: [type, title, status, code, requestId]
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        code:
+          type: string
+          pattern: '^[A-Z][A-Z0-9_]*$'
+        requestId:
+          type: string
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [UP]
+
+    # ---------- Walk ----------
+    WalkStartRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        demo:
+          type: boolean
+          description: Desk demo walk (false when omitted); it can create only demo reports.
+    WalkStart:
+      type: object
+      additionalProperties: false
+      required: [walkId, token, packUrl, packId, packVersion, isDemo]
+      properties:
+        walkId:
+          type: string
+          format: uuid
+        token:
+          type: string
+          minLength: 32
+          description: Send as X-Walk-Token. Shown once; the server keeps only its hash.
+        packUrl:
+          type: string
+          description: URL of the content pack JSON (absolute, or relative to the app origin).
+        packId:
+          type: string
+        packVersion:
+          type: integer
+          minimum: 1
+        isDemo:
+          type: boolean
+    Finding:
+      type: object
+      additionalProperties: false
+      required: [type, confidence, reportId]
+      properties:
+        type:
+          $ref: '#/components/schemas/ProblemType'
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        reportId:
+          type: string
+          format: uuid
+          description: The DRAFT report created for this finding.
+    AnswerResult:
+      type: object
+      additionalProperties: false
+      required: [answerId, clientAnswerId, beatId, outcome, transcript, findings, clueKey, echoAudioUrl]
+      properties:
+        answerId:
+          type: string
+          format: uuid
+        clientAnswerId:
+          type: string
+          format: uuid
+          description: Echo of the request's clientAnswerId.
+        beatId:
+          $ref: '#/components/schemas/BeatId'
+        outcome:
+          $ref: '#/components/schemas/Outcome'
+        transcript:
+          type: [string, 'null']
+          maxLength: 1000
+          description: Null for tapped answers and when speech could not be heard.
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
+        clueKey:
+          description: Clue to play. Set for PROBLEM (first problem mentioned) and CLEAR; null otherwise.
+          oneOf:
+            - $ref: '#/components/schemas/ClueKey'
+            - type: 'null'
+        echoAudioUrl:
+          type: [string, 'null']
+          description: Echo line audio, if any. Never wait for it before playing the clue.
+    TapAnswer:
+      type: object
+      additionalProperties: false
+      required: [clientAnswerId, beatId, choice]
+      properties:
+        clientAnswerId:
+          type: string
+          format: uuid
+        beatId:
+          $ref: '#/components/schemas/BeatId'
+        choice:
+          $ref: '#/components/schemas/ClueKey'
+        lat:
+          type: number
+          minimum: -90
+          maximum: 90
+        lng:
+          type: number
+          minimum: -180
+          maximum: 180
+        accuracyM:
+          type: number
+          minimum: 0
+    FinishRequest:
+      type: object
+      additionalProperties: false
+      required: [steps, activeSeconds]
+      properties:
+        steps:
+          type: integer
+          minimum: 0
+        activeSeconds:
+          type: integer
+          minimum: 0
+    SummaryClue:
+      type: object
+      additionalProperties: false
+      required: [beatId, clueKey]
+      properties:
+        beatId:
+          $ref: '#/components/schemas/BeatId'
+        clueKey:
+          $ref: '#/components/schemas/ClueKey'
+    Summary:
+      type: object
+      additionalProperties: false
+      required: [walkId, steps, activeSeconds, clues, reports]
+      properties:
+        walkId:
+          type: string
+          format: uuid
+        steps:
+          type: integer
+          minimum: 0
+        activeSeconds:
+          type: integer
+          minimum: 0
+        clues:
+          type: array
+          description: Clue played for each accepted answer, in story order.
+          items:
+            $ref: '#/components/schemas/SummaryClue'
+        reports:
+          type: array
+          description: The walk's reports that are not DELETED.
+          items:
+            $ref: '#/components/schemas/Report'
+
+    # ---------- Reports ----------
+    Report:
+      type: object
+      additionalProperties: false
+      required: [id, type, lat, lng, accuracyM, note, status, isDemo, createdAt, version]
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/ProblemType'
+        lat:
+          type: [number, 'null']
+          minimum: -90
+          maximum: 90
+        lng:
+          type: [number, 'null']
+          minimum: -180
+          maximum: 180
+        accuracyM:
+          type: [number, 'null']
+          minimum: 0
+        note:
+          type: [string, 'null']
+          maxLength: 300
+        status:
+          $ref: '#/components/schemas/ReportStatus'
+        isDemo:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        version:
+          type: integer
+          minimum: 0
+          description: Optimistic lock; send it back in ReportPatch.
+    ReportPatch:
+      type: object
+      additionalProperties: false
+      required: [version]
+      properties:
+        type:
+          $ref: '#/components/schemas/ProblemType'
+        lat:
+          type: number
+          minimum: -90
+          maximum: 90
+        lng:
+          type: number
+          minimum: -180
+          maximum: 180
+        note:
+          type: [string, 'null']
+          maxLength: 300
+        status:
+          type: string
+          description: Confirm needs a valid type and location. Delete erases location and note.
+          enum: [CONFIRMED, DELETED]
+        version:
+          type: integer
+          minimum: 0
+    ComplaintLanguage:
+      type: string
+      enum: [hi, en]
+    ComplaintRequest:
+      type: object
+      additionalProperties: false
+      required: [language]
+      properties:
+        language:
+          $ref: '#/components/schemas/ComplaintLanguage'
+    Complaint:
+      type: object
+      additionalProperties: false
+      required: [text, language]
+      properties:
+        text:
+          type: string
+          minLength: 1
+        language:
+          $ref: '#/components/schemas/ComplaintLanguage'
+    PublicReport:
+      type: object
+      additionalProperties: false
+      description: No route, name, token or exact time.
+      required: [id, type, lat, lng, status, reportedDate, label]
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/ProblemType'
+        lat:
+          type: number
+          minimum: -90
+          maximum: 90
+        lng:
+          type: number
+          minimum: -180
+          maximum: 180
+        status:
+          type: string
+          enum: [CONFIRMED, FIXED]
+        reportedDate:
+          type: string
+          format: date
+        label:
+          type: string
+          const: reported by a walker
+    PublicReportList:
+      type: object
+      additionalProperties: false
+      required: [reports]
+      properties:
+        reports:
+          type: array
+          maxItems: 200
+          items:
+            $ref: '#/components/schemas/PublicReport'
+
+    # ---------- Handoffs (P1) ----------
+    Handoff:
+      type: object
+      additionalProperties: false
+      required: [code, expiresAt]
+      properties:
+        code:
+          type: string
+          minLength: 8
+          description: One-use code; put it in the QR link fragment, never log it.
+        expiresAt:
+          type: string
+          format: date-time
+    HandoffRedeemRequest:
+      type: object
+      additionalProperties: false
+      required: [code]
+      properties:
+        code:
+          type: string
+          minLength: 8
+    HandoffRedeemed:
+      type: object
+      additionalProperties: false
+      required: [walkId, token]
+      properties:
+        walkId:
+          type: string
+          format: uuid
+        token:
+          type: string
+          minLength: 32
+          description: Token limited to that walk.
