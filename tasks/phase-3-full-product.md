@@ -16,7 +16,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Verify:** `ops/build-apk.sh && apksigner verify --print-certs app/android/app/build/outputs/apk/release/*.apk`
 
 ### B5 · Reports, complaint and map endpoints
-- **Lane:** B · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** B · **Owner:** P1 · **Status:** DONE (this commit)
 - **Needs:** B3, C3
 - **Writes in:** `server/**/report/`
 - **Requirements:** R1–R6, PRD "Aggregates"

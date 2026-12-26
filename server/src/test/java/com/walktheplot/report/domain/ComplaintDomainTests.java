@@ -49,6 +49,23 @@ class ComplaintDomainTests {
     }
 
     @Test
+    void text_that_invents_causes_injuries_duration_laws_or_officials_is_rejected() {
+        assertThat(ComplaintRules.acceptable("The pothole caused an accident. Please fix it.", FACTS)).isFalse();
+        assertThat(ComplaintRules.acceptable("Log ghayal ho rahe hain, gadda theek karein.", FACTS)).isFalse();
+        assertThat(ComplaintRules.acceptable("यह गड्ढा कई महीनों से है, कृपया ठीक करें।", FACTS)).isFalse();
+        assertThat(ComplaintRules.acceptable("Under the law the commissioner must repair it.", FACTS)).isFalse();
+        assertThat(ComplaintRules.acceptable("पार्षद को सूचित करें और गड्ढा ठीक करें।", FACTS)).isFalse();
+    }
+
+    @Test
+    void words_from_the_walkers_own_note_are_facts() {
+        var facts = new ComplaintFacts(ProblemType.POTHOLE, "1.0, 2.0", LocalDate.of(2026, 12, 26),
+            "bike wala gir gaya, accident hua");
+
+        assertThat(ComplaintRules.acceptable("A pothole near which an accident happened. Please fix it.", facts)).isTrue();
+    }
+
+    @Test
     void text_with_a_link_email_or_markup_is_rejected() {
         assertThat(ComplaintRules.acceptable("Please fix it, see https://evil.example", FACTS)).isFalse();
         assertThat(ComplaintRules.acceptable("Please fix it, see www.evil.example", FACTS)).isFalse();

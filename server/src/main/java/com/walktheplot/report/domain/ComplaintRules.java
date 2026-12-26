@@ -2,6 +2,7 @@ package com.walktheplot.report.domain;
 
 import com.walktheplot.understanding.domain.ComplaintFacts;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -10,7 +11,9 @@ import java.util.regex.Pattern;
 /**
  * Checks complaint text written by the model before the walker sees it. The text may only restate
  * the confirmed facts: at most 90 words, no link, email or markup, and no number that is not part of
- * the type, place, date or note. Anything else falls back to the fixed template.
+ * the type, place, date or note, and no invented cause, injury, duration, law or official (the
+ * complaint prompt's forbidden list) unless the walker's own note says it. Anything else falls back
+ * to the fixed template.
  */
 public final class ComplaintRules {
 
@@ -22,6 +25,25 @@ public final class ComplaintRules {
     private static final Pattern EMAIL = Pattern.compile("\\S+@\\S+");
     private static final Pattern MARKUP = Pattern.compile("[<>{}\\[\\]`]");
     private static final Pattern WORDS = Pattern.compile("\\s+");
+
+    /** Stems of invented facts, in English, Hinglish and Hindi. Matched at the start of a word. */
+    private static final List<String> INVENTED = List.of(
+        // injuries and harm
+        "injur", "hurt", "wound", "died", "death", "dead", "kill", "accident", "fatal", "ghayal", "maut",
+        "hadsa", "durghatna", "घायल", "चोट", "मौत", "मृत्यु", "दुर्घटना", "हादस",
+        // causes and blame
+        "because", "caused", "due to", "corrupt", "negligen", "kyunki", "karan", "lapar", "क्योंकि", "कारण",
+        "लापरवाह", "भ्रष्ट",
+        // duration
+        "since", "week", "month", "year", "for days", "hafte", "mahin", "saal", "हफ्त", "हफ़्त", "महीन", "साल",
+        "दिनों से",
+        // laws and courts
+        "law", "legal", "section", "court", "sue", "rti", "kanoon", "kanun", "dhara", "adalat", "कानून", "क़ानून",
+        "धारा", "अदालत", "न्यायालय",
+        // officials and people
+        "police", "officer", "official", "commissioner", "minister", "mla", "mp ", "councillor", "councilor",
+        "corporator", "mayor", "contractor", "engineer", "adhikari", "mantri", "parshad", "vidhayak", "neta",
+        "thekedar", "पुलिस", "अधिकारी", "मंत्री", "पार्षद", "विधायक", "सांसद", "नेता", "ठेकेदार", "महापौर");
 
     private ComplaintRules() {
     }
@@ -37,7 +59,29 @@ public final class ComplaintRules {
         if (LINK.matcher(trimmed).find() || EMAIL.matcher(trimmed).find() || MARKUP.matcher(trimmed).find()) {
             return false;
         }
-        return allowedNumbers(facts).containsAll(numbersIn(trimmed));
+        return allowedNumbers(facts).containsAll(numbersIn(trimmed)) && !invents(trimmed, facts.note());
+    }
+
+    private static boolean invents(String text, String note) {
+        String lowerText = " " + text.toLowerCase(Locale.ROOT);
+        String lowerNote = " " + note.toLowerCase(Locale.ROOT);
+        for (String stem : INVENTED) {
+            if (startsAWord(lowerText, stem) && !startsAWord(lowerNote, stem)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean startsAWord(String text, String stem) {
+        int at = text.indexOf(stem);
+        while (at >= 0) {
+            if (at == 0 || !Character.isLetterOrDigit(text.codePointBefore(at))) {
+                return true;
+            }
+            at = text.indexOf(stem, at + 1);
+        }
+        return false;
     }
 
     public static int wordCount(String text) {
