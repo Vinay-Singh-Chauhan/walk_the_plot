@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactElement, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from './Icon.tsx';
 
 export interface SheetProps {
@@ -102,7 +103,8 @@ export function Sheet({
 
   const classes = ['wtp-sheet', className ?? ''].filter(Boolean).join(' ');
 
-  return (
+  // Rendered on <body>: the glass dock's backdrop-filter would otherwise trap and clip this fixed overlay.
+  return createPortal(
     <div
       className="wtp-sheet-backdrop"
       data-testid="wtp-sheet-backdrop"
@@ -140,6 +142,7 @@ export function Sheet({
         <div className="wtp-sheet-body">{children}</div>
         {actions ? <div className="wtp-sheet-actions">{actions}</div> : null}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

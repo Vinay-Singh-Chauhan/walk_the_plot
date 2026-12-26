@@ -445,11 +445,7 @@ export interface MessageCatalog {
 type DotJoin<K extends string, P extends string> = `${K}.${P}`;
 
 type NestedStringPath<T> = {
-  [K in keyof T & string]: T[K] extends string
-    ? K
-    : T[K] extends Record<string, unknown>
-      ? DotJoin<K, NestedStringPath<T[K]>>
-      : never;
+  [K in keyof T & string]: T[K] extends string ? K : T[K] extends object ? DotJoin<K, NestedStringPath<T[K]>> : never;
 }[keyof T & string];
 
 /** Strict dot-path union of every translatable string inside MessageCatalog. */

@@ -1,0 +1,277 @@
+/* Welcome screen — Arch opens onto the first-person watercolour street */
+/* Uses strictly --wtp-* design tokens from app/src/ui/tokens/tokens.css */
+
+.wtp-welcome-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wtp-space-2);
+  flex-wrap: wrap;
+}
+
+.wtp-welcome-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wtp-space-2);
+  min-height: 44px;
+  padding: var(--wtp-space-1) var(--wtp-space-3) var(--wtp-space-1) var(--wtp-space-2);
+  border-radius: var(--wtp-radius-pill);
+  background-color: var(--wtp-paper);
+  background-color: color-mix(in srgb, var(--wtp-paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--wtp-cream-line);
+  box-shadow: var(--wtp-shadow-panel);
+  flex-shrink: 0;
+}
+
+.wtp-welcome-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wtp-welcome-brand-name {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-base);
+  font-weight: var(--wtp-weight-extrabold);
+  line-height: 1.05;
+  color: var(--wtp-plum);
+  white-space: nowrap;
+}
+
+.wtp-welcome-brand-eyebrow {
+  margin: 0;
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-semibold);
+  line-height: 1.15;
+  color: var(--wtp-lavender-ink);
+  white-space: nowrap;
+}
+
+/* Language picker pill strip (supports 2 bundled locales up to all 12 planned locales) */
+.wtp-welcome-lang-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wtp-space-1);
+  max-width: 100%;
+  padding: var(--wtp-space-1);
+  border-radius: var(--wtp-radius-pill);
+  background-color: var(--wtp-paper);
+  background-color: color-mix(in srgb, var(--wtp-paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--wtp-cream-line);
+  box-shadow: var(--wtp-shadow-panel);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.wtp-welcome-lang-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.wtp-welcome-lang-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wtp-lavender-ink);
+  padding-left: var(--wtp-space-2);
+  flex-shrink: 0;
+}
+
+.wtp-welcome-lang-list {
+  display: flex;
+  align-items: center;
+  gap: var(--wtp-space-1);
+  flex-wrap: nowrap;
+}
+
+.wtp-welcome-lang-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--wtp-touch-min);
+  padding: 0 var(--wtp-space-3);
+  border-radius: var(--wtp-radius-pill);
+  border: 1.5px solid transparent;
+  background-color: transparent;
+  color: var(--wtp-plum);
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-sm);
+  font-weight: var(--wtp-weight-bold);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--wtp-duration-fast) var(--wtp-ease-out),
+    border-color var(--wtp-duration-fast) var(--wtp-ease-out),
+    color var(--wtp-duration-fast) var(--wtp-ease-out),
+    transform var(--wtp-duration-instant) var(--wtp-ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wtp-welcome-lang-btn:hover {
+  background-color: var(--wtp-lavender-wash);
+}
+
+.wtp-welcome-lang-btn--active {
+  background-color: var(--wtp-lavender-btn);
+  border-color: var(--wtp-lavender-btn);
+  color: var(--wtp-white);
+}
+
+.wtp-welcome-lang-btn--active:hover {
+  background-color: var(--wtp-lavender-ink);
+  border-color: var(--wtp-lavender-ink);
+}
+
+.wtp-welcome-lang-btn:active {
+  transform: scale(0.98);
+}
+
+/* Bottom floating translucent cream dock */
+.wtp-welcome-dock .wtp-shell-dock {
+  max-height: calc(100dvh - 88px);
+}
+
+.wtp-welcome-dock .wtp-shell-glass {
+  gap: var(--wtp-space-3);
+  padding: var(--wtp-space-4);
+  overflow-y: auto;
+  max-height: calc(100dvh - 104px);
+}
+
+.wtp-welcome-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-1);
+}
+
+.wtp-welcome-title {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-size: clamp(var(--wtp-text-xl), 6vw, var(--wtp-text-2xl));
+  font-weight: var(--wtp-weight-extrabold);
+  line-height: var(--wtp-leading-tight);
+  color: var(--wtp-plum);
+  text-wrap: balance;
+}
+
+.wtp-welcome-subtitle {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-lg);
+  font-weight: var(--wtp-weight-bold);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-lavender-ink);
+}
+
+.wtp-welcome-promise {
+  margin: var(--wtp-space-1) 0 0;
+  font-size: var(--wtp-text-sm);
+  line-height: var(--wtp-leading-body);
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-welcome-resume-meta {
+  margin: 0;
+  font-size: var(--wtp-text-sm);
+  font-weight: var(--wtp-weight-semibold);
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-welcome-resume-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--wtp-space-2);
+  width: 100%;
+}
+
+.wtp-welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-welcome-error-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-welcome-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wtp-space-2);
+  flex-wrap: wrap;
+  padding-top: var(--wtp-space-1);
+  border-top: 1px solid var(--wtp-cream-line);
+}
+
+.wtp-welcome-safety {
+  margin: 0;
+  font-size: var(--wtp-text-xs);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-plum-muted);
+}
+
+.wtp-welcome-install-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wtp-space-1);
+  min-height: var(--wtp-touch-min);
+  padding: 0 var(--wtp-space-2);
+  border: none;
+  border-radius: var(--wtp-radius-sm);
+  background: transparent;
+  color: var(--wtp-lavender-ink);
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.wtp-welcome-install-btn:hover {
+  background-color: var(--wtp-lavender-wash);
+}
+
+@media (min-width: 520px) {
+  .wtp-welcome-resume-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wtp-welcome-actions {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--wtp-space-2);
+  }
+}
+
+@media (max-width: 390px) {
+  .wtp-welcome-dock .wtp-shell-glass {
+    padding: var(--wtp-space-3);
+    gap: var(--wtp-space-2);
+  }
+
+  .wtp-welcome-promise {
+    font-size: var(--wtp-text-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wtp-welcome-lang-btn {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root[data-reduced-motion='true'] .wtp-welcome-lang-btn {
+  transition-duration: 0.01ms !important;
+}

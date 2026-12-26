@@ -15,10 +15,15 @@
   color: var(--wtp-text);
 }
 
+:where(.wtp-shell, .wtp-sheet, .wtp-sheet-backdrop) :where(*),
+.wtp-sheet-backdrop {
+  box-sizing: border-box;
+}
+
 .wtp-btn:focus-visible,
 .wtp-toast-dismiss:focus-visible,
 .wtp-sheet-close:focus-visible,
-.wtp-shell :is(button, a, input, select, textarea):focus-visible {
+:is(.wtp-shell, .wtp-sheet) :is(button, a, input, select, textarea):focus-visible {
   outline: var(--wtp-focus-width) solid var(--wtp-focus-ring);
   outline-offset: var(--wtp-focus-offset);
 }

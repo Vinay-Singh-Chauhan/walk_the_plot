@@ -1,0 +1,268 @@
+/* Permissions & Safety screen — Tara asks in character over the living street */
+/* Uses strictly --wtp-* design tokens from app/src/ui/tokens/tokens.css */
+
+.wtp-perm-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-perm-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wtp-space-2);
+  padding: var(--wtp-space-2) var(--wtp-space-3);
+  border-radius: var(--wtp-radius-pill);
+  background-color: var(--wtp-paper);
+  background-color: color-mix(in srgb, var(--wtp-paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--wtp-cream-line);
+  box-shadow: var(--wtp-shadow-panel);
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-bold);
+  color: var(--wtp-plum);
+}
+
+.wtp-perm-shell .wtp-shell-glass {
+  gap: var(--wtp-space-3);
+  padding: var(--wtp-space-4);
+  overflow-y: auto;
+  max-height: calc(100dvh - 108px);
+}
+
+.wtp-perm-intro {
+  display: flex;
+  align-items: center;
+  gap: var(--wtp-space-3);
+}
+
+.wtp-perm-intro-avatar {
+  flex-shrink: 0;
+}
+
+.wtp-perm-intro-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wtp-perm-title {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-xl);
+  font-weight: var(--wtp-weight-extrabold);
+  line-height: var(--wtp-leading-tight);
+  color: var(--wtp-plum);
+}
+
+.wtp-perm-subtitle {
+  margin: var(--wtp-space-1) 0 0;
+  font-size: var(--wtp-text-sm);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-perm-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wtp-perm-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-2);
+  padding: var(--wtp-space-3);
+  border-radius: var(--wtp-radius-md);
+  background-color: var(--wtp-paper);
+  border: 1.5px solid var(--wtp-cream-line);
+  box-shadow: var(--wtp-shadow-panel);
+}
+
+.wtp-perm-item--granted {
+  border-color: var(--wtp-sage);
+  background-color: var(--wtp-sage-wash);
+}
+
+.wtp-perm-item--denied {
+  border-color: var(--wtp-coral);
+  background-color: var(--wtp-coral-wash);
+}
+
+.wtp-perm-item-head {
+  display: flex;
+  align-items: center;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-perm-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--wtp-radius-pill);
+  background-color: var(--wtp-lavender-wash);
+  color: var(--wtp-lavender-ink);
+  flex-shrink: 0;
+}
+
+.wtp-perm-item--granted .wtp-perm-item-icon {
+  background-color: var(--wtp-paper);
+  color: var(--wtp-sage-ink);
+}
+
+.wtp-perm-item--denied .wtp-perm-item-icon {
+  background-color: var(--wtp-paper);
+  color: var(--wtp-coral-ink);
+}
+
+.wtp-perm-item-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wtp-perm-item-title {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-base);
+  font-weight: var(--wtp-weight-bold);
+  line-height: var(--wtp-leading-tight);
+  color: var(--wtp-plum);
+}
+
+.wtp-perm-item-reason {
+  margin: 2px 0 0;
+  font-size: var(--wtp-text-sm);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-perm-fallback {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wtp-space-2);
+  margin: 0;
+  padding: var(--wtp-space-2) var(--wtp-space-3);
+  border-radius: var(--wtp-radius-sm);
+  background-color: var(--wtp-paper);
+  border: 1px dashed var(--wtp-coral);
+  font-size: var(--wtp-text-sm);
+  font-weight: var(--wtp-weight-medium);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-coral-ink);
+}
+
+.wtp-perm-hint {
+  margin: 0;
+  font-size: var(--wtp-text-xs);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-plum-muted);
+}
+
+.wtp-perm-ready {
+  margin: 0;
+  padding: var(--wtp-space-2) var(--wtp-space-3);
+  border-radius: var(--wtp-radius-sm);
+  background-color: var(--wtp-sage-wash);
+  border: 1px solid var(--wtp-sage);
+  font-size: var(--wtp-text-sm);
+  font-weight: var(--wtp-weight-semibold);
+  color: var(--wtp-sage-ink);
+}
+
+/* Safety check step */
+.wtp-safety-intro {
+  display: flex;
+  align-items: center;
+  gap: var(--wtp-space-3);
+  margin-bottom: var(--wtp-space-2);
+}
+
+.wtp-safety-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wtp-safety-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wtp-space-2);
+  font-size: var(--wtp-text-sm);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-plum);
+}
+
+.wtp-safety-check-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--wtp-radius-pill);
+  background-color: var(--wtp-orange-wash);
+  color: var(--wtp-orange-ink);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.wtp-safety-ack {
+  display: flex;
+  align-items: center;
+  gap: var(--wtp-space-3);
+  min-height: var(--wtp-touch-min);
+  margin-top: var(--wtp-space-3);
+  padding: var(--wtp-space-2) var(--wtp-space-3);
+  border-radius: var(--wtp-radius-md);
+  background-color: var(--wtp-orange-wash);
+  border: 1.5px solid var(--wtp-orange);
+  cursor: pointer;
+  user-select: none;
+}
+
+.wtp-safety-ack--checked {
+  background-color: var(--wtp-sage-wash);
+  border-color: var(--wtp-sage);
+}
+
+.wtp-safety-checkbox {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--wtp-lavender-btn);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.wtp-safety-ack-label {
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-sm);
+  font-weight: var(--wtp-weight-bold);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-plum);
+}
+
+.wtp-perm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-2);
+}
+
+@media (max-width: 390px) {
+  .wtp-perm-shell .wtp-shell-glass {
+    padding: var(--wtp-space-3);
+    gap: var(--wtp-space-2);
+  }
+
+  .wtp-perm-item {
+    padding: var(--wtp-space-2) var(--wtp-space-3);
+  }
+}

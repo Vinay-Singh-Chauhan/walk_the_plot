@@ -1,0 +1,259 @@
+/* Walk screen — Living first-person street HUD + translucent cream bottom dock */
+/* Uses strictly --wtp-* design tokens from app/src/ui/tokens/tokens.css */
+
+.wtp-walk-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wtp-space-2);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.wtp-walk-hud-left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wtp-space-2);
+  min-width: 0;
+}
+
+.wtp-walk-case-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wtp-space-2);
+  padding: var(--wtp-space-1) var(--wtp-space-3) var(--wtp-space-1) var(--wtp-space-2);
+  border-radius: var(--wtp-radius-pill);
+  background-color: var(--wtp-paper);
+  background-color: color-mix(in srgb, var(--wtp-paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--wtp-cream-line);
+  box-shadow: var(--wtp-shadow-panel);
+  max-width: 100%;
+}
+
+.wtp-walk-case-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wtp-walk-case-title {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-sm);
+  font-weight: var(--wtp-weight-extrabold);
+  line-height: 1.08;
+  color: var(--wtp-plum);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wtp-walk-case-meta {
+  margin: 0;
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-semibold);
+  line-height: 1.15;
+  color: var(--wtp-plum-soft);
+  white-space: nowrap;
+}
+
+.wtp-walk-hud-right {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wtp-space-2);
+  flex-wrap: wrap;
+}
+
+.wtp-walk-status-pill {
+  box-shadow: var(--wtp-shadow-panel);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.wtp-walk-steps-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wtp-space-1);
+  padding: 4px var(--wtp-space-3);
+  border-radius: var(--wtp-radius-pill);
+  background-color: var(--wtp-paper);
+  background-color: color-mix(in srgb, var(--wtp-paper) 92%, transparent);
+  border: 1.5px solid var(--wtp-cream-line);
+  box-shadow: var(--wtp-shadow-panel);
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-bold);
+  color: var(--wtp-plum);
+  white-space: nowrap;
+}
+
+/* Bottom dock */
+.wtp-walk-shell .wtp-shell-glass {
+  gap: var(--wtp-space-2);
+  padding: var(--wtp-space-3);
+  max-height: calc(100dvh - 88px);
+  overflow-y: auto;
+}
+
+.wtp-walk-error-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-walk-stopped-note {
+  margin: 0;
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-semibold);
+  color: var(--wtp-orange-ink);
+}
+
+.wtp-walk-stats-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--wtp-space-2);
+  padding: 0 var(--wtp-space-1);
+}
+
+.wtp-walk-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wtp-space-1);
+  padding: 2px var(--wtp-space-2);
+  border-radius: var(--wtp-radius-pill);
+  background-color: var(--wtp-paper);
+  border: 1px solid var(--wtp-cream-line);
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-semibold);
+  color: var(--wtp-plum-soft);
+}
+
+/* Desk-mode Walk / Stop segmented switch */
+.wtp-walk-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--wtp-space-2);
+  padding: var(--wtp-space-1);
+  border-radius: var(--wtp-radius-lg);
+  background-color: var(--wtp-cream-warm);
+  border: 1.5px solid var(--wtp-cream-line);
+}
+
+.wtp-walk-switch-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wtp-space-2);
+  min-height: var(--wtp-touch-min);
+  padding: 0 var(--wtp-space-3);
+  border-radius: var(--wtp-radius-md);
+  border: 2px solid transparent;
+  background-color: transparent;
+  color: var(--wtp-plum);
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-base);
+  font-weight: var(--wtp-weight-bold);
+  cursor: pointer;
+  transition:
+    background-color var(--wtp-duration-fast) var(--wtp-ease-out),
+    border-color var(--wtp-duration-fast) var(--wtp-ease-out),
+    color var(--wtp-duration-fast) var(--wtp-ease-out),
+    transform var(--wtp-duration-instant) var(--wtp-ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wtp-walk-switch-btn:hover {
+  background-color: var(--wtp-paper);
+}
+
+.wtp-walk-switch-btn--active-walk {
+  background-color: var(--wtp-sage-wash);
+  border-color: var(--wtp-sage);
+  color: var(--wtp-sage-ink);
+  box-shadow: var(--wtp-shadow-button);
+}
+
+.wtp-walk-switch-btn--active-stop {
+  background-color: var(--wtp-orange-wash);
+  border-color: var(--wtp-orange);
+  color: var(--wtp-orange-ink);
+  box-shadow: var(--wtp-shadow-button);
+}
+
+/* Primary walk controls row (>= 56px tall) */
+.wtp-walk-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-walk-controls--with-extra {
+  grid-template-columns: auto 1fr 1fr;
+}
+
+.wtp-walk-safety-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wtp-space-2);
+  flex-wrap: wrap;
+  padding-top: var(--wtp-space-1);
+  border-top: 1px solid var(--wtp-cream-line);
+}
+
+.wtp-walk-safety-line {
+  margin: 0;
+  font-size: var(--wtp-text-xs);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-plum-muted);
+}
+
+.wtp-walk-paused-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-walk-paused-note {
+  margin: 0;
+  font-size: var(--wtp-text-sm);
+  line-height: var(--wtp-leading-body);
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-walk-sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--wtp-space-2);
+  width: 100%;
+}
+
+@media (min-width: 520px) {
+  .wtp-walk-sheet-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 390px) {
+  .wtp-walk-controls--with-extra {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wtp-walk-extra-btn {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wtp-walk-switch-btn {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root[data-reduced-motion='true'] .wtp-walk-switch-btn {
+  transition-duration: 0.01ms !important;
+}
