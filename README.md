@@ -4,7 +4,9 @@
 
 Walk the Plot is an audio detective story for people out on a walk. It plays while you walk and pauses when you stop. Inspector Tara asks what you see. When you answer aloud, one sentence does two things: it moves her case forward, and it drafts a report about a pothole, garbage or a broken streetlight. You check each report before anything is shared.
 
-Built for the [Sarvam Year-End Hackathon 2026](https://www.sarvam.ai/year-end-hackathon).
+Built for the [Sarvam Year-End Hackathon 2026](https://www.sarvam.ai/year-end-hackathon) by team **stubdevs**.
+
+**Live:** <https://walktheplot.stubdevs.in> · **Desk demo:** <https://walktheplot.stubdevs.in/demo>
 
 <p>
   <img src="quality/screenshots/E1/walk-playing-360.jpg" width="240" alt="Walk screen on a phone: a first-person painted street with lamps, people and shops, and Tara's caption with Pause and End buttons">
@@ -17,7 +19,8 @@ More: [walk on a laptop](quality/screenshots/E1/walk-playing-1440.jpg) · [clue 
 
 | Where | How |
 | --- | --- |
-| Public link | **TODO (person):** add the HTTPS link once it is deployed and checked in a private window |
+| Public link | <https://walktheplot.stubdevs.in>. On a phone, choose **Start walking** |
+| Desk demo | <https://walktheplot.stubdevs.in/demo>. No permissions or sign-up, about a minute. The story is in Hinglish; an English browser is offered Hinglish first |
 | Demo video | **TODO (person):** add the link. The [shot list](story/video/shot-list.md) is ready |
 | On your machine, no Sarvam key | [Run it locally](#run-it-locally), then open <http://localhost:8090> |
 
@@ -213,4 +216,11 @@ Server setup, backup, rollback and release APK steps are in [`ops/README.md`](op
 
 Read [`AGENT.md`](AGENT.md) first, then claim a card in [`tasks/`](tasks/README.md). The [product requirements](docs/brd/product-requirements.md) and [48-hour plan](docs/plan/48h-plan.md) explain what we are building and when.
 
-**TODO (person):** add the team name, the members and the hackathon track. The track name must be confirmed on Discord.
+## Team
+
+Team **stubdevs**:
+
+- Vineet Singh Chauhan
+- Vinay Singh Chauhan
+
+**TODO (person):** add the hackathon track once it is confirmed on Discord.
