@@ -43,7 +43,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*SpendCap*'`; the drill report
 
 ### D6 · Desk demo and QR handoff
-- **Lane:** D · **Owner:** P2 · **Status:** TODO
+- **Lane:** D · **Owner:** P2 · **Status:** DONE (this commit)
 - **Needs:** D4
 - **Writes in:** `app/src/demo/`
 - **Requirements:** D1, D2, D3, X5
