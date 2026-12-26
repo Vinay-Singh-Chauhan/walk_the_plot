@@ -1,15 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Pothole clue icon">
-  <!-- Warm dark badge base so icon stays crisp on both night and paper -->
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="#331E22" stroke="#FF6B4A" stroke-width="2.5"/>
-  <!-- Road slab -->
-  <path d="M12 34 L52 34 L54 46 L10 46 Z" fill="#262C4A" stroke="#FFF4DE" stroke-width="2" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="cp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF2EE"/>
+      <stop offset="100%" stop-color="#FFE0D8"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft pastel coral-wash badge -->
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#cp-bg)" stroke="#FF6B4A" stroke-width="2.2"/>
+  <!-- Warm sandstone road slab -->
+  <path d="M12 34 L52 34 L54 47 L10 47 Z" fill="#E8D2B5" stroke="#9E7E5F" stroke-width="1.8" stroke-linejoin="round"/>
   <!-- Pothole crater -->
-  <ellipse cx="32" cy="36" rx="13" ry="6" fill="#0E1120" stroke="#FF8E73" stroke-width="2.2"/>
-  <path d="M22 36 Q32 42 42 36" fill="none" stroke="#FF6B4A" stroke-width="2" stroke-linecap="round"/>
-  <!-- Crack lines -->
-  <path d="M18 39 L14 43 M46 38 L50 43" stroke="#FF8E73" stroke-width="2" stroke-linecap="round"/>
-  <!-- Alert triangle marker floating above -->
-  <path d="M32 14 L40 27 L24 27 Z" fill="#FF6B4A" stroke="#FFF4DE" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M32 19 L32 22.5" stroke="#14182B" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="32" cy="24.8" r="1.1" fill="#14182B"/>
+  <ellipse cx="32" cy="37" rx="13" ry="6" fill="#3B2F4A" stroke="#FF6B4A" stroke-width="2"/>
+  <path d="M22 37 Q32 43 42 37" fill="none" stroke="#B53017" stroke-width="2" stroke-linecap="round"/>
+  <!-- Hairline crack marks -->
+  <path d="M18 40 L14 44 M46 39 L50 44" stroke="#B53017" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Alert triangle floating above -->
+  <path d="M32 13 L41 27 L23 27 Z" fill="#FF6B4A" stroke="#FFFDF9" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M32 18.5 L32 22.4" stroke="#FFFDF9" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="32" cy="24.8" r="1.2" fill="#FFFDF9"/>
 </svg>

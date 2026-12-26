@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 280" width="140" height="280" role="img" aria-label="Glowing warm orange street lamp">
+  <defs>
+    <radialGradient id="lg-halo-outer" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF4DA" stop-opacity="0.92"/>
+      <stop offset="30%" stop-color="#F7C27D" stop-opacity="0.54"/>
+      <stop offset="68%" stop-color="#F2994A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F2994A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lg-post" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B2F4A"/>
+      <stop offset="50%" stop-color="#5B4D6C"/>
+      <stop offset="100%" stop-color="#3B2F4A"/>
+    </linearGradient>
+    <radialGradient id="lg-pool" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2994A" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#F7CDB0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#F7CDB0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Warm light pool on street beneath lamp -->
+  <ellipse cx="70" cy="264" rx="54" ry="11" fill="url(#lg-pool)"/>
+
+  <!-- Soft outer lantern glow (pure radial gradient, zero blur filter) -->
+  <circle cx="70" cy="64" r="56" fill="url(#lg-halo-outer)"/>
+
+  <!-- Decorative post base -->
+  <path d="M56 264 L58 242 Q64 236 70 236 Q76 236 82 242 L84 264 Z" fill="url(#lg-post)"/>
+  <rect x="52" y="258" width="36" height="8" rx="4" fill="#3B2F4A"/>
+
+  <!-- Slender wrought-iron lamp post -->
+  <rect x="65" y="92" width="10" height="150" rx="5" fill="url(#lg-post)"/>
+  <!-- Ornate collar curls -->
+  <path d="M70 112 Q46 112 46 96 Q46 86 58 88" fill="none" stroke="#4D3F5E" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M70 112 Q94 112 94 96 Q94 86 82 88" fill="none" stroke="#4D3F5E" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="60" y="90" width="20" height="7" rx="3" fill="#4D3F5E"/>
+
+  <!-- Vintage glass lantern housing -->
+  <path d="M52 50 L88 50 L83 84 L57 84 Z" fill="#FFFDF9" stroke="#4D3F5E" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Warm glowing filament core -->
+  <ellipse cx="70" cy="67" rx="11" ry="14" fill="#F2994A" opacity="0.65"/>
+  <ellipse cx="70" cy="66" rx="6.5" ry="9" fill="#FFF6DE"/>
+  <!-- Lantern hood & finial -->
+  <path d="M46 50 L70 30 L94 50 Z" fill="#3B2F4A" stroke="#3B2F4A" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="70" cy="27" r="4" fill="#F2994A"/>
+  <!-- Crossbar mullion -->
+  <line x1="70" y1="50" x2="70" y2="84" stroke="#4D3F5E" stroke-width="1.6" opacity="0.5"/>
+</svg>

@@ -1,15 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Garbage clue icon">
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="#2E261B" stroke="#FFB547" stroke-width="2.5"/>
+  <defs>
+    <linearGradient id="cg-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF4E6"/>
+      <stop offset="100%" stop-color="#FCE0C2"/>
+    </linearGradient>
+    <linearGradient id="cg-sack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7C27D"/>
+      <stop offset="100%" stop-color="#E39045"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft pastel warm-orange badge -->
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#cg-bg)" stroke="#F2994A" stroke-width="2.2"/>
   <!-- Ground kerb -->
-  <line x1="12" y1="47" x2="52" y2="47" stroke="#FFF4DE" stroke-width="2.2" stroke-linecap="round"/>
-  <!-- Spilled sack / garbage pile -->
-  <path d="M16 46 Q15 32 25 28 L24 22 L32 24 L38 20 L37 28 Q47 32 48 46 Z" fill="#D98E20" stroke="#FFF4DE" stroke-width="2" stroke-linejoin="round"/>
-  <!-- Knot tie & fold -->
-  <path d="M24 29 Q31 33 38 29" fill="none" stroke="#14182B" stroke-width="2" stroke-linecap="round"/>
-  <path d="M25 38 Q32 42 40 37" fill="none" stroke="#332510" stroke-width="2" stroke-linecap="round"/>
-  <!-- Small spilled scraps -->
-  <rect x="13" y="41" width="7" height="5" rx="2" fill="#FFF4DE" opacity="0.9"/>
-  <circle cx="48" cy="43" r="3" fill="#FF8E73"/>
-  <!-- Faint odour/fly arcs -->
-  <path d="M26 17 Q28 13 30 16 M35 16 Q37 12 40 15" fill="none" stroke="#FFC973" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="12" y1="47" x2="52" y2="47" stroke="#A64D0A" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+  <!-- Spilled sack -->
+  <path d="M16 46 Q15 32 25 28 L24 21 L32 24 L38 20 L37 28 Q47 32 48 46 Z" fill="url(#cg-sack)" stroke="#A64D0A" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Tie & soft crease -->
+  <path d="M24 29 Q31 33 38 29" fill="none" stroke="#3B2F4A" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M25 38 Q32 42 40 37" fill="none" stroke="#7A451C" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Scattered scraps -->
+  <rect x="13" y="41" width="7" height="5" rx="2" fill="#FFFDF9" stroke="#C9AD88" stroke-width="1"/>
+  <circle cx="48" cy="43" r="3" fill="#FF6B4A"/>
+  <!-- Gentle odour arcs -->
+  <path d="M26 17 Q28 13 30 16 M35 16 Q37 12 40 15" fill="none" stroke="#A64D0A" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
 </svg>

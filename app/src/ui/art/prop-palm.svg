@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 280" width="180" height="280" role="img" aria-label="Soft watercolour palm tree">
+  <defs>
+    <linearGradient id="pm-trunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B99679"/>
+      <stop offset="55%" stop-color="#D7B799"/>
+      <stop offset="100%" stop-color="#A68265"/>
+    </linearGradient>
+    <linearGradient id="pm-frond-a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9BBE84"/>
+      <stop offset="100%" stop-color="#6B8E58"/>
+    </linearGradient>
+    <linearGradient id="pm-frond-b" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87AC72"/>
+      <stop offset="100%" stop-color="#587A47"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft shadow beneath tree -->
+  <ellipse cx="90" cy="266" rx="46" ry="9" fill="#8C746B" opacity="0.16"/>
+
+  <!-- Gently curved palm trunk -->
+  <path d="M80 266 Q84 202 82 146 Q81 112 88 84 L100 84 Q95 114 96 148 Q98 202 104 266 Z" fill="url(#pm-trunk)"/>
+  <!-- Subtle bark ridge lines -->
+  <g stroke="#947055" stroke-width="1.6" fill="none" opacity="0.45">
+    <path d="M82 240 Q92 236 102 240"/>
+    <path d="M83 214 Q92 210 101 214"/>
+    <path d="M83 188 Q91 184 99 188"/>
+    <path d="M83 162 Q90 158 97 162"/>
+    <path d="M84 136 Q90 132 97 136"/>
+    <path d="M86 110 Q91 106 98 110"/>
+  </g>
+
+  <!-- Layered watercolour fronds -->
+  <g>
+    <!-- Far left drooping frond -->
+    <path d="M92 84 Q56 64 16 92 Q42 84 64 90 Q46 98 30 112 Q62 98 92 92 Z" fill="url(#pm-frond-b)"/>
+    <!-- Upper left frond -->
+    <path d="M92 80 Q62 40 28 46 Q58 54 78 68 Q62 66 48 70 Q72 74 92 84 Z" fill="url(#pm-frond-a)"/>
+    <!-- Center crown upward frond -->
+    <path d="M94 78 Q88 32 106 16 Q104 42 102 60 Q114 40 124 28 Q112 58 98 82 Z" fill="#9BBE84"/>
+    <!-- Upper right frond -->
+    <path d="M96 80 Q130 42 162 52 Q132 58 114 70 Q130 70 144 74 Q118 76 96 84 Z" fill="url(#pm-frond-a)"/>
+    <!-- Far right drooping frond -->
+    <path d="M96 84 Q134 68 170 98 Q144 88 122 92 Q140 104 152 118 Q124 100 96 92 Z" fill="url(#pm-frond-b)"/>
+    <!-- Soft foreground leaf drape -->
+    <path d="M94 86 Q74 108 66 136 Q82 118 92 98 Q106 118 118 134 Q112 108 94 86 Z" fill="#7FA36B" opacity="0.88"/>
+  </g>
+
+  <!-- Subtle coconuts cluster -->
+  <circle cx="88" cy="88" r="5" fill="#8C6B4F"/>
+  <circle cx="97" cy="90" r="4.8" fill="#9E7B5C"/>
+  <circle cx="92" cy="94" r="4.4" fill="#7A5A40"/>
+</svg>

@@ -1,30 +1,35 @@
-# Walk the Plot: visual system and Walk screen design notes (K3)
+# Walk the Plot: first-person watercolour street design notes (K3)
 
-Deliverables for requirement **U1** and **U2**. Open [`walk-screen.html`](walk-screen.html) directly in a browser (works offline via `file://` with zero external CDN requests) to switch through every state, toggle broken street lamps, and test reduced motion.
+Deliverables for requirements **U1** and **U2**, updated to the product owner's visual direction in commit `1d318d1` (`docs/brd/product-requirements.md`). Open [`walk-screen.html`](walk-screen.html) directly in a browser (zero CDN requests, works offline via `file://`) to preview every state, test cadence speed, toggle broken dark lamps, and test reduced motion.
 
-## 1. Visual idea: the lane comes alive
+## 1. Visual idea: you are walking down the street
 
-An original Indian *mohalla* lane at dusk built from four parallax SVG layers: indigo-to-ochre sky, houses with arched balconies and painted teal doors, switchable glowing/broken street lamps, and a foreground cobbled lane with a marigold festoon wire and neem branches.
+A soft, warm, golden-hour Indian street framed by a cusped sandstone arch hung with sage vines. Edges dissolve gently into a cream paper vignette with a static lightweight grain overlay.
 
-- **Walk:** the lane scrolls horizontally and Inspector Tara strides gently.
-- **Stop:** the lane freezes immediately; one calm prompt appears after 6 seconds.
-- **Broken light reported:** the lamp post directly above the lane goes dark with a dashed coral alert ring and cracked glass, while the matching clue drops into Tara's warm paper case notebook.
-- **No purple gradients, no stock art, no SaaS-card wrapper around the scene.** Paper (`#FFF4DE`) is reserved strictly for Tara's case notebook metaphor.
+- **Walk:** shops, palms, glowing warm-orange street lamps, an elder, and a parent with child travel outward from the misty vanishing point (`horizon-backdrop.svg` featuring a temple gopuram and India-Gate-like monument arch) past both edges. Velocity scales live with walking cadence.
+- **Stop:** the street stops immediately; Tara speaks calmly once per stop.
+- **Broken streetlight reported:** the approaching lamp switches to `prop-lamp-dark.svg` with a subtle dashed coral clue ring and pool glow underneath on the road, while the clue drops into Tara's Case Notebook card.
+- **Listening:** a flowing lavender-to-orange voice ribbon pulses smoothly with script glyphs (`अ`, `అ`, `A`) in soft circles to celebrate 12+ Indian languages.
+- **No dark night theme (`#14182B` retired), zero heavy per-frame SVG blur filters, zero stock art.**
 
-## 2. Core palette and type
+## 2. Core watercolour pastel palette and type
 
-| Role | Token | Hex | Notes |
+| Role | Token | Hex | Accessible text / button note |
 | --- | --- | --- | --- |
-| Night canvas | `--wtp-night` | `#14182B` | Deep dusk indigo base |
-| Lamp accent | `--wtp-lamp` | `#FFB547` | Warm sodium amber glow and primary CTAs |
-| Notebook paper | `--wtp-paper` | `#FFF4DE` | Primary text on night and case notebook surface |
-| Painted-door teal | `--wtp-teal` | `#2FB8A6` | Clear/safe cues, offline fallback, scarf & doors |
-| Alert coral | `--wtp-coral` | `#FF6B4A` | Listening/error/end accents and broken lamp ring |
+| Cream ground | `--wtp-cream` | `#FBF5EE` | Primary background; plum ink is **11.48:1** |
+| Lavender | `--wtp-lavender` | `#B8A4E3` | Pastel ribbon / accents; plum ink is **5.60:1** |
+| Deep lavender | `--wtp-lavender-deep` | `#7C6BC4` | Ribbons / borders; use `--wtp-lavender-btn` (`#5B4B9E`) for white-text buttons (**7.13:1**) |
+| Peach | `--wtp-peach` | `#F7CDB0` | Horizon sky, warm wash; plum ink is **8.47:1** |
+| Warm orange | `--wtp-orange` | `#F2994A` | Lamp glow, ribbon end; plum ink is **5.58:1**, `--wtp-orange-ink` (`#A64D0A`) is **5.26:1** on cream |
+| Sandstone | `--wtp-sandstone` | `#E8D2B5` | Scalloped arch pillars & warm borders; plum ink is **8.47:1** |
+| Sage leaf | `--wtp-sage` | `#7FA36B` | Vines, palms, foliage fills; `--wtp-sage-ink` (`#3E5C2E`) is **6.99:1** on cream |
+| Haze blue | `--wtp-haze-blue` | `#DCE4F2` | Upper golden-hour sky wash; plum ink is **9.72:1** |
+| Plum ink | `--wtp-plum` | `#3B2F4A` | Primary text ink across cream and pastel surfaces |
+| Alert coral | `--wtp-coral` | `#FF6B4A` | Problems ONLY (potholes, broken lamps, mic off, errors); `--wtp-coral-ink` (`#B53017`) is **5.70:1** on cream |
 
-- **Display type:** `Baloo 2` (weights 600, 700, 800; Devanagari + Latin) — friendly warmth for titles and buttons.
-- **Body & captions:** `Mukta` (weights 400, 500, 600, 700; Devanagari + Latin) — clear humanist legibility while walking.
-- **Fallbacks:** `Noto Sans Devanagari`, `Kohinoor Devanagari`, system sans. Install `@fontsource/baloo-2` and `@fontsource/mukta` after K1 lands `app/package.json` (see [`app/src/ui/tokens/README.md`](../../app/src/ui/tokens/README.md)).
-- **Touch targets:** every action button uses `min-height: var(--wtp-touch-min)` (`56px`).
+- **Display type:** `Baloo 2` (600, 700, 800; Devanagari + Latin) — warm rounded headings, pills, and buttons.
+- **Body & captions:** `Mukta` (400, 500, 600, 700; Devanagari + Latin) — crisp legibility while walking.
+- **Touch targets:** every interactive button and tap tile uses `min-height: var(--wtp-touch-min)` (`56px`).
 
 ## 3. Layout wireframes
 
@@ -32,104 +37,85 @@ An original Indian *mohalla* lane at dusk built from four parallax SVG layers: i
 
 ```text
 +-----------------------------------+
-| [Bell] Gayab Ghanti   [o Walking] |  quiet top HUD on sky
-|                                   |
-|  Dusk houses, teal doors, lamps   |  edge-to-edge parallax lane
-|  (Tara silhouette walks/reacts)   |  ~35dvh (238-360px)
-|                       [Q1 (2:00)] |
+| [Bell] Gayab Ghanti   [o Walking] |  quiet top HUD inside arch
+| \  vines     /\ arch     vines  / |
+|  [gopuram] [gate] [palms]         |  2.5D vanishing-point street
+|  shops / lamps / people -> edges  |  melts into cream vignette
 +-----------------------------------+
 | [======-------------] Beat 3 / 10 |  quiet progress line
-| +-------------------------------+ |
-| | Inspector Tara                | |  17-19px Mukta captions
-| | "Chor thela lekar bhaaga tha. | |  on night-soft backing
-| |  Aage raasta kaisa hai?"      | |
-| +-------------------------------+ |
-| [ State slot: meter / notebook /  |  empty in Walk; fits 2x2 taps
-|   2x2 tap grid / notice banner ]  |  above the fold at 360x740
-|                                   |
-| [   Pause (56px+)  ] [  End   ]   |  thumb zone, <80ms feedback
-|   Traffic pehle, Tara baad mein.  |
+| [Tara] Inspector Tara             |  warm paper caption card
+|        "Chor thela lekar bhaaga   |  16-18px Mukta on #FFFDF9
+|         tha. Aage raasta kaisa?"  |
+| [ State slot: voice ribbon /      |  empty in Walk; fits 2x2 taps
+|   notebook card / 2x2 tap grid ]  |  above the fold at 360x740
+| [   Pause (56px+)  ] [  End   ]   |  thumb zone, 80ms tap feedback
+| Traffic pehle, Tara baad mein.    |
 +-----------------------------------+
 ```
 
 ### Laptop (960 px to 1280 px+)
 
 ```text
-[K3 mock] [Walk][Stopped][Listening]...[Loading]     [Lamp] [Motion]
+[K3 mock] [Playing][Stopped][Listening]...[Loading] [Pace] [Dark lamp] [Motion]
 +------------------------------------------+------------------------+
 | [Bell] Gayab Ghanti         [o Walking]  | [====------] Beat 3/10 |
-|                                          | +--------------------+ |
-|   Full-height dusk mohalla stage         | | Inspector Tara     | |
-|   (2 lamps visible: glow vs broken)      | | Caption / clue     | |
-|                                          | +--------------------+ |
-|   Tara (176px)                           | [ State slot ]         |
-|                            [Q1 (2:00)]   | [ Pause ] [  End  ]    |
+|                                          | [Tara] Inspector Tara  |
+|   Tall arched first-person street stage  |  caption / clue text   |
+|   (2.5D vanishing-point perspective)     |                        |
+|                                          | [ State slot ]         |
+|   Shops, palms, lamps, elders, families  | [ Pause ] [  End  ]    |
 +------------------------------------------+------------------------+
 ```
 
-The reviewer preview toolbar sits outside the Walk screen chrome and hides automatically with `?chrome=off`. Query parameters supported by `walk-screen.html`: `state`, `lamp=dark`, `motion=reduced`, `chrome=off`.
+The preview toolbar sits outside the Walk screen chrome and hides automatically with `?chrome=off`. Supported URL query parameters: `state`, `lamp=dark`, `motion=reduced`, `cadence=<0-140>`, `chrome=off`.
 
 ## 4. State specifications (11 previewed states)
 
-| Preview key | App state | Lane | Tara mood | Status pill | Primary UI cue |
+| Preview key | App state | Street motion | Tara mood | Status pill | Primary UI cue |
 | --- | --- | --- | --- | --- | --- |
-| `playing` | `PLAYING` | Scrolling | `curious` | Walking (lamp) | Caption + progress + Pause/End |
-| `stopped` | `STOPPED` | Paused | `curious` | Stopped (6s) (lamp) | "Ruk kyun gaye?" + single-prompt notice |
-| `listening` | `LISTENING` | Paused | `listening` | Listening (0:04) (coral) | Glowing lamp meter + "Bolo, sun rahi hoon" + 56px Tap to finish |
-| `thinking` | `THINKING` | Paused | `thinking` | Checking (muted) | Animated dots + auto-tap notice + "Tap a choice instead" |
-| `clue` | `PLAYING` | Scrolling | `pleased` | Clue found (teal) | Paper Case Notebook card + clue icon + tick |
-| `tap` | `TAP_ANSWER` | Paused | `curious` | Tap answer (teal) | 2x2 grid of 56px+ choices (Pothole, Garbage, Streetlight, All clear) |
-| `paused` | `PAUSED` | Dim/still | `thinking` | Paused (muted) | Calm Resume walk (primary) + End walk |
-| `offline` | Offline fallback | Paused | `curious` | Offline (lamp) | Downloaded story notice + Continue with tap answers |
-| `denied` | Permission denied | Dim/still | `listening` | Mic off (coral) | Plain fallback + Use tap answers + Try mic |
-| `error` | Error / timeout | Dim/still | `thinking` | Voice timeout (coral) | 5s timeout fact + Choose with taps + Retry voice |
-| `loading` | Loading | Dim/still | `thinking` | Loading (muted) | Skeleton shimmer bars (static under reduced motion) |
+| `playing` | `PLAYING` | 2.5D scroll at cadence | `curious` | Walking (sage) | Caption + progress + Pause/End |
+| `stopped` | `STOPPED` | Stopped dead | `curious` | Stopped (orange) | "Ruk kyun gaye?" + single-prompt notice |
+| `listening` | `LISTENING` | Stopped dead | `listening` | Listening (lavender) | Flowing lavender→orange voice ribbon (`अ`, `అ`, `A`) + 56px Tap when done |
+| `thinking` | `THINKING` | Stopped dead | `thinking` | Checking (muted) | Animated dots + auto-tap notice + Tap a choice instead |
+| `clue` | `PLAYING` | 2.5D scroll at cadence | `pleased` | Clue found (sage) | Paper Case Notebook card + clue icon + tick |
+| `tap` | `TAP_ANSWER` | Stopped dead | `curious` | Tap answer (orange) | 2×2 grid of 56px+ pastel choice tiles |
+| `paused` | `PAUSED` | Dim / still | `thinking` | Paused (muted) | Primary Resume walk + End |
+| `offline` | Offline fallback | Stopped dead | `curious` | Offline (orange) | Downloaded story notice + Continue with taps |
+| `denied` | Permission denied | Dim / still | `listening` | Mic off (coral) | Plain fallback + Use taps + Try mic |
+| `error` | Error / timeout | Stopped dead | `thinking` | Voice timeout (coral) | 5s timeout note + Tap answer + Retry voice |
+| `loading` | Loading | Dim / still | `thinking` | Loading (muted) | Pastel skeleton shimmer (static under reduced motion) |
 
-## 5. Original SVG art inventory (`app/src/ui/art/`)
+## 5. Watercolour SVG art inventory (`app/src/ui/art/`)
 
-All 14 standalone SVG files share unique internal gradient IDs (17 checked, 0 collisions) and are mirrored cleanly in [`app/src/ui/art/index.ts`](../../app/src/ui/art/index.ts) with zero framework dependencies:
+All 19 standalone SVG files use unique internal gradient IDs (prefix-scoped per file), avoid per-frame `feGaussianBlur` filters, and are exported from pure TypeScript [`app/src/ui/art/index.ts`](../../app/src/ui/art/index.ts) via `artAssets`, `streetProps`, `taraMoods`, `clueIcons`, and `lampStates`:
 
-- **Lane parallax (800×420 tileable):** `lane-layer-1-sky.svg`, `lane-layer-2-houses.svg`, `lane-layer-3-foreground.svg`
-- **Street lamps (180×340):** `lane-lamp-glow.svg`, `lane-lamp-dark.svg`
-- **Inspector Tara (160×220):** `tara-curious.svg`, `tara-listening.svg`, `tara-thinking.svg`, `tara-pleased.svg`
-- **Clue icons (64×64):** `clue-pothole.svg`, `clue-garbage.svg`, `clue-streetlight.svg`, `clue-clear.svg`
-- **Case emblem (64×64):** `brass-bell.svg`
+- **Frame & horizon:** `arch-frame.svg`, `horizon-backdrop.svg`
+- **2.5D street props:** `prop-shop-left.svg`, `prop-shop-right.svg`, `prop-lamp-glow.svg`, `prop-lamp-dark.svg`, `prop-palm.svg`
+- **People:** `person-elder.svg`, `person-family.svg`
+- **Inspector Tara moods:** `tara-curious.svg`, `tara-listening.svg`, `tara-thinking.svg`, `tara-pleased.svg`
+- **Clue badges:** `clue-pothole.svg`, `clue-garbage.svg`, `clue-streetlight.svg`, `clue-clear.svg`
+- **Emblem & voice:** `brass-bell.svg`, `voice-ribbon.svg`
 
-## 6. Motion and reduced motion
+Legacy dusk `lane-*.svg` files are superseded by the new suite and should be removed from `app/src/ui/art/`.
 
-- Lane scroll uses GPU-composited `translate3d(-50%, 0, 0)` across doubled tiles.
-- Cycle speeds: sky `48s`, houses `20s`, lamps & foreground `10s`, Tara stride bob `640ms`.
-- Active button feedback: `80ms` (`--wtp-duration-instant`), well under the 100 ms target.
-- Both `@media (prefers-reduced-motion: reduce)` and `:root[data-reduced-motion='true']` disable parallax, stride bob, pulses, eq bounce, and skeleton shimmer.
+## 6. 2.5D perspective & reduced motion
 
-## 7. Contrast audit (WCAG 2.1)
+- Single `requestAnimationFrame` loop updates `z` depth (`0` = horizon vanishing point → `1.14` = past viewer) using exponential perspective mapping `p = z^2.25`.
+- Every prop renders with GPU-composited `translate3d(...) scale(...)` and soft atmospheric fade-in/out near the horizon and viewer edge.
+- Speed scales linearly with the cadence slider (`0–140` steps/min). Stopped and non-walking states halt movement immediately.
+- When `prefers-reduced-motion: reduce` or `data-reduced-motion="true"` is active, street scrolling, walking bob, ribbon oscillation, pulses, and shimmer freeze cleanly; state transitions use a gentle `240ms` cross-fade.
 
-Computed programmatically in Node.js across all 39 foreground/background token pairs defined in `app/src/ui/tokens/tokens.css` and `index.ts`. Result: **39 passed (>= 4.5:1), 0 failed**.
+## 7. Contrast audit (WCAG 2.1 relative luminance)
 
-Key pairs:
-- `#FFF4DE` on `#14182B` (`paper on night`): **16.10:1**
-- `#FFF4DE` on `#1D223A` (`paper on night-soft`): **14.34:1**
-- `#D8CEBA` on `#1D223A` (`paper-muted on night-soft`): **10.03:1**
-- `#14182B` on `#FFB547` (`night on lamp` primary button): **10.00:1**
-- `#14182B` on `#2FB8A6` (`night on teal`): **7.13:1**
-- `#FF8E73` on `#331E22` (`coral-bright on coral-surface`): **6.94:1**
-- `#116157` on `#FFF4DE` (`teal-ink on paper` notebook): **6.70:1**
-- `#A6331B` on `#FFF4DE` (`coral-ink on paper` notebook): **6.19:1**
-- `#854F00` on `#FFF4DE` (`lamp-ink on paper` notebook): **6.18:1**
+Every readable text, button, status pill, and focus-ring pairing is documented in [`app/src/ui/tokens/README.md`](../../app/src/ui/tokens/README.md) with all 40 pairings calculated at **>= 4.5:1** (`plum on cream`: **11.48:1**, `plum on paper`: **12.23:1**, `white on lavender-btn`: **7.13:1**, `plum on orange`: **5.58:1**, `orange-ink on cream`: **5.26:1**, `sage-ink on cream`: **6.99:1**, `coral-ink on cream`: **5.70:1**).
 
-Full 39-row table lives in [`app/src/ui/tokens/README.md`](../../app/src/ui/tokens/README.md).
+Accents deliberately excluded from small text pairs: white on `#7C6BC4` (4.41:1), plum on `#7FA36B` (4.35:1), plum on `#FF6B4A` (4.41:1).
 
-## 8. Screenshots (`quality/screenshots/K3/`)
+## 8. Notes for E1 (Walk screen implementation)
 
-Captured with headless Chromium (`/snap/bin/chromium --headless=new`) directly from `docs/design/walk-screen.html`:
-
-- `walk-360.png` (360×740)
-- `walk-412.png` (412×915)
-- `walk-1280.png` (1280×720, with preview toolbar visible)
-- `stopped-360.png` (360×740)
-- `listening-360.png` (360×740)
-- `clue-darklamp-412.png` (412×915, broken street lamp directly over the lane)
-- `tap-360.png` (360×740, 2×2 tap fallback grid + Pause/End all above the fold)
-- `clue-1280.png` (1280×720, broken lamp + Case Notebook card)
-
-Visual polish pass resolved: (1) removed `"Case 1 · Gayab Ghanti"` truncation at 360 px by displaying `Gayab Ghanti`, (2) tightened mobile stage height to `clamp(238px, 35dvh, 360px)` and kept the tap grid 2×2 at 360 px so all choices and Pause/End stay above the fold, (3) aligned broken street lamps onto even slots (`i % 2 === 0`) so the dark lamp appears immediately above Tara on narrow phones as well as laptops, and (4) softened the bottom vignette so Tara's silhouette stays grounded on the cobbles.
+- Import tokens from `app/src/ui/tokens/tokens.css` and typed helpers from `app/src/ui/tokens/index.ts`.
+- Import art groups (`streetProps`, `taraMoods`, `clueIcons`, `lampStates`, `artAssets.brassBell`, `artAssets.voiceRibbon`) from `app/src/ui/art/index.ts`.
+- Drive the 2.5D street velocity directly from real step cadence (steps/min); freeze `z` updates immediately when walk state leaves `PLAYING`.
+- When a `STREETLIGHT` problem is reported, switch the next approaching lamp prop (`slotIdx % 2 === 0`) to `lampStates.dark` and display the quiet coral clue pill until passed.
+- In `LISTENING`, drive the SVG cubic Bézier amplitude and script-glyph scales from real microphone RMS volume (`0..1`) instead of the mock sine wave.
+- Do not add a debug time chip to the default Walk chrome; keep only the brass bell, case name, and calm status pill.

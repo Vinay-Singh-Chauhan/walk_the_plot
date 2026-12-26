@@ -1,79 +1,92 @@
 /**
- * Walk the Plot design tokens
+ * Walk the Plot design tokens — First-person watercolour pastel street
  *
  * Source of truth for colour, type, spacing, radii, shadows, z-index,
- * motion, and touch target size across web and Android.
+ * grain, vignette, motion, and touch target size across web and Android.
  *
  * Font loading note: install @fontsource/baloo-2 and @fontsource/mukta
- * once app/package.json lands (after K1), then import the Devanagari +
- * Latin subsets at app entry.
+ * once app/package.json lands, then import the Devanagari + Latin subsets
+ * at app entry (app/src/main.tsx).
  */
 
 :root {
-  /* Core BRD palette */
-  --wtp-night: #14182b;
-  --wtp-lamp: #ffb547;
-  --wtp-paper: #fff4de;
-  --wtp-teal: #2fb8a6;
+  /* Core BRD watercolour pastel palette */
+  --wtp-cream: #fbf5ee;
+  --wtp-lavender: #b8a4e3;
+  --wtp-lavender-deep: #7c6bc4;
+  --wtp-peach: #f7cdb0;
+  --wtp-orange: #f2994a;
+  --wtp-sandstone: #e8d2b5;
+  --wtp-sage: #7fa36b;
+  --wtp-haze-blue: #dce4f2;
+  --wtp-plum: #3b2f4a;
   --wtp-coral: #ff6b4a;
 
-  /* Night surfaces (indigo dusk ramp, zero purple) */
-  --wtp-night-deep: #0e1120;
-  --wtp-night-soft: #1d223a;
-  --wtp-night-raised: #262c4a;
-  --wtp-night-line: #32395e;
-  --wtp-night-line-strong: #464f7c;
+  /* Warm paper surfaces & sandstone lines */
+  --wtp-paper: #fffdf9;
+  --wtp-cream-warm: #f3e7d8;
+  --wtp-cream-deep: #ead9c5;
+  --wtp-cream-line: #dec8ae;
+  --wtp-sandstone-deep: #c9ad88;
+  --wtp-sandstone-shadow: #ad8f6b;
 
-  /* Horizon & dusk illustration stops (indigo -> slate blue -> warm ochre) */
-  --wtp-sky-zenith: #14182b;
-  --wtp-sky-mid: #1d2948;
-  --wtp-sky-low: #2d3857;
-  --wtp-sky-haze: #5c4940;
-  --wtp-sky-horizon: #9c6239;
+  /* Plum ink ramp (all pass >= 4.5:1 on cream ground) */
+  --wtp-plum-deep: #2b2138;
+  --wtp-plum-soft: #594b6a;
+  --wtp-plum-muted: #685b77;
 
-  /* Paper inks & surfaces (notebook cards) */
-  --wtp-paper-warm: #f5e5c6;
-  --wtp-paper-line: #d9c7a3;
-  --wtp-paper-muted: #d8ceba;
-  --wtp-paper-dim: #b8ae9b;
-  --wtp-ink-on-paper: #14182b;
-  --wtp-ink-soft: #3b3647;
+  /* Accessible button & text tints (>= 4.5:1 verified) */
+  --wtp-lavender-btn: #5b4b9e;
+  --wtp-lavender-ink: #4e3e8c;
+  --wtp-lavender-wash: #ebe4f7;
+  --wtp-lavender-glow: rgba(124, 107, 196, 0.24);
 
-  /* Lamp tints & ink-safe shades */
-  --wtp-lamp-bright: #ffc973;
-  --wtp-lamp-deep: #d98e20;
-  --wtp-lamp-ink: #854f00;
-  --wtp-lamp-surface: #2e261b;
-  --wtp-lamp-halo: rgba(255, 181, 71, 0.22);
-  --wtp-lamp-halo-soft: rgba(255, 181, 71, 0.1);
+  --wtp-peach-wash: #fce8da;
+  --wtp-peach-glow: rgba(247, 205, 176, 0.42);
 
-  /* Teal tints & ink-safe shades */
-  --wtp-teal-bright: #5ad4c3;
-  --wtp-teal-deep: #16665c;
-  --wtp-teal-ink: #116157;
-  --wtp-teal-surface: #142b2f;
-  --wtp-teal-halo: rgba(47, 184, 166, 0.2);
+  --wtp-orange-bright: #ffb066;
+  --wtp-orange-ink: #a64d0a;
+  --wtp-orange-wash: #fde7cf;
+  --wtp-orange-halo: rgba(242, 153, 74, 0.34);
+  --wtp-orange-halo-soft: rgba(242, 153, 74, 0.16);
 
-  /* Coral tints & ink-safe shades */
-  --wtp-coral-bright: #ff8e73;
-  --wtp-coral-deep: #b03a20;
-  --wtp-coral-ink: #a6331b;
-  --wtp-coral-surface: #331e22;
-  --wtp-coral-halo: rgba(255, 107, 74, 0.22);
+  --wtp-sage-ink: #3e5c2e;
+  --wtp-sage-wash: #e6efe0;
+  --wtp-sage-halo: rgba(127, 163, 107, 0.24);
+
+  --wtp-coral-ink: #b53017;
+  --wtp-coral-wash: #ffe4dd;
+  --wtp-coral-halo: rgba(255, 107, 74, 0.26);
+
+  --wtp-haze-wash: #edf1f8;
+  --wtp-white: #ffffff;
+
+  /* Watercolour atmosphere, grain & vignette */
+  --wtp-sky-gradient: linear-gradient(180deg, #dce4f2 0%, #efe9e8 42%, #fbf5ee 68%, #f7cdb0 100%);
+  --wtp-voice-ribbon-gradient: linear-gradient(90deg, #7c6bc4 0%, #b8a4e3 34%, #f7cdb0 68%, #f2994a 100%);
+  --wtp-vignette-cream: radial-gradient(ellipse 78% 72% at 50% 44%, rgba(251, 245, 238, 0) 54%, rgba(251, 245, 238, 0.56) 82%, #fbf5ee 100%);
+  --wtp-vignette-bottom: linear-gradient(180deg, rgba(251, 245, 238, 0) 0%, rgba(251, 245, 238, 0.65) 68%, #fbf5ee 100%);
+  --wtp-grain-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='wtp-g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23wtp-g)' opacity='0.055'/%3E%3C/svg%3E");
+  --wtp-grain-opacity: 0.55;
 
   /* Semantic aliases */
-  --wtp-bg: var(--wtp-night);
-  --wtp-surface: var(--wtp-night-soft);
-  --wtp-surface-raised: var(--wtp-night-raised);
-  --wtp-border: var(--wtp-night-line);
-  --wtp-text: var(--wtp-paper);
-  --wtp-text-muted: var(--wtp-paper-muted);
-  --wtp-text-dim: var(--wtp-paper-dim);
-  --wtp-accent: var(--wtp-lamp);
-  --wtp-accent-ink: var(--wtp-night);
-  --wtp-ok: var(--wtp-teal);
+  --wtp-bg: var(--wtp-cream);
+  --wtp-surface: var(--wtp-paper);
+  --wtp-surface-warm: var(--wtp-cream-warm);
+  --wtp-surface-raised: var(--wtp-paper);
+  --wtp-border: var(--wtp-cream-line);
+  --wtp-border-strong: var(--wtp-sandstone-deep);
+  --wtp-text: var(--wtp-plum);
+  --wtp-text-muted: var(--wtp-plum-soft);
+  --wtp-text-dim: var(--wtp-plum-muted);
+  --wtp-accent: var(--wtp-lavender-deep);
+  --wtp-accent-btn: var(--wtp-lavender-btn);
+  --wtp-accent-ink: var(--wtp-white);
+  --wtp-lamp-glow: var(--wtp-orange);
+  --wtp-ok: var(--wtp-sage-ink);
   --wtp-alert: var(--wtp-coral);
-  --wtp-focus-ring: var(--wtp-lamp);
+  --wtp-alert-ink: var(--wtp-coral-ink);
+  --wtp-focus-ring: var(--wtp-lavender-btn);
 
   /* Typography */
   --wtp-font-display: 'Baloo 2', 'Noto Sans Devanagari', 'Kohinoor Devanagari', ui-rounded, system-ui, sans-serif;
@@ -88,10 +101,10 @@
   --wtp-text-2xl: 1.75rem;    /* 28px */
   --wtp-text-3xl: 2.25rem;    /* 36px */
 
-  --wtp-leading-tight: 1.18;
-  --wtp-leading-snug: 1.32;
-  --wtp-leading-body: 1.5;
-  --wtp-leading-caption: 1.48;
+  --wtp-leading-tight: 1.2;
+  --wtp-leading-snug: 1.34;
+  --wtp-leading-body: 1.52;
+  --wtp-leading-caption: 1.5;
 
   --wtp-weight-regular: 400;
   --wtp-weight-medium: 500;
@@ -110,28 +123,28 @@
   --wtp-space-10: 2.5rem;  /* 40px */
   --wtp-space-12: 3rem;    /* 48px */
 
-  /* Radii (varied by role: notebook paper vs pills vs panels) */
-  --wtp-radius-xs: 6px;
-  --wtp-radius-sm: 10px;
-  --wtp-radius-md: 14px;
-  --wtp-radius-lg: 20px;
-  --wtp-radius-xl: 26px;
+  /* Radii (soft organic hierarchy: notebook paper vs scalloped pills) */
+  --wtp-radius-xs: 8px;
+  --wtp-radius-sm: 12px;
+  --wtp-radius-md: 16px;
+  --wtp-radius-lg: 22px;
+  --wtp-radius-xl: 28px;
   --wtp-radius-pill: 9999px;
 
-  /* Shadows & warm lamp glow */
-  --wtp-shadow-panel: 0 10px 28px rgba(7, 9, 18, 0.45);
-  --wtp-shadow-notebook: 0 14px 32px rgba(7, 9, 18, 0.5), 0 2px 0 rgba(217, 199, 163, 0.55);
-  --wtp-shadow-button: 0 4px 0 rgba(7, 9, 18, 0.35);
-  --wtp-shadow-lamp: 0 0 28px rgba(255, 181, 71, 0.38);
-  --wtp-shadow-coral: 0 0 24px rgba(255, 107, 74, 0.35);
+  /* Soft warm watercolour shadows (plum-tinted, never harsh black) */
+  --wtp-shadow-panel: 0 10px 28px rgba(59, 47, 74, 0.1);
+  --wtp-shadow-notebook: 0 12px 28px rgba(59, 47, 74, 0.12), 0 3px 0 rgba(201, 173, 136, 0.65);
+  --wtp-shadow-button: 0 3px 0 rgba(59, 47, 74, 0.16);
+  --wtp-shadow-lamp: 0 0 28px rgba(242, 153, 74, 0.42);
+  --wtp-shadow-coral: 0 0 24px rgba(255, 107, 74, 0.32);
 
-  /* Z-index layers */
-  --wtp-z-lane-sky: 10;
-  --wtp-z-lane-houses: 20;
-  --wtp-z-lane-lamps: 25;
-  --wtp-z-lane-fg: 30;
-  --wtp-z-tara: 35;
-  --wtp-z-vignette: 40;
+  /* Z-index layers (first-person vanishing-point street) */
+  --wtp-z-horizon: 10;
+  --wtp-z-road: 15;
+  --wtp-z-props: 20;
+  --wtp-z-vignette: 28;
+  --wtp-z-arch: 32;
+  --wtp-z-grain: 36;
   --wtp-z-hud: 50;
   --wtp-z-sheet: 60;
   --wtp-z-overlay: 70;
@@ -139,20 +152,23 @@
 
   /* Motion */
   --wtp-duration-instant: 80ms;  /* tap feedback < 100ms */
-  --wtp-duration-fast: 160ms;
-  --wtp-duration-base: 260ms;
-  --wtp-duration-slow: 460ms;
-  --wtp-duration-pulse: 1600ms;
+  --wtp-duration-fast: 180ms;
+  --wtp-duration-base: 280ms;
+  --wtp-duration-slow: 520ms;
+  --wtp-duration-crossfade: 320ms;
+  --wtp-duration-pulse: 1800ms;
+  --wtp-duration-ribbon: 2400ms;
 
-  /* Parallax cycle durations (playing speed) */
-  --wtp-lane-speed-sky: 48s;
-  --wtp-lane-speed-houses: 20s;
-  --wtp-lane-speed-fg: 10s;
-  --wtp-lane-bob-duration: 640ms;
+  /* First-person street cadence calibration */
+  --wtp-street-cadence-default: 104;
+  --wtp-street-cadence-min: 0;
+  --wtp-street-cadence-max: 140;
+  --wtp-street-cycle-ms: 6800ms;
+  --wtp-street-step-bob-ms: 640ms;
 
   --wtp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --wtp-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-  --wtp-ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+  --wtp-ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
 
   /* Touch & layout */
   --wtp-touch-min: 56px;
@@ -168,7 +184,7 @@
   --wtp-safe-bottom: env(safe-area-inset-bottom, 0px);
   --wtp-safe-left: env(safe-area-inset-left, 0px);
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 /* Reduced-motion switch: honours OS preference and explicit app toggle */
@@ -179,10 +195,10 @@
     --wtp-duration-base: 0.01ms;
     --wtp-duration-slow: 0.01ms;
     --wtp-duration-pulse: 0.01ms;
-    --wtp-lane-speed-sky: 0s;
-    --wtp-lane-speed-houses: 0s;
-    --wtp-lane-speed-fg: 0s;
-    --wtp-lane-bob-duration: 0s;
+    --wtp-duration-ribbon: 0.01ms;
+    --wtp-duration-crossfade: 240ms;
+    --wtp-street-cycle-ms: 0ms;
+    --wtp-street-step-bob-ms: 0ms;
   }
 }
 
@@ -192,8 +208,8 @@
   --wtp-duration-base: 0.01ms;
   --wtp-duration-slow: 0.01ms;
   --wtp-duration-pulse: 0.01ms;
-  --wtp-lane-speed-sky: 0s;
-  --wtp-lane-speed-houses: 0s;
-  --wtp-lane-speed-fg: 0s;
-  --wtp-lane-bob-duration: 0s;
+  --wtp-duration-ribbon: 0.01ms;
+  --wtp-duration-crossfade: 240ms;
+  --wtp-street-cycle-ms: 0ms;
+  --wtp-street-step-bob-ms: 0ms;
 }

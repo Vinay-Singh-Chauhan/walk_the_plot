@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" width="360" height="110" role="img" aria-label="Flowing lavender to warm orange voice ribbon with Hindi, Telugu and English script glyphs">
+  <defs>
+    <linearGradient id="vr-ribbon-main" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7C6BC4" stop-opacity="0.18"/>
+      <stop offset="18%" stop-color="#7C6BC4" stop-opacity="0.9"/>
+      <stop offset="46%" stop-color="#B8A4E3" stop-opacity="0.95"/>
+      <stop offset="72%" stop-color="#F7CDB0" stop-opacity="0.95"/>
+      <stop offset="88%" stop-color="#F2994A" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#F2994A" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="vr-ribbon-soft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B8A4E3" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#7C6BC4" stop-opacity="0.38"/>
+      <stop offset="68%" stop-color="#F2994A" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#F7CDB0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vr-ribbon-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DCE4F2" stop-opacity="0.1"/>
+      <stop offset="38%" stop-color="#B8A4E3" stop-opacity="0.72"/>
+      <stop offset="75%" stop-color="#F2994A" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FDE7CF" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft outer ribbon wash -->
+  <path d="M6 56 C62 12, 118 98, 180 54 C242 10, 298 98, 354 54" fill="none" stroke="url(#vr-ribbon-soft)" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Secondary intertwining wave -->
+  <path d="M12 64 C74 96, 130 16, 182 58 C236 98, 292 18, 348 50" fill="none" stroke="url(#vr-ribbon-top)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Main flowing lavender-to-orange ribbon -->
+  <path d="M8 56 C64 20, 120 92, 180 54 C240 16, 296 90, 352 54" fill="none" stroke="url(#vr-ribbon-main)" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Delicate cream highlight filament -->
+  <path d="M18 55 C72 23, 122 88, 180 53 C238 19, 292 85, 344 53" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Soft circle glyph: Devanagari अ -->
+  <g transform="translate(88 46)">
+    <circle r="22" fill="#FFFDF9" fill-opacity="0.94" stroke="#7C6BC4" stroke-width="2.2"/>
+    <circle r="18" fill="#EBE4F7" fill-opacity="0.55"/>
+    <text x="0" y="7" text-anchor="middle" font-family="'Mukta', 'Noto Sans Devanagari', sans-serif" font-size="21" font-weight="700" fill="#4E3E8C">अ</text>
+  </g>
+
+  <!-- Soft circle glyph: Telugu అ -->
+  <g transform="translate(180 54)">
+    <circle r="24" fill="#FFFDF9" fill-opacity="0.96" stroke="#B8A4E3" stroke-width="2.4"/>
+    <circle r="19.5" fill="#FCE8DA" fill-opacity="0.65"/>
+    <text x="0" y="7" text-anchor="middle" font-family="'Noto Sans Telugu', 'Mukta', sans-serif" font-size="21" font-weight="700" fill="#3B2F4A">అ</text>
+  </g>
+
+  <!-- Soft circle glyph: Latin A -->
+  <g transform="translate(272 60)">
+    <circle r="22" fill="#FFFDF9" fill-opacity="0.94" stroke="#F2994A" stroke-width="2.2"/>
+    <circle r="18" fill="#FDE7CF" fill-opacity="0.58"/>
+    <text x="0" y="7" text-anchor="middle" font-family="'Baloo 2', 'Mukta', sans-serif" font-size="21" font-weight="700" fill="#A64D0A">A</text>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 280" width="220" height="280" role="img" aria-label="Warm lavender and sandstone Indian shop front with scalloped awning and potted plant">
+  <defs>
+    <linearGradient id="sr-wall" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6EFEA"/>
+      <stop offset="100%" stop-color="#E6DCF0"/>
+    </linearGradient>
+    <linearGradient id="sr-side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D4C5E2"/>
+      <stop offset="100%" stop-color="#E3D7EE"/>
+    </linearGradient>
+    <linearGradient id="sr-awning" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7CDB0"/>
+      <stop offset="100%" stop-color="#EA9F6C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow wash -->
+  <ellipse cx="110" cy="264" rx="92" ry="12" fill="#8C746B" opacity="0.16"/>
+
+  <!-- Perspective side wall receding gently toward left -->
+  <polygon points="52,44 16,66 16,252 52,264" fill="url(#sr-side)" stroke="#AB9BBC" stroke-width="1.6"/>
+  <!-- Main pastel lavender-cream facade -->
+  <rect x="52" y="44" width="144" height="220" rx="6" fill="url(#sr-wall)" stroke="#AB9BBC" stroke-width="1.8"/>
+
+  <!-- Sandstone cornice parapet -->
+  <rect x="46" y="34" width="156" height="14" rx="4" fill="#E8D2B5" stroke="#BFA07E" stroke-width="1.6"/>
+  <path d="M52 34 Q68 22 84 34 Q100 22 116 34 Q132 22 148 34 Q164 22 180 34 Q190 24 196 34" fill="#F0DFCA" stroke="#BFA07E" stroke-width="1.4"/>
+
+  <!-- Upper cusped double window -->
+  <g>
+    <path d="M74 114 L74 78 Q74 62 96 62 Q118 62 118 78 L118 114 Z" fill="#FDE8D4" stroke="#BFA07E" stroke-width="1.6"/>
+    <path d="M130 114 L130 78 Q130 62 152 62 Q174 62 174 78 L174 114 Z" fill="#FDE8D4" stroke="#BFA07E" stroke-width="1.6"/>
+    <rect x="70" y="114" width="108" height="10" rx="4" fill="#E8D2B5" stroke="#BFA07E" stroke-width="1.4"/>
+    <!-- Delicate hanging marigold dot line -->
+    <g fill="#F2994A" opacity="0.72">
+      <circle cx="82" cy="126" r="2.8"/>
+      <circle cx="96" cy="128" r="3"/>
+      <circle cx="110" cy="126" r="2.8"/>
+      <circle cx="124" cy="128" r="3"/>
+      <circle cx="138" cy="126" r="2.8"/>
+      <circle cx="152" cy="128" r="3"/>
+      <circle cx="166" cy="126" r="2.8"/>
+    </g>
+  </g>
+
+  <!-- Peach & warm orange scalloped shop awning -->
+  <path d="M46 150 L202 150 L210 176 Q198 184 186 176 Q172 184 160 176 Q146 184 134 176 Q120 184 108 176 Q94 184 82 176 Q68 184 56 176 Q44 184 36 176 Z" fill="url(#sr-awning)" stroke="#C98350" stroke-width="1.4"/>
+  <g stroke="#FFFDF9" stroke-width="5" opacity="0.48">
+    <line x1="72" y1="152" x2="66" y2="174"/>
+    <line x1="106" y1="152" x2="104" y2="174"/>
+    <line x1="140" y1="152" x2="142" y2="174"/>
+    <line x1="174" y1="152" x2="178" y2="174"/>
+  </g>
+
+  <!-- Arched shop doorway with sage painted frame -->
+  <path d="M84 264 L84 198 Q84 182 124 182 Q164 182 164 198 L164 264 Z" fill="#E6EFE0" stroke="#7FA36B" stroke-width="2"/>
+  <rect x="94" y="200" width="60" height="64" rx="4" fill="#FDE7CF" opacity="0.88"/>
+  <!-- Soft hanging brass lamp inside shop -->
+  <line x1="124" y1="184" x2="124" y2="206" stroke="#A67438" stroke-width="1.8"/>
+  <circle cx="124" cy="212" r="7" fill="#F2994A" opacity="0.55"/>
+  <circle cx="124" cy="212" r="3.6" fill="#FFFDF9"/>
+
+  <!-- Side window -->
+  <path d="M24 196 Q34 188 44 196 L44 248 L24 252 Z" fill="#DCE4F2" opacity="0.72"/>
+
+  <!-- Potted flowering plant on right kerb -->
+  <g>
+    <path d="M168 238 L194 238 L189 264 L173 264 Z" fill="#D99874" stroke="#A65E3F" stroke-width="1.4"/>
+    <ellipse cx="181" cy="238" rx="14" ry="4" fill="#E7AD8B"/>
+    <path d="M180 236 Q168 218 164 206 Q178 214 180 234 Z" fill="#7FA36B"/>
+    <path d="M181 234 Q180 206 184 194 Q190 210 183 234 Z" fill="#9BBE84"/>
+    <path d="M183 236 Q196 218 200 206 Q188 216 184 236 Z" fill="#6D9059"/>
+    <circle cx="172" cy="212" r="3.6" fill="#B8A4E3"/>
+    <circle cx="192" cy="214" r="3.2" fill="#F7CDB0"/>
+  </g>
+</svg>

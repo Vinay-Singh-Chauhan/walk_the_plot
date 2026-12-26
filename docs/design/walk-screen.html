@@ -3,169 +3,312 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Walk the Plot — Walk screen design mock (K3)</title>
-  <meta name="color-scheme" content="dark" />
-  <link rel="stylesheet" href="../../app/src/ui/tokens/tokens.css" />
+  <title>Walk the Plot — First-person street mock (K3)</title>
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
+    /* Mirrored from app/src/ui/tokens/tokens.css (zero CDN, offline-safe) */
+    :root {
+      --wtp-cream: #fbf5ee;
+      --wtp-lavender: #b8a4e3;
+      --wtp-lavender-deep: #7c6bc4;
+      --wtp-peach: #f7cdb0;
+      --wtp-orange: #f2994a;
+      --wtp-sandstone: #e8d2b5;
+      --wtp-sage: #7fa36b;
+      --wtp-haze-blue: #dce4f2;
+      --wtp-plum: #3b2f4a;
+      --wtp-coral: #ff6b4a;
+
+      --wtp-paper: #fffdf9;
+      --wtp-cream-warm: #f3e7d8;
+      --wtp-cream-deep: #ead9c5;
+      --wtp-cream-line: #dec8ae;
+      --wtp-sandstone-deep: #c9ad88;
+
+      --wtp-plum-soft: #594b6a;
+      --wtp-plum-muted: #685b77;
+
+      --wtp-lavender-btn: #5b4b9e;
+      --wtp-lavender-ink: #4e3e8c;
+      --wtp-lavender-wash: #ebe4f7;
+      --wtp-peach-wash: #fce8da;
+      --wtp-orange-ink: #a64d0a;
+      --wtp-orange-wash: #fde7cf;
+      --wtp-sage-ink: #3e5c2e;
+      --wtp-sage-wash: #e6efe0;
+      --wtp-coral-ink: #b53017;
+      --wtp-coral-wash: #ffe4dd;
+      --wtp-white: #ffffff;
+
+      --wtp-sky-gradient: linear-gradient(180deg, #dce4f2 0%, #efe9e8 42%, #fbf5ee 68%, #f7cdb0 100%);
+      --wtp-voice-ribbon-gradient: linear-gradient(90deg, #7c6bc4 0%, #b8a4e3 34%, #f7cdb0 68%, #f2994a 100%);
+      --wtp-vignette-cream: radial-gradient(ellipse 78% 72% at 50% 44%, rgba(251, 245, 238, 0) 54%, rgba(251, 245, 238, 0.52) 82%, #fbf5ee 100%);
+      --wtp-vignette-bottom: linear-gradient(180deg, rgba(251, 245, 238, 0) 0%, rgba(251, 245, 238, 0.7) 68%, #fbf5ee 100%);
+      --wtp-grain-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='wtp-g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23wtp-g)' opacity='0.055'/%3E%3C/svg%3E");
+
+      --wtp-font-display: 'Baloo 2', 'Noto Sans Devanagari', 'Kohinoor Devanagari', ui-rounded, system-ui, sans-serif;
+      --wtp-font-body: 'Mukta', 'Noto Sans Devanagari', 'Kohinoor Devanagari', system-ui, -apple-system, sans-serif;
+
+      --wtp-shadow-panel: 0 10px 28px rgba(59, 47, 74, 0.1);
+      --wtp-shadow-notebook: 0 12px 26px rgba(59, 47, 74, 0.12), 0 3px 0 rgba(201, 173, 136, 0.65);
+      --wtp-shadow-button: 0 3px 0 rgba(59, 47, 74, 0.16);
+
+      --wtp-touch-min: 56px;
+      --wtp-duration-instant: 80ms;
+      --wtp-duration-crossfade: 240ms;
+      --wtp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      color-scheme: light;
     }
+
+    :root[data-reduced-motion='true'] {
+      --wtp-duration-instant: 0.01ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: var(--wtp-night);
-      color: var(--wtp-paper);
+      background: var(--wtp-cream);
+      color: var(--wtp-plum);
       font-family: var(--wtp-font-body);
-      font-size: var(--wtp-text-base);
-      line-height: var(--wtp-leading-body);
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      background-image: var(--wtp-grain-texture);
     }
 
     button:focus-visible,
-    select:focus-visible,
-    a:focus-visible {
-      outline: var(--wtp-focus-width) solid var(--wtp-focus-ring);
-      outline-offset: var(--wtp-focus-offset);
+    input:focus-visible {
+      outline: 3px solid var(--wtp-lavender-btn);
+      outline-offset: 2px;
     }
 
-    /* Unobtrusive reviewer toolbar (outside the Walk screen chrome) */
+    /* -------- Preview Toolbar (outside Walk screen chrome) -------- */
     .preview-bar {
-      position: relative;
-      z-index: 90;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 8px 12px;
-      background: var(--wtp-night-deep);
-      border-bottom: 1px solid var(--wtp-night-line);
+      background: var(--wtp-plum);
+      color: var(--wtp-cream);
       font-size: 13px;
-      color: var(--wtp-paper-muted);
+      border-bottom: 1px solid rgba(251, 245, 238, 0.18);
+      z-index: 90;
     }
+    body.chrome-off .preview-bar { display: none; }
 
-    body.no-chrome .preview-bar {
-      display: none;
-    }
-
-    .preview-brand {
+    .preview-label {
       font-family: var(--wtp-font-display);
       font-weight: 700;
-      font-size: 14px;
-      color: var(--wtp-lamp);
-      margin-right: 4px;
+      letter-spacing: 0.01em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(251, 245, 238, 0.14);
+      color: var(--wtp-cream);
       white-space: nowrap;
     }
 
-    .preview-chips {
+    .preview-pills {
       display: flex;
-      flex-wrap: nowrap;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      max-width: 100%;
-      padding-bottom: 2px;
+      flex-wrap: wrap;
+      gap: 4px;
       flex: 1 1 320px;
     }
 
-    .preview-chips::-webkit-scrollbar {
-      display: none;
-    }
-
-    .preview-chip {
+    .preview-btn {
       appearance: none;
-      border: 1px solid var(--wtp-night-line-strong);
-      background: var(--wtp-night-soft);
-      color: var(--wtp-paper-muted);
-      border-radius: var(--wtp-radius-pill);
-      padding: 5px 11px;
-      min-height: 32px;
-      font-size: 12.5px;
-      font-weight: 500;
+      border: 1px solid rgba(251, 245, 238, 0.28);
+      background: rgba(251, 245, 238, 0.08);
+      color: var(--wtp-cream);
+      font: 600 12px/1 var(--wtp-font-body);
+      padding: 6px 9px;
+      border-radius: 999px;
+      cursor: pointer;
       white-space: nowrap;
-      transition: background var(--wtp-duration-instant) var(--wtp-ease-out),
-                  color var(--wtp-duration-instant) var(--wtp-ease-out),
-                  border-color var(--wtp-duration-instant) var(--wtp-ease-out);
+    }
+    .preview-btn[aria-pressed='true'] {
+      background: var(--wtp-peach);
+      color: var(--wtp-plum);
+      border-color: var(--wtp-peach);
     }
 
-    .preview-chip[aria-pressed='true'] {
-      background: var(--wtp-lamp);
-      color: var(--wtp-night);
-      border-color: var(--wtp-lamp);
-      font-weight: 700;
-    }
-
-    .preview-toggles {
+    .preview-controls {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-left: auto;
+      flex-wrap: wrap;
     }
 
-    .preview-toggle {
+    .cadence-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      border: 1px solid var(--wtp-night-line-strong);
-      background: var(--wtp-night-soft);
-      color: var(--wtp-paper-muted);
-      border-radius: var(--wtp-radius-pill);
-      padding: 4px 10px;
-      min-height: 32px;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(251, 245, 238, 0.1);
+      color: var(--wtp-cream);
       font-size: 12px;
+      font-weight: 600;
       white-space: nowrap;
     }
-
-    .preview-toggle[aria-pressed='true'] {
-      border-color: var(--wtp-teal);
-      background: var(--wtp-teal-surface);
-      color: var(--wtp-teal-bright);
-      font-weight: 600;
+    .cadence-wrap input[type='range'] {
+      width: 78px;
+      accent-color: var(--wtp-orange);
+      cursor: pointer;
     }
 
-    /* App shell */
+    /* -------- App Shell -------- */
     .walk-app {
-      display: grid;
-      grid-template-rows: auto 1fr;
-      min-height: 100dvh;
-      background: var(--wtp-night);
-    }
-
-    body:not(.no-chrome) .walk-app {
-      min-height: calc(100dvh - 49px);
-    }
-
-    /* Main responsive layout: stacked on phone, split atmospheric stage on laptop */
-    .walk-layout {
+      flex: 1;
       display: flex;
       flex-direction: column;
-      min-height: 100%;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      background: var(--wtp-cream);
     }
 
-    /* ---------------- DUSK LANE STAGE ---------------- */
-    .lane-stage {
+    /* -------- First-Person Street Stage -------- */
+    .street-stage {
       position: relative;
       width: 100%;
-      flex: 0 0 auto;
-      height: clamp(238px, 35dvh, 360px);
+      height: clamp(238px, 38dvh, 360px);
       overflow: hidden;
-      background: var(--wtp-sky-zenith);
+      background: var(--wtp-sky-gradient);
       isolation: isolate;
+      flex-shrink: 0;
     }
 
+    .street-world {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 56%;
+      will-change: transform;
+    }
+
+    .horizon-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+    }
+    .horizon-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .props-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .street-prop {
+      position: absolute;
+      left: 50%;
+      top: 54.2%;
+      transform-origin: 50% 96%;
+      will-change: transform, opacity;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .street-prop svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .vignette-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 28;
+      background: var(--wtp-vignette-cream);
+      pointer-events: none;
+    }
+    .vignette-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 28%;
+      z-index: 29;
+      background: var(--wtp-vignette-bottom);
+      pointer-events: none;
+    }
+
+    .arch-layer {
+      position: absolute;
+      inset: -2px -4px 0 -4px;
+      z-index: 32;
+      pointer-events: none;
+    }
+    .arch-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .grain-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 36;
+      background-image: var(--wtp-grain-texture);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    /* Subtle calm dim when paused / permission-denied / loading */
+    .street-stage.is-dim .street-world {
+      filter: saturate(0.76) brightness(0.96);
+    }
+    .street-stage .street-world {
+      transition: filter 280ms ease;
+    }
+
+    /* Floating dark-lamp clue toast on street road */
+    .lamp-clue-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 18%;
+      transform: translateX(-50%);
+      z-index: 42;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--wtp-paper);
+      border: 2px solid var(--wtp-coral);
+      color: var(--wtp-coral-ink);
+      font: 700 13px/1.2 var(--wtp-font-display);
+      box-shadow: 0 6px 18px rgba(59, 47, 74, 0.14);
+      white-space: nowrap;
+    }
+    .street-stage.has-dark-lamp .lamp-clue-pill {
+      display: inline-flex;
+    }
+
+    /* Quiet Top HUD inside the arch */
     .stage-hud {
       position: absolute;
-      top: calc(var(--wtp-safe-top) + 12px);
+      top: max(10px, env(safe-area-inset-top, 10px));
       left: 14px;
       right: 14px;
-      z-index: var(--wtp-z-hud);
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -176,1452 +319,1011 @@
     .case-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px 6px 8px;
-      border-radius: var(--wtp-radius-pill);
-      background: rgba(20, 24, 43, 0.78);
-      border: 1px solid rgba(255, 181, 71, 0.28);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      min-width: 0;
+      gap: 7px;
+      padding: 5px 11px 5px 7px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.9);
+      border: 1.5px solid var(--wtp-cream-line);
+      color: var(--wtp-plum);
+      font: 700 15px/1.1 var(--wtp-font-display);
+      box-shadow: 0 4px 12px rgba(59, 47, 74, 0.08);
+      max-width: 56%;
     }
-
-    .case-bell {
-      width: 26px;
-      height: 26px;
-      flex: 0 0 26px;
+    .case-badge-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .case-badge-icon svg {
+      width: 100%;
+      height: 100%;
       display: block;
-    }
-
-    .case-title {
-      font-family: var(--wtp-font-display);
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.1;
-      color: var(--wtp-paper);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       padding: 6px 12px;
-      border-radius: var(--wtp-radius-pill);
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.1;
+      border-radius: 999px;
+      border: 1.5px solid var(--wtp-cream-line);
+      font: 700 13px/1.1 var(--wtp-font-display);
+      background: var(--wtp-lavender-wash);
+      color: var(--wtp-lavender-ink);
+      box-shadow: 0 4px 12px rgba(59, 47, 74, 0.08);
       white-space: nowrap;
-      border: 1px solid transparent;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
     }
-
     .status-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: currentColor;
-      flex: 0 0 9px;
+      flex-shrink: 0;
     }
-
-    .status-pill[data-tone='walk'],
-    .status-pill[data-tone='lamp'] {
-      background: rgba(46, 38, 27, 0.88);
-      border-color: rgba(255, 181, 71, 0.45);
-      color: var(--wtp-lamp-bright);
+    .status-pill[data-tone='sage'] {
+      background: var(--wtp-sage-wash);
+      color: var(--wtp-sage-ink);
+      border-color: rgba(127, 163, 107, 0.55);
     }
-
-    .status-pill[data-tone='teal'] {
-      background: rgba(20, 43, 47, 0.9);
-      border-color: rgba(47, 184, 166, 0.45);
-      color: var(--wtp-teal-bright);
+    .status-pill[data-tone='orange'] {
+      background: var(--wtp-orange-wash);
+      color: var(--wtp-orange-ink);
+      border-color: rgba(242, 153, 74, 0.65);
     }
-
-    .status-pill[data-tone='alert'] {
-      background: rgba(51, 30, 34, 0.92);
-      border-color: rgba(255, 107, 74, 0.55);
-      color: var(--wtp-coral-bright);
+    .status-pill[data-tone='coral'] {
+      background: var(--wtp-coral-wash);
+      color: var(--wtp-coral-ink);
+      border-color: rgba(255, 107, 74, 0.65);
     }
-
     .status-pill[data-tone='muted'] {
-      background: rgba(29, 34, 58, 0.9);
-      border-color: var(--wtp-night-line-strong);
-      color: var(--wtp-paper-muted);
+      background: var(--wtp-cream-warm);
+      color: var(--wtp-plum-soft);
+      border-color: var(--wtp-sandstone-deep);
     }
 
-    .is-walking .status-dot {
-      animation: dotPulse var(--wtp-duration-pulse) var(--wtp-ease-in-out) infinite;
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.65; }
+    }
+    .status-pill.is-pulsing .status-dot {
+      animation: pulseDot 1.6s ease-in-out infinite;
     }
 
-    .is-listening .status-dot {
-      animation: dotBeat 900ms var(--wtp-ease-in-out) infinite;
-    }
-
-    /* Seamless parallax tracks */
-    .parallax-layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .parallax-track {
+    /* -------- Bottom / Side Cream Dock -------- */
+    .walk-dock {
+      flex: 1;
       display: flex;
-      height: 100%;
-      width: max-content;
-      will-change: transform;
-    }
-
-    .parallax-tile {
-      display: block;
-      height: 100%;
-      width: auto;
-      min-width: 800px;
-      flex: 0 0 auto;
-      object-fit: cover;
-      user-select: none;
-    }
-
-    .layer-sky { z-index: var(--wtp-z-lane-sky); }
-    .layer-houses { z-index: var(--wtp-z-lane-houses); }
-    .layer-lamps { z-index: var(--wtp-z-lane-lamps); }
-    .layer-fg { z-index: var(--wtp-z-lane-fg); }
-
-    .layer-lamps-track {
-      display: flex;
-      height: 100%;
-      width: max-content;
-      align-items: flex-end;
-      will-change: transform;
-    }
-
-    .lamp-slot {
+      flex-direction: column;
+      gap: 12px;
+      padding: 6px 16px max(16px, env(safe-area-inset-bottom, 16px));
+      background: var(--wtp-cream);
       position: relative;
-      width: 300px;
-      height: 100%;
-      flex: 0 0 300px;
+      z-index: 40;
     }
 
-    .lamp-img {
-      position: absolute;
-      bottom: 12%;
-      left: 56%;
-      height: 76%;
-      width: auto;
-      transform: translateX(-50%);
-      transition: opacity var(--wtp-duration-base) var(--wtp-ease-out);
-    }
-
-    .lamp-glow-flicker {
-      animation: lampBreathe 3.2s var(--wtp-ease-in-out) infinite;
-    }
-
-    /* Lane motion state */
-    .lane-stage .parallax-track,
-    .lane-stage .layer-lamps-track {
-      animation-name: laneScroll;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-      animation-play-state: paused;
-    }
-
-    .lane-stage .layer-sky .parallax-track { animation-duration: var(--wtp-lane-speed-sky); }
-    .lane-stage .layer-houses .parallax-track { animation-duration: var(--wtp-lane-speed-houses); }
-    .lane-stage .layer-lamps .layer-lamps-track { animation-duration: var(--wtp-lane-speed-fg); }
-    .lane-stage .layer-fg .parallax-track { animation-duration: var(--wtp-lane-speed-fg); }
-
-    .is-walking .lane-stage .parallax-track,
-    .is-walking .lane-stage .layer-lamps-track {
-      animation-play-state: running;
-    }
-
-    /* Dim overlay for paused / error states */
-    .stage-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: var(--wtp-z-vignette);
-      background: linear-gradient(
-        180deg,
-        rgba(14, 17, 32, 0.36) 0%,
-        rgba(14, 17, 32, 0) 24%,
-        rgba(14, 17, 32, 0) 80%,
-        rgba(20, 24, 43, 0.72) 100%
-      );
-      pointer-events: none;
-      transition: background var(--wtp-duration-base) var(--wtp-ease-out);
-    }
-
-    .is-dimmed .stage-vignette {
-      background: linear-gradient(
-        180deg,
-        rgba(14, 17, 32, 0.56) 0%,
-        rgba(14, 17, 32, 0.32) 48%,
-        rgba(20, 24, 43, 0.88) 100%
-      );
-    }
-
-    /* Inspector Tara foreground character */
-    .tara-wrap {
-      position: absolute;
-      left: clamp(14px, 5%, 42px);
-      bottom: 14px;
-      z-index: var(--wtp-z-tara);
-      width: clamp(88px, 24vw, 122px);
-      pointer-events: none;
-      transform-origin: bottom center;
-      transition: transform var(--wtp-duration-base) var(--wtp-ease-out),
-                  filter var(--wtp-duration-base) var(--wtp-ease-out);
-    }
-
-    .tara-wrap img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .is-walking .tara-wrap {
-      animation: taraStride var(--wtp-lane-bob-duration) var(--wtp-ease-in-out) infinite;
-    }
-
-    .is-listening .tara-wrap {
-      filter: drop-shadow(0 0 18px rgba(255, 181, 71, 0.48));
-    }
-
-    /* Subtle floating voice halo on stage during listening */
-    .stage-listen-halo {
-      position: absolute;
-      left: clamp(46px, 16%, 94px);
-      bottom: 54px;
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      z-index: 32;
-      pointer-events: none;
-      background: radial-gradient(circle, rgba(255, 181, 71, 0.34) 0%, rgba(255, 181, 71, 0) 70%);
-      opacity: 0;
-      transform: scale(0.85);
-      transition: opacity var(--wtp-duration-base) var(--wtp-ease-out),
-                  transform var(--wtp-duration-base) var(--wtp-ease-out);
-    }
-
-    .is-listening .stage-listen-halo {
-      opacity: 1;
-      animation: haloPulse 1.3s var(--wtp-ease-in-out) infinite;
-    }
-
-    /* Beat counter tucked delicately inside bottom-right of stage */
-    .beat-tag {
-      position: absolute;
-      right: 14px;
-      bottom: 14px;
-      z-index: var(--wtp-z-hud);
-      padding: 4px 10px;
-      border-radius: var(--wtp-radius-pill);
-      background: rgba(20, 24, 43, 0.8);
-      border: 1px solid rgba(216, 206, 186, 0.24);
-      color: var(--wtp-paper-muted);
-      font-size: 13px;
-      font-weight: 500;
-      pointer-events: none;
-    }
-
-    /* ---------------- LOWER WALK PANEL ---------------- */
-    .walk-panel {
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: var(--wtp-space-3);
-      padding: 14px var(--wtp-space-4) calc(14px + var(--wtp-safe-bottom));
-      background: var(--wtp-night);
-    }
-
-    .panel-body {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
-      max-width: var(--wtp-measure-max);
-      margin-inline: auto;
-    }
-
-    /* Quiet inline progress line */
     .progress-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-
     .progress-track {
       flex: 1;
-      height: 6px;
-      border-radius: var(--wtp-radius-pill);
-      background: var(--wtp-night-raised);
+      height: 8px;
+      border-radius: 999px;
+      background: var(--wtp-cream-deep);
       overflow: hidden;
     }
-
     .progress-fill {
       height: 100%;
-      border-radius: var(--wtp-radius-pill);
-      background: linear-gradient(90deg, var(--wtp-teal) 0%, var(--wtp-lamp) 100%);
-      transition: width var(--wtp-duration-slow) var(--wtp-ease-out);
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--wtp-lavender-deep), var(--wtp-orange));
+      transition: width 300ms var(--wtp-ease-out);
     }
-
     .progress-label {
-      font-size: 13px;
-      color: var(--wtp-paper-dim);
+      font: 600 13px/1 var(--wtp-font-body);
+      color: var(--wtp-plum-soft);
       white-space: nowrap;
-      font-weight: 500;
     }
 
-    /* Caption strip */
-    .caption-card {
-      padding: 13px 15px;
-      border-radius: var(--wtp-radius-lg);
-      background: var(--wtp-night-soft);
-      border: 1px solid var(--wtp-night-line);
-      box-shadow: var(--wtp-shadow-panel);
-    }
-
-    .caption-card[data-accent='lamp'] {
-      border-color: rgba(255, 181, 71, 0.48);
-    }
-
-    .caption-card[data-accent='teal'] {
-      border-color: rgba(47, 184, 166, 0.48);
-    }
-
-    .caption-card[data-accent='coral'] {
-      border-color: rgba(255, 107, 74, 0.56);
-    }
-
-    .speaker-line {
+    /* Tara + Caption strip (no heavy nested boxes!) */
+    .tara-caption-row {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--wtp-lamp);
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 20px;
+      background: var(--wtp-paper);
+      border: 1.5px solid var(--wtp-cream-line);
+      box-shadow: var(--wtp-shadow-panel);
+      transition: opacity var(--wtp-duration-crossfade) ease;
     }
 
-    .speaker-line[data-tone='teal'] { color: var(--wtp-teal-bright); }
-    .speaker-line[data-tone='coral'] { color: var(--wtp-coral-bright); }
-    .speaker-line[data-tone='muted'] { color: var(--wtp-paper-muted); }
+    .tara-avatar {
+      width: 68px;
+      height: 84px;
+      flex-shrink: 0;
+      margin-top: -4px;
+      margin-bottom: -6px;
+    }
+    .tara-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
 
+    .caption-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .caption-speaker {
+      font: 700 14px/1.2 var(--wtp-font-display);
+      color: var(--wtp-lavender-ink);
+      margin-bottom: 3px;
+    }
     .caption-text {
       margin: 0;
-      font-family: var(--wtp-font-body);
-      font-size: var(--wtp-text-lg);
-      line-height: var(--wtp-leading-caption);
-      font-weight: 500;
-      color: var(--wtp-paper);
-      max-width: 46ch;
+      font: 500 17px/1.45 var(--wtp-font-body);
+      color: var(--wtp-plum);
     }
 
-    .caption-sub {
-      margin: 8px 0 0;
-      font-size: 15px;
-      line-height: 1.42;
-      color: var(--wtp-paper-muted);
-    }
-
-    /* Dynamic state slot */
+    /* Dynamic State Slot */
     .state-slot {
       display: flex;
       flex-direction: column;
-      gap: var(--wtp-space-3);
-    }
-
-    /* Notice strip (offline / permission hint) */
-    .notice-strip {
-      display: flex;
-      align-items: flex-start;
       gap: 10px;
-      padding: 12px 14px;
-      border-radius: var(--wtp-radius-md);
-      font-size: 14.5px;
-      line-height: 1.4;
-      border: 1px solid transparent;
+      transition: opacity var(--wtp-duration-crossfade) ease;
+    }
+    .state-slot.is-fading,
+    .tara-caption-row.is-fading {
+      opacity: 0.25;
     }
 
-    .notice-strip[data-tone='teal'] {
-      background: var(--wtp-teal-surface);
-      border-color: rgba(47, 184, 166, 0.45);
-      color: var(--wtp-teal-bright);
-    }
-
-    .notice-strip[data-tone='lamp'] {
-      background: var(--wtp-lamp-surface);
-      border-color: rgba(255, 181, 71, 0.42);
-      color: var(--wtp-lamp-bright);
-    }
-
-    .notice-strip[data-tone='coral'] {
-      background: var(--wtp-coral-surface);
-      border-color: rgba(255, 107, 74, 0.48);
-      color: var(--wtp-coral-bright);
-    }
-
-    .notice-icon {
-      width: 20px;
-      height: 20px;
-      flex: 0 0 20px;
-      margin-top: 1px;
-    }
-
-    /* Listening meter */
-    .listen-meter {
+    /* Voice ribbon listening panel */
+    .ribbon-card {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: var(--wtp-radius-lg);
-      background: var(--wtp-lamp-surface);
-      border: 1.5px solid rgba(255, 181, 71, 0.52);
-      box-shadow: var(--wtp-shadow-lamp);
+      gap: 8px;
+      padding: 12px 14px 14px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, var(--wtp-lavender-wash) 0%, var(--wtp-paper) 55%, var(--wtp-peach-wash) 100%);
+      border: 1.5px solid var(--wtp-lavender);
+      box-shadow: var(--wtp-shadow-panel);
+      text-align: center;
     }
-
-    .meter-bars {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      height: 36px;
-      flex: 0 0 auto;
-    }
-
-    .meter-bar {
-      width: 6px;
-      border-radius: var(--wtp-radius-pill);
-      background: var(--wtp-lamp);
-      height: 12px;
-      animation: eqBounce 880ms var(--wtp-ease-in-out) infinite;
-    }
-
-    .meter-bar:nth-child(2) { height: 22px; animation-delay: 110ms; }
-    .meter-bar:nth-child(3) { height: 32px; animation-delay: 240ms; }
-    .meter-bar:nth-child(4) { height: 26px; animation-delay: 70ms; }
-    .meter-bar:nth-child(5) { height: 34px; animation-delay: 310ms; }
-    .meter-bar:nth-child(6) { height: 20px; animation-delay: 180ms; }
-    .meter-bar:nth-child(7) { height: 14px; animation-delay: 390ms; }
-
-    .meter-copy {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .meter-title {
-      font-family: var(--wtp-font-display);
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--wtp-lamp-bright);
-    }
-
-    .meter-sub {
-      font-size: 14px;
-      color: var(--wtp-paper-muted);
-      margin-top: 2px;
-    }
-
-    /* Warm paper Case Notebook clue card */
-    .notebook-card {
+    .ribbon-visual {
+      width: 100%;
+      max-width: 340px;
+      height: 92px;
       position: relative;
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 16px;
-      border-radius: 6px 18px 18px 18px;
-      background: var(--wtp-paper);
-      color: var(--wtp-ink-on-paper);
-      border: 2px solid var(--wtp-paper-line);
-      box-shadow: var(--wtp-shadow-notebook);
+      justify-content: center;
     }
-
-    .notebook-tab {
-      position: absolute;
-      top: -12px;
-      left: 16px;
-      padding: 2px 10px;
-      border-radius: 6px 6px 0 0;
-      background: var(--wtp-lamp);
-      color: var(--wtp-night);
-      font-family: var(--wtp-font-display);
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.3;
+    .ribbon-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
     }
-
-    .notebook-icon {
-      width: 56px;
-      height: 56px;
-      flex: 0 0 56px;
+    .ribbon-cue {
+      font: 700 17px/1.25 var(--wtp-font-display);
+      color: var(--wtp-plum);
+      margin: 0;
     }
-
-    .notebook-copy {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .notebook-heading {
-      font-family: var(--wtp-font-display);
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--wtp-ink-on-paper);
+    .ribbon-sub {
+      font: 500 14px/1.3 var(--wtp-font-body);
+      color: var(--wtp-plum-soft);
       margin: 0;
     }
 
-    .notebook-meta {
-      margin: 3px 0 0;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--wtp-teal-ink);
+    /* Clue Found Case Notebook card */
+    .notebook-card {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 20px;
+      background: var(--wtp-paper);
+      border: 2px solid var(--wtp-sandstone-deep);
+      box-shadow: var(--wtp-shadow-notebook);
+    }
+    .notebook-icon {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+    .notebook-icon svg { width: 100%; height: 100%; display: block; }
+    .notebook-copy { flex: 1; min-width: 0; }
+    .notebook-title {
+      font: 800 17px/1.25 var(--wtp-font-display);
+      color: var(--wtp-plum);
+      margin: 0 0 2px;
+    }
+    .notebook-detail {
+      font: 500 15px/1.38 var(--wtp-font-body);
+      color: var(--wtp-plum-soft);
+      margin: 0;
+    }
+    .notebook-tick {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--wtp-sage-ink);
+      color: var(--wtp-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    /* 4-choice tap fallback grid */
+    /* 2x2 Tap Fallback Grid (always fits cleanly at 360px!) */
     .tap-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
-
-    .tap-choice {
+    .tap-tile {
+      appearance: none;
       display: flex;
       align-items: center;
       gap: 10px;
-      min-height: var(--wtp-touch-lg);
-      padding: 10px 12px;
-      border-radius: var(--wtp-radius-md);
-      border: 1.5px solid var(--wtp-night-line-strong);
-      background: var(--wtp-night-raised);
-      color: var(--wtp-paper);
+      min-height: 60px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: var(--wtp-paper);
+      border: 2px solid var(--wtp-cream-line);
+      color: var(--wtp-plum);
+      font: 700 15px/1.2 var(--wtp-font-display);
       text-align: left;
-      transition: transform var(--wtp-duration-instant) var(--wtp-ease-out),
-                  border-color var(--wtp-duration-instant) var(--wtp-ease-out),
-                  background var(--wtp-duration-instant) var(--wtp-ease-out);
+      cursor: pointer;
+      box-shadow: var(--wtp-shadow-button);
+      transition: transform var(--wtp-duration-instant) ease, border-color 140ms ease;
     }
-
-    .tap-choice:active {
-      transform: scale(0.97);
+    .tap-tile:active { transform: translateY(2px); }
+    .tap-tile[data-kind='problem'] { border-color: rgba(255, 107, 74, 0.55); }
+    .tap-tile[data-kind='clear'] { border-color: rgba(127, 163, 107, 0.65); }
+    .tap-tile-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
     }
+    .tap-tile-icon svg { width: 100%; height: 100%; display: block; }
 
-    .tap-choice:hover {
-      border-color: var(--wtp-lamp);
-      background: #2f3659;
-    }
-
-    .tap-choice img {
-      width: 38px;
-      height: 38px;
-      flex: 0 0 38px;
-    }
-
-    .tap-choice-text {
+    /* Calm inline notice cards (stopped / thinking / offline / denied / error) */
+    .notice-card {
+      padding: 13px 15px;
+      border-radius: 18px;
+      border: 1.5px solid var(--wtp-cream-line);
+      background: var(--wtp-cream-warm);
+      color: var(--wtp-plum);
       display: flex;
       flex-direction: column;
-      min-width: 0;
+      gap: 4px;
+    }
+    .notice-card[data-tone='orange'] {
+      background: var(--wtp-orange-wash);
+      border-color: rgba(242, 153, 74, 0.65);
+    }
+    .notice-card[data-tone='coral'] {
+      background: var(--wtp-coral-wash);
+      border-color: rgba(255, 107, 74, 0.65);
+    }
+    .notice-card[data-tone='sage'] {
+      background: var(--wtp-sage-wash);
+      border-color: rgba(127, 163, 107, 0.65);
+    }
+    .notice-card[data-tone='lavender'] {
+      background: var(--wtp-lavender-wash);
+      border-color: rgba(124, 107, 196, 0.45);
+    }
+    .notice-title {
+      font: 700 16px/1.25 var(--wtp-font-display);
+      margin: 0;
+    }
+    .notice-text {
+      font: 500 15px/1.4 var(--wtp-font-body);
+      color: var(--wtp-plum-soft);
+      margin: 0;
     }
 
-    .tap-choice-title {
-      font-family: var(--wtp-font-display);
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--wtp-paper);
-    }
-
-    .tap-choice-hi {
-      font-size: 13px;
-      color: var(--wtp-paper-muted);
-      line-height: 1.25;
-    }
-
-    /* Thinking indicator */
-    .thinking-strip {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: var(--wtp-radius-md);
-      background: var(--wtp-night-raised);
-      border: 1px solid var(--wtp-night-line-strong);
-      color: var(--wtp-paper);
-    }
-
+    /* Thinking dots */
     .thinking-dots {
       display: inline-flex;
       gap: 6px;
+      align-items: center;
+      margin-top: 2px;
     }
-
     .thinking-dots span {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--wtp-lamp);
-      animation: dotPulse 1.1s var(--wtp-ease-in-out) infinite;
+      background: var(--wtp-lavender-btn);
+      animation: dotBounce 1.1s ease-in-out infinite;
     }
-
-    .thinking-dots span:nth-child(2) { animation-delay: 180ms; }
-    .thinking-dots span:nth-child(3) { animation-delay: 360ms; }
+    .thinking-dots span:nth-child(2) { animation-delay: 0.16s; background: var(--wtp-lavender-deep); }
+    .thinking-dots span:nth-child(3) { animation-delay: 0.32s; background: var(--wtp-orange); }
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
 
     /* Loading skeleton bars */
-    .skeleton-line {
+    .skeleton-bar {
       height: 16px;
-      border-radius: var(--wtp-radius-xs);
-      background: linear-gradient(90deg, var(--wtp-night-raised) 0%, #343c64 50%, var(--wtp-night-raised) 100%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s linear infinite;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--wtp-cream-warm) 0%, var(--wtp-peach-wash) 50%, var(--wtp-cream-warm) 100%);
+      background-size: 220% 100%;
+      animation: shimmer 1.5s linear infinite;
+    }
+    .skeleton-bar.short { width: 58%; }
+    .skeleton-bar.tall { height: 56px; border-radius: 16px; }
+    @keyframes shimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
     }
 
-    .skeleton-line.short { width: 64%; margin-top: 10px; }
-
-    /* ---------------- BUTTONS (>= 56px tall) ---------------- */
-    .controls-stack {
+    /* Action Buttons (all >= 56px!) */
+    .state-actions {
       display: flex;
-      flex-direction: column;
-      gap: 9px;
-      width: 100%;
-      max-width: var(--wtp-measure-max);
-      margin-inline: auto;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-
-    .controls-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .controls-row.weighted {
-      grid-template-columns: 1.5fr 1fr;
-    }
-
     .btn {
+      appearance: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
       min-height: var(--wtp-touch-min);
-      padding: 12px 18px;
-      border-radius: var(--wtp-radius-md);
-      border: 1.5px solid transparent;
-      font-family: var(--wtp-font-display);
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.1;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: transform var(--wtp-duration-instant) var(--wtp-ease-out),
-                  background var(--wtp-duration-instant) var(--wtp-ease-out),
-                  border-color var(--wtp-duration-instant) var(--wtp-ease-out);
+      padding: 0 18px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      font: 700 17px/1 var(--wtp-font-display);
+      cursor: pointer;
       box-shadow: var(--wtp-shadow-button);
+      transition: transform var(--wtp-duration-instant) ease, background 120ms ease;
+      flex: 1 1 0;
+      min-width: 120px;
     }
-
-    .btn:active {
-      transform: translateY(2px) scale(0.985);
-    }
+    .btn:active { transform: translateY(2px); }
 
     .btn-primary {
-      background: var(--wtp-lamp);
-      color: var(--wtp-night);
+      background: var(--wtp-lavender-btn);
+      color: var(--wtp-white);
     }
-
-    .btn-primary:hover {
-      background: var(--wtp-lamp-bright);
+    .btn-warm {
+      background: var(--wtp-orange);
+      color: var(--wtp-plum);
     }
-
-    .btn-teal {
-      background: var(--wtp-teal);
-      color: var(--wtp-night);
-    }
-
     .btn-secondary {
-      background: var(--wtp-night-raised);
-      color: var(--wtp-paper);
-      border-color: var(--wtp-night-line-strong);
+      background: var(--wtp-paper);
+      color: var(--wtp-plum);
+      border-color: var(--wtp-sandstone-deep);
     }
-
-    .btn-secondary:hover {
-      border-color: var(--wtp-lamp);
-    }
-
     .btn-end {
-      background: var(--wtp-coral-surface);
-      color: var(--wtp-coral-bright);
-      border-color: rgba(255, 107, 74, 0.5);
+      background: var(--wtp-coral-wash);
+      color: var(--wtp-coral-ink);
+      border-color: rgba(255, 107, 74, 0.7);
+      flex: 0.75 1 0;
+    }
+    .btn-danger {
+      background: var(--wtp-coral-ink);
+      color: var(--wtp-white);
+    }
+    .btn-full {
+      flex: 1 1 100%;
     }
 
-    .btn-end:hover {
-      background: #402227;
-      border-color: var(--wtp-coral);
+    .action-dock {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
     }
-
-    .btn svg {
-      width: 20px;
-      height: 20px;
-      flex: 0 0 20px;
+    .action-row {
+      display: flex;
+      gap: 10px;
     }
-
-    .foot-note {
-      margin: 2px 0 0;
-      font-size: 13px;
-      color: var(--wtp-paper-dim);
+    .safety-note {
+      margin: 0;
       text-align: center;
+      font: 500 13px/1.3 var(--wtp-font-body);
+      color: var(--wtp-plum-muted);
     }
 
-    /* ---------------- ANIMATIONS ---------------- */
-    @keyframes laneScroll {
-      from { transform: translate3d(0, 0, 0); }
-      to { transform: translate3d(-50%, 0, 0); }
-    }
-
-    @keyframes taraStride {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      50% { transform: translate3d(0, -5px, 0) rotate(1.1deg); }
-    }
-
-    @keyframes dotPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.84); }
-    }
-
-    @keyframes dotBeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.38); }
-    }
-
-    @keyframes haloPulse {
-      0%, 100% { transform: scale(0.92); opacity: 0.72; }
-      50% { transform: scale(1.14); opacity: 1; }
-    }
-
-    @keyframes eqBounce {
-      0%, 100% { transform: scaleY(0.45); }
-      50% { transform: scaleY(1); }
-    }
-
-    @keyframes lampBreathe {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.9; }
-    }
-
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    /* ---------------- REDUCED MOTION ---------------- */
+    /* Reduced motion disables decorative animations */
     @media (prefers-reduced-motion: reduce) {
-      .lane-stage .parallax-track,
-      .lane-stage .layer-lamps-track,
-      .is-walking .tara-wrap,
-      .is-walking .status-dot,
-      .is-listening .status-dot,
-      .is-listening .stage-listen-halo,
-      .meter-bar,
+      .status-pill.is-pulsing .status-dot,
       .thinking-dots span,
-      .skeleton-line,
-      .lamp-glow-flicker {
-        animation: none !important;
-      }
-      .skeleton-line {
-        background: var(--wtp-night-raised);
-      }
+      .skeleton-bar { animation: none !important; }
     }
-
-    :root[data-reduced-motion='true'] .lane-stage .parallax-track,
-    :root[data-reduced-motion='true'] .lane-stage .layer-lamps-track,
-    :root[data-reduced-motion='true'] .is-walking .tara-wrap,
-    :root[data-reduced-motion='true'] .is-walking .status-dot,
-    :root[data-reduced-motion='true'] .is-listening .status-dot,
-    :root[data-reduced-motion='true'] .is-listening .stage-listen-halo,
-    :root[data-reduced-motion='true'] .meter-bar,
+    :root[data-reduced-motion='true'] .status-pill.is-pulsing .status-dot,
     :root[data-reduced-motion='true'] .thinking-dots span,
-    :root[data-reduced-motion='true'] .skeleton-line,
-    :root[data-reduced-motion='true'] .lamp-glow-flicker {
-      animation: none !important;
-    }
+    :root[data-reduced-motion='true'] .skeleton-bar { animation: none !important; }
 
-    :root[data-reduced-motion='true'] .skeleton-line {
-      background: var(--wtp-night-raised);
-    }
-
-    /* ---------------- LAPTOP / WIDESCREEN LAYOUT ---------------- */
+    /* -------- Wide / Laptop layout (>= 960px) -------- */
     @media (min-width: 960px) {
-      .walk-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1.45fr) minmax(390px, 460px);
-        min-height: inherit;
+      .walk-app {
+        flex-direction: row;
+        min-height: calc(100dvh - 46px);
       }
-
-      .lane-stage {
+      body.chrome-off .walk-app {
+        min-height: 100dvh;
+      }
+      .street-stage {
+        flex: 1.62 1 0;
         height: auto;
-        min-height: 100%;
+        min-height: 600px;
       }
-
-      .stage-hud {
-        top: 22px;
-        left: 26px;
-        right: 26px;
+      .vignette-bottom {
+        height: 16%;
+        background: linear-gradient(180deg, rgba(251, 245, 238, 0) 0%, rgba(251, 245, 238, 0.45) 100%);
       }
-
-      .tara-wrap {
-        width: 176px;
-        left: 56px;
-        bottom: 30px;
+      .walk-dock {
+        flex: 1 1 390px;
+        max-width: 450px;
+        padding: 24px 24px 20px;
+        border-left: 1.5px solid var(--wtp-cream-line);
+        background: var(--wtp-cream);
+        justify-content: flex-start;
+        gap: 16px;
       }
-
-      .stage-listen-halo {
-        left: 112px;
-        bottom: 92px;
-        width: 180px;
-        height: 180px;
-      }
-
-      .lamp-slot {
-        width: 390px;
-        flex: 0 0 390px;
-      }
-
-      .lamp-img {
-        bottom: 12%;
-        left: 52%;
-        height: 68%;
-      }
-
-      .beat-tag {
-        right: 26px;
-        bottom: 24px;
-      }
-
-      .walk-panel {
-        justify-content: center;
-        gap: var(--wtp-space-6);
-        padding: var(--wtp-space-8) var(--wtp-space-8);
-        border-left: 1px solid var(--wtp-night-line);
-        background: var(--wtp-night);
-      }
-
-      .stage-vignette {
-        background: linear-gradient(
-          90deg,
-          rgba(14, 17, 32, 0.08) 0%,
-          rgba(14, 17, 32, 0) 72%,
-          rgba(20, 24, 43, 0.42) 100%
-        );
-      }
-    }
-
-    @media (max-width: 420px) {
-      .tap-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .tap-choice {
-        min-height: var(--wtp-touch-min);
-        padding: 9px 10px;
-        gap: 8px;
-      }
-      .tap-choice img {
-        width: 32px;
-        height: 32px;
-        flex: 0 0 32px;
-      }
-      .tap-choice-title {
-        font-size: 14.5px;
-      }
-      .tap-choice-hi {
-        font-size: 12px;
-      }
-      .listen-meter {
-        padding: 11px 13px;
-        gap: 10px;
-      }
-      .meter-title {
-        font-size: 16.5px;
-      }
-      .meter-sub {
-        font-size: 13px;
+      .tara-avatar {
+        width: 82px;
+        height: 100px;
       }
       .caption-text {
-        font-size: 17.5px;
-        line-height: 1.38;
+        font-size: 18px;
       }
-      .caption-sub {
+    }
+
+    /* Extra-compact 360px phone polish */
+    @media (max-width: 390px) {
+      .street-stage {
+        height: clamp(216px, 34dvh, 272px);
+      }
+      .walk-dock {
+        padding: 4px 12px 12px;
+        gap: 9px;
+      }
+      .tara-caption-row {
+        padding: 10px 12px;
+        gap: 10px;
+      }
+      .tara-avatar {
+        width: 58px;
+        height: 72px;
+      }
+      .caption-text {
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      .tap-tile {
+        min-height: 56px;
         font-size: 14px;
-        margin-top: 5px;
+        gap: 7px;
+        padding: 6px 8px;
+      }
+      .tap-tile-icon {
+        width: 30px;
+        height: 30px;
+      }
+      .case-badge {
+        font-size: 14px;
+        padding: 4px 9px 4px 6px;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Reviewer state switcher (outside Walk screen; pass ?chrome=off for clean shots) -->
-  <header class="preview-bar" aria-label="Walk screen state preview controls">
-    <span class="preview-brand">K3 mock</span>
-    <div class="preview-chips" role="group" aria-label="Preview states" id="stateChips"></div>
-    <div class="preview-toggles">
-      <button class="preview-toggle" id="lampToggle" type="button" aria-pressed="false">Lamp: glow</button>
-      <button class="preview-toggle" id="motionToggle" type="button" aria-pressed="false">Motion: on</button>
+  <!-- Preview Toolbar (outside Walk screen chrome; hidden with ?chrome=off) -->
+  <div class="preview-bar" role="region" aria-label="Mock state preview controls">
+    <span class="preview-label">K3 street mock</span>
+    <div class="preview-pills" id="state-buttons">
+      <button type="button" class="preview-btn" data-state="playing" aria-pressed="true">Playing</button>
+      <button type="button" class="preview-btn" data-state="stopped" aria-pressed="false">Stopped</button>
+      <button type="button" class="preview-btn" data-state="listening" aria-pressed="false">Listening</button>
+      <button type="button" class="preview-btn" data-state="thinking" aria-pressed="false">Thinking</button>
+      <button type="button" class="preview-btn" data-state="clue" aria-pressed="false">Clue</button>
+      <button type="button" class="preview-btn" data-state="tap" aria-pressed="false">Tap</button>
+      <button type="button" class="preview-btn" data-state="paused" aria-pressed="false">Paused</button>
+      <button type="button" class="preview-btn" data-state="offline" aria-pressed="false">Offline</button>
+      <button type="button" class="preview-btn" data-state="denied" aria-pressed="false">Denied</button>
+      <button type="button" class="preview-btn" data-state="error" aria-pressed="false">Error</button>
+      <button type="button" class="preview-btn" data-state="loading" aria-pressed="false">Loading</button>
     </div>
-  </header>
-
-  <main class="walk-app" id="walkApp">
-    <div class="walk-layout">
-      <!-- LIVING DUSK LANE STAGE -->
-      <section class="lane-stage" aria-label="Animated Indian dusk lane">
-        <div class="stage-hud">
-          <div class="case-badge">
-            <img class="case-bell" src="../../app/src/ui/art/brass-bell.svg" alt="" width="26" height="26" />
-            <span class="case-title">Gayab Ghanti</span>
-          </div>
-          <div class="status-pill" id="statusPill" data-tone="walk" role="status" aria-live="polite">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="statusText">Walking</span>
-          </div>
-        </div>
-
-        <!-- Layer 1: Sky, crescent moon, rooftops -->
-        <div class="parallax-layer layer-sky" aria-hidden="true">
-          <div class="parallax-track">
-            <img class="parallax-tile" src="../../app/src/ui/art/lane-layer-1-sky.svg" alt="" />
-            <img class="parallax-tile" src="../../app/src/ui/art/lane-layer-1-sky.svg" alt="" />
-          </div>
-        </div>
-
-        <!-- Layer 2: Mohalla houses, balconies, teal doors -->
-        <div class="parallax-layer layer-houses" aria-hidden="true">
-          <div class="parallax-track">
-            <img class="parallax-tile" src="../../app/src/ui/art/lane-layer-2-houses.svg" alt="" />
-            <img class="parallax-tile" src="../../app/src/ui/art/lane-layer-2-houses.svg" alt="" />
-          </div>
-        </div>
-
-        <!-- Layer 3: Street lamps (switchable glow / dark when streetlight reported) -->
-        <div class="parallax-layer layer-lamps" aria-hidden="true">
-          <div class="layer-lamps-track" id="lampsTrack"></div>
-        </div>
-
-        <!-- Layer 4: Foreground cobbles, marigold festoon wire, neem branches -->
-        <div class="parallax-layer layer-fg" aria-hidden="true">
-          <div class="parallax-track">
-            <img class="parallax-tile" src="../../app/src/ui/art/lane-layer-3-foreground.svg" alt="" />
-            <img class="parallax-tile" src="../../app/src/ui/art/lane-layer-3-foreground.svg" alt="" />
-          </div>
-        </div>
-
-        <div class="stage-listen-halo" aria-hidden="true"></div>
-
-        <!-- Inspector Tara silhouette -->
-        <div class="tara-wrap">
-          <img id="taraImg" src="../../app/src/ui/art/tara-curious.svg" alt="Inspector Tara looking curious with a brass lantern" width="160" height="220" />
-        </div>
-
-        <div class="stage-vignette" aria-hidden="true"></div>
-        <div class="beat-tag" id="beatTag">Q1 2:00</div>
-      </section>
-
-      <!-- CAPTIONS, STATE CONTENT & THUMB CONTROLS -->
-      <section class="walk-panel" aria-label="Story caption and walk controls">
-        <div class="panel-body">
-          <div class="progress-row">
-            <div class="progress-track" aria-hidden="true">
-              <div class="progress-fill" id="progressFill" style="width: 34%;"></div>
-            </div>
-            <span class="progress-label" id="progressLabel">Step 3 of 10</span>
-          </div>
-
-          <div class="caption-card" id="captionCard" data-accent="lamp">
-            <p class="speaker-line" id="speakerLine">Inspector Tara</p>
-            <div id="captionContent"></div>
-          </div>
-
-          <div class="state-slot" id="stateSlot"></div>
-        </div>
-
-        <div class="controls-stack" id="controlsStack"></div>
-      </section>
+    <div class="preview-controls">
+      <label class="cadence-wrap" for="cadence-slider">
+        <span>Pace</span>
+        <input id="cadence-slider" type="range" min="0" max="140" value="104" step="4" />
+        <span id="cadence-val">104</span>
+      </label>
+      <button type="button" class="preview-btn" id="toggle-lamp" aria-pressed="false">Dark lamp</button>
+      <button type="button" class="preview-btn" id="toggle-motion" aria-pressed="false">Reduced motion</button>
     </div>
+  </div>
+
+  <!-- Main Walk Screen Shell -->
+  <main class="walk-app" id="walk-app">
+    <!-- First-person 2.5D vanishing-point street stage -->
+    <section class="street-stage" id="street-stage" aria-label="First-person golden-hour street view">
+      <div class="street-world" id="street-world">
+        <div class="horizon-layer" id="horizon-layer"></div>
+        <div class="props-layer" id="props-layer" aria-hidden="true"></div>
+      </div>
+
+      <div class="vignette-layer" aria-hidden="true"></div>
+      <div class="vignette-bottom" aria-hidden="true"></div>
+      <div class="arch-layer" id="arch-layer" aria-hidden="true"></div>
+      <div class="grain-layer" aria-hidden="true"></div>
+
+      <div class="lamp-clue-pill" id="lamp-clue-pill">
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" fill="#FFE4DD" stroke="#FF6B4A" stroke-width="2"/>
+          <path d="M10 6v4.5M10 13.5v.5" stroke="#B53017" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span>Dark lamp ahead</span>
+      </div>
+
+      <header class="stage-hud">
+        <div class="case-badge">
+          <span class="case-badge-icon" id="bell-slot" aria-hidden="true"></span>
+          <span>Gayab Ghanti</span>
+        </div>
+        <div class="status-pill" id="status-pill" data-tone="sage">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">Walking</span>
+        </div>
+      </header>
+    </section>
+
+    <!-- Serene Cream Caption & Action Dock -->
+    <section class="walk-dock" aria-label="Story caption and walk controls">
+      <div class="progress-row">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="3">
+          <div class="progress-fill" id="progress-fill" style="width: 30%"></div>
+        </div>
+        <span class="progress-label" id="progress-label">Beat 3 of 10</span>
+      </div>
+
+      <div class="tara-caption-row" id="tara-caption-row">
+        <div class="tara-avatar" id="tara-slot" aria-hidden="true"></div>
+        <div class="caption-body">
+          <div class="caption-speaker" id="caption-speaker">Inspector Tara</div>
+          <p class="caption-text" id="caption-text">“Chor thela lekar bhaaga tha. Aage raasta kaisa hai?”</p>
+        </div>
+      </div>
+
+      <div class="state-slot" id="state-slot"></div>
+
+      <div class="action-dock">
+        <div class="action-row" id="action-row">
+          <button type="button" class="btn btn-secondary" id="btn-pause">Pause</button>
+          <button type="button" class="btn btn-end" id="btn-end">End</button>
+        </div>
+        <p class="safety-note">Traffic pehle, Tara baad mein. Use one earbud or low volume.</p>
+      </div>
+    </section>
   </main>
 
   <script>
-    const ART = {
-      lampGlow: '../../app/src/ui/art/lane-lamp-glow.svg',
-      lampDark: '../../app/src/ui/art/lane-lamp-dark.svg',
-      tara: {
-        curious: { src: '../../app/src/ui/art/tara-curious.svg', alt: 'Inspector Tara looking curious with a brass lantern' },
-        listening: { src: '../../app/src/ui/art/tara-listening.svg', alt: 'Inspector Tara listening with sound wave arcs' },
-        thinking: { src: '../../app/src/ui/art/tara-thinking.svg', alt: 'Inspector Tara thinking with her case notebook' },
-        pleased: { src: '../../app/src/ui/art/tara-pleased.svg', alt: 'Inspector Tara pleased with a found clue' },
+    // ---------------- Embedded SVG Art (exact match to app/src/ui/art/) ----------------
+    const SVG = {
+      archFrame: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" preserveAspectRatio="none"><defs><linearGradient id="arch-stone-l" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D7BC9A"/><stop offset="55%" stop-color="#E8D2B5"/><stop offset="100%" stop-color="#F5E7D4"/></linearGradient><linearGradient id="arch-stone-r" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="#D7BC9A"/><stop offset="55%" stop-color="#E8D2B5"/><stop offset="100%" stop-color="#F5E7D4"/></linearGradient><linearGradient id="arch-spandrel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E3C9A8"/><stop offset="65%" stop-color="#EFE0CC"/><stop offset="100%" stop-color="#F7EBDC"/></linearGradient><linearGradient id="arch-leaf-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9BBE84"/><stop offset="100%" stop-color="#698B56"/></linearGradient><radialGradient id="arch-corner-wash-l" cx="0%" cy="0%" r="75%"><stop offset="0%" stop-color="#FBF5EE" stop-opacity="0.72"/><stop offset="100%" stop-color="#FBF5EE" stop-opacity="0"/></radialGradient><radialGradient id="arch-corner-wash-r" cx="100%" cy="0%" r="75%"><stop offset="0%" stop-color="#FBF5EE" stop-opacity="0.72"/><stop offset="100%" stop-color="#FBF5EE" stop-opacity="0"/></radialGradient></defs><path fill="url(#arch-spandrel)" stroke="#B79A76" stroke-width="2" stroke-linejoin="round" d="M0 0 L800 0 L800 540 L744 540 L744 206 Q740 162 710 156 Q698 118 660 112 Q638 78 594 78 Q560 44 510 50 Q472 22 430 34 Q400 10 370 34 Q328 22 290 50 Q240 44 206 78 Q162 78 140 112 Q102 118 90 156 Q60 162 56 206 L56 540 L0 540 Z"/><path fill="none" stroke="#FFFDF9" stroke-width="3" stroke-linecap="round" opacity="0.72" d="M744 520 L744 206 Q740 162 710 156 Q698 118 660 112 Q638 78 594 78 Q560 44 510 50 Q472 22 430 34 Q400 10 370 34 Q328 22 290 50 Q240 44 206 78 Q162 78 140 112 Q102 118 90 156 Q60 162 56 206 L56 520"/><path fill="none" stroke="#C9B4E5" stroke-width="2.5" opacity="0.52" stroke-dasharray="10 8" d="M762 204 Q756 146 716 140 Q702 98 660 94 Q636 60 588 60 Q552 28 504 34 Q468 8 426 18 Q400 -2 374 18 Q332 8 296 34 Q248 28 212 60 Q164 60 140 94 Q98 98 84 140 Q44 146 38 204"/><rect x="0" y="206" width="56" height="334" fill="url(#arch-stone-l)"/><line x1="20" y1="224" x2="20" y2="540" stroke="#C6A884" stroke-width="1.5" opacity="0.55"/><line x1="38" y1="224" x2="38" y2="540" stroke="#FFFDF9" stroke-width="1.5" opacity="0.5"/><rect x="0" y="202" width="64" height="14" rx="5" fill="#DFC3A0" stroke="#B79A76" stroke-width="1.4"/><rect x="4" y="216" width="56" height="8" rx="3" fill="#F0DFC9"/><rect x="744" y="206" width="56" height="334" fill="url(#arch-stone-r)"/><line x1="780" y1="224" x2="780" y2="540" stroke="#C6A884" stroke-width="1.5" opacity="0.55"/><line x1="762" y1="224" x2="762" y2="540" stroke="#FFFDF9" stroke-width="1.5" opacity="0.5"/><rect x="736" y="202" width="64" height="14" rx="5" fill="#DFC3A0" stroke="#B79A76" stroke-width="1.4"/><rect x="740" y="216" width="56" height="8" rx="3" fill="#F0DFC9"/><rect x="0" y="0" width="220" height="170" fill="url(#arch-corner-wash-l)"/><rect x="580" y="0" width="220" height="170" fill="url(#arch-corner-wash-r)"/><g><path d="M18 -4 Q32 62 56 122 Q74 166 78 214" fill="none" stroke="#5B7B49" stroke-width="2.4" stroke-linecap="round"/><path d="M62 -4 Q74 44 106 86 Q128 112 138 148" fill="none" stroke="#6E8F5B" stroke-width="2" stroke-linecap="round"/><path d="M112 -4 Q130 28 166 56" fill="none" stroke="#7FA36B" stroke-width="1.8" stroke-linecap="round"/><path d="M28 42 Q12 46 16 62 Q34 58 28 42 Z" fill="url(#arch-leaf-g)"/><path d="M38 68 Q56 64 56 80 Q40 84 38 68 Z" fill="#8FB17A"/><path d="M46 98 Q26 106 32 122 Q50 116 46 98 Z" fill="url(#arch-leaf-g)"/><path d="M60 128 Q78 122 80 138 Q62 144 60 128 Z" fill="#7FA36B"/><path d="M72 162 Q54 170 60 186 Q76 178 72 162 Z" fill="#8FB17A"/><path d="M78 196 Q92 204 82 222 Q68 212 78 196 Z" fill="url(#arch-leaf-g)"/><path d="M78 36 Q96 28 96 46 Q80 50 78 36 Z" fill="#9BBE84"/><path d="M104 72 Q90 82 98 98 Q112 88 104 72 Z" fill="url(#arch-leaf-g)"/><path d="M124 102 Q144 96 144 112 Q126 116 124 102 Z" fill="#8FB17A"/><path d="M136 132 Q124 146 136 156 Q146 144 136 132 Z" fill="#7FA36B"/><circle cx="52" cy="84" r="4" fill="#F7CDB0" opacity="0.9"/><circle cx="118" cy="86" r="3.5" fill="#EBE4F7" opacity="0.9"/></g><g><path d="M782 -4 Q768 62 744 122 Q726 166 722 214" fill="none" stroke="#5B7B49" stroke-width="2.4" stroke-linecap="round"/><path d="M738 -4 Q726 44 694 86 Q672 112 662 148" fill="none" stroke="#6E8F5B" stroke-width="2" stroke-linecap="round"/><path d="M688 -4 Q670 28 634 56" fill="none" stroke="#7FA36B" stroke-width="1.8" stroke-linecap="round"/><path d="M772 42 Q788 46 784 62 Q766 58 772 42 Z" fill="url(#arch-leaf-g)"/><path d="M762 68 Q744 64 744 80 Q760 84 762 68 Z" fill="#8FB17A"/><path d="M754 98 Q774 106 768 122 Q750 116 754 98 Z" fill="url(#arch-leaf-g)"/><path d="M740 128 Q722 122 720 138 Q738 144 740 128 Z" fill="#7FA36B"/><path d="M728 162 Q746 170 740 186 Q724 178 728 162 Z" fill="#8FB17A"/><path d="M722 196 Q708 204 718 222 Q732 212 722 196 Z" fill="url(#arch-leaf-g)"/><path d="M722 36 Q704 28 704 46 Q720 50 722 36 Z" fill="#9BBE84"/><path d="M696 72 Q710 82 702 98 Q688 88 696 72 Z" fill="url(#arch-leaf-g)"/><path d="M676 102 Q656 96 656 112 Q674 116 676 102 Z" fill="#8FB17A"/><path d="M664 132 Q676 146 664 156 Q654 144 664 132 Z" fill="#7FA36B"/><circle cx="748" cy="84" r="4" fill="#F7CDB0" opacity="0.9"/><circle cx="682" cy="86" r="3.5" fill="#EBE4F7" opacity="0.9"/></g></svg>`,
+
+      horizonBackdrop: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hz-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCE4F2"/><stop offset="34%" stop-color="#ECE7EC"/><stop offset="56%" stop-color="#FBF5EE"/><stop offset="76%" stop-color="#F7CDB0"/><stop offset="100%" stop-color="#F2CFA8"/></linearGradient><radialGradient id="hz-sun-glow" cx="50%" cy="54%" r="40%"><stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.92"/><stop offset="38%" stop-color="#FDE2C4" stop-opacity="0.62"/><stop offset="72%" stop-color="#F7CDB0" stop-opacity="0.22"/><stop offset="100%" stop-color="#F7CDB0" stop-opacity="0"/></radialGradient><linearGradient id="hz-cloud-wash" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#B8A4E3" stop-opacity="0.16"/><stop offset="50%" stop-color="#FFFDF9" stop-opacity="0.62"/><stop offset="100%" stop-color="#F7CDB0" stop-opacity="0.28"/></linearGradient><linearGradient id="hz-road-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F4DEC8"/><stop offset="28%" stop-color="#E8D2B5"/><stop offset="75%" stop-color="#DEC3A2"/><stop offset="100%" stop-color="#D2B38F"/></linearGradient><linearGradient id="hz-sidewalk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F7E9D7"/><stop offset="100%" stop-color="#EAD2B6"/></linearGradient></defs><rect width="800" height="520" fill="url(#hz-sky)"/><ellipse cx="400" cy="272" rx="280" ry="185" fill="url(#hz-sun-glow)"/><circle cx="400" cy="264" r="38" fill="#FFFDF9" opacity="0.72"/><path d="M88 126 Q155 100 238 120 Q296 132 344 118 Q390 106 420 124 Q330 142 230 136 Q142 144 88 126 Z" fill="url(#hz-cloud-wash)"/><path d="M472 108 Q544 86 632 106 Q702 122 752 106 Q696 130 612 124 Q532 132 472 108 Z" fill="#FFFDF9" opacity="0.52"/><path d="M168 176 Q256 158 340 174 Q420 186 488 172 Q408 194 316 188 Q232 194 168 176 Z" fill="#EBE4F7" opacity="0.46"/><g fill="none" stroke="#6E5B7D" stroke-width="1.6" stroke-linecap="round" opacity="0.45"><path d="M294 132 Q300 126 306 132 Q312 126 318 132"/><path d="M326 146 Q330 141 335 146 Q340 141 344 146"/><path d="M486 152 Q491 147 496 152 Q501 147 506 152"/></g><path d="M0 282 Q130 250 260 270 Q395 260 530 270 Q670 248 800 278 L800 320 L0 320 Z" fill="#D4C7DF" opacity="0.42"/><g fill="#C6B4D1" opacity="0.62"><path d="M236 284 L236 266 L248 264 L250 250 L258 248 L260 234 L268 232 L270 218 L276 216 L282 216 L284 218 L286 232 L294 234 L296 248 L304 250 L306 264 L318 266 L318 284 Z"/><circle cx="272" cy="212" r="2.2"/><circle cx="279" cy="211" r="2.4"/><circle cx="286" cy="212" r="2.2"/></g><g opacity="0.74"><path d="M366 288 L366 226 L360 226 L360 216 L368 214 L370 206 L430 206 L432 214 L440 216 L440 226 L434 226 L434 288 L416 288 L416 258 Q416 240 400 240 Q384 240 384 258 L384 288 Z" fill="#D5B99C"/><rect x="372" y="210" width="56" height="4" rx="2" fill="#FBF5EE" opacity="0.65"/><rect x="364" y="220" width="72" height="3" rx="1.5" fill="#F2DEC5" opacity="0.7"/></g><g fill="#D8C2BC" opacity="0.6"><path d="M474 286 L474 260 L498 260 L498 248 Q514 230 530 248 L530 262 L552 262 L552 246 L590 246 L590 264 L622 264 L622 286 Z"/></g><g fill="#9BB196" opacity="0.58"><path d="M188 286 Q192 254 184 224 L190 224 Q198 254 195 286 Z"/><path d="M186 226 Q164 216 146 226 Q166 224 186 230 Z"/><path d="M186 225 Q168 202 156 200 Q174 208 188 228 Z"/><path d="M188 225 Q208 204 224 208 Q206 214 190 228 Z"/><path d="M608 286 Q604 252 612 220 L618 220 Q610 252 614 286 Z"/><path d="M614 222 Q638 212 658 224 Q636 222 614 226 Z"/><path d="M614 221 Q634 198 648 196 Q628 206 613 224 Z"/><path d="M612 221 Q592 200 576 206 Q594 212 611 224 Z"/></g><rect x="0" y="256" width="800" height="44" fill="#FBF5EE" opacity="0.34"/><polygon points="0,336 400,282 0,520" fill="url(#hz-sidewalk)"/><polygon points="800,336 400,282 800,520" fill="url(#hz-sidewalk)"/><polygon points="366,282 434,282 760,520 40,520" fill="url(#hz-road-grad)"/><line x1="366" y1="282" x2="40" y2="520" stroke="#FFFDF9" stroke-width="3" opacity="0.68"/><line x1="434" y1="282" x2="760" y2="520" stroke="#FFFDF9" stroke-width="3" opacity="0.68"/><g stroke="#B99F8C" stroke-width="1.5" opacity="0.28" fill="none"><path d="M290 340 Q400 348 510 340"/><path d="M210 400 Q400 412 590 400"/><path d="M122 466 Q400 482 678 466"/></g><polygon points="395,282 405,282 426,520 374,520" fill="#FFFDF9" opacity="0.26"/></svg>`,
+
+      shopLeft: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 280"><ellipse cx="110" cy="264" rx="92" ry="12" fill="#8C746B" opacity="0.16"/><rect x="24" y="42" width="144" height="222" rx="6" fill="#FCE8DA" stroke="#C8A28A" stroke-width="1.8"/><polygon points="168,42 204,64 204,252 168,264" fill="#E3B99D" stroke="#BE967C" stroke-width="1.6"/><rect x="18" y="34" width="156" height="14" rx="4" fill="#E8D2B5" stroke="#BFA07E" stroke-width="1.6"/><path d="M24 34 Q40 22 56 34 Q72 22 88 34 Q104 22 120 34 Q136 22 152 34 Q162 24 168 34" fill="#F0DFCA" stroke="#BFA07E" stroke-width="1.4"/><path d="M58 118 L58 76 Q58 58 96 58 Q134 58 134 76 L134 118 Z" fill="#DCE4F2" stroke="#C8A28A" stroke-width="1.8"/><rect x="66" y="78" width="14" height="36" rx="2" fill="#B8A4E3" opacity="0.8"/><rect x="112" y="78" width="14" height="36" rx="2" fill="#B8A4E3" opacity="0.8"/><rect x="50" y="116" width="92" height="18" rx="4" fill="#E8D2B5" stroke="#BFA07E" stroke-width="1.6"/><path d="M18 148 L174 148 L184 176 Q172 184 160 176 Q146 184 134 176 Q120 184 108 176 Q94 184 82 176 Q68 184 56 176 Q42 184 30 176 Q18 184 10 176 Z" fill="#A994DA" stroke="#7C6BC4" stroke-width="1.4"/><g stroke="#FFFDF9" stroke-width="5" opacity="0.45"><line x1="42" y1="150" x2="36" y2="174"/><line x1="76" y1="150" x2="72" y2="174"/><line x1="110" y1="150" x2="110" y2="174"/><line x1="144" y1="150" x2="148" y2="174"/></g><path d="M56 264 L56 196 Q56 182 96 182 Q136 182 136 196 L136 264 Z" fill="#FDE7CF" stroke="#C8A28A" stroke-width="1.8"/><rect x="66" y="198" width="60" height="66" rx="4" fill="#F2994A" opacity="0.3"/><path d="M26 238 L52 238 L47 264 L31 264 Z" fill="#DE8F67" stroke="#A65E3F" stroke-width="1.4"/><path d="M39 236 Q26 218 22 206 Q36 214 39 234 Z" fill="#7FA36B"/><path d="M39 234 Q38 206 42 194 Q48 210 42 234 Z" fill="#9BBE84"/><path d="M41 236 Q54 218 58 206 Q46 216 42 236 Z" fill="#6D9059"/></svg>`,
+
+      shopRight: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 280"><ellipse cx="110" cy="264" rx="92" ry="12" fill="#8C746B" opacity="0.16"/><polygon points="52,44 16,66 16,252 52,264" fill="#DDD0E8" stroke="#AB9BBC" stroke-width="1.6"/><rect x="52" y="44" width="144" height="220" rx="6" fill="#F2EAF7" stroke="#AB9BBC" stroke-width="1.8"/><rect x="46" y="34" width="156" height="14" rx="4" fill="#E8D2B5" stroke="#BFA07E" stroke-width="1.6"/><path d="M52 34 Q68 22 84 34 Q100 22 116 34 Q132 22 148 34 Q164 22 180 34 Q190 24 196 34" fill="#F0DFCA" stroke="#BFA07E" stroke-width="1.4"/><path d="M74 114 L74 78 Q74 62 96 62 Q118 62 118 78 L118 114 Z" fill="#FDE8D4" stroke="#BFA07E" stroke-width="1.6"/><path d="M130 114 L130 78 Q130 62 152 62 Q174 62 174 78 L174 114 Z" fill="#FDE8D4" stroke="#BFA07E" stroke-width="1.6"/><g fill="#F2994A" opacity="0.72"><circle cx="82" cy="126" r="2.8"/><circle cx="96" cy="128" r="3"/><circle cx="110" cy="126" r="2.8"/><circle cx="124" cy="128" r="3"/><circle cx="138" cy="126" r="2.8"/><circle cx="152" cy="128" r="3"/><circle cx="166" cy="126" r="2.8"/></g><path d="M46 150 L202 150 L210 176 Q198 184 186 176 Q172 184 160 176 Q146 184 134 176 Q120 184 108 176 Q94 184 82 176 Q68 184 56 176 Q44 184 36 176 Z" fill="#F3BA8E" stroke="#C98350" stroke-width="1.4"/><g stroke="#FFFDF9" stroke-width="5" opacity="0.48"><line x1="72" y1="152" x2="66" y2="174"/><line x1="106" y1="152" x2="104" y2="174"/><line x1="140" y1="152" x2="142" y2="174"/><line x1="174" y1="152" x2="178" y2="174"/></g><path d="M84 264 L84 198 Q84 182 124 182 Q164 182 164 198 L164 264 Z" fill="#E6EFE0" stroke="#7FA36B" stroke-width="2"/><rect x="94" y="200" width="60" height="64" rx="4" fill="#FDE7CF" opacity="0.88"/><circle cx="124" cy="212" r="7" fill="#F2994A" opacity="0.55"/><circle cx="124" cy="212" r="3.6" fill="#FFFDF9"/><path d="M168 238 L194 238 L189 264 L173 264 Z" fill="#D99874" stroke="#A65E3F" stroke-width="1.4"/><path d="M180 236 Q168 218 164 206 Q178 214 180 234 Z" fill="#7FA36B"/><path d="M181 234 Q180 206 184 194 Q190 210 183 234 Z" fill="#9BBE84"/><path d="M183 236 Q196 218 200 206 Q188 216 184 236 Z" fill="#6D9059"/></svg>`,
+
+      lampGlow: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 280"><ellipse cx="70" cy="264" rx="54" ry="11" fill="#F2994A" opacity="0.22"/><circle cx="70" cy="64" r="54" fill="#F2994A" opacity="0.16"/><circle cx="70" cy="64" r="36" fill="#F7C27D" opacity="0.32"/><circle cx="70" cy="64" r="22" fill="#FFF4DA" opacity="0.55"/><path d="M56 264 L58 242 Q64 236 70 236 Q76 236 82 242 L84 264 Z" fill="#4D3F5E"/><rect x="52" y="258" width="36" height="8" rx="4" fill="#3B2F4A"/><rect x="65" y="92" width="10" height="150" rx="5" fill="#4D3F5E"/><path d="M70 112 Q46 112 46 96 Q46 86 58 88" fill="none" stroke="#4D3F5E" stroke-width="3.2" stroke-linecap="round"/><path d="M70 112 Q94 112 94 96 Q94 86 82 88" fill="none" stroke="#4D3F5E" stroke-width="3.2" stroke-linecap="round"/><rect x="60" y="90" width="20" height="7" rx="3" fill="#4D3F5E"/><path d="M52 50 L88 50 L83 84 L57 84 Z" fill="#FFFDF9" stroke="#4D3F5E" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="70" cy="67" rx="11" ry="14" fill="#F2994A" opacity="0.65"/><ellipse cx="70" cy="66" rx="6.5" ry="9" fill="#FFF6DE"/><path d="M46 50 L70 30 L94 50 Z" fill="#3B2F4A"/><circle cx="70" cy="27" r="4" fill="#F2994A"/></svg>`,
+
+      lampDark: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 280"><ellipse cx="70" cy="262" rx="58" ry="13" fill="#FF6B4A" opacity="0.22"/><ellipse cx="70" cy="262" rx="34" ry="7" fill="none" stroke="#FF6B4A" stroke-width="2.2" stroke-dasharray="6 5"/><circle cx="70" cy="66" r="44" fill="#FF6B4A" opacity="0.14"/><circle cx="70" cy="66" r="32" fill="none" stroke="#FF6B4A" stroke-width="2.4" stroke-dasharray="6 6"/><path d="M56 264 L58 242 Q64 236 70 236 Q76 236 82 242 L84 264 Z" fill="#4D3F5E"/><rect x="52" y="258" width="36" height="8" rx="4" fill="#3B2F4A"/><rect x="65" y="92" width="10" height="150" rx="5" fill="#4D3F5E"/><path d="M70 112 Q46 112 46 96 Q46 86 58 88" fill="none" stroke="#4D3F5E" stroke-width="3.2" stroke-linecap="round"/><path d="M70 112 Q94 112 94 96 Q94 86 82 88" fill="none" stroke="#4D3F5E" stroke-width="3.2" stroke-linecap="round"/><rect x="60" y="90" width="20" height="7" rx="3" fill="#4D3F5E"/><path d="M52 50 L88 50 L83 84 L57 84 Z" fill="#C6BECC" stroke="#3B2F4A" stroke-width="2.6" stroke-linejoin="round"/><path d="M62 52 L72 64 L66 72 L75 83" fill="none" stroke="#B53017" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 50 L70 30 L94 50 Z" fill="#3B2F4A"/><circle cx="70" cy="27" r="3.6" fill="#7D6E8D"/><circle cx="70" cy="252" r="5" fill="#FF6B4A"/><circle cx="70" cy="252" r="2.2" fill="#FFFDF9"/></svg>`,
+
+      palm: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 280"><ellipse cx="90" cy="266" rx="46" ry="9" fill="#8C746B" opacity="0.16"/><path d="M80 266 Q84 202 82 146 Q81 112 88 84 L100 84 Q95 114 96 148 Q98 202 104 266 Z" fill="#C8A689"/><path d="M92 84 Q56 64 16 92 Q42 84 64 90 Q46 98 30 112 Q62 98 92 92 Z" fill="#6B8E58"/><path d="M92 80 Q62 40 28 46 Q58 54 78 68 Q62 66 48 70 Q72 74 92 84 Z" fill="#8FB17A"/><path d="M94 78 Q88 32 106 16 Q104 42 102 60 Q114 40 124 28 Q112 58 98 82 Z" fill="#9BBE84"/><path d="M96 80 Q130 42 162 52 Q132 58 114 70 Q130 70 144 74 Q118 76 96 84 Z" fill="#8FB17A"/><path d="M96 84 Q134 68 170 98 Q144 88 122 92 Q140 104 152 118 Q124 100 96 92 Z" fill="#6B8E58"/><path d="M94 86 Q74 108 66 136 Q82 118 92 98 Q106 118 118 134 Q112 108 94 86 Z" fill="#7FA36B" opacity="0.88"/><circle cx="88" cy="88" r="5" fill="#8C6B4F"/><circle cx="97" cy="90" r="4.8" fill="#9E7B5C"/></svg>`,
+
+      personElder: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200"><ellipse cx="60" cy="188" rx="28" ry="6.5" fill="#8C746B" opacity="0.18"/><ellipse cx="48" cy="185" rx="9" ry="4.5" fill="#6E5042"/><ellipse cx="70" cy="183" rx="9" ry="4.5" fill="#6E5042"/><path d="M40 94 Q34 140 36 182 L82 182 Q84 140 78 94 Z" fill="#F2BA9A" stroke="#B77E64" stroke-width="1.4"/><path d="M36 170 L82 170 L82 182 L36 182 Z" fill="#7FA36B" opacity="0.82"/><path d="M40 96 Q36 74 58 72 Q80 74 78 96 Z" fill="#B8A4E3"/><path d="M38 96 Q44 74 68 74 Q82 92 78 134 Q62 126 38 96 Z" fill="#8FB17A" stroke="#5E7E4C" stroke-width="1.3"/><path d="M76 88 Q88 104 84 122" fill="none" stroke="#C89373" stroke-width="7" stroke-linecap="round"/><path d="M76 122 Q86 116 94 122 L92 152 Q84 156 76 152 Z" fill="#E8D2B5" stroke="#B79A76" stroke-width="1.4"/><circle cx="48" cy="48" r="9.5" fill="#CFC6D0"/><circle cx="60" cy="52" r="18" fill="#D5A07D"/><path d="M42 50 Q44 32 62 34 Q78 36 78 52 Q68 42 56 44 Q46 44 42 50 Z" fill="#E4DDE6"/><circle cx="60" cy="47" r="1.6" fill="#B53017"/><circle cx="55" cy="53" r="1.9" fill="#3B2F4A"/><circle cx="67" cy="53" r="1.9" fill="#3B2F4A"/><path d="M57 60 Q61 64 66 60" fill="none" stroke="#3B2F4A" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+
+      personFamily: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 200"><ellipse cx="76" cy="188" rx="52" ry="7" fill="#8C746B" opacity="0.18"/><path d="M40 132 L40 182 M62 132 L62 180" stroke="#594B6A" stroke-width="11" stroke-linecap="round"/><path d="M30 144 Q30 88 38 74 Q51 70 64 74 Q74 88 74 144 Z" fill="#C9C0E8" stroke="#7C6BC4" stroke-width="1.3"/><circle cx="51" cy="50" r="17" fill="#C9926E"/><path d="M34 49 Q34 31 52 31 Q69 31 68 50 Q62 39 50 40 Q39 40 34 49 Z" fill="#3B2F4A"/><circle cx="46" cy="51" r="1.9" fill="#3B2F4A"/><circle cx="57" cy="51" r="1.9" fill="#3B2F4A"/><path d="M47 58 Q51.5 62 56 58" fill="none" stroke="#3B2F4A" stroke-width="1.8" stroke-linecap="round"/><path d="M70 86 Q82 106 86 122" fill="none" stroke="#C9926E" stroke-width="6.5" stroke-linecap="round"/><path d="M100 154 L97 182 M116 154 L120 180" stroke="#7FA36B" stroke-width="8" stroke-linecap="round"/><path d="M92 158 Q92 118 108 116 Q124 118 124 158 Z" fill="#F5B885" stroke="#C87B3A" stroke-width="1.3"/><path d="M95 126 Q90 124 86 122" fill="none" stroke="#D5A07D" stroke-width="5.5" stroke-linecap="round"/><circle cx="108" cy="96" r="15" fill="#D5A07D"/><path d="M93 95 Q94 78 109 79 Q124 80 123 96 Q116 86 106 87 Q97 88 93 95 Z" fill="#3B2F4A"/><circle cx="103" cy="97" r="1.8" fill="#3B2F4A"/><circle cx="113" cy="97" r="1.8" fill="#3B2F4A"/><path d="M104 103 Q108 107 112 103" fill="none" stroke="#3B2F4A" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+
+      taraCurious: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200"><circle cx="80" cy="96" r="70" fill="#FCE8DA" opacity="0.72"/><path d="M32 184 Q34 128 60 116 L100 116 Q126 128 128 184 Z" fill="#E8D2B5" stroke="#9C7F5D" stroke-width="2" stroke-linejoin="round"/><polygon points="70,118 90,118 80,148" fill="#FFFDF9"/><path d="M52 112 Q80 128 108 112 Q112 126 100 132 Q80 140 58 132 Q48 126 52 112 Z" fill="#9E8AD4" stroke="#5B4B9E" stroke-width="1.4"/><path d="M96 128 Q112 146 110 174 L96 172 Q96 150 88 132 Z" fill="#9E8AD4" stroke="#5B4B9E" stroke-width="1.3"/><rect x="40" y="142" width="32" height="40" rx="5" transform="rotate(-8 56 162)" fill="#FFFDF9" stroke="#C9AD88" stroke-width="2"/><circle cx="55" cy="171" r="2.6" fill="#F2994A"/><g transform="translate(106 106)"><line x1="11" y1="11" x2="22" y2="26" stroke="#7A5A3A" stroke-width="4.5" stroke-linecap="round"/><circle cx="0" cy="0" r="14" fill="#DCE4F2" fill-opacity="0.58" stroke="#D99B3D" stroke-width="3.4"/></g><rect x="72" y="96" width="16" height="22" rx="6" fill="#C9926E"/><circle cx="80" cy="72" r="29" fill="#D5A07D"/><path d="M48 74 Q46 38 80 34 Q114 38 112 74 Q109 92 104 94 Q106 72 99 56 Q80 54 62 56 Q54 72 56 94 Q51 92 48 74 Z" fill="#3B2F4A"/><path d="M54 46 Q78 28 106 42 Q88 38 54 46 Z" fill="#7C6BC4" stroke="#5B4B9E" stroke-width="1.4"/><path d="M62 64 Q69 60 74 65" fill="none" stroke="#3B2F4A" stroke-width="2.2" stroke-linecap="round"/><path d="M86 62 Q92 56 99 61" fill="none" stroke="#3B2F4A" stroke-width="2.2" stroke-linecap="round"/><circle cx="69" cy="72" r="3.2" fill="#3B2F4A"/><circle cx="91" cy="72" r="3.2" fill="#3B2F4A"/><path d="M74 86 Q82 90 88 84" fill="none" stroke="#3B2F4A" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+
+      taraListening: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200"><circle cx="80" cy="96" r="70" fill="#EBE4F7" opacity="0.82"/><path d="M122 60 Q130 72 122 84" fill="none" stroke="#7C6BC4" stroke-width="3" stroke-linecap="round"/><path d="M131 52 Q142 72 131 92" fill="none" stroke="#F2994A" stroke-width="2.6" stroke-linecap="round"/><path d="M38 62 Q30 72 38 82" fill="none" stroke="#B8A4E3" stroke-width="2.6" stroke-linecap="round"/><path d="M32 184 Q34 128 60 116 L100 116 Q126 128 128 184 Z" fill="#E8D2B5" stroke="#9C7F5D" stroke-width="2" stroke-linejoin="round"/><polygon points="70,118 90,118 80,148" fill="#FFFDF9"/><path d="M52 112 Q80 128 108 112 Q112 126 100 132 Q80 140 58 132 Q48 126 52 112 Z" fill="#9E8AD4" stroke="#5B4B9E" stroke-width="1.4"/><rect x="44" y="146" width="54" height="36" rx="5" fill="#FFFDF9" stroke="#C9AD88" stroke-width="2"/><line x1="71" y1="146" x2="71" y2="182" stroke="#DEC8AE" stroke-width="1.6"/><g transform="rotate(4 80 78)"><rect x="72" y="96" width="16" height="22" rx="6" fill="#C9926E"/><circle cx="80" cy="72" r="29" fill="#D5A07D"/><path d="M48 74 Q46 38 80 34 Q114 38 112 74 Q109 92 104 94 Q106 72 99 56 Q80 54 62 56 Q54 72 56 94 Q51 92 48 74 Z" fill="#3B2F4A"/><path d="M54 46 Q78 28 106 42 Q88 38 54 46 Z" fill="#7C6BC4" stroke="#5B4B9E" stroke-width="1.4"/><circle cx="69" cy="72" r="3.4" fill="#3B2F4A"/><circle cx="91" cy="72" r="3.4" fill="#3B2F4A"/><path d="M74 85 Q80 90 86 85" fill="none" stroke="#3B2F4A" stroke-width="2.2" stroke-linecap="round"/></g></svg>`,
+
+      taraThinking: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200"><circle cx="80" cy="96" r="70" fill="#DCE4F2" opacity="0.72"/><circle cx="118" cy="48" r="3.4" fill="#B8A4E3"/><circle cx="128" cy="36" r="5" fill="#EBE4F7" stroke="#7C6BC4" stroke-width="1.6"/><circle cx="136" cy="24" r="3.5" fill="#F7CDB0"/><path d="M32 184 Q34 128 60 116 L100 116 Q126 128 128 184 Z" fill="#E8D2B5" stroke="#9C7F5D" stroke-width="2" stroke-linejoin="round"/><polygon points="70,118 90,118 80,148" fill="#FFFDF9"/><path d="M52 112 Q80 128 108 112 Q112 126 100 132 Q80 140 58 132 Q48 126 52 112 Z" fill="#9E8AD4" stroke="#5B4B9E" stroke-width="1.4"/><rect x="72" y="96" width="16" height="22" rx="6" fill="#C9926E"/><circle cx="80" cy="72" r="29" fill="#D5A07D"/><path d="M48 74 Q46 38 80 34 Q114 38 112 74 Q109 92 104 94 Q106 72 99 56 Q80 54 62 56 Q54 72 56 94 Q51 92 48 74 Z" fill="#3B2F4A"/><path d="M54 46 Q78 28 106 42 Q88 38 54 46 Z" fill="#7C6BC4" stroke="#5B4B9E" stroke-width="1.4"/><circle cx="71" cy="70" r="3" fill="#3B2F4A"/><circle cx="93" cy="70" r="3" fill="#3B2F4A"/><path d="M76 86 Q81 84 85 86" fill="none" stroke="#3B2F4A" stroke-width="2.2" stroke-linecap="round"/><line x1="94" y1="104" x2="112" y2="90" stroke="#F2994A" stroke-width="4.2" stroke-linecap="round"/><circle cx="90" cy="100" r="7.5" fill="#D5A07D" stroke="#B6805E" stroke-width="1.2"/></svg>`,
+
+      taraPleased: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200"><circle cx="80" cy="96" r="70" fill="#E6EFE0" opacity="0.86"/><path d="M126 42 L128.5 48 L135 50.5 L128.5 53 L126 59 L123.5 53 L117 50.5 L123.5 48 Z" fill="#F2994A"/><path d="M36 52 L37.8 56.5 L42.5 58 L37.8 59.5 L36 64 L34.2 59.5 L29.5 58 L34.2 56.5 Z" fill="#7FA36B"/><path d="M32 184 Q34 128 60 116 L100 116 Q126 128 128 184 Z" fill="#E8D2B5" stroke="#9C7F5D" stroke-width="2" stroke-linejoin="round"/><polygon points="70,118 90,118 80,148" fill="#FFFDF9"/><path d="M52 112 Q80 128 108 112 Q112 126 100 132 Q80 140 58 132 Q48 126 52 112 Z" fill="#9E8AD4" stroke="#5B4B9E" stroke-width="1.4"/><g transform="translate(80 160)"><rect x="-24" y="-18" width="48" height="36" rx="8" fill="#FFFDF9" stroke="#7FA36B" stroke-width="2.2"/><circle cx="0" cy="0" r="10" fill="#E6EFE0"/><path d="M-5 0 L-1 4 L6 -4" fill="none" stroke="#3E5C2E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="72" y="96" width="16" height="22" rx="6" fill="#C9926E"/><circle cx="80" cy="72" r="29" fill="#D5A07D"/><path d="M48 74 Q46 38 80 34 Q114 38 112 74 Q109 92 104 94 Q106 72 99 56 Q80 54 62 56 Q54 72 56 94 Q51 92 48 74 Z" fill="#3B2F4A"/><path d="M54 46 Q78 28 106 42 Q88 38 54 46 Z" fill="#7C6BC4" stroke="#5B4B9E" stroke-width="1.4"/><path d="M63 72 Q69 65 75 72" fill="none" stroke="#3B2F4A" stroke-width="2.6" stroke-linecap="round"/><path d="M85 72 Q91 65 97 72" fill="none" stroke="#3B2F4A" stroke-width="2.6" stroke-linecap="round"/><path d="M71 84 Q80 93 89 84" fill="none" stroke="#3B2F4A" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+
+      brassBell: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bb-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE6AE"/><stop offset="48%" stop-color="#F2994A"/><stop offset="100%" stop-color="#BA6A19"/></linearGradient></defs><path d="M32 6 C28 6 26 9 26 12 C26 14 29 15 32 15 C35 15 38 14 38 12" fill="none" stroke="#A64D0A" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="18" r="3.5" fill="none" stroke="#BA6A19" stroke-width="2.4"/><path d="M20 40 C20 27 24 20 32 20 C40 20 44 27 44 40 L50 48 L14 48 Z" fill="url(#bb-brass)" stroke="#3B2F4A" stroke-width="2.4" stroke-linejoin="round"/><circle cx="32" cy="52" r="4.8" fill="#F2994A" stroke="#3B2F4A" stroke-width="2.2"/></svg>`,
+
+      cluePothole: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="#FFE8E2" stroke="#FF6B4A" stroke-width="2.4"/><path d="M12 34 L52 34 L54 47 L10 47 Z" fill="#E8D2B5" stroke="#9E7E5F" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="32" cy="37" rx="13" ry="6" fill="#3B2F4A" stroke="#FF6B4A" stroke-width="2"/><path d="M32 13 L41 27 L23 27 Z" fill="#FF6B4A" stroke="#FFFDF9" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 18.5 L32 22.4" stroke="#FFFDF9" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+
+      clueGarbage: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="#FDEFD9" stroke="#F2994A" stroke-width="2.4"/><line x1="12" y1="47" x2="52" y2="47" stroke="#A64D0A" stroke-width="2.2" stroke-linecap="round"/><path d="M16 46 Q15 32 25 28 L24 21 L32 24 L38 20 L37 28 Q47 32 48 46 Z" fill="#F2B26B" stroke="#A64D0A" stroke-width="1.8" stroke-linejoin="round"/><path d="M24 29 Q31 33 38 29" fill="none" stroke="#3B2F4A" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+
+      clueStreetlight: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="#F2ECF9" stroke="#FF6B4A" stroke-width="2.4"/><path d="M24 50 L24 20 Q24 14 31 14 L38 14" fill="none" stroke="#3B2F4A" stroke-width="3" stroke-linecap="round"/><line x1="18" y1="50" x2="30" y2="50" stroke="#3B2F4A" stroke-width="3" stroke-linecap="round"/><polygon points="32,19 44,19 42,32 34,32" fill="#DCE4F2" stroke="#3B2F4A" stroke-width="2"/><line x1="29" y1="39" x2="49" y2="19" stroke="#FF6B4A" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+
+      clueClear: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="#E6EFE0" stroke="#7FA36B" stroke-width="2.4"/><circle cx="32" cy="32" r="15" fill="#3E5C2E" stroke="#FFFDF9" stroke-width="2"/><path d="M24 32.5 L29.5 38 L41 26" fill="none" stroke="#FFFDF9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+
+      voiceRibbon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" id="live-voice-ribbon"><defs><linearGradient id="vr-live-main" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7C6BC4" stop-opacity="0.18"/><stop offset="18%" stop-color="#7C6BC4" stop-opacity="0.92"/><stop offset="48%" stop-color="#B8A4E3" stop-opacity="0.95"/><stop offset="72%" stop-color="#F7CDB0" stop-opacity="0.95"/><stop offset="88%" stop-color="#F2994A" stop-opacity="0.94"/><stop offset="100%" stop-color="#F2994A" stop-opacity="0.18"/></linearGradient><linearGradient id="vr-live-soft" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#B8A4E3" stop-opacity="0"/><stop offset="32%" stop-color="#7C6BC4" stop-opacity="0.34"/><stop offset="68%" stop-color="#F2994A" stop-opacity="0.38"/><stop offset="100%" stop-color="#F7CDB0" stop-opacity="0"/></linearGradient></defs><path id="vr-soft-path" d="M6 56 C62 12, 118 98, 180 54 C242 10, 298 98, 354 54" fill="none" stroke="url(#vr-live-soft)" stroke-width="24" stroke-linecap="round"/><path id="vr-main-path" d="M8 56 C64 20, 120 92, 180 54 C240 16, 296 90, 352 54" fill="none" stroke="url(#vr-live-main)" stroke-width="11" stroke-linecap="round"/><g id="vr-g-hi" transform="translate(88 46)"><circle r="22" fill="#FFFDF9" stroke="#7C6BC4" stroke-width="2.2"/><circle r="18" fill="#EBE4F7" opacity="0.6"/><text x="0" y="7" text-anchor="middle" font-family="'Mukta','Noto Sans Devanagari',sans-serif" font-size="21" font-weight="700" fill="#4E3E8C">अ</text></g><g id="vr-g-te" transform="translate(180 54)"><circle r="24" fill="#FFFDF9" stroke="#B8A4E3" stroke-width="2.4"/><circle r="19.5" fill="#FCE8DA" opacity="0.65"/><text x="0" y="7" text-anchor="middle" font-family="'Noto Sans Telugu','Mukta',sans-serif" font-size="21" font-weight="700" fill="#3B2F4A">అ</text></g><g id="vr-g-en" transform="translate(272 60)"><circle r="22" fill="#FFFDF9" stroke="#F2994A" stroke-width="2.2"/><circle r="18" fill="#FDE7CF" opacity="0.62"/><text x="0" y="7" text-anchor="middle" font-family="'Baloo 2','Mukta',sans-serif" font-size="21" font-weight="700" fill="#A64D0A">A</text></g></svg>`,
+    };
+
+    // Mount static chrome art
+    document.getElementById('horizon-layer').innerHTML = SVG.horizonBackdrop;
+    document.getElementById('arch-layer').innerHTML = SVG.archFrame;
+    document.getElementById('bell-slot').innerHTML = SVG.brassBell;
+
+    // ---------------- State definitions (all 11 states) ----------------
+    const STATES = {
+      playing: {
+        status: 'Walking', tone: 'sage', pulse: true, moving: true, dim: false,
+        tara: 'curious', progress: 3, progressText: 'Beat 3 of 10',
+        caption: '“Chor thela lekar bhaaga tha. Aage raasta kaisa hai?”',
+        pauseLabel: 'Pause', slot: () => '',
+      },
+      stopped: {
+        status: 'Stopped', tone: 'orange', pulse: false, moving: false, dim: false,
+        tara: 'curious', progress: 3, progressText: 'Beat 3 of 10',
+        caption: '“Ruk kyun gaye? Jab ready ho, aage badhna.”',
+        pauseLabel: 'Pause',
+        slot: () => `<div class="notice-card" data-tone="orange"><p class="notice-title">Story paused with your steps</p><p class="notice-text">Tara checks in only once per stop, so take your time crossing the road.</p></div>`,
+      },
+      listening: {
+        status: 'Listening', tone: 'lavender', pulse: true, moving: false, dim: false,
+        tara: 'listening', progress: 3, progressText: 'Question 1 of 3',
+        caption: '“Aage kya dikh raha hai? Ab bol sakte ho.”',
+        pauseLabel: 'Pause',
+        slot: () => `<div class="ribbon-card"><div class="ribbon-visual" id="ribbon-slot">${SVG.voiceRibbon}</div><p class="ribbon-cue">Speak now — sun rahi hoon</p><p class="ribbon-sub">Hindi, Hinglish, English and 9 more languages</p><button type="button" class="btn btn-primary btn-full" id="btn-finish-speaking">Tap when done</button></div>`,
+      },
+      thinking: {
+        status: 'Checking', tone: 'muted', pulse: true, moving: false, dim: false,
+        tara: 'thinking', progress: 3, progressText: 'Question 1 of 3',
+        caption: '“Ek second… samajh rahi hoon.”',
+        pauseLabel: 'Pause',
+        slot: () => `<div class="notice-card" data-tone="lavender"><p class="notice-title">Matching your clue</p><p class="notice-text">If this takes more than 5 seconds, tap choices open automatically.</p><div class="thinking-dots" aria-hidden="true"><span></span><span></span><span></span></div></div><button type="button" class="btn btn-secondary btn-full" id="btn-open-tap">Tap a choice instead</button>`,
       },
       clue: {
-        POTHOLE: '../../app/src/ui/art/clue-pothole.svg',
-        GARBAGE: '../../app/src/ui/art/clue-garbage.svg',
-        STREETLIGHT: '../../app/src/ui/art/clue-streetlight.svg',
-        CLEAR: '../../app/src/ui/art/clue-clear.svg',
+        status: 'Clue found', tone: 'sage', pulse: false, moving: true, dim: false,
+        tara: 'pleased', progress: 4, progressText: 'Beat 4 of 10',
+        caption: '“Light band. Isiliye kisi ne chehra nahi dekha.”',
+        pauseLabel: 'Pause',
+        slot: () => `<div class="notebook-card"><div class="notebook-icon">${SVG.clueStreetlight}</div><div class="notebook-copy"><p class="notebook-title">Broken streetlight saved</p><p class="notebook-detail">Added to Tara’s notebook as a draft. You review it before sharing.</p></div><div class="notebook-tick" aria-label="Logged"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`,
+      },
+      tap: {
+        status: 'Tap answer', tone: 'orange', pulse: false, moving: false, dim: false,
+        tara: 'curious', progress: 3, progressText: 'Question 1 of 3',
+        caption: '“Koi baat nahi — neeche se jo dikhe woh chuno.”',
+        pauseLabel: 'Pause',
+        slot: () => `<div class="tap-grid" role="group" aria-label="Choose what you see ahead">
+          <button type="button" class="tap-tile" data-kind="problem" data-choice="POTHOLE"><span class="tap-tile-icon">${SVG.cluePothole}</span><span>Pothole</span></button>
+          <button type="button" class="tap-tile" data-kind="problem" data-choice="GARBAGE"><span class="tap-tile-icon">${SVG.clueGarbage}</span><span>Garbage</span></button>
+          <button type="button" class="tap-tile" data-kind="problem" data-choice="STREETLIGHT"><span class="tap-tile-icon">${SVG.clueStreetlight}</span><span>Broken light</span></button>
+          <button type="button" class="tap-tile" data-kind="clear" data-choice="CLEAR"><span class="tap-tile-icon">${SVG.clueClear}</span><span>All clear</span></button>
+        </div>`,
+      },
+      paused: {
+        status: 'Paused', tone: 'muted', pulse: false, moving: false, dim: true,
+        tara: 'thinking', progress: 3, progressText: 'Beat 3 of 10',
+        caption: '“Saans lo, main yahin rukti hoon.”',
+        pauseLabel: 'Resume walk',
+        slot: () => `<div class="notice-card"><p class="notice-title">Walk paused</p><p class="notice-text">Audio and recording are stopped. Resume from the same sentence.</p></div>`,
+      },
+      offline: {
+        status: 'Offline', tone: 'orange', pulse: false, moving: false, dim: false,
+        tara: 'curious', progress: 3, progressText: 'Beat 3 of 10',
+        caption: '“Network kamzor hai. Story chalegi, jawab tap karke do.”',
+        pauseLabel: 'Pause',
+        slot: () => `<div class="notice-card" data-tone="orange"><p class="notice-title">Playing from downloaded story</p><p class="notice-text">Reports are saved safely on your phone and sent when you reconnect.</p></div><button type="button" class="btn btn-primary btn-full" id="btn-offline-tap">Continue with taps</button>`,
+      },
+      denied: {
+        status: 'Mic off', tone: 'coral', pulse: false, moving: false, dim: true,
+        tara: 'listening', progress: 3, progressText: 'Question 1 of 3',
+        caption: '“Awaz nahi aa rahi? Tap karke case aage badhate hain.”',
+        pauseLabel: 'Pause',
+        slot: () => `<div class="notice-card" data-tone="coral"><p class="notice-title">Microphone permission is off</p><p class="notice-text">You can finish the whole story using tap answers without the mic.</p></div><div class="state-actions"><button type="button" class="btn btn-primary" id="btn-denied-tap">Use taps</button><button type="button" class="btn btn-secondary" id="btn-denied-mic">Try mic</button></div>`,
+      },
+      error: {
+        status: 'Voice timeout', tone: 'coral', pulse: false, moving: false, dim: false,
+        tara: 'thinking', progress: 3, progressText: 'Question 1 of 3',
+        caption: '“Server se jawab late hua. Koi baat nahi, dobara try karo ya tap karo.”',
+        pauseLabel: 'Pause',
+        slot: () => `<div class="notice-card" data-tone="coral"><p class="notice-title">Couldn’t confirm speech in 5 seconds</p><p class="notice-text">Nothing was lost. Pick what you saw below or try speaking once more.</p></div><div class="state-actions"><button type="button" class="btn btn-primary" id="btn-err-tap">Tap answer</button><button type="button" class="btn btn-secondary" id="btn-err-retry">Retry voice</button></div>`,
+      },
+      loading: {
+        status: 'Loading', tone: 'muted', pulse: true, moving: false, dim: true,
+        tara: 'thinking', progress: 0, progressText: 'Preparing Case 1',
+        caption: 'Preparing Case 1, Gayab Ghanti…',
+        pauseLabel: 'Pause',
+        slot: () => `<div class="skeleton-bar"></div><div class="skeleton-bar short"></div><div class="skeleton-bar tall"></div>`,
       },
     };
 
-    const ICONS = {
-      pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/></svg>',
-      play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z"/></svg>',
-      stop: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>',
-      mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>',
-      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>',
-      wifiOff: '<svg class="notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.6M16.7 11a10 10 0 0 1 2.3 1.9M1.4 9.1a15 15 0 0 1 4.7-3.4M10.7 5a15 15 0 0 1 11.9 4.1"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>',
-      alert: '<svg class="notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>',
-      refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>',
-    };
+    // ---------------- 2.5D First-Person Vanishing-Point Engine ----------------
+    const propsLayer = document.getElementById('props-layer');
+    const streetWorld = document.getElementById('street-world');
+    const streetStage = document.getElementById('street-stage');
 
-    const STATES = [
-      { id: 'playing', label: 'Walk' },
-      { id: 'stopped', label: 'Stopped' },
-      { id: 'listening', label: 'Listening' },
-      { id: 'thinking', label: 'Thinking' },
-      { id: 'clue', label: 'Clue found' },
-      { id: 'tap', label: 'Tap fallback' },
-      { id: 'paused', label: 'Paused' },
-      { id: 'offline', label: 'Offline' },
-      { id: 'denied', label: 'Mic denied' },
-      { id: 'error', label: 'Error' },
-      { id: 'loading', label: 'Loading' },
+    // Curated rhythmic sequence of street props on left & right sides
+    const propItems = [
+      // z in [0, 1.15]; spread evenly so horizon -> foreground always looks lush
+      { kind: 'shop', side: -1, z: 0.08, laneX: 1.05, width: 220, yShift: 0.14 },
+      { kind: 'shop', side: 1, z: 0.24, laneX: 1.05, width: 220, yShift: 0.14 },
+      { kind: 'palm', side: -1, z: 0.34, laneX: 0.86, width: 170, yShift: 0.12 },
+      { kind: 'lamp', side: -1, z: 0.44, laneX: 0.60, width: 120, yShift: 0.16, slotIdx: 1 },
+      { kind: 'shop', side: -1, z: 0.56, laneX: 1.04, width: 220, yShift: 0.14 },
+      { kind: 'elder', side: -1, z: 0.64, laneX: 0.56, width: 92, yShift: 0.18 },
+      { kind: 'lamp', side: 1, z: 0.72, laneX: 0.58, width: 126, yShift: 0.16, slotIdx: 0 },
+      { kind: 'palm', side: 1, z: 0.79, laneX: 0.86, width: 170, yShift: 0.12 },
+      { kind: 'family', side: -1, z: 0.82, laneX: 0.68, width: 112, yShift: 0.18 },
+      { kind: 'shop', side: 1, z: 0.90, laneX: 1.06, width: 220, yShift: 0.14 },
+      { kind: 'lamp', side: 1, z: 0.96, laneX: 0.62, width: 120, yShift: 0.16, slotIdx: 2 },
     ];
 
-    let activeState = 'playing';
-    let lampDark = false;
-    let reducedMotion = false;
-
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('chrome') === 'off') {
-      document.body.classList.add('no-chrome');
-    }
-    if (params.get('state') && STATES.some(s => s.id === params.get('state'))) {
-      activeState = params.get('state');
-    }
-    if (params.get('lamp') === 'dark') {
-      lampDark = true;
-    }
-    if (params.get('motion') === 'reduced') {
-      reducedMotion = true;
-      document.documentElement.dataset.reducedMotion = 'true';
+    function markupForProp(item, useDarkLamp) {
+      if (item.kind === 'shop') return item.side < 0 ? SVG.shopLeft : SVG.shopRight;
+      if (item.kind === 'palm') return SVG.palm;
+      if (item.kind === 'elder') return SVG.personElder;
+      if (item.kind === 'family') return SVG.personFamily;
+      if (item.kind === 'lamp') {
+        const isDark = useDarkLamp && item.slotIdx % 2 === 0;
+        return isDark ? SVG.lampDark : SVG.lampGlow;
+      }
+      return SVG.palm;
     }
 
-    const walkApp = document.getElementById('walkApp');
-    const stateChips = document.getElementById('stateChips');
-    const lampToggle = document.getElementById('lampToggle');
-    const motionToggle = document.getElementById('motionToggle');
-    const lampsTrack = document.getElementById('lampsTrack');
-    const taraImg = document.getElementById('taraImg');
-    const statusPill = document.getElementById('statusPill');
-    const statusText = document.getElementById('statusText');
-    const beatTag = document.getElementById('beatTag');
-    const progressFill = document.getElementById('progressFill');
-    const progressLabel = document.getElementById('progressLabel');
-    const captionCard = document.getElementById('captionCard');
-    const speakerLine = document.getElementById('speakerLine');
-    const captionContent = document.getElementById('captionContent');
-    const stateSlot = document.getElementById('stateSlot');
-    const controlsStack = document.getElementById('controlsStack');
+    const propNodes = propItems.map((item) => {
+      const el = document.createElement('div');
+      el.className = 'street-prop';
+      el.style.width = `${item.width}px`;
+      el.innerHTML = markupForProp(item, false);
+      propsLayer.appendChild(el);
+      return { item, el, isDarkRendered: false };
+    });
 
-    function buildChips() {
-      stateChips.innerHTML = STATES.map(s => (
-        `<button class="preview-chip" type="button" data-state="${s.id}" aria-pressed="${s.id === activeState}">${s.label}</button>`
-      )).join('');
-      stateChips.querySelectorAll('button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeState = btn.dataset.state;
-          render();
-        });
-      });
-    }
-
-    function renderLamps() {
-      const slots = [0, 1, 2, 3].map(i => {
-        const isDark = lampDark && i % 2 === 0;
-        const src = isDark ? ART.lampDark : ART.lampGlow;
-        const cls = isDark ? 'lamp-img' : 'lamp-img lamp-glow-flicker';
-        return `<div class="lamp-slot"><img class="${cls}" src="${src}" alt="" /></div>`;
-      }).join('');
-      lampsTrack.innerHTML = slots;
-    }
-
-    function defaultControls() {
-      return `
-        <div class="controls-row weighted">
-          <button class="btn btn-secondary" type="button" data-action="pause">${ICONS.pause}<span>Pause</span></button>
-          <button class="btn btn-end" type="button" data-action="end">${ICONS.stop}<span>End</span></button>
-        </div>
-        <p class="foot-note">Traffic pehle, Tara baad mein. One earbud or low volume.</p>
-      `;
-    }
-
-    function render() {
-      stateChips.querySelectorAll('button').forEach(btn => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.state === activeState));
-      });
-      lampToggle.setAttribute('aria-pressed', String(lampDark));
-      lampToggle.textContent = lampDark ? 'Lamp: broken' : 'Lamp: glow';
-      motionToggle.setAttribute('aria-pressed', String(reducedMotion));
-      motionToggle.textContent = reducedMotion ? 'Motion: reduced' : 'Motion: on';
-
-      renderLamps();
-
-      walkApp.classList.remove('is-walking', 'is-listening', 'is-dimmed');
-      captionCard.dataset.accent = 'lamp';
-      speakerLine.dataset.tone = 'lamp';
-      stateSlot.innerHTML = '';
-      controlsStack.innerHTML = defaultControls();
-
-      let mood = 'curious';
-
-      switch (activeState) {
-        case 'playing':
-          walkApp.classList.add('is-walking');
-          mood = 'curious';
-          statusPill.dataset.tone = 'walk';
-          statusText.textContent = 'Walking';
-          beatTag.textContent = 'Q1 (2:00)';
-          progressFill.style.width = '34%';
-          progressLabel.textContent = 'Beat 3 of 10';
-          speakerLine.textContent = 'Inspector Tara';
-          captionContent.innerHTML = `
-            <p class="caption-text">“Chor thela lekar bhaaga tha. Aage raasta kaisa hai?”</p>
-            <p class="caption-sub">Keep walking. The lane moves with your steps.</p>
-          `;
-          break;
-
-        case 'stopped':
-          mood = 'curious';
-          statusPill.dataset.tone = 'walk';
-          statusText.textContent = 'Stopped (6s)';
-          beatTag.textContent = 'Paused by stop';
-          progressFill.style.width = '34%';
-          progressLabel.textContent = 'Beat 3 of 10';
-          speakerLine.textContent = 'Inspector Tara';
-          captionContent.innerHTML = `
-            <p class="caption-text">“Ruk kyun gaye?”</p>
-            <p class="caption-sub">No rush — take care at the crossing. Start walking when it is safe and I’ll continue.</p>
-          `;
-          stateSlot.innerHTML = `
-            <div class="notice-strip" data-tone="lamp">
-              ${ICONS.alert}
-              <span>Audio paused at the exact sentence. She asks only once per stop.</span>
-            </div>
-          `;
-          break;
-
-        case 'listening':
-          walkApp.classList.add('is-listening');
-          mood = 'listening';
-          statusPill.dataset.tone = 'alert';
-          statusText.textContent = 'Listening (0:04)';
-          beatTag.textContent = 'Q1 answer';
-          progressFill.style.width = '36%';
-          progressLabel.textContent = 'Speak now';
-          speakerLine.textContent = 'Your turn (Hinglish, Hindi, English)';
-          captionContent.innerHTML = `
-            <p class="caption-text">“Aage raasta kaisa hai?”</p>
-            <p class="caption-sub">Say what you see — e.g. “gadda hai” or “light band hai”.</p>
-          `;
-          stateSlot.innerHTML = `
-            <div class="listen-meter" aria-label="Voice level meter active">
-              <div class="meter-bars" aria-hidden="true">
-                <span class="meter-bar"></span>
-                <span class="meter-bar"></span>
-                <span class="meter-bar"></span>
-                <span class="meter-bar"></span>
-                <span class="meter-bar"></span>
-                <span class="meter-bar"></span>
-                <span class="meter-bar"></span>
-              </div>
-              <div class="meter-copy">
-                <div class="meter-title">Bolo, sun rahi hoon</div>
-                <div class="meter-sub">Stops on silence or at 12 seconds</div>
-              </div>
-            </div>
-          `;
-          controlsStack.innerHTML = `
-            <button class="btn btn-primary" type="button" data-action="finish-voice">${ICONS.check}<span>Tap to finish speaking</span></button>
-            <div class="controls-row weighted">
-              <button class="btn btn-secondary" type="button" data-action="pause">${ICONS.pause}<span>Pause</span></button>
-              <button class="btn btn-end" type="button" data-action="end">${ICONS.stop}<span>End</span></button>
-            </div>
-          `;
-          break;
-
-        case 'thinking':
-          mood = 'thinking';
-          statusPill.dataset.tone = 'muted';
-          statusText.textContent = 'Checking';
-          beatTag.textContent = 'Q1 matching';
-          progressFill.style.width = '38%';
-          progressLabel.textContent = 'Beat 3 of 10';
-          speakerLine.textContent = 'Inspector Tara';
-          captionContent.innerHTML = `
-            <p class="caption-text">“Ek second, dekh rahi hoon...”</p>
-            <p class="caption-sub">Matching your answer to the lane.</p>
-          `;
-          stateSlot.innerHTML = `
-            <div class="thinking-strip" role="status" aria-live="polite">
-              <div class="thinking-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span>Switching to tap choices automatically if this takes over 5 seconds.</span>
-            </div>
-          `;
-          controlsStack.innerHTML = `
-            <button class="btn btn-secondary" type="button" data-action="to-tap"><span>Tap a choice instead</span></button>
-            <div class="controls-row weighted">
-              <button class="btn btn-secondary" type="button" data-action="pause">${ICONS.pause}<span>Pause</span></button>
-              <button class="btn btn-end" type="button" data-action="end">${ICONS.stop}<span>End</span></button>
-            </div>
-          `;
-          break;
-
-        case 'clue': {
-          walkApp.classList.add('is-walking');
-          mood = 'pleased';
-          const isLightClue = lampDark;
-          statusPill.dataset.tone = 'teal';
-          statusText.textContent = 'Clue found';
-          beatTag.textContent = 'B3 (2:45)';
-          progressFill.style.width = '46%';
-          progressLabel.textContent = '1 draft saved';
-          captionCard.dataset.accent = 'teal';
-          speakerLine.dataset.tone = 'teal';
-          speakerLine.textContent = 'Inspector Tara, Clue 1';
-          captionContent.innerHTML = isLightClue
-            ? `<p class="caption-text">“Light band. Isiliye kisi ne chehra nahi dekha.”</p>`
-            : `<p class="caption-text">“Gadda! Thela yahin atka hoga. Pahiye ka nishaan dekho.”</p>`;
-          stateSlot.innerHTML = `
-            <div class="notebook-card" role="status" aria-live="polite">
-              <span class="notebook-tab">Case notebook</span>
-              <img class="notebook-icon" src="${isLightClue ? ART.clue.STREETLIGHT : ART.clue.POTHOLE}" alt="" width="56" height="56" />
-              <div class="notebook-copy">
-                <p class="notebook-heading">${isLightClue ? 'Broken streetlight' : 'Pothole (Gadda)'}</p>
-                <p class="notebook-meta">${ICONS.check.replace('<svg ', '<svg width="16" height="16" ')}<span>Draft saved, review after walk</span></p>
-              </div>
-            </div>
-          `;
-          break;
+    function syncLampVisuals(useDarkLamp) {
+      streetStage.classList.toggle('has-dark-lamp', useDarkLamp);
+      for (const node of propNodes) {
+        if (node.item.kind === 'lamp') {
+          const shouldBeDark = useDarkLamp && node.item.slotIdx % 2 === 0;
+          if (shouldBeDark !== node.isDarkRendered) {
+            node.el.innerHTML = markupForProp(node.item, useDarkLamp);
+            node.isDarkRendered = shouldBeDark;
+          }
         }
-
-        case 'tap':
-          mood = 'curious';
-          statusPill.dataset.tone = 'teal';
-          statusText.textContent = 'Tap answer';
-          beatTag.textContent = 'Q1 choose';
-          progressFill.style.width = '36%';
-          progressLabel.textContent = 'No voice needed';
-          speakerLine.textContent = 'Aage raasta kaisa hai?';
-          captionContent.innerHTML = `
-            <p class="caption-text">Pick the one you see right now.</p>
-          `;
-          stateSlot.innerHTML = `
-            <div class="tap-grid" role="group" aria-label="Street problem choices">
-              <button class="tap-choice" type="button" data-choice="POTHOLE">
-                <img src="${ART.clue.POTHOLE}" alt="" />
-                <span class="tap-choice-text">
-                  <span class="tap-choice-title">Pothole</span>
-                  <span class="tap-choice-hi">Gadda hai</span>
-                </span>
-              </button>
-              <button class="tap-choice" type="button" data-choice="GARBAGE">
-                <img src="${ART.clue.GARBAGE}" alt="" />
-                <span class="tap-choice-text">
-                  <span class="tap-choice-title">Garbage</span>
-                  <span class="tap-choice-hi">Kachra hai</span>
-                </span>
-              </button>
-              <button class="tap-choice" type="button" data-choice="STREETLIGHT">
-                <img src="${ART.clue.STREETLIGHT}" alt="" />
-                <span class="tap-choice-text">
-                  <span class="tap-choice-title">Streetlight</span>
-                  <span class="tap-choice-hi">Light band</span>
-                </span>
-              </button>
-              <button class="tap-choice" type="button" data-choice="CLEAR">
-                <img src="${ART.clue.CLEAR}" alt="" />
-                <span class="tap-choice-text">
-                  <span class="tap-choice-title">All clear</span>
-                  <span class="tap-choice-hi">Raasta saaf</span>
-                </span>
-              </button>
-            </div>
-          `;
-          stateSlot.querySelectorAll('.tap-choice').forEach(btn => {
-            btn.addEventListener('click', () => {
-              lampDark = btn.dataset.choice === 'STREETLIGHT';
-              activeState = 'clue';
-              render();
-            });
-          });
-          break;
-
-        case 'paused':
-          walkApp.classList.add('is-dimmed');
-          mood = 'thinking';
-          statusPill.dataset.tone = 'muted';
-          statusText.textContent = 'Paused';
-          beatTag.textContent = 'Beat 3 saved';
-          progressFill.style.width = '34%';
-          progressLabel.textContent = 'Progress saved';
-          speakerLine.dataset.tone = 'muted';
-          speakerLine.textContent = 'Walk paused';
-          captionContent.innerHTML = `
-            <p class="caption-text">“Case yahin ruka hai. Jab ready ho, wahin se chalte hain.”</p>
-            <p class="caption-sub">Your steps and drafts stay safe on this device.</p>
-          `;
-          controlsStack.innerHTML = `
-            <button class="btn btn-primary" type="button" data-action="resume">${ICONS.play}<span>Resume walk</span></button>
-            <button class="btn btn-end" type="button" data-action="end">${ICONS.stop}<span>End walk & review drafts</span></button>
-          `;
-          break;
-
-        case 'offline':
-          mood = 'curious';
-          statusPill.dataset.tone = 'lamp';
-          statusText.textContent = 'Offline';
-          beatTag.textContent = 'Saved locally';
-          progressFill.style.width = '36%';
-          progressLabel.textContent = 'Queued offline';
-          captionCard.dataset.accent = 'lamp';
-          speakerLine.textContent = 'Downloaded story ready';
-          captionContent.innerHTML = `
-            <p class="caption-text">No network right now. Downloaded beats still play.</p>
-            <p class="caption-sub">Tap answers save on your phone and send automatically when signal returns.</p>
-          `;
-          stateSlot.innerHTML = `
-            <div class="notice-strip" data-tone="lamp">
-              ${ICONS.wifiOff}
-              <span>Voice check needs internet. Continue with tap answers so the story never stops.</span>
-            </div>
-          `;
-          controlsStack.innerHTML = `
-            <button class="btn btn-teal" type="button" data-action="to-tap"><span>Continue with tap answers</span></button>
-            <div class="controls-row weighted">
-              <button class="btn btn-secondary" type="button" data-action="pause">${ICONS.pause}<span>Pause</span></button>
-              <button class="btn btn-end" type="button" data-action="end">${ICONS.stop}<span>End</span></button>
-            </div>
-          `;
-          break;
-
-        case 'denied':
-          walkApp.classList.add('is-dimmed');
-          mood = 'listening';
-          statusPill.dataset.tone = 'alert';
-          statusText.textContent = 'Mic off';
-          beatTag.textContent = 'Tap fallback';
-          progressFill.style.width = '34%';
-          progressLabel.textContent = 'Ready to continue';
-          captionCard.dataset.accent = 'coral';
-          speakerLine.dataset.tone = 'coral';
-          speakerLine.textContent = 'Microphone permission denied';
-          captionContent.innerHTML = `
-            <p class="caption-text">“No problem — you can still finish the whole case with taps.”</p>
-            <p class="caption-sub">Motion sensor off? A Walk/Stop switch takes its place on this screen.</p>
-          `;
-          stateSlot.innerHTML = `
-            <div class="notice-strip" data-tone="teal">
-              ${ICONS.alert}
-              <span>Allow microphone in browser settings later if you want to answer aloud.</span>
-            </div>
-          `;
-          controlsStack.innerHTML = `
-            <button class="btn btn-primary" type="button" data-action="to-tap"><span>Use tap answers</span></button>
-            <div class="controls-row">
-              <button class="btn btn-secondary" type="button" data-action="retry-mic">${ICONS.mic}<span>Try mic</span></button>
-              <button class="btn btn-end" type="button" data-action="end">${ICONS.stop}<span>End</span></button>
-            </div>
-          `;
-          break;
-
-        case 'error':
-          walkApp.classList.add('is-dimmed');
-          mood = 'thinking';
-          statusPill.dataset.tone = 'alert';
-          statusText.textContent = 'Voice timeout';
-          beatTag.textContent = 'Q1 retry';
-          progressFill.style.width = '36%';
-          progressLabel.textContent = 'Beat 3 safe';
-          captionCard.dataset.accent = 'coral';
-          speakerLine.dataset.tone = 'coral';
-          speakerLine.textContent = 'Voice check did not respond';
-          captionContent.innerHTML = `
-            <p class="caption-text">The server took more than 5 seconds. Your walk progress is saved.</p>
-            <p class="caption-sub">Pick the problem with a tap, or try speaking once more.</p>
-          `;
-          stateSlot.innerHTML = `
-            <div class="notice-strip" data-tone="coral">
-              ${ICONS.alert}
-              <span>No report draft was lost or duplicated.</span>
-            </div>
-          `;
-          controlsStack.innerHTML = `
-            <button class="btn btn-primary" type="button" data-action="to-tap"><span>Choose with taps</span></button>
-            <div class="controls-row">
-              <button class="btn btn-secondary" type="button" data-action="retry-voice">${ICONS.refresh}<span>Retry voice</span></button>
-              <button class="btn btn-end" type="button" data-action="end">${ICONS.stop}<span>End</span></button>
-            </div>
-          `;
-          break;
-
-        case 'loading':
-          walkApp.classList.add('is-dimmed');
-          mood = 'thinking';
-          statusPill.dataset.tone = 'muted';
-          statusText.textContent = 'Loading';
-          beatTag.textContent = 'Preparing beat';
-          progressFill.style.width = '18%';
-          progressLabel.textContent = 'Buffering audio';
-          speakerLine.dataset.tone = 'muted';
-          speakerLine.textContent = 'Preparing next clue...';
-          captionContent.innerHTML = `
-            <div class="skeleton-line" aria-hidden="true"></div>
-            <div class="skeleton-line short" aria-hidden="true"></div>
-            <p class="caption-sub">Preloading beats 1–3 so your walk plays without blank waits.</p>
-          `;
-          break;
       }
-
-      taraImg.src = ART.tara[mood].src;
-      taraImg.alt = ART.tara[mood].alt;
-
-      controlsStack.querySelectorAll('[data-action]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const action = btn.dataset.action;
-          if (action === 'pause') activeState = 'paused';
-          else if (action === 'resume') activeState = 'playing';
-          else if (action === 'to-tap') activeState = 'tap';
-          else if (action === 'finish-voice') activeState = 'thinking';
-          else if (action === 'retry-mic' || action === 'retry-voice') activeState = 'listening';
-          else if (action === 'end') activeState = 'paused';
-          render();
-        });
-      });
     }
 
-    lampToggle.addEventListener('click', () => {
-      lampDark = !lampDark;
-      render();
-    });
+    let currentState = 'playing';
+    let cadenceSpm = 104;
+    let darkLamp = false;
+    let reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let bobPhase = 0;
+    let ribbonPhase = 0;
+    let lastTs = performance.now();
 
-    motionToggle.addEventListener('click', () => {
-      reducedMotion = !reducedMotion;
-      if (reducedMotion) {
-        document.documentElement.dataset.reducedMotion = 'true';
-      } else {
-        delete document.documentElement.dataset.reducedMotion;
+    function renderProps() {
+      const stageW = streetStage.clientWidth || 360;
+      const stageH = streetStage.clientHeight || 260;
+      const spreadX = Math.max(stageW * 0.62, 230);
+      const dropY = stageH * 0.42;
+
+      for (const { item, el } of propNodes) {
+        const z = item.z;
+        const p = Math.pow(z, 2.25); // true exponential-feel perspective projection
+        const scale = 0.08 + p * 1.18;
+        const x = item.side * item.laneX * spreadX * (0.14 + p * 1.12);
+        const y = p * dropY + item.yShift * stageH * p * 0.25;
+        let opacity = 1;
+        if (z < 0.16) opacity = z / 0.16;
+        else if (z > 0.96) opacity = Math.max(0, 1 - (z - 0.96) / 0.18);
+
+        // Keep dark lamp prominently legible in midground
+        el.style.zIndex = String(Math.round(z * 100));
+        el.style.opacity = opacity.toFixed(3);
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -92%) scale(${scale.toFixed(3)})`;
       }
-      render();
+    }
+
+    function animateVoiceRibbon(dt, isActive) {
+      const mainPath = document.getElementById('vr-main-path');
+      if (!mainPath) return;
+      const softPath = document.getElementById('vr-soft-path');
+      const gHi = document.getElementById('vr-g-hi');
+      const gTe = document.getElementById('vr-g-te');
+      const gEn = document.getElementById('vr-g-en');
+
+      if (!reducedMotion && isActive) {
+        ribbonPhase += dt * 3.4;
+      }
+      const level = reducedMotion ? 0.55 : 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(ribbonPhase * 1.35) * Math.cos(ribbonPhase * 0.55));
+      const amp = 14 + level * 26;
+      const c1y = 56 - amp;
+      const c2y = 56 + amp;
+      const c3y = 56 - amp * 0.85;
+      const c4y = 56 + amp * 0.85;
+      mainPath.setAttribute('d', `M8 56 C64 ${c1y.toFixed(1)}, 120 ${c2y.toFixed(1)}, 180 54 C240 ${c3y.toFixed(1)}, 296 ${c4y.toFixed(1)}, 352 54`);
+      if (softPath) {
+        softPath.setAttribute('d', `M6 56 C62 ${(c1y - 6).toFixed(1)}, 118 ${(c2y + 6).toFixed(1)}, 180 54 C242 ${(c3y - 6).toFixed(1)}, 298 ${(c4y + 6).toFixed(1)}, 354 54`);
+      }
+      const sHi = 0.94 + level * 0.14;
+      const sTe = 0.96 + (1 - level) * 0.14;
+      const sEn = 0.94 + level * 0.12;
+      if (gHi) gHi.setAttribute('transform', `translate(88 ${(48 - level * 8).toFixed(1)}) scale(${sHi.toFixed(3)})`);
+      if (gTe) gTe.setAttribute('transform', `translate(180 ${(52 + level * 7).toFixed(1)}) scale(${sTe.toFixed(3)})`);
+      if (gEn) gEn.setAttribute('transform', `translate(272 ${(58 - level * 7).toFixed(1)}) scale(${sEn.toFixed(3)})`);
+    }
+
+    function tick(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+      const st = STATES[currentState];
+      const moving = st.moving && !reducedMotion && cadenceSpm > 0;
+
+      if (moving) {
+        const speed = (cadenceSpm / 104) * 0.165; // z units per second
+        for (const node of propNodes) {
+          node.item.z += speed * dt;
+          if (node.item.z > 1.14) {
+            node.item.z -= 1.14;
+          }
+        }
+        bobPhase += dt * (cadenceSpm / 60) * Math.PI * 2;
+        const bobY = Math.sin(bobPhase) * 2.2;
+        streetWorld.style.transform = `translate3d(0, ${bobY.toFixed(2)}px, 0)`;
+      } else {
+        streetWorld.style.transform = 'translate3d(0, 0, 0)';
+      }
+
+      renderProps();
+      if (currentState === 'listening') {
+        animateVoiceRibbon(dt, true);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    // ---------------- UI State Switching ----------------
+    const els = {
+      statusPill: document.getElementById('status-pill'),
+      statusText: document.getElementById('status-text'),
+      progressFill: document.getElementById('progress-fill'),
+      progressLabel: document.getElementById('progress-label'),
+      taraSlot: document.getElementById('tara-slot'),
+      captionText: document.getElementById('caption-text'),
+      captionRow: document.getElementById('tara-caption-row'),
+      stateSlot: document.getElementById('state-slot'),
+      btnPause: document.getElementById('btn-pause'),
+      btnEnd: document.getElementById('btn-end'),
+      toggleLamp: document.getElementById('toggle-lamp'),
+      toggleMotion: document.getElementById('toggle-motion'),
+      cadenceSlider: document.getElementById('cadence-slider'),
+      cadenceVal: document.getElementById('cadence-val'),
+    };
+
+    const taraKeyMap = {
+      curious: SVG.taraCurious,
+      listening: SVG.taraListening,
+      thinking: SVG.taraThinking,
+      pleased: SVG.taraPleased,
+    };
+
+    function applyState(nextState, fromUser) {
+      if (!STATES[nextState]) nextState = 'playing';
+      const st = STATES[nextState];
+      currentState = nextState;
+
+      // Cross-fade smoothly when reduced-motion is enabled
+      if (reducedMotion && fromUser) {
+        els.captionRow.classList.add('is-fading');
+        els.stateSlot.classList.add('is-fading');
+        setTimeout(() => {
+          updateDOM(nextState, st);
+          els.captionRow.classList.remove('is-fading');
+          els.stateSlot.classList.remove('is-fading');
+        }, 90);
+      } else {
+        updateDOM(nextState, st);
+      }
+    }
+
+    function updateDOM(nextState, st) {
+      document.querySelectorAll('#state-buttons .preview-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.state === nextState));
+      });
+      els.statusPill.dataset.tone = st.tone;
+      els.statusPill.classList.toggle('is-pulsing', st.pulse && !reducedMotion);
+      els.statusText.textContent = st.status;
+      els.progressFill.style.width = `${st.progress * 10}%`;
+      els.progressLabel.textContent = st.progressText;
+      els.taraSlot.innerHTML = taraKeyMap[st.tara];
+      els.captionText.textContent = st.caption;
+      els.btnPause.textContent = st.pauseLabel;
+      els.btnPause.className = nextState === 'paused' ? 'btn btn-primary' : 'btn btn-secondary';
+      els.stateSlot.innerHTML = st.slot();
+      streetStage.classList.toggle('is-dim', st.dim);
+
+      // Wire interactive buttons inside state slot
+      const finishBtn = document.getElementById('btn-finish-speaking');
+      if (finishBtn) finishBtn.addEventListener('click', () => applyState('thinking', true));
+      const openTapBtn = document.getElementById('btn-open-tap');
+      if (openTapBtn) openTapBtn.addEventListener('click', () => applyState('tap', true));
+      const offlineTapBtn = document.getElementById('btn-offline-tap');
+      if (offlineTapBtn) offlineTapBtn.addEventListener('click', () => applyState('tap', true));
+      const deniedTap = document.getElementById('btn-denied-tap');
+      if (deniedTap) deniedTap.addEventListener('click', () => applyState('tap', true));
+      const deniedMic = document.getElementById('btn-denied-mic');
+      if (deniedMic) deniedMic.addEventListener('click', () => applyState('listening', true));
+      const errTap = document.getElementById('btn-err-tap');
+      if (errTap) errTap.addEventListener('click', () => applyState('tap', true));
+      const errRetry = document.getElementById('btn-err-retry');
+      if (errRetry) errRetry.addEventListener('click', () => applyState('listening', true));
+      document.querySelectorAll('.tap-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          if (tile.dataset.choice === 'STREETLIGHT') {
+            darkLamp = true;
+            els.toggleLamp.setAttribute('aria-pressed', 'true');
+            syncLampVisuals(true);
+          }
+          applyState('clue', true);
+        });
+      });
+
+      if (nextState === 'listening') {
+        animateVoiceRibbon(0, false);
+      }
+    }
+
+    // Wire toolbar controls
+    document.querySelectorAll('#state-buttons .preview-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyState(btn.dataset.state, true));
     });
 
-    buildChips();
-    render();
+    els.toggleLamp.addEventListener('click', () => {
+      darkLamp = !darkLamp;
+      els.toggleLamp.setAttribute('aria-pressed', String(darkLamp));
+      syncLampVisuals(darkLamp);
+    });
+
+    els.toggleMotion.addEventListener('click', () => {
+      reducedMotion = !reducedMotion;
+      document.documentElement.dataset.reducedMotion = String(reducedMotion);
+      els.toggleMotion.setAttribute('aria-pressed', String(reducedMotion));
+      els.statusPill.classList.toggle('is-pulsing', STATES[currentState].pulse && !reducedMotion);
+    });
+
+    els.cadenceSlider.addEventListener('input', () => {
+      cadenceSpm = Number(els.cadenceSlider.value);
+      els.cadenceVal.textContent = String(cadenceSpm);
+    });
+
+    els.btnPause.addEventListener('click', () => {
+      applyState(currentState === 'paused' ? 'playing' : 'paused', true);
+    });
+    els.btnEnd.addEventListener('click', () => {
+      applyState('stopped', true);
+    });
+
+    // Apply URL query parameters for direct preview & screenshot capture
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('chrome') === 'off') document.body.classList.add('chrome-off');
+    if (params.get('lamp') === 'dark') darkLamp = true;
+    if (params.get('motion') === 'reduced') reducedMotion = true;
+    if (params.has('cadence')) {
+      const c = Math.max(0, Math.min(140, Number(params.get('cadence')) || 104));
+      cadenceSpm = c;
+      els.cadenceSlider.value = String(c);
+      els.cadenceVal.textContent = String(c);
+    }
+
+    document.documentElement.dataset.reducedMotion = String(reducedMotion);
+    els.toggleLamp.setAttribute('aria-pressed', String(darkLamp));
+    els.toggleMotion.setAttribute('aria-pressed', String(reducedMotion));
+    syncLampVisuals(darkLamp);
+    applyState(params.get('state') || 'playing', false);
+    renderProps();
+    requestAnimationFrame(tick);
   </script>
 </body>
 </html>
