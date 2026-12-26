@@ -53,7 +53,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*Resilience*,*Budget*'`
 
 ### D4 · Content-pack player and preloading
-- **Lane:** D · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 14:00 IST
+- **Lane:** D · **Owner:** P2 · **Status:** DONE (fe18cc6)
 - **Needs:** D2
 - **Writes in:** `app/src/story/`
 - **Requirements:** S1, W4, W5, W6, PRD "Audio"
@@ -62,7 +62,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd app && pnpm test -- story && pnpm test:e2e -- full-walk-mock`
 
 ### D5 · Offline queue and resume
-- **Lane:** D · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 14:00 IST
+- **Lane:** D · **Owner:** P2 · **Status:** DONE (f774665)
 - **Needs:** D2
 - **Writes in:** `app/src/offline/`
 - **Requirements:** W7, X4, BRD "No network" rule
