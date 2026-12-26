@@ -393,7 +393,8 @@ Write one pure function: `next(state, event) -> { state, effects }`. Effects are
 | --- | --- |
 | Walker stops at a road crossing | Pause, one gentle line, then silence |
 | Walker taps before the speech result | Accept the tap; ignore the late result |
-| Phone call or app sent to background | Stop recording, save progress, enter PAUSED |
+| Phone call, or the browser page sent to background | Stop recording, save progress, enter PAUSED |
+| Android app with the screen off or in the background | The walk goes on through a foreground service (`PocketWalkService`); a phone call still pauses it |
 | Same event arrives twice | State and effects don’t repeat |
 | User denies the microphone | Go straight to tap answers |
 

@@ -13,7 +13,7 @@ export interface WelcomePageProps {
   readonly onSelectLocale: (locale: LocaleMeta<string>) => void;
   readonly onStartDemo: () => void;
   readonly onResume: (progress: SavedWalkProgress) => void;
-  readonly onOpenDownload: () => void;
+  readonly onOpenDownload?: () => void;
 }
 
 export function WelcomePage({

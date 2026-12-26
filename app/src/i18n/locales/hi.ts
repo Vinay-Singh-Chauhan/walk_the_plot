@@ -127,6 +127,7 @@ export const hiCatalog: MessageCatalog = {
       replay: 'Dobara suno',
     },
     wakeLockActive: 'Walk ke dauran screen on rahegi.',
+    screenOffWorks: 'Phone lock karke pocket mein rakh lo. Kahani chalti rahegi.',
     wakeLockUnavailable: 'Kahani chalti rahe, iske liye screen unlock rakho.',
     endConfirmTitle: 'Yeh walk khatam karein?',
     endConfirmBody: 'Aapke kadam aur saved report drafts review ke liye khulenge.',

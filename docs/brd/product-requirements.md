@@ -546,7 +546,7 @@ Posts earn 4 points each, for up to 5 a day. Two good clips are a better use of 
 | --- | --- | --- |
 | Walk detection fails in a pocket | False pauses in Phase 0 | Hold the phone in the hand for the demo; tune per phone |
 | Street noise breaks speech | Fewer than 7 of 10 answers understood outdoors | Earbud microphone, shorter questions, tap answers |
-| Browser stops when the phone locks | Audio or steps stop | Keep the screen awake; say so clearly; add locked-screen walking to the app in Phase 4 |
+| Browser stops when the phone locks | Audio or steps stop | Keep the screen awake; say so clearly; the Android app walks with the screen off (X8, card A4) |
 | Tara sounds flat | Testers describe her as robotic | Try more Bulbul voices and rewrite lines, not code |
 | It feels like two ideas | Testers can’t explain it in one sentence | Show the clue and report side by side |
 | False or repeated reports | Wrong pins or types | User review now, neighbour confirmation later |

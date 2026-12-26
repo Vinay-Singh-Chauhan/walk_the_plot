@@ -11,7 +11,8 @@ import {
   type Recorder,
 } from '../../platform/audio/index.ts';
 import { WebMotionSource, type MotionSource } from '../../platform/motion/index.ts';
-import { WakeLockManager, type GeoFix, type RngFn, type WakeLockDocumentLike } from '../../story/index.ts';
+import { createWalkWakeLock, onPhoneCall } from '../../platform/pocket/index.ts';
+import { type GeoFix, type RngFn, type WakeLockDocumentLike, type WakeLockManager } from '../../story/index.ts';
 import type { ReadFix } from './answerLocator.ts';
 import type { NetworkStatus } from './answerSync.ts';
 import { SharedAudioOutput } from './sharedAudioOutput.ts';
@@ -51,6 +52,8 @@ export interface WalkPorts {
   readonly createSensorMotion: () => Pick<MotionSource, 'start'>;
   readonly createSwitchMotion: () => SwitchMotion;
   readonly createWakeLock: () => WakeLockManager;
+  /** Calls back when a phone call interrupts the walk; returns the unsubscribe. */
+  readonly onPhoneCall?: (listener: () => void) => () => void;
   readonly readFix: ReadFix;
   readonly now: () => number;
   readonly createId: () => string;
@@ -140,7 +143,8 @@ export function createBrowserPorts(api: ApiClient = sharedApi): WalkPorts {
     createDemoRecorder: () => new SampleAnswerRecorder(),
     createSensorMotion: () => new WebMotionSource(),
     createSwitchMotion: () => new DemoMotionSource(),
-    createWakeLock: () => new WakeLockManager(),
+    createWakeLock: createWalkWakeLock,
+    onPhoneCall,
     readFix: readBrowserFix,
     now: () => Date.now(),
     createId: createUuid,

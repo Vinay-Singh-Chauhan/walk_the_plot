@@ -8,6 +8,7 @@ import { PageBoundary } from './PageBoundary.tsx';
 import { PermissionsPage } from './pages/PermissionsPage.tsx';
 import { WalkPage } from './pages/WalkPage.tsx';
 import { WelcomePage } from './pages/WelcomePage.tsx';
+import { isAndroidApp } from '../platform/pocket/index.ts';
 import type { Router } from './router.ts';
 import type { Route } from './routes.ts';
 import { createServices, type AppServices } from './services.ts';
@@ -141,7 +142,7 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
               setSession(resumed);
               go(resumed.walk.isDemo ? 'demo' : 'permissions');
             }}
-            onOpenDownload={() => go('download')}
+            onOpenDownload={isAndroidApp() ? undefined : () => go('download')}
           />
         );
       case 'permissions':

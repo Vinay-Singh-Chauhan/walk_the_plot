@@ -207,7 +207,7 @@ Server setup, backup, rollback and release APK steps are in [`ops/README.md`](op
 
 ## Known limits
 
-- Keep the screen on while you walk. The web app cannot follow a walk with the phone locked.
+- In a browser, keep the screen on while you walk. The Android app is built to follow a walk with the screen off, but we have not yet tested that on a real phone.
 - There is one story, three problem types and up to 8 voice answers per walk.
 - Complaints are for you to copy or share. We do not file them with the city.
 - Offline, only tap answers are queued. Voice answers need a connection.

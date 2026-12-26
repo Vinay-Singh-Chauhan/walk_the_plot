@@ -1,5 +1,6 @@
 import { useState, type ReactElement } from 'react';
 import type { Translator } from '../../i18n/index.ts';
+import { splitCaption } from '../../story/index.ts';
 import {
   BrandBell,
   Button,
@@ -23,6 +24,8 @@ export interface WalkScreenProps {
   readonly t: Translator;
   readonly status: WalkScreenStatus;
   readonly captionText: string;
+  /** The caption line being spoken, from 0. */
+  readonly captionLine?: number;
   readonly speaker?: string;
   readonly captionSubtext?: string;
   readonly captionLoading?: boolean;
@@ -48,6 +51,8 @@ export interface WalkScreenProps {
   readonly muted?: boolean;
   readonly onToggleMute?: () => void;
   readonly wakeLockActive?: boolean;
+  /** The walk goes on with the screen off. */
+  readonly screenOffWorks?: boolean;
   readonly offline?: boolean;
   readonly queuedCount?: number;
   readonly error?: string | null;
@@ -109,6 +114,7 @@ export function WalkScreen({
   t,
   status,
   captionText,
+  captionLine = 0,
   speaker,
   captionSubtext,
   captionLoading = false,
@@ -134,6 +140,7 @@ export function WalkScreen({
   muted = false,
   onToggleMute,
   wakeLockActive,
+  screenOffWorks = false,
   offline = false,
   queuedCount = 0,
   error = null,
@@ -212,7 +219,13 @@ export function WalkScreen({
       <p className="wtp-walk-safety-line">{isStandingAllowed ? t('walk.standingAllowed') : t('safety.stopReminder')}</p>
       {wakeLockActive !== undefined ? (
         <p className="wtp-walk-safety-line">
-          {wakeLockActive ? t('walk.wakeLockActive') : t('walk.wakeLockUnavailable')}
+          {t(
+            screenOffWorks
+              ? 'walk.screenOffWorks'
+              : wakeLockActive
+                ? 'walk.wakeLockActive'
+                : 'walk.wakeLockUnavailable',
+          )}
         </p>
       ) : null}
     </div>
@@ -286,6 +299,8 @@ export function WalkScreen({
       <CaptionBar
         speaker={speaker ?? t('walk.taraLabel')}
         text={captionText}
+        lines={splitCaption(captionText)}
+        activeLine={captionLine}
         subtext={captionSubtext}
         mood={resolvedMood}
         loading={captionLoading}

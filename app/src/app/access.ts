@@ -1,5 +1,6 @@
 import { WebRecorder } from '../platform/audio/index.ts';
 import { WebMotionSource } from '../platform/motion/index.ts';
+import { askForWalkNotification } from '../platform/pocket/index.ts';
 import type { PermissionKind } from '../screens/permissions/index.ts';
 import type { AccessState, WalkAccess } from '../walk/controller/index.ts';
 
@@ -19,12 +20,20 @@ function requestLocation(geolocation: Geolocation | undefined = navigator.geoloc
   });
 }
 
+/** Android asks nothing for motion itself, so this tap also covers the "walk in progress" notification. */
+async function requestMotion(): Promise<AccessState> {
+  // First, because iOS allows this prompt only inside the tap.
+  const state = await new WebMotionSource().requestAccess();
+  await askForWalkNotification();
+  return state;
+}
+
 /** Call straight from the tap handler: iOS opens the motion prompt only inside a user gesture. */
 export async function requestAccess(kind: PermissionKind): Promise<AccessState> {
   try {
     switch (kind) {
       case 'motion':
-        return await new WebMotionSource().requestAccess();
+        return await requestMotion();
       case 'microphone':
         return await new WebRecorder().requestAccess();
       case 'location':

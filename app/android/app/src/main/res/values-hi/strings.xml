@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="walk_channel">Walk chal rahi hai</string>
+    <string name="walk_notification_title">Aapki walk chal rahi hai</string>
+    <string name="walk_notification_text">Screen band ho tab bhi Tara bolti rahegi. Kholne ke liye tap karo.</string>
+</resources>

@@ -21,10 +21,10 @@ def releaseSigning = { ->
 }()
 
 android {
-    namespace = "app.walktheplot"
+    namespace = "in.stubdevs.wtp"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.walktheplot"
+        applicationId "in.stubdevs.wtp"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

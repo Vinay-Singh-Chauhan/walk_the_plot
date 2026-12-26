@@ -28,6 +28,12 @@
 
         </activity>
 
+        <!-- Runs only during a walk, so the story goes on with the screen off. -->
+        <service
+            android:name=".PocketWalkService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback|microphone|location" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -49,9 +55,22 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
+    <!-- A walk with the screen off: story audio, voice answers and the answer point. The location is
+         read only during a walk the person started, so no "all the time" location is needed. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <!-- Shows the "walk in progress" notification on Android 13 and later. Optional for the walker. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Short buzz when a clue is found. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <!-- Tap-only phones without a microphone can still install the app. -->
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <!-- Desk mode works without GPS, so location hardware is optional too. -->
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 </manifest>

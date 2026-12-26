@@ -141,6 +141,7 @@ function LiveWalk({ t, api, session, access, onEnded, onHome }: WalkPageProps): 
           t={t}
           status={view.status}
           captionText={view.caption || t('walk.subtitle')}
+          captionLine={view.captionLine}
           walking={view.walking}
           cadenceSpm={view.cadenceSpm || undefined}
           steps={view.steps}
@@ -155,6 +156,7 @@ function LiveWalk({ t, api, session, access, onEnded, onHome }: WalkPageProps): 
           onResume={actions.resume}
           confirmEnd
           wakeLockActive={view.phase === 'active' ? view.wakeLockActive : undefined}
+          screenOffWorks={view.screenOffWorks}
           offline={!view.online}
           queuedCount={view.queuedCount}
           error={view.error === 'PLAYBACK' ? t('errors.audioLoadFailed') : null}

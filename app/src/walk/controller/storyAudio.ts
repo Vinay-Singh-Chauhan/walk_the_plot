@@ -1,5 +1,11 @@
 import type { AudioPlayer, ChimePlayer } from '../../platform/audio/index.ts';
-import type { AudioPlayOptions, AudioPort, ResolvedContentPack } from '../../story/index.ts';
+import {
+  captionLineAt,
+  splitCaption,
+  type AudioPlayOptions,
+  type AudioPort,
+  type ResolvedContentPack,
+} from '../../story/index.ts';
 
 const CHIME_GRACE_MS = 2000;
 
@@ -31,6 +37,7 @@ export class StoryAudio implements AudioPort {
   private readonly chimeMs: number;
   private readonly supportUrls: ReadonlySet<string>;
   private readonly storyClipMs: ReadonlyMap<string, number>;
+  private readonly captionMs: ReadonlyMap<string, number>;
   private readonly isOnline: () => boolean;
   private captionTimer: ReturnType<typeof setTimeout> | null = null;
   private active: ActiveClip | null = null;
@@ -41,19 +48,16 @@ export class StoryAudio implements AudioPort {
     this.chime = options.chime;
     this.onBlocked = options.onBlocked;
     this.isOnline = options.isOnline;
-    this.storyClipMs = new Map(
-      options.pack.beats
-        .flatMap((beat) => [beat.audio, ...(beat.type === 'QUESTION' ? Object.values(beat.clues ?? {}).flat() : [])])
-        .map((clip) => [clip.url, clip.durationMs]),
-    );
+    const storyClips = options.pack.beats.flatMap((beat) => [
+      beat.audio,
+      ...(beat.type === 'QUESTION' ? Object.values(beat.clues ?? {}).flat() : []),
+    ]);
+    this.storyClipMs = new Map(storyClips.map((clip) => [clip.url, clip.durationMs]));
     this.chimeUrl = options.pack.sfx?.chime?.url;
     this.chimeMs = options.pack.sfx?.chime?.durationMs ?? 0;
-    const lines = options.pack.lines ?? {};
-    this.supportUrls = new Set(
-      Object.values(lines)
-        .flat()
-        .map((clip) => clip.url),
-    );
+    const lines = Object.values(options.pack.lines ?? {}).flat();
+    this.supportUrls = new Set(lines.map((clip) => clip.url));
+    this.captionMs = new Map([...storyClips, ...lines].map((clip) => [clip.caption, clip.durationMs]));
   }
 
   play(url: string, options: AudioPlayOptions = {}): void {
@@ -114,6 +118,12 @@ export class StoryAudio implements AudioPort {
 
   getCurrentTime(): number {
     return this.player.getCurrentTime();
+  }
+
+  /** Which line of `caption` is being spoken, from 0. */
+  captionLine(caption: string): number {
+    const seconds = (this.captionMs.get(caption) ?? 0) / 1000;
+    return captionLineAt(splitCaption(caption), this.getCurrentTime(), seconds);
   }
 
   private playChimeClip(clip: ActiveClip): void {

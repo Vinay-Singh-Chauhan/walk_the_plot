@@ -1,3 +1,4 @@
+export { captionLineAt, splitCaption } from './captionLines.ts';
 export { CluePicker } from './cluePicker.ts';
 export type { LineKind, RngFn } from './cluePicker.ts';
 

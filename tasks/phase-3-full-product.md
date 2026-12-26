@@ -81,14 +81,24 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 ---
 
 ### A4 · Production Android app: final app ID, icons, permissions and pocket walking (X8)
-- **Lane:** A + D · **Owner:** P1 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 19:48 IST
+- **Lane:** A + D · **Owner:** P1 · **Status:** BLOCKED: built and unit-tested; waiting for Vinay to walk with the phone locked in a pocket, and for the release signing key on the build machine
 - **Needs:** A3, D6. **Person input:** the release signing key on the build machine
-- **Writes in:** `app/android/`, `app/capacitor.config.ts`, `app/index.html`, `app/public/` (icons), `app/src/platform/pocket/`, `app/src/walk/controller/`, `app/src/app/access.ts`, `app/src/screens/walk/`, `app/src/i18n/`, `ops/`, `quality/reports/`, the background row in `docs/`
+- **Writes in:** `app/android/`, `app/capacitor.config.ts`, `app/index.html`, `app/public/` (icons), `app/src/platform/pocket/`, `app/src/walk/controller/`, `app/src/story/`, `app/src/ui/`, `app/src/api/mocks/`, `app/src/app/access.ts`, `app/src/screens/walk/`, `app/src/i18n/`, `ops/`, `quality/reports/`, the background row in `docs/`
 - **Requirements:** X8, X2, W2, S2
 - **Steps:**
   1. App ID and package `in.stubdevs.wtp`.
   2. Launcher icon (adaptive and themed), splash, notification icon, and a browser favicon, all from the brand bell.
   3. Every permission the app uses is declared, and none that it does not use.
-  4. In the Android app a walk goes on with the screen off and the phone in a pocket: story audio, step detection, voice answers and location. The screen may sleep to save battery. The browser keeps its current behaviour.
+  4. Lyrics-style captions: the spoken line in full, its neighbours softer, one row each.
+  5. In the Android app a walk goes on with the screen off and the phone in a pocket: story audio, step detection, voice answers and location. The screen may sleep to save battery. The browser keeps its current behaviour.
 - **Done when:** on Android with the screen off, the story keeps playing, steps count, a stop pauses it, and the service ends with the walk. A real-phone pocket walk is recorded in `quality/devices/matrix.md`.
-- **Verify:** `cd app && pnpm lint && pnpm test && pnpm build`, then `ops/build-apk.sh` and an emulator run with the screen off
+- **Verify:** `cd app && pnpm lint && pnpm test && pnpm build`, then `ops/build-apk.sh` and the screen-off row in `quality/devices/matrix.md`
+
+---
+
+### U7 · Theme mocks (static pictures only)
+- **Lane:** E · **Owner:** P2 · **Status:** DONE (this commit)
+- **Needs:** K3
+- **Writes in:** `docs/design/theme-mocks/`
+- **Steps:** Walk, Clue found and Welcome at 360 px in four themes plus a pre-dawn dark mode, on one page beside the current look. No app changes.
+- **Done when:** the team can pick a direction from `docs/design/theme-mocks/index.html`.

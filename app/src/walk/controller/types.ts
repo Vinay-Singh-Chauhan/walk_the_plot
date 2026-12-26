@@ -48,6 +48,8 @@ export interface WalkView {
   readonly phase: 'loading' | 'ready' | 'active' | 'ended' | 'error';
   readonly status: WalkStatus;
   readonly caption: string;
+  /** The caption line being spoken, from 0. */
+  readonly captionLine: number;
   /** 0..1 */
   readonly voiceLevel: number;
   /** Set while LISTENING. */
@@ -69,6 +71,8 @@ export interface WalkView {
   readonly online: boolean;
   readonly queuedCount: number;
   readonly wakeLockActive: boolean;
+  /** The Android app keeps the walk going with the screen off. */
+  readonly screenOffWorks: boolean;
   readonly error: 'PACK' | 'PLAYBACK' | null;
 }
 

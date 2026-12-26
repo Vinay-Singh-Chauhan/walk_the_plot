@@ -104,6 +104,7 @@ beforeEach(() => {
     phase: 'ready',
     status: 'READY',
     caption: '',
+    captionLine: 0,
     voiceLevel: 0,
     secondsRemaining: null,
     walking: false,
@@ -120,6 +121,7 @@ beforeEach(() => {
     online: true,
     queuedCount: 0,
     wakeLockActive: false,
+    screenOffWorks: false,
     error: null,
   };
   walk.actions = Object.fromEntries(

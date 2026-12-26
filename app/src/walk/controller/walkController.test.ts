@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '../../api/client.ts';
 import type { ContentPack } from '../../api/contentPack.ts';
+import { WakeLockManager } from '../../story/index.ts';
 import {
   DEMO_PACK,
   DENIED,
@@ -578,5 +579,71 @@ describe('dispose', () => {
     expect(h.disposeAudio).toHaveBeenCalledTimes(1);
     expect(h.network.listeners.size).toBe(0);
     expect(vi.getTimerCount()).toBe(0);
+  });
+});
+
+describe('walking with the screen off', () => {
+  it('says so only while something keeps the walk going', async () => {
+    const h = createHarness();
+    let held = false;
+    class ScreenOffLock extends WakeLockManager {
+      override acquire(): Promise<boolean> {
+        held = true;
+        return Promise.resolve(true);
+      }
+      override release(): Promise<void> {
+        held = false;
+        return Promise.resolve();
+      }
+      override worksScreenOff(): boolean {
+        return held;
+      }
+    }
+    const ports = { ...h, ports: { ...h.ports, createWakeLock: () => new ScreenOffLock() } };
+    const { walk, view } = await startWalk(ports);
+    expect(view().screenOffWorks).toBe(true);
+    walk.pause();
+    await settle();
+    expect(view().screenOffWorks).toBe(false);
+    walk.resume();
+    await settle();
+    expect(view()).toMatchObject({ status: 'PLAYING', screenOffWorks: true });
+    walk.end();
+    await settle();
+    expect(held).toBe(false);
+  });
+
+  it('pauses for a phone call, once, and lets the walker resume', async () => {
+    const h = createHarness();
+    let call = (): void => undefined;
+    const stopListening = vi.fn();
+    const onPhoneCall = (listener: () => void) => {
+      call = listener;
+      return stopListening;
+    };
+    const { walk, view } = await startWalk({ ...h, ports: { ...h.ports, onPhoneCall } });
+    call();
+    call();
+    await settle();
+    expect(view().status).toBe('PAUSED');
+    walk.resume();
+    await settle();
+    expect(view().status).toBe('PLAYING');
+    walk.dispose();
+    expect(stopListening).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('the caption line', () => {
+  it('follows the audio and starts again with the next clip', async () => {
+    const h = createHarness();
+    const { view } = await startWalk(h);
+    const intro = DEMO_PACK.beats[0].audio;
+    expect(view()).toMatchObject({ caption: intro.caption, captionLine: 0 });
+    h.audio.seek(intro.durationMs / 1000 - 0.1);
+    await settle(300);
+    expect(view().captionLine).toBeGreaterThan(1);
+    await finishClip(h);
+    expect(view().captionLine).toBe(0);
   });
 });

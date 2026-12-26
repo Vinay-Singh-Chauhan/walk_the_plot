@@ -76,6 +76,17 @@ describe('Button', () => {
 });
 
 describe('CaptionBar', () => {
+  it('shows the spoken line with only its neighbours, which stay out of the live region', () => {
+    const lines = ['One.', 'Two.', 'Three.', 'Four.'];
+    const { rerender } = render(<CaptionBar speaker="Tara" text={lines.join(' ')} lines={lines} activeLine={1} />);
+    expect(screen.getByText('Two.')).not.toHaveAttribute('aria-hidden');
+    expect(screen.getByText('One.')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByText('Three.')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.queryByText('Four.')).toBeNull();
+    rerender(<CaptionBar speaker="Tara" text={lines.join(' ')} lines={lines} activeLine={9} />);
+    expect(screen.getByText('Four.')).not.toHaveAttribute('aria-hidden');
+  });
+
   it('uses aria-live="polite" and hides debugLabel unless provided', () => {
     const { container, rerender } = render(
       <CaptionBar speaker="Tara" text="Look down the lane." subtext="Stay on the footpath." mood="curious" />,

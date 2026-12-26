@@ -59,6 +59,7 @@ export const INITIAL_VIEW: WalkView = {
   phase: 'loading',
   status: 'READY',
   caption: '',
+  captionLine: 0,
   voiceLevel: 0,
   secondsRemaining: null,
   walking: false,
@@ -75,6 +76,7 @@ export const INITIAL_VIEW: WalkView = {
   online: true,
   queuedCount: 0,
   wakeLockActive: false,
+  screenOffWorks: false,
   error: null,
 };
 
@@ -139,6 +141,7 @@ export class WalkController implements WalkActions {
   private readonly sync: AnswerSync;
   private readonly wakeLock: ReturnType<WalkPorts['createWakeLock']>;
   private readonly unsubscribeNetwork: () => void;
+  private readonly unsubscribeCalls: () => void;
   private readonly teardown = new AbortController();
   private readonly listeners = new Set<() => void>();
   private readonly notes = new Map<string, AnswerNote>();
@@ -195,6 +198,7 @@ export class WalkController implements WalkActions {
       if (online) this.story?.audio.retry();
       this.refresh();
     });
+    this.unsubscribeCalls = ports.onPhoneCall?.(this.pauseForCall) ?? (() => undefined);
     this.view = this.buildView();
   }
 
@@ -251,6 +255,7 @@ export class WalkController implements WalkActions {
     this.stopTicker();
     this.listeners.clear();
     this.unsubscribeNetwork();
+    this.unsubscribeCalls();
     this.sync.close();
     this.story?.recorder.cancel();
     void this.story?.player.dispose();
@@ -608,6 +613,12 @@ export class WalkController implements WalkActions {
 
   // ---------- Following the story ----------
 
+  private readonly pauseForCall = (): void => {
+    const status = this.story?.player.getState().status;
+    if (this.phase !== 'active' || !status || status === 'READY' || status === 'PAUSED' || status === 'ENDING') return;
+    void this.story?.player.pause('CALL').then(this.refresh);
+  };
+
   private openTaps(story: Story): void {
     const { player } = story;
     const { status, currentBeatId, answerSeq } = player.getState();
@@ -732,6 +743,7 @@ export class WalkController implements WalkActions {
       ...base,
       status: state.status,
       caption,
+      captionLine: story.audio.captionLine(caption),
       voiceLevel: Math.min(1, Math.max(0, voiceLevel)),
       secondsRemaining:
         state.status === 'LISTENING' ? Math.max(0, Math.ceil((this.listeningUntil - ports.now()) / 1000)) : null,
@@ -752,6 +764,7 @@ export class WalkController implements WalkActions {
           : null,
       tapReason: state.status === 'TAP_ANSWER' ? state.tapReason : null,
       wakeLockActive: this.wakeLock.isActive(),
+      screenOffWorks: this.wakeLock.worksScreenOff(),
     };
   }
 

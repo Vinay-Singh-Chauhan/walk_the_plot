@@ -2,6 +2,9 @@
 <resources>
     <string name="app_name">Walk the Plot</string>
     <string name="title_activity_main">Walk the Plot</string>
-    <string name="package_name">app.walktheplot</string>
-    <string name="custom_url_scheme">app.walktheplot</string>
+    <string name="package_name">in.stubdevs.wtp</string>
+    <string name="custom_url_scheme">in.stubdevs.wtp</string>
+    <string name="walk_channel">Walk in progress</string>
+    <string name="walk_notification_title">Your walk is on</string>
+    <string name="walk_notification_text">Tara keeps talking with the screen off. Tap to open.</string>
 </resources>

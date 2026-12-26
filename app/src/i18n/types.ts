@@ -154,6 +154,7 @@ export interface MessageCatalog {
       readonly replay: string;
     };
     readonly wakeLockActive: string;
+    readonly screenOffWorks: string;
     readonly wakeLockUnavailable: string;
     readonly endConfirmTitle: string;
     readonly endConfirmBody: string;

@@ -61,6 +61,11 @@ export class WakeLockManager {
     return this.sentinel !== null && !this.sentinel.released;
   }
 
+  /** Whether the walk goes on with the screen off. A browser lock can only keep the screen on. */
+  worksScreenOff(): boolean {
+    return false;
+  }
+
   isDesired(): boolean {
     return this.desired;
   }

@@ -127,6 +127,7 @@ export const enCatalog: MessageCatalog = {
       replay: 'Replay line',
     },
     wakeLockActive: 'Screen stays awake while you walk.',
+    screenOffWorks: 'You can lock your phone and pocket it. The story keeps going.',
     wakeLockUnavailable: 'Keep your screen unlocked so the story keeps playing.',
     endConfirmTitle: 'End this walk?',
     endConfirmBody: 'Your steps and saved report drafts will open for review.',
