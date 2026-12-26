@@ -16,8 +16,8 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
-    // The walk state machine is plain TypeScript tested with node:test (see "test:node").
-    exclude: ['src/walk/state/**', 'node_modules/**'],
+    // Pure TypeScript suites tested with node:test (see "test:node").
+    exclude: ['src/walk/state/**', 'src/walk/steps/**', 'src/platform/motion/**', 'node_modules/**'],
     css: false,
   },
 });
