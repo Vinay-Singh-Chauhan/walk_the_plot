@@ -170,7 +170,7 @@ function packAudioDurations(): Map<string, number> {
   return durations;
 }
 
-const PACK_PATH = `/packs/${ex.samplePack.packId}/${ex.samplePack.version}`;
+const PACK_PATH = `/packs/${ex.samplePack.packId}/v${ex.samplePack.version}`;
 
 // ---------- Handlers ----------
 
