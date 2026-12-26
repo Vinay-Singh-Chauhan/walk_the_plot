@@ -1,0 +1,38 @@
+# Saaras keyterms for Hindi answers: one phrase per line, at most 50 lines, each at most 64 characters.
+# They bias recognition toward street words; they do not force them into the transcript.
+gadda
+gaddha
+khadda
+pothole
+kachra
+kooda
+garbage
+streetlight
+street light
+khamba
+batti
+light
+naali
+sadak
+raasta
+andhera
+band
+kharab
+theek
+ruko
+गड्ढा
+गड्ढे
+खड्डा
+कचरा
+कूड़ा
+बत्ती
+खंभा
+लाइट
+नाली
+सड़क
+रास्ता
+अंधेरा
+बंद
+खराब
+ठीक
+रुको

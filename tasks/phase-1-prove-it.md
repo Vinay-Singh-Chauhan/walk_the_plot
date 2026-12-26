@@ -43,7 +43,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd server && ./mvnw -B test -Dtest='*SubmitAnswer*,*StartWalk*,*FinishWalk*'`
 
 ### C1 · Saaras speech-to-text adapter
-- **Lane:** C · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** C · **Owner:** P1 · **Status:** DONE (this commit)
 - **Needs:** K2
 - **Writes in:** `server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/speech/`, tests
 - **Requirements:** S4, PRD "Sarvam adapters"

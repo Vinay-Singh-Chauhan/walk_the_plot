@@ -1,0 +1,11 @@
+# Saaras keyterms for Indian English answers: one phrase per line, at most 50, each at most 64 characters.
+pothole
+garbage
+streetlight
+street light
+lamp post
+drain
+road
+not working
+all clear
+stop
