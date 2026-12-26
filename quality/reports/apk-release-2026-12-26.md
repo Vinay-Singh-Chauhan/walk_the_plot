@@ -13,8 +13,10 @@ V2 Signer: certificate SHA-256 digest: 5ca3f3c457fe6f87c29dc90a55927d9c71d17cba6
 exit=0
 ```
 
-The certificate SHA-256 above identifies our release key. Every future APK must show the same
-digest, or Android will refuse it as an update.
+**Replaced the same evening.** That key belonged to the old app ID and signed nothing we published.
+The release key for `in.stubdevs.wtp` has certificate SHA-256
+`8a679e59f80e7a921971a434e5e6cd667d5ddddaf3d13c3c5c270a2b3624a84f` (`CN=Walk the Plot, O=stubdevs, C=IN`).
+Every future APK must show this digest, or Android will refuse it as an update.
 
 ## What the script checked in the APK
 

@@ -81,7 +81,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 ---
 
 ### A4 · Production Android app: final app ID, icons, permissions and pocket walking (X8)
-- **Lane:** A + D · **Owner:** P1 · **Status:** BLOCKED: built and unit-tested; waiting for Vinay to walk with the phone locked in a pocket, and for the release signing key on the build machine
+- **Lane:** A + D · **Owner:** P1 · **Status:** BLOCKED: built and unit-tested; signed release APK built; waiting for Vinay to walk with the phone locked in a pocket
 - **Needs:** A3, D6. **Person input:** the release signing key on the build machine
 - **Writes in:** `app/android/`, `app/capacitor.config.ts`, `app/index.html`, `app/public/` (icons), `app/src/platform/pocket/`, `app/src/walk/controller/`, `app/src/story/`, `app/src/ui/`, `app/src/api/mocks/`, `app/src/app/access.ts`, `app/src/screens/walk/`, `app/src/i18n/`, `ops/`, `quality/reports/`, the background row in `docs/`
 - **Requirements:** X8, X2, W2, S2
