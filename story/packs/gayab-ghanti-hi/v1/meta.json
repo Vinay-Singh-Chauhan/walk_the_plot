@@ -1,0 +1,14 @@
+{
+  "packId": "gayab-ghanti-hi",
+  "version": 1,
+  "language": "hi-IN",
+  "speaker": "ishita_enhi_companion",
+  "model": "bulbul:v4-flash",
+  "pace": 1,
+  "sampleRate": 22050,
+  "codec": "mp3",
+  "totalChars": 6969,
+  "totalClips": 67,
+  "estimatedCostInr": 13.94,
+  "generatedAt": "2026-12-26T08:49:26.804Z"
+}

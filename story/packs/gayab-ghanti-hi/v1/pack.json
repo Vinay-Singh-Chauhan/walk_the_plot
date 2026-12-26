@@ -1,0 +1,518 @@
+{
+  "packId": "gayab-ghanti-hi",
+  "version": 1,
+  "title": "Case 1: Gayab Ghanti",
+  "language": "hi-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "B1",
+  "beats": [
+    {
+      "id": "B1",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B1.mp3",
+        "caption": "Namaste, assistant. Main Inspector Tara hoon. Aaj ki walk aam nahi hai. Community hall ke bahar ki peetal ki ghanti gayab ho gayi hai. Har roz subah wahi bajti thi. Aur aaj subah? Sirf khali hook. Log bol rahe hain chor le gaya. Mujhe shor par kam, aur saboot par zyada bharosa hai. Chalo, aaram se chalo. Aaj tumhare pair meri gadi hain. Aur tumhari aankhein mera chashma. Main sawaal poochungi, tum bas dekh kar bol dena. Traffic ka dhyaan rakhna. Ready? Chalo shuru karte hain.",
+        "durationMs": 31451,
+        "sha256": "7f7e965f536d6de0c21bd4f87c1e83904eee973aa81f80b711b835579a8da591"
+      },
+      "next": "B2"
+    },
+    {
+      "id": "B2",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B2.mp3",
+        "caption": "Lo, main gate ki tasveer suno. Wahi purana lohe ka hook, hawa mein hil raha hai. Ghanti bhaari thi. Ek akele haath se bhaagna mushkil hai. Isliye shak ek thele par ja raha hai. Is case mein teen naam hain. Pehle, Raju bhaiya. Woh shaam ko thela lekar yahin se guzarte hain. Doosre, Bhatia ji. Unhe ghanti ki awaaz se neend kharab lagti thi. Aur teesre, hamare watchman Ramu Kaka. Bees saal se gate par hain. Ajeeb baat yeh hai ki aaj unka stool bhi khali hai. Ek minute, aage ka rasta zara dekho.",
+        "durationMs": 34247,
+        "sha256": "18cb92017800891c4b245a08b1baf996ad9ce910bf88630060b745b09340a766"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q1.mp3",
+        "caption": "Chor thela lekar bhaaga tha. Aage raasta kaisa hai?",
+        "durationMs": 3500,
+        "sha256": "5704a20e8ea4a3e8970c55760404a7ae2f6f6a29bcdea931db0f259c0bb82dca"
+      },
+      "next": "B3",
+      "question": "Chor thela lekar bhaaga tha. Aage raasta kaisa hai?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q1_pothole_1.mp3",
+            "caption": "Gadda! Thela yahin atka hoga. Pahiye ka nishaan dekho. Yeh case seedha nahi hai.",
+            "durationMs": 5669,
+            "sha256": "40e30707887d34e7eef59f3af21e05c221c25263a45d41054bb8621967ddf765"
+          },
+          {
+            "file": "audio/q1_pothole_2.mp3",
+            "caption": "Tooti sadak aur bhaari thela. Mushkil jodi hai. Yahan rukna majboori thi, shauk nahi.",
+            "durationMs": 6713,
+            "sha256": "2b9ff608b0084434539c38835159ed2dd1f7b5705faa292e1d041492cc05bace"
+          },
+          {
+            "file": "audio/q1_pothole_3.mp3",
+            "caption": "Ek aur gadda, bilkul mod par. Yahin kisi ka jhatka laga hoga. Note kar liya.",
+            "durationMs": 5982,
+            "sha256": "520abe0bc71e13a9ddc08f0fcdb3e89da106e65e1d2b1283ad14ce8fdb8d45df"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q1_garbage_1.mp3",
+            "caption": "Kachre ke paas ruka tha. Saboot chhupane ki sabse aasaan jagah. Dimaag tez tha.",
+            "durationMs": 6139,
+            "sha256": "3e7c4fb0921b978201abf3719800ba1b36fb7e358a3e7d42eee922d2a28ef2c2"
+          },
+          {
+            "file": "audio/q1_garbage_2.mp3",
+            "caption": "Ganda dher, aur raasta tang. Koi bhi yahan jaldi se mudta nahi. Achha clue mila.",
+            "durationMs": 6452,
+            "sha256": "36cd6e1f015f03f4b2e8dcf5c6a505dd9f14e8a177d0e52090f70c13a1e30063"
+          },
+          {
+            "file": "audio/q1_garbage_3.mp3",
+            "caption": "Kachre ke kinare se thela ghuma hoga. Koi chhupi cheez giri bhi ho sakti hai.",
+            "durationMs": 5172,
+            "sha256": "0f08420eb9a57c054387244a281991a3f1677a79304e97b77cd9861bf38a0149"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q1_streetlight_1.mp3",
+            "caption": "Light band. Isiliye kisi ne chehra nahi dekha. Andhera sabse bada bahana hai.",
+            "durationMs": 5277,
+            "sha256": "2a3b9a471bfbf5ac82556330afd2ff829a4d39f76a0c1b5f0188c060527a84d1"
+          },
+          {
+            "file": "audio/q1_streetlight_2.mp3",
+            "caption": "Khamba chup hai, roshni gayab. Aage badhte waqt sambhal kar chalna, assistant.",
+            "durationMs": 6060,
+            "sha256": "a5fba90264dd89fa15b0ae5a12ff4b1d56a1cdd4b908db76856049d039c29175"
+          },
+          {
+            "file": "audio/q1_streetlight_3.mp3",
+            "caption": "Yahan shaam ko bhi raat lagti hai. Thele waale ne isi andhere ka fayda uthaya.",
+            "durationMs": 5277,
+            "sha256": "544b88870391c57ba026ba82c96b5f4a3f459a309432211c8f2c869bc4c207d7"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q1_clear_1.mp3",
+            "caption": "Raasta saaf hai. Matlab woh bina ruke nikal gaya. Kaam ki baat hai.",
+            "durationMs": 4389,
+            "sha256": "3f876d0a8874a36fc221d7a843ee821b204cd5429c510d3f468231a3008fbabf"
+          },
+          {
+            "file": "audio/q1_clear_2.mp3",
+            "caption": "Yahan koi rukawat nahi dikhi. Chalo, achhi khabar hai. Aage dekh kar chalte hain.",
+            "durationMs": 5094,
+            "sha256": "4b5999d32e93157cb4b99097b9b212942063801ca71adf574f20d6e843f968d7"
+          },
+          {
+            "file": "audio/q1_clear_3.mp3",
+            "caption": "Saaf gali, bina rukaawat. Phir bhi nishaan chhodna aasaan nahi hota. Chalte raho.",
+            "durationMs": 6139,
+            "sha256": "8e56c379d1fb8c9425a86989e16f3423713eb59c5ebafa10061b32e8146a85ec"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B3",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B3.mp3",
+        "caption": "Note kar liya. Yeh detail mujhe kaam ki lagi. Gate ke paas zameen par ek halki si lakeer hai. Jaise koi bhaari thela dheere dheere khicha gaya ho. Jaldbazi nahi thi. Balki dhyaan se le jaaya gaya tha. Maine Raju bhaiya ko phone lagaya. Woh apna thela check karwa chuke hain. Sirf akhbaar aur purane dibbe nikle. Unhone ek baat batayi. Kal shaam woh der tak chai pee rahe the. Tab hall ke gate par ek safed rumal latka tha. Woh toh sirf Ramu Kaka rakhte hain. Ek aur sawaal, dimaag khula rakho.",
+        "durationMs": 31687,
+        "sha256": "b5f5c237f0053b5e9718a231f4c9a6bf0d161299fa193920190d3d0c7537c225"
+      },
+      "next": "Q2"
+    },
+    {
+      "id": "Q2",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q2.mp3",
+        "caption": "Yahan kisi ne use dekha kyun nahi? Aas-paas roshni kaisi hai?",
+        "durationMs": 4153,
+        "sha256": "e36b29cb6157d4bd0d11811e9354741158f1f50d5f8ea86211e692d3b7eae533"
+      },
+      "next": "B4",
+      "question": "Yahan kisi ne use dekha kyun nahi? Aas-paas roshni kaisi hai?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q2_pothole_1.mp3",
+            "caption": "Gadda! Log apna kadam bachane mein lage the. Upar dekhna hi bhool gaye.",
+            "durationMs": 4467,
+            "sha256": "23f9c8dee7a77fc2221851e5ead8a275f48aed8bb4f4ffccbb1ace182ce02b44"
+          },
+          {
+            "file": "audio/q2_pothole_2.mp3",
+            "caption": "Saamne kharab sadak ho, toh sab neeche dekhte hain. Thela aaraam se nikal gaya.",
+            "durationMs": 4937,
+            "sha256": "35041f07fb3ba864241de1c28a53a1c95e6c058a57675124c102e1e85f943819"
+          },
+          {
+            "file": "audio/q2_pothole_3.mp3",
+            "caption": "Yahan paon sambhaalna zaroori hai. Shayad isliye kisi ne ghanti le jaate nahi dekha.",
+            "durationMs": 6635,
+            "sha256": "64472961e112308b12d99b3a39678b6b7ba51331751c31dbb904d41f10ab224d"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q2_garbage_1.mp3",
+            "caption": "Kachre ke paas ruka tha. Wahan log naak dhak kar tez chalte hain. Kaun dekhega?",
+            "durationMs": 5669,
+            "sha256": "e0637655e776f49b626341e511f0a7a572df9ab7006928875f4c6a181b59a3bd"
+          },
+          {
+            "file": "audio/q2_garbage_2.mp3",
+            "caption": "Gandagi ki wajah se yeh kona sunsaan lagta hai. Achhi chhupne ki jagah mili use.",
+            "durationMs": 4702,
+            "sha256": "eafd4874042c99eb3704c182688244e9911e765bf3c95e14502de7949fab0352"
+          },
+          {
+            "file": "audio/q2_garbage_3.mp3",
+            "caption": "Kachre ka dher dekh kar sab door se guzar jaate hain. Galti dekhne waalon ki nahi.",
+            "durationMs": 4859,
+            "sha256": "b4d4dbdda9c99d79215a7c78767a611c012970bdb12cc9c6729c8cd1defac4b8"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q2_streetlight_1.mp3",
+            "caption": "Light band. Isiliye kisi ne chehra nahi dekha. Gali mein sirf parchhaiyan thi.",
+            "durationMs": 5355,
+            "sha256": "ec2ccce1858ff6474ccde79d0bb4767c83b7da78df9a85bd6a128b5c9aa20d2f"
+          },
+          {
+            "file": "audio/q2_streetlight_2.mp3",
+            "caption": "Batti bujhi hui hai. Shaam dhalte hi yeh hissa khamosh ho jaata hai. Note kar liya.",
+            "durationMs": 6060,
+            "sha256": "fcf18cfc9727f13d1e185a48faa129d7dedffb0b072aa308ff5ae595dd534aa1"
+          },
+          {
+            "file": "audio/q2_streetlight_3.mp3",
+            "caption": "Ek tooti light poori gali ko bhula deti hai. Hum isi baat ka saboot dhoond rahe hain.",
+            "durationMs": 5747,
+            "sha256": "d9536d018d6ab275b8a07af7627c10b9c5bdac96bc7a1ef1793c9dffe3621999"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q2_clear_1.mp3",
+            "caption": "Raasta saaf hai. Roshni bhi theek lag rahi hai. Phir kisi ne dekha kyun nahi?",
+            "durationMs": 5277,
+            "sha256": "d77c2fcd7d257ee4530ee5bc7ca0e9cd8e26f59024709bbfc8837295aec3ed14"
+          },
+          {
+            "file": "audio/q2_clear_2.mp3",
+            "caption": "Yahan sab dikh raha hai. Matlab woh log chhup nahi rahe the. Sochne wali baat hai.",
+            "durationMs": 5094,
+            "sha256": "738c68fb64f71564b85951bec30236bd2f5e5363b91eef960a5b1d33ce9a5e3b"
+          },
+          {
+            "file": "audio/q2_clear_3.mp3",
+            "caption": "Ujaala bhi hai aur raasta khula. Shayad log samjhe woh koi normal kaam kar raha hai.",
+            "durationMs": 5747,
+            "sha256": "5cc8254a1907a5837caddeaaa2f4642ce3cea543a87b83bc021c9e8a7f0efc6b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B4",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B4.mp3",
+        "caption": "Samajh aa gaya. Andhere aur khamoshi mein aadmi kya nahi chhupa sakta. Ab Bhatia ji se baat hui. Woh thoda sharminda lage. Bole, haan maine shikayat ki thi. Par main ghanti kyun churaunga? Mujhe bas uski phati hui awaaz chubhti thi. Ek second. Phati hui awaaz? Ghanti ki aawaaz mein darar thi. Phir bhi roz subah log sunte rahe aur nikal gaye. Idhar Ramu Kaka ka kamra band hai. Unki torch gayab hai. Chaabi desk par padi hai. Aakhiri sawaal, ek baar phir gaur se dekho.",
+        "durationMs": 32496,
+        "sha256": "683c310faaf7fd23e70da85e43be7df7a0213eea753d60fa1fa5a66a87d568c9"
+      },
+      "next": "Q3"
+    },
+    {
+      "id": "Q3",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q3.mp3",
+        "caption": "Usne kuch phenka hoga. Aas-paas kya dikh raha hai?",
+        "durationMs": 3579,
+        "sha256": "35af1e0a89e3b3741982e508ed778b281ad27eb95eb50556f31daabfd843bc5e"
+      },
+      "next": "B5",
+      "question": "Usne kuch phenka hoga. Aas-paas kya dikh raha hai?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q3_pothole_1.mp3",
+            "caption": "Gadda! Thela yahin atka hoga. Pahiye ka nishaan dekho. Kuch haath se fisla zaroor hai.",
+            "durationMs": 6557,
+            "sha256": "9448d98018feee21da7d78a21c5dda38084d243cc32d91096aae9e68f5e08d7b"
+          },
+          {
+            "file": "audio/q3_pothole_2.mp3",
+            "caption": "Yeh gadda raaste ki asli kahani sunata hai. Maine file mein darj kar liya.",
+            "durationMs": 4859,
+            "sha256": "7b9b40e9294fc044fc563aba559a8c97cfdb2ed8bdd3886a59dddeb5b6e0f747"
+          },
+          {
+            "file": "audio/q3_pothole_3.mp3",
+            "caption": "Sadak ke is zakhm par sab chup hain. Aaj hum nahi. Ek report tayyar hai.",
+            "durationMs": 5094,
+            "sha256": "dd4a1874dea2282f7e143fa7ac5ee95a32997c00bb5d1575248dcc5885183821"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q3_garbage_1.mp3",
+            "caption": "Kachre ke paas ruka tha. Saboot chhupane ki sabse aasaan jagah. Par humne dekh liya.",
+            "durationMs": 5982,
+            "sha256": "8a86e40932412b4fb09168b6a5820a4886ecef1d6d3ad2790c565a50855b5c59"
+          },
+          {
+            "file": "audio/q3_garbage_2.mp3",
+            "caption": "Is dher mein koi parchi ya rassi giri ho sakti hai. Haath mat lagana, maine note kiya.",
+            "durationMs": 6060,
+            "sha256": "24248df6dfd579a17d03d2ecdfacdb015776050d8affee262a02e4707cce4e96"
+          },
+          {
+            "file": "audio/q3_garbage_3.mp3",
+            "caption": "Aas-paas kachra bikhra hai. Safai bhi zaroori hai, aur sach bhi. Dono likh liya.",
+            "durationMs": 5433,
+            "sha256": "ed0b539c005cbc180fd5fd784143d0a0173c87a0bd866fd35a2d4de4706060ac"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q3_streetlight_1.mp3",
+            "caption": "Light band. Isiliye kisi ne chehra nahi dekha. Neeche kya gira, yeh bhi chhup gaya.",
+            "durationMs": 5277,
+            "sha256": "9b2ab80960d708e26b19c7528a161d66a615c7321d36542392b43f7d87944c4b"
+          },
+          {
+            "file": "audio/q3_streetlight_2.mp3",
+            "caption": "Andhere mein chhoti cheez kho jaati hai. Humne yeh khamba report mein jod diya.",
+            "durationMs": 4780,
+            "sha256": "bca03de4d467c8077e0f8d66e94548cddf8fd95b99eca3d2c69de282d7c382d1"
+          },
+          {
+            "file": "audio/q3_streetlight_3.mp3",
+            "caption": "Phir wahi bujhi hui light. Achha kiya jo bata diya. Dhyaan se kadam rakho.",
+            "durationMs": 5433,
+            "sha256": "ea17d54dfa40aec8006134d1bb9024301e2a42b7bf2f23e3baa359d2f11581bc"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q3_clear_1.mp3",
+            "caption": "Raasta saaf hai. Matlab woh bina ruke nikal gaya. Usne kuch phenka hi nahi.",
+            "durationMs": 5433,
+            "sha256": "a4d8608a29e7f087631ab56975a17a911804aed16ed55f361b2210d282633fc9"
+          },
+          {
+            "file": "audio/q3_clear_2.mp3",
+            "caption": "Kuch bikhra nahi mila. Yeh bhi ek clue hai. Chor aksar galti karta hai.",
+            "durationMs": 4780,
+            "sha256": "b725d4a2faa324163d978b4e5067b494eba837e60094e40dd389ee6b5fbcb1d9"
+          },
+          {
+            "file": "audio/q3_clear_3.mp3",
+            "caption": "Saaf jagah dekh kar mann halka hua. Lagta hai faisla gate ke paas hi chhupa hai.",
+            "durationMs": 5355,
+            "sha256": "794737e56baf9070fd21ae439163518c2234326422ac6aa017769cf457e262ce"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B5.mp3",
+        "caption": "Shaabash, assistant. Ab suno mujhe kya mila. Gate ke register ke neeche ek neeli parchi fasi thi. Parchi bheegi nahi thi, bas mod kar rakhi thi. Upar haath se likha tha: Purani Kasera Dukaan. Neeche ek date aur bees gram peetal ka hisaab. Aur saath mein ek chhota note. Ghanti ka kunda dheela hai. Budhwar shaam tak welding ho jayegi. Kisi chor ko receipt ki zaroorat nahi hoti. Receipt sirf wahi rakhta hai jise cheez wapas laani ho. Chal ab aakhiri mod ki taraf badho.",
+        "durationMs": 31033,
+        "sha256": "2a73bf3fa5314eb3ab01fbdf55a42e924a34984745a64ead95886966bbc3b171"
+      },
+      "next": "B6"
+    },
+    {
+      "id": "B6",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B6.mp3",
+        "caption": "Case solved. Kisi ne ghanti nahi churayi thi. Ramu Kaka khud use thele par rakh kar kasera dukaan le gaye. Kyun? Kyunki ghanti mahinon se tooti hui thi. Awaz phati thi, aur kunda kisi din gir sakta tha. Unhone teen baar logon ko bataya tha. Sab ne kaha, dekhenge. Par dekha kisi ne nahi. Sab aankh band kar lete hain. Phir koi chupchaap zimmedaari utha leta hai. Wahi ghanti ab chamak kar wapas aane wali hai. Mujhe lagta hai, yeh kahani sirf ghanti ki nahi thi.",
+        "durationMs": 29597,
+        "sha256": "f32849f0d1b9005ac3bd0fa2b86e47914e6189baa133731029e3fe2c4c478c38"
+      },
+      "next": "B7"
+    },
+    {
+      "id": "B7",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/B7.mp3",
+        "caption": "Ruko aur suno. Cheezein ek din mein nahi toot-ti. Hum dekhna band kar dete hain. Aaj tumne sirf case nahi suljhaya. Jo tumne raaste mein dekha, woh ab ek report draft ban chuka hai. Bas ek baar check kar lena, aur sahi lage toh bhej dena. Isse kisi aur Ramu Kaka ko akele nahi bhaagna padega. Shukriya mere saath chalne ke liye, assistant. Agli walk par milenge. Suna hai park ki ghadi ulta chalne lagi hai. Taiyaar rehna.",
+        "durationMs": 26096,
+        "sha256": "3516aca7699e48a47e2283de14dca5984db2d35d2e0e1dd5977e09291e8ba045"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/stop_1.mp3",
+        "caption": "Ruk kyun gaye? Koi baat nahi, main yahin hoon. Traffic dekh lo.",
+        "durationMs": 4153,
+        "sha256": "e314788a15f39257e2c6173b7c113e9ed647c0c6fe1f99c86d5e255204dfed48"
+      },
+      {
+        "file": "audio/stop_2.mp3",
+        "caption": "Chai ki dukaan dikh gayi kya? Koi jaldi nahi. Jab ready ho tab chalna.",
+        "durationMs": 4780,
+        "sha256": "c2b6ed0327f21f7142f35812d2ecc379010932bef75a25ace543443ea2d27a12"
+      },
+      {
+        "file": "audio/stop_3.mp3",
+        "caption": "Ek chhota break bhi banta hai. Ghanti bhaag kar kahin nahi jaa rahi.",
+        "durationMs": 3736,
+        "sha256": "0e20d848dd14ccd5bffd730d1b406fe0205c19f801efc83d75181bfdbd9eaed1"
+      },
+      {
+        "file": "audio/stop_4.mp3",
+        "caption": "Kadam tham gaye. Agar road cross kar rahe ho, toh pehle apna dhyaan rakho.",
+        "durationMs": 4545,
+        "sha256": "943791656c063028b48d831362032383afeadcf3243424d8d346ac0048def844"
+      },
+      {
+        "file": "audio/stop_5.mp3",
+        "caption": "Main pause par hoon. Saans lo, aas-paas dekho, phir aage badhenge.",
+        "durationMs": 5355,
+        "sha256": "2a680f7b5de5f234a2d50f55b8cb2a4bcd993964d1431d96269361c92d305bf1"
+      },
+      {
+        "file": "audio/stop_6.mp3",
+        "caption": "Detective ki diary band nahi hui. Jab mann kare tab pehla kadam rakhna.",
+        "durationMs": 4859,
+        "sha256": "35ece02381df99df70fc6ee73971f1ff8d7c3695e2fa11edea4cbbbfb625bd30"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/filler_1.mp3",
+        "caption": "Hmm, ruko, zara file mein dekhti hoon.",
+        "durationMs": 2795,
+        "sha256": "d0fb7b985a00c9639954aaba8141181513ffe282ba7b0d0d45facba5b5bcbac4"
+      },
+      {
+        "file": "audio/filler_2.mp3",
+        "caption": "Achha? Ek second, likh lene do.",
+        "durationMs": 2534,
+        "sha256": "287f53b8130b6e4a969b67f49c9fd576d260faeeafb0ecc93a47e526613c10d2"
+      },
+      {
+        "file": "audio/filler_3.mp3",
+        "caption": "Suna maine. Zara jod kar dekhti hoon.",
+        "durationMs": 2534,
+        "sha256": "4719067f39d8219645593f86b03f757e0e7816ce985837c24b9c73a049b85541"
+      },
+      {
+        "file": "audio/filler_4.mp3",
+        "caption": "Interesting. Ek pal rukna, assistant.",
+        "durationMs": 2795,
+        "sha256": "e58abfae152472dff27a4c3c3ac94525978094328c977dac9f41d1629df62a4c"
+      },
+      {
+        "file": "audio/filler_5.mp3",
+        "caption": "Theek hai, dimaag ki batti jala rahi hoon.",
+        "durationMs": 2952,
+        "sha256": "e517b587ea7663f6371780af54f17421aa1d86a267573282e5d73e1a0bda312b"
+      }
+    ],
+    "safety": [
+      {
+        "file": "audio/safety_1.mp3",
+        "caption": "Traffic pehle, Tara baad mein. Ek earbud lagao ya awaaz kam rakho. Screen dekhte hue mat chalna.",
+        "durationMs": 6870,
+        "sha256": "a686557b477045b72b3f8172493f02576a64a3b60ac4c585753b4fd317a09334"
+      },
+      {
+        "file": "audio/safety_confirm.mp3",
+        "caption": "Bahut achha. Yeh app emergency ke liye nahi hai. Jaane pehchane raaste par chalna. Chalo shuru karein.",
+        "durationMs": 6374,
+        "sha256": "158321d1257d1ccb8fb6c7d69c67ee54dbca128c1007661e2dd8aaa9820f5d90"
+      }
+    ],
+    "retry": [
+      {
+        "file": "audio/retry_1.mp3",
+        "caption": "Shayad gaadi ki awaaz aa gayi. Ek baar aur bol do, main sun rahi hoon.",
+        "durationMs": 4153,
+        "sha256": "a24fd223de88b776f8f8111ad91e0654b3c8f7f9a4884e8b1bcfbc228da13954"
+      },
+      {
+        "file": "audio/retry_2.mp3",
+        "caption": "Theek se samajh nahi aaya. Chhote se bol do: gadda, kachra, light, ya saaf.",
+        "durationMs": 5825,
+        "sha256": "3d85b2f78b02289d0889814a31167405c47e9e6ddf85e52e422338751d969704"
+      },
+      {
+        "file": "audio/needs_tap_1.mp3",
+        "caption": "Koi baat nahi, awaaz se nahi toh ungli se sahi. Neeche se ek button chun lo.",
+        "durationMs": 5277,
+        "sha256": "d7381eae438e9bcb81e7051347911c6de6d2c315405b1423fe70a289292333a8"
+      }
+    ],
+    "tapPrompt": [
+      {
+        "file": "audio/tap_pothole.mp3",
+        "caption": "Gadda note kar liya. Ab aage dekhte hain.",
+        "durationMs": 3187,
+        "sha256": "950f4145604c04ca7973c71bb9ce03a4f5d878e376184b55228fc5cc307df81d"
+      },
+      {
+        "file": "audio/tap_garbage.mp3",
+        "caption": "Kachra note kar liya. Ab aage dekhte hain.",
+        "durationMs": 3030,
+        "sha256": "86ec89aee5ed40dca040bfaa7f130b6528a9029a793958fe9d0640dcac78c1e5"
+      },
+      {
+        "file": "audio/tap_streetlight.mp3",
+        "caption": "Tooti light note kar li. Ab aage dekhte hain.",
+        "durationMs": 3187,
+        "sha256": "3f1434910dfd6a4604f47e3e3462ce3bf6d250ec6204769a2fa9bf2e81c73651"
+      },
+      {
+        "file": "audio/tap_clear.mp3",
+        "caption": "Raasta saaf hai. Note kar liya.",
+        "durationMs": 2795,
+        "sha256": "2dc9d927e5450fe8bfc6a55be96b830074f77d3d3dd4715487f94ee988e1da6b"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "sfx/chime.wav",
+      "durationMs": 450,
+      "sha256": "9598b08c21258e23ed2e06969f36c23dce456cf909ddabb3bdb712860442dddc"
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "durationMs": 1200,
+      "sha256": "8da8c02893a6b7f0c86320611755c369f2fe9c093610b63f4287dbd1aedbc943"
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "durationMs": 2000,
+      "sha256": "b0b7d042772f014e9b927fb7a71de28fa311994552439dca350534a7983f2186"
+    }
+  }
+}
