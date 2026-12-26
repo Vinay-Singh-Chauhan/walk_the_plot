@@ -4,6 +4,7 @@ import type { PermissionKind } from '../screens/permissions/index.ts';
 import type { AccessState, WalkAccess, WalkEndInfo } from '../walk/controller/index.ts';
 import { NO_ACCESS_ASKED } from './access.ts';
 import { DemoEntry } from './pages/DemoEntry.tsx';
+import { PageBoundary } from './PageBoundary.tsx';
 import { PermissionsPage } from './pages/PermissionsPage.tsx';
 import { WalkPage } from './pages/WalkPage.tsx';
 import { WelcomePage } from './pages/WelcomePage.tsx';
@@ -19,9 +20,12 @@ import { useStartWalk } from './useStartWalk.ts';
 import './app.css';
 
 // Leaflet and the QR code library stay out of the first bundle.
-const ReviewPage = lazy(() => import('./pages/ReviewPage.tsx').then((m) => ({ default: m.ReviewPage })));
-const ComplaintPage = lazy(() => import('./pages/ComplaintPage.tsx').then((m) => ({ default: m.ComplaintPage })));
-const MapPage = lazy(() => import('./pages/MapPage.tsx').then((m) => ({ default: m.MapPage })));
+const importReview = () => import('./pages/ReviewPage.tsx');
+const importComplaint = () => import('./pages/ComplaintPage.tsx');
+const importMap = () => import('./pages/MapPage.tsx');
+const ReviewPage = lazy(() => importReview().then((m) => ({ default: m.ReviewPage })));
+const ComplaintPage = lazy(() => importComplaint().then((m) => ({ default: m.ComplaintPage })));
+const MapPage = lazy(() => importMap().then((m) => ({ default: m.MapPage })));
 const DownloadScreen = lazy(() =>
   import('../screens/download/DownloadScreen.tsx').then((m) => ({ default: m.DownloadScreen })),
 );
@@ -69,6 +73,12 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
   useEffect(() => {
     document.documentElement.lang = t.meta.bcp47;
   }, [t]);
+
+  // The network may be gone when the walk ends, so fetch the pages that follow it while it starts.
+  const walkId = session?.walk.walkId;
+  useEffect(() => {
+    if (walkId) void Promise.allSettled([importReview(), importComplaint(), importMap()]);
+  }, [walkId]);
 
   const go = useCallback((name: Exclude<Route['name'], 'complaint'>) => router.navigate({ name }), [router]);
   const goHome = useCallback(() => router.navigate(HOME, { replace: true }), [router]);
@@ -211,7 +221,19 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
 
   return (
     <>
-      <Suspense fallback={<StatusScreen t={t} />}>{page()}</Suspense>
+      <PageBoundary
+        resetKey={route.name}
+        fallback={
+          <StatusScreen
+            t={t}
+            error={t(online ? 'errors.generic' : 'errors.network')}
+            onRetry={online ? () => window.location.reload() : undefined}
+            onBack={goHome}
+          />
+        }
+      >
+        <Suspense fallback={<StatusScreen t={t} />}>{page()}</Suspense>
+      </PageBoundary>
       {starter.offer && route.name === (starter.offer.demo ? 'demo' : 'welcome') ? (
         <StoryLanguageSheet
           t={t}

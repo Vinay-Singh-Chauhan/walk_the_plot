@@ -54,6 +54,7 @@ test('a walk ended offline reaches the server the next time the app opens', asyn
   await page.getByRole('button', { name: 'End', exact: true }).click();
   await page.getByRole('button', { name: 'End and review' }).click();
   await expect(page).toHaveURL('/review');
+  await expect(page.getByRole('heading', { name: 'Review your drafts' })).toBeVisible();
   await page.close();
 
   await context.setOffline(false);
