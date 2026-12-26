@@ -1,0 +1,185 @@
+name: Deploy
+
+# Builds the server and web images, pushes them to GHCR, then updates the VPS (same flow as mdify).
+# Until the "production" environment and its secrets exist, this runs only when started by hand
+# (Actions -> Deploy -> Run workflow). Set the repository variable DEPLOY_ENABLED=true to deploy on
+# every push to main as well. One-time VPS steps: ops/README.md.
+#
+# production environment secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY, VPS_PORT, GIT_TOKEN_DEPLOY
+#   (a token that can read this repo's GHCR packages), SARVAM_API_KEY, DB_PASSWORD, DOMAIN
+# optional variables: WEB_PORT (8090), VERCEL_ORIGIN, RATE_LIMIT_START_WALK (120),
+#   SARVAM_DAILY_CAP_INR (150), FEATURE_ECHO (true), FEATURE_HANDOFF (false), FEATURE_MAP_PUBLISH (true)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "server/**"
+      - "app/**"
+      - "story/packs/**"
+      - "ops/compose.prod.yaml"
+      - "ops/*.sh"
+      - "ops/lib/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and push images
+    if: github.event_name == 'workflow_dispatch' || vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      owner: ${{ steps.owner.outputs.lower }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Image owner in lower case
+        id: owner
+        run: echo "lower=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Server image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: server
+          file: server/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ steps.owner.outputs.lower }}/walk-the-plot-server:latest
+            ghcr.io/${{ steps.owner.outputs.lower }}/walk-the-plot-server:${{ github.sha }}
+          cache-from: type=gha,scope=server
+          cache-to: type=gha,mode=max,scope=server
+
+      # Same origin as the API (host nginx proxies /api), real API, no mocks. No secret goes in here.
+      - name: Web image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: app
+          file: app/Dockerfile
+          push: true
+          build-args: |
+            VITE_API_BASE=
+            VITE_USE_MOCKS=false
+          tags: |
+            ghcr.io/${{ steps.owner.outputs.lower }}/walk-the-plot-web:latest
+            ghcr.io/${{ steps.owner.outputs.lower }}/walk-the-plot-web:${{ github.sha }}
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+
+  deploy:
+    name: Deploy to VPS
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Compose file and ops scripts land in ~/walk-the-plot (the "ops/" prefix is stripped).
+      - name: Copy compose file and ops scripts
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT }}
+          source: "ops/compose.prod.yaml,ops/backup.sh,ops/restore.sh,ops/rollback.sh,ops/lib/compose-env.sh"
+          target: "~/walk-the-plot"
+          strip_components: 1
+          overwrite: true
+
+      - name: Write settings, back up, pull and restart
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        env:
+          GHCR_OWNER: ${{ needs.build.outputs.owner }}
+          IMAGE_TAG: ${{ github.sha }}
+          GIT_TOKEN_DEPLOY: ${{ secrets.GIT_TOKEN_DEPLOY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DOMAIN: ${{ secrets.DOMAIN }}
+          WEB_PORT: ${{ vars.WEB_PORT || '8090' }}
+          VERCEL_ORIGIN: ${{ vars.VERCEL_ORIGIN }}
+          RATE_LIMIT_START_WALK: ${{ vars.RATE_LIMIT_START_WALK || '120' }}
+          SARVAM_DAILY_CAP_INR: ${{ vars.SARVAM_DAILY_CAP_INR || '150' }}
+          FEATURE_ECHO: ${{ vars.FEATURE_ECHO || 'true' }}
+          FEATURE_HANDOFF: ${{ vars.FEATURE_HANDOFF || 'false' }}
+          FEATURE_MAP_PUBLISH: ${{ vars.FEATURE_MAP_PUBLISH || 'true' }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT }}
+          command_timeout: 15m
+          envs: GHCR_OWNER,IMAGE_TAG,GIT_TOKEN_DEPLOY,SARVAM_API_KEY,DB_PASSWORD,DOMAIN,WEB_PORT,VERCEL_ORIGIN,RATE_LIMIT_START_WALK,SARVAM_DAILY_CAP_INR,FEATURE_ECHO,FEATURE_HANDOFF,FEATURE_MAP_PUBLISH
+          script: |
+            set -euo pipefail
+            cd ~/walk-the-plot
+            mkdir -p backups && chmod 700 backups
+            chmod 750 ./*.sh
+
+            # GitHub is the source of truth: .env.prod is rewritten on every deploy. Secrets are written
+            # in single quotes, which Compose reads literally (no $ expansion); nothing here echoes them.
+            for name in SARVAM_API_KEY DB_PASSWORD; do
+              case "${!name}" in *"'"*) echo "$name must not contain a single quote" >&2; exit 1 ;; esac
+            done
+            umask 077
+            {
+              printf 'GHCR_OWNER=%s\n' "$GHCR_OWNER"
+              printf 'IMAGE_TAG=%s\n' "$IMAGE_TAG"
+              printf "SARVAM_API_KEY='%s'\n" "$SARVAM_API_KEY"
+              printf 'SARVAM_BASE_URL=https://api.sarvam.ai\n'
+              printf 'SARVAM_DAILY_CAP_INR=%s\n' "$SARVAM_DAILY_CAP_INR"
+              printf 'TARA_SPEAKER=ishita_enhi_companion\n'
+              printf 'DB_NAME=walktheplot\nDB_USER=walktheplot\n'
+              printf "DB_PASSWORD='%s'\n" "$DB_PASSWORD"
+              printf 'DOMAIN=%s\n' "$DOMAIN"
+              printf 'WEB_PORT=%s\n' "$WEB_PORT"
+              printf 'PUBLIC_ORIGIN=https://%s\n' "$DOMAIN"
+              printf 'VERCEL_ORIGIN=%s\n' "$VERCEL_ORIGIN"
+              printf 'RATE_LIMIT_START_WALK=%s\nRATE_LIMIT_VOICE_ANSWER=30\n' "$RATE_LIMIT_START_WALK"
+              printf 'FEATURE_ECHO=%s\nFEATURE_HANDOFF=%s\nFEATURE_MAP_PUBLISH=%s\n' \
+                "$FEATURE_ECHO" "$FEATURE_HANDOFF" "$FEATURE_MAP_PUBLISH"
+            } > .env.prod
+            chmod 600 .env.prod
+            compose() { docker compose -f compose.prod.yaml --env-file .env.prod "$@"; }
+
+            # Back up before every release, once the database is running (skipped on the first deploy).
+            if [ -n "$(compose ps -q db 2>/dev/null)" ]; then
+              echo "Backing up the database"
+              ./backup.sh
+            fi
+
+            echo "$GIT_TOKEN_DEPLOY" | docker login ghcr.io -u "$GHCR_OWNER" --password-stdin
+            compose pull server web
+            compose up -d
+            docker logout ghcr.io >/dev/null
+            docker image prune -f >/dev/null
+
+            echo "Waiting for health (up to 270 s)"
+            for i in $(seq 1 18); do
+              if curl -fsS "http://127.0.0.1:${WEB_PORT}/api/v1/health" 2>/dev/null | grep -q '"status":"healthy"'; then
+                echo "Healthy: release ${IMAGE_TAG}"
+                exit 0
+              fi
+              sleep 15
+            done
+            echo "Health check failed; recent server logs:"
+            compose logs --tail 80 server || true
+            compose ps -a || true
+            exit 1

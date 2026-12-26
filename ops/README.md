@@ -25,12 +25,8 @@ the same host; nothing below touches its config or its port 8000).
    ```bash
    mkdir -p ~/walk-the-plot/backups ~/walk-the-plot/lib && chmod 700 ~/walk-the-plot/backups
    ```
-3. **Scripts:** from a checkout, copy the ops scripts next to the compose file:
-   ```bash
-   scp ops/backup.sh ops/restore.sh ops/rollback.sh $VPS:~/walk-the-plot/
-   scp ops/lib/compose-env.sh $VPS:~/walk-the-plot/lib/
-   ssh $VPS 'chmod 750 ~/walk-the-plot/*.sh'
-   ```
+3. **Scripts:** nothing to do. Every deploy copies `compose.prod.yaml`, `backup.sh`, `restore.sh`,
+   `rollback.sh` and `lib/compose-env.sh` into `~/walk-the-plot`.
 4. **Host nginx** (fill in the two placeholders):
    ```bash
    export DOMAIN=walk.example.org WEB_PORT=8090
@@ -42,8 +38,15 @@ the same host; nothing below touches its config or its port 8000).
 5. **TLS:** `sudo certbot --nginx -d $DOMAIN` (choose "redirect"). certbot adds the `listen 443 ssl`
    lines, the certificate and the HTTP to HTTPS redirect to this block, and renews it from its own
    timer. Check: `curl -sI https://$DOMAIN/api/v1/health` shows `strict-transport-security`.
-6. **Secrets:** set the `production` environment secrets on GitHub (list in
-   `.env.production.example`). The deploy job writes `.env.prod` with `chmod 600`.
+6. **Secrets (repo owner only):** on GitHub, *Settings → Environments → New environment*
+   `production`, then add the secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_PORT`,
+   `GIT_TOKEN_DEPLOY` (a token with `read:packages`), `SARVAM_API_KEY`, `DB_PASSWORD` (no single
+   quote) and `DOMAIN`. Optional repository variables: `WEB_PORT`, `VERCEL_ORIGIN`,
+   `RATE_LIMIT_START_WALK`, `SARVAM_DAILY_CAP_INR`, `FEATURE_ECHO`, `FEATURE_HANDOFF`,
+   `FEATURE_MAP_PUBLISH`. The deploy job (`.github/workflows/deploy.yml`) writes `.env.prod` with
+   `chmod 600`, backs up the database, pulls the images tagged with the commit and checks health.
+   Start it from *Actions → Deploy → Run workflow*. Set the repository variable
+   `DEPLOY_ENABLED=true` to deploy on every push to `main` as well.
 7. **Nightly backup** (02:15 server time):
    ```bash
    crontab -e
