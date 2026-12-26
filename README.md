@@ -2,261 +2,215 @@
 
 **Walk to move the story. Talk to fix your street.**
 
-Walk the Plot is an audio detective story that plays only while you walk. Inspector Tara asks what you see, and your spoken answer, in Hindi, English or Hinglish, does two things at once: it moves her case forward **and** it creates a located report about your street (potholes, garbage, broken streetlights). You review the reports at the end of the walk and share a ready-made complaint.
+Walk the Plot is an audio detective story for people out on a walk. It plays while you walk and pauses when you stop. Inspector Tara asks what you see. When you answer aloud, one sentence does two things: it moves her case forward, and it drafts a report about a pothole, garbage or a broken streetlight. You check each report before anything is shared.
 
 Built for the [Sarvam Year-End Hackathon 2026](https://www.sarvam.ai/year-end-hackathon).
 
-> **Status:** in active build (48-hour plan, feature freeze 28 Dec 2026 13:00 IST). The progress board is in [`tasks/`](tasks/README.md). Commands marked *(after K1)* work once the scaffold card K1 has landed.
+<p>
+  <img src="quality/screenshots/E1/walk-playing-360.jpg" width="240" alt="Walk screen on a phone: a first-person painted street with lamps, people and shops, and Tara's caption with Pause and End buttons">
+  <img src="quality/screenshots/E1/clue-streetlight-360.jpg" width="240" alt="Clue screen on a phone: a dark street lamp and a case notebook card that says Broken streetlight, clue added">
+</p>
 
----
+More: [walk on a laptop](quality/screenshots/E1/walk-playing-1440.jpg) · [clue on a laptop](quality/screenshots/E1/clue-streetlight-1440.jpg)
 
-## Contents
+## Try it
 
-- [How it works](#how-it-works)
-- [Sarvam products we use](#sarvam-products-we-use)
-- [Tech stack](#tech-stack)
-- [Repository layout](#repository-layout)
-- [Prerequisites](#prerequisites)
-- [Setup](#setup)
-- [Running locally](#running-locally)
-- [Tests and checks](#tests-and-checks)
-- [Android app](#android-app)
-- [Deployment](#deployment)
-- [Environment variables](#environment-variables)
-- [Working on this repo (people and agents)](#working-on-this-repo-people-and-agents)
-- [Troubleshooting](#troubleshooting)
-- [Privacy and safety](#privacy-and-safety)
-- [Docs](#docs)
+| Where | How |
+| --- | --- |
+| Public link | **TODO (person):** add the HTTPS link once it is deployed and checked in a private window |
+| Demo video | **TODO (person):** add the link. The [shot list](story/video/shot-list.md) is ready |
+| On your machine, no Sarvam key | [Run it locally](#run-it-locally), then open <http://localhost:8090> |
+
+At a desk, choose **Try at your desk**. A Walk/Stop switch stands in for your feet, a sample street stands in for your location, and there is one question. It needs no permissions and no sign-up.
+
+## Status on 26 December 2026
+
+**Works, checked today**
+
+- With the Docker Compose stack and **no Sarvam key** (fake speech), a scripted browser finished the desk demo and the full walk with every permission denied, using taps. It then reviewed a report, placed the pin, confirmed it, opened the Hindi complaint and saw the report on the public map.
+- The automated tests pass, but the lint check does not. See [Test results](#test-results).
+
+**Not done yet**
+
+- No test on a real phone or a real street, so step detection is proven only on synthetic sensor recordings.
+- No accuracy result for live speech. The run of 50 labelled clips through Saaras and Prism is [ready but not run](quality/reports/accuracy-2026-12-26.md).
+- No five-person test, and no Hindi speaker has approved the story clips.
+- No public deployment on the real server.
+- The desk demo sends a short tone, not speech. Without a key, the server's fake speech supplies the transcript, so the demo shows the flow and **not** speech recognition. We have not tested it with live Saaras.
+- The story exists only in Hindi (`hi-IN`). The interface is in English and Hinglish.
 
 ## How it works
 
-1. Open the link (or the Android app) and tap **Start walking**, or **Try at your desk** for a 90-second demo.
-2. The story plays while your phone detects steps. Stop walking and Tara pauses. After a few seconds she asks, once, "Ruk kyun gaye?"
-3. At three moments Tara asks a question. A chime marks when to speak.
-4. Your answer is transcribed (Saaras) and classified (Prism). Tara plays the matching recorded clue straight away, and a draft report is saved with the place where you answered.
-5. At the end, the mystery of the missing bell is solved. You review each draft (change the type, move the pin, delete) and share a complaint written from confirmed facts only.
+1. Tap **Start walking**. Every permission has a fallback: a Walk/Stop switch for motion, taps for the microphone, and a pin you place yourself for location.
+2. The story plays while steps are detected and pauses after 4 seconds without one. If you stay stopped for 6 more seconds, Tara checks in once.
+3. Tara asks three questions. After a chime you say what you see, for example "bada gadda hai, light bhi band hai" (big pothole, and the light is out too).
+4. She plays the matching recorded clue, and each problem becomes a private draft. If your answer is unclear, you tap a choice instead.
+5. After the ending you change, move, delete or confirm each draft. A confirmed report gets a ready-made complaint and appears on the public map.
 
-![One spoken answer moves the story and creates a report](docs/brd/images/chart-5258549c3c0aa239.png)
+## What each Sarvam product does
 
-The phone owns the walk and the story, which keep working offline. The server owns understanding, reports and security. If Sarvam is slow or down, the story continues with tap answers.
+| Product | Its job | Model and endpoint in our code | If it fails |
+| --- | --- | --- | --- |
+| **Saaras** | Turns the spoken answer into text, with Hindi and English mixed. We send street words such as "gadda" as key terms | `saaras:v4`, `codemix` mode, `POST /speech-to-text` ([adapter](server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/speech/SaarasSpeechToText.java)) | Tap answers |
+| **Prism** | Gives a probability for pothole, garbage and streetlight, and for the answer overall: problem, clear, unclear or stop. Our own rules make the final decision | `sarvam-prism`, `POST /v2/systemone` ([adapter](server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/decision/PrismProblemClassifier.java)) | Keyword matching, then taps |
+| **Sarvam 105B** | Writes the complaint from confirmed facts, and a short line that echoes what you said | `sarvam-105b-conversations`, `POST /v2/chat/completions` ([adapter](server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/language/SarvamLineWriter.java)) | Fixed complaint template; recorded clue |
+| **Bulbul** | Tara's voice. The story clips were made in advance; the server also speaks the live echo line | `bulbul:v4-flash`, speaker `ishita_enhi_companion`, `POST /text-to-speech` ([adapter](server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/language/BulbulSpeechSynthesizer.java)) | Recorded clue |
 
-## Sarvam products we use
+Every story line and clue is recorded in advance. If an answer isn't understood within 5 seconds, tap choices appear. Every call has a timeout, and a daily spending cap (₹150 by default) switches the walk to taps and recorded audio. The Sarvam key stays on the server.
 
-| Job | Product | Model / endpoint |
-| --- | --- | --- |
-| Hear the walker's answer (Hinglish, code-mixed) | **Saaras** speech-to-text | `saaras:v4`, `mode=codemix`, `POST /speech-to-text` |
-| Decide which street problems were reported | **Sarvam Prism** decisions | `sarvam-prism`, `POST /v2/systemone` |
-| Echo line and civic complaint text | **Sarvam 105B** | `sarvam-105b-conversations`, `POST /v2/chat/completions` |
-| Tara's voice (story audio and echo lines) | **Bulbul** text-to-speech | `bulbul:v4-flash`, `POST /text-to-speech` |
-
-Story audio is generated in advance with Bulbul and shipped as static files, so the plot never depends on a live AI call. The Sarvam key stays on the server only.
-
-## Tech stack
-
-| Layer | Choice |
-| --- | --- |
-| App (web + Android) | React 19, TypeScript, Vite, Capacitor 8, plain CSS design tokens, Leaflet + OpenStreetMap, IndexedDB (`idb`), MSW for mocks |
-| Server | Java 21, Spring Boot 4.x, Maven, Spring JDBC, Flyway, Resilience4j, Bucket4j, a hexagonal modular monolith |
-| Database | PostgreSQL 17 |
-| Contracts | OpenAPI 3.1 (`contracts/openapi.yaml`), JSON Schema for content packs, generated TypeScript types |
-| Testing | JUnit 5, ArchUnit, Testcontainers, WireMock, Vitest, Playwright |
-| Hosting | Docker Compose on a VPS (bound to `127.0.0.1`), host nginx + certbot for HTTPS, images on GHCR |
-| CI/CD | GitHub Actions: builds, tests, gitleaks, semgrep, trivy, attribution check; deploy job builds images to GHCR and deploys over SSH |
-
-## Repository layout
+## Architecture
 
 ```text
-walk-the-plot/
-  AGENT.md            rules for every coding agent (CLAUDE.md and AGENTS.md point here)
-  docs/
-    brd/              product requirements
-    prd/              technical solution
-    plan/             48-hour build plan
-  tasks/              per-phase task cards and the claim protocol
-  contracts/          openapi.yaml, content-pack.schema.json, examples/      (K2)
-  server/             Spring Boot service, com.walktheplot.{walk,understanding,report,handoff,bootstrap}   (K1)
-  app/                React + Capacitor app: walk/ story/ platform/ offline/ demo/ api/ ui/ screens/   (K1)
-  app/android/        Capacitor Android project                               (K1)
-  story/              script, TTS tools, content packs and audio              (F1, F2)
-  quality/            labelled answers, sensor recordings, security, load, screenshots
-  ops/                compose.yaml (dev), compose.prod.yaml, host nginx config, backup, rollback   (K1, A1)
-  scripts/            git hooks and helper scripts
+Phone or laptop                          Spring Boot server                    Outside
+React app (web, Android)   ── HTTPS ──►  walk: answers and story packs   ──►   PostgreSQL
+  step detection, story player           understanding: what was said    ──►   Sarvam APIs
+  recorder, tap queue                    report: drafts, map, complaint
+  story pack (static files)              handoff: private links (off by default)
 ```
 
-## Prerequisites
+- **The app owns the walk and the story**, so a slow server never stops the plot. Tap answers wait on the phone when there is no network.
+- **The server owns understanding, reports and access.** Each module keeps its domain code free of Spring, SQL and Sarvam, and ArchUnit tests enforce this.
+- **Stories are content packs:** JSON plus audio, checked against a [schema](contracts/content-pack.schema.json). The API is defined in [OpenAPI](contracts/openapi.yaml).
 
-| Tool | Version | Check |
-| --- | --- | --- |
-| Java (JDK) | 21 | `java --version` |
-| Maven | 3.9+ (or use `./mvnw`) | `mvn --version` |
-| Node.js | 22 LTS (22.13+) | `node --version` |
-| pnpm | 12 (pinned by `packageManager`; run `corepack enable`) | `pnpm --version` |
-| Docker + Compose | 24+ / v2+ | `docker compose version` |
-| Android SDK + platform tools | API 35+, set `ANDROID_HOME` | `adb --version` |
-| A Sarvam API key | from [indus.sarvam.ai](https://indus.sarvam.ai) | — |
+React 19, TypeScript, Vite, Capacitor 8 and Leaflet · Java 21, Spring Boot 4 and Flyway · PostgreSQL 17 · Docker Compose. The [technical solution](docs/prd/technical-solution.md) has the detail.
 
-Phone sensors and the microphone need a **secure page**. `localhost` counts as secure on your laptop. On a phone, use the deployed HTTPS domain or a tunnel.
+| Folder | What is in it |
+| --- | --- |
+| [`app/`](app) | React app and the Android project |
+| [`server/`](server) | Spring Boot service |
+| [`contracts/`](contracts/README.md) | API and story pack definitions, with examples |
+| [`story/`](story/README.md) | Script, audio tools, story packs and video plan |
+| [`quality/`](quality) | Test reports, labelled answers, security scans and screenshots |
+| [`ops/`](ops/README.md) | Compose files, nginx, backup, rollback and APK build |
+| [`docs/`](docs) and [`tasks/`](tasks/README.md) | Requirements, plan and task cards |
 
-## Setup
+## Run it locally
+
+### Everything, with Docker
+
+You need Docker with Compose v2. You do not need a Sarvam key.
 
 ```bash
 git clone https://github.com/Vinay-Singh-Chauhan/walk_the_plot.git
 cd walk_the_plot
-
-# 1. Git hooks: block AI-attribution lines and leaked keys
-scripts/install-hooks.sh
-
-# 2. Secrets: never commit .env
 cp .env.example .env
-# edit .env and set SARVAM_API_KEY=...
+docker compose -f ops/compose.yaml --env-file .env up --build
+```
 
-# 3. Dependencies (after K1)
+Open <http://localhost:8090>. To check the server, run `curl http://localhost:8090/api/v1/health`; it should print `{"status":"healthy"}`.
+
+With no key, the server uses fake speech and a fixed complaint template. To use live Sarvam, set `SARVAM_API_KEY` in `.env` and start the stack again. Live calls cost money, and we have not yet checked a full walk with them.
+
+### For development
+
+You need Java 21 (the build refuses other versions), Node.js 22.13 or newer, pnpm 12 and Docker.
+
+```bash
+scripts/install-hooks.sh                      # once per clone: blocks leaked keys and AI attribution
+corepack enable                               # provides the pinned pnpm
+(cd contracts && pnpm install)
 (cd app && pnpm install)
-(cd contracts && pnpm install)   # validate:pack and gen:api use it
-(cd server && ./mvnw -B -q dependency:go-offline)
 ```
 
-## Running locally
-
-*(after K1)*
+**App only, on sample data.** Nothing else needs to run:
 
 ```bash
-# App only, against mocked API replies (no server or key needed)
-cd app && pnpm dev:mock            # http://localhost:5173
-
-# Server (reads .env) with a throwaway PostgreSQL from Testcontainers (Compose never publishes Postgres)
-cd server && set -a && . ../.env && set +a && ./mvnw spring-boot:test-run   # http://localhost:8080/api/v1/health
-
-# App against the local server
-cd app && pnpm dev                 # proxies /api to :8080
-
-# Everything behind HTTPS, as in production
-docker compose -f ops/compose.yaml --env-file .env up --build   # http://localhost:8090
+cd app && pnpm dev:mock                       # http://localhost:5173
 ```
 
-To test on a phone, use the deployed domain, or tunnel the local stack (for example `cloudflared tunnel --url http://localhost:8090`), because phone sensors need HTTPS.
-
-## Tests and checks
-
-*(after K1)*
-
-| What | Command |
-| --- | --- |
-| All server tests (unit, ArchUnit, Testcontainers, WireMock, contract) | `cd server && ./mvnw -B verify` |
-| Live Sarvam tests (cost credits, run by hand) | `cd server && ./mvnw -B test -Plive` |
-| App unit tests | `cd app && pnpm test` |
-| App end-to-end (Playwright) | `cd app && pnpm test:e2e` |
-| Lint | `cd app && pnpm lint` |
-| Regenerate API types from OpenAPI | `cd app && pnpm gen:api` |
-| Validate a content pack | `cd app && pnpm validate:pack ../story/packs/<pack>/pack.json` |
-| Secret scan | `gitleaks detect` |
-
-## Android app
-
-*(after K1 / A3)*
+**App and server.** Use two terminals. The server starts its own throwaway PostgreSQL in Docker:
 
 ```bash
-cd app
-pnpm build
-npx cap sync android
-cd android && ./gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+# Terminal 1. Port 8080 must be free.
+cd server && set -a && . ../.env && set +a && ./mvnw spring-boot:test-run
 
-# Signed release (keystore kept outside the repo)
-ops/build-apk.sh
+# Terminal 2. Sends /api to port 8080.
+cd app && pnpm dev                            # http://localhost:5173
 ```
 
-The release APK is published at `https://<domain>/download/walk-the-plot.apk`. iPhone users use the web app, which can be added to the home screen.
+**On a phone,** sensors and the microphone need HTTPS, so use a deployed link or an HTTPS tunnel to port 8090. We have not tested this yet.
 
-## Deployment
+### Settings
 
-### Web app on Vercel (first deploy, after K1)
+[`.env.example`](.env.example) lists every setting. These matter most:
 
-The Vercel project imports this repo with **Root Directory `app`** and production branch `main`. Every push to `main` deploys, and other branches get preview links. `app/vercel.json` holds the build settings and the SPA rewrite.
-
-| Vercel env var | Purpose |
+| Variable | Meaning |
 | --- | --- |
-| `VITE_API_BASE` | API base URL (empty means same origin) |
-| `VITE_USE_MOCKS` | `true` serves the mocked API (MSW) until a real API is reachable |
-| `ENABLE_EXPERIMENTAL_COREPACK` | `1`, so Vercel uses the pnpm version pinned in `app/package.json` |
+| `SARVAM_API_KEY` | Empty means fake speech. Never commit it or put it in a `VITE_*` variable |
+| `SARVAM_DAILY_CAP_INR` | Daily Sarvam spending cap, in rupees |
+| `FEATURE_ECHO` | Live echo lines on or off |
+| `FEATURE_MAP_PUBLISH` | `false` empties the public map at once |
+| `WEB_PORT` | Local web port, normally `8090` |
 
-The Sarvam key is **never** set in Vercel. It belongs to the server only.
+### If something goes wrong
 
-### API and full stack on the VPS (once the subdomain is supplied)
+| Problem | Fix |
+| --- | --- |
+| Maven says it "builds with Java 21" | Point `JAVA_HOME` at a JDK 21 |
+| The server says port 8080 is in use | Stop the other program. The app's development proxy expects 8080 |
+| `pnpm` fails through corepack | Use `npx -y pnpm@12.14.0` in place of `pnpm` |
+| Every answer becomes a tap | Check the microphone permission, the key and the daily cap |
 
-*(after A1)* This copies the deploy flow used in our mdify project.
+## Test results
 
-```text
-push to main ──► GitHub Actions
-                  ├─ build: server + web images ─► ghcr.io/<owner>/walk-the-plot-{server,web}:{latest,sha}
-                  └─ deploy (environment "production"):
-                       scp ops/compose.prod.yaml ─► VPS ~/walk-the-plot
-                       ssh: write .env.prod from secrets ─► docker login ghcr ─► pull ─► compose up -d ─► health check
-VPS: host nginx + certbot (HTTPS for $DOMAIN) ─► 127.0.0.1:$WEB_PORT (web: app + /api proxy) ─► server ─► postgres
-```
+Results from 26 December 2026.
 
-**One-time VPS setup** (details in `ops/README.md`):
+| Check | Command | Result |
+| --- | --- | --- |
+| App unit tests | `cd app && pnpm test` | 308 Vitest and 42 node:test tests pass |
+| App in a browser, sample data | `cd app && pnpm test:e2e` | 50 of 50 pass in Chromium |
+| Server unit, database, API and architecture tests | `cd server && ./mvnw -B verify` | 554 run: 546 pass, 8 live Sarvam tests skipped |
+| API and pack contracts | `cd contracts && pnpm test` | 15 of 15 pass |
+| Story tools | `node --test story/tools/*.test.mjs` | 16 of 16 pass |
+| Story pack | `cd app && pnpm validate:pack ../story/packs/gayab-ghanti-hi/v1/pack.json` | Valid |
+| App build | `cd app && pnpm build` | Builds |
+| App lint | `cd app && pnpm lint` | **Fails:** Prettier reports formatting in 8 files |
+| Live speech accuracy | [How to run it](quality/reports/accuracy-2026-12-26.md) | **Not run.** Target: 27 of 30 answers right |
+| Real phone, street and five-person tests | By hand | **Not run** |
+
+Before the browser tests, install the browser once with `pnpm exec playwright install chromium` (not re-run for this README).
+
+Other evidence: [failure drill](quality/drills/2026-12-26.md) (server side only) · [security scans](quality/security/scans-2026-12-26.md) (one High finding was open: the web container runs as root) · [backup and restore](quality/reports/backup-restore.md) (local only) · [release APK check](quality/reports/apk-release-2026-12-26.md).
+
+## Android and deployment
+
+A signed test APK was built and inspected, but it has not been published or installed on a phone. To build a debug APK you also need the Android SDK. These commands were **not run** for this README:
 
 ```bash
-# on the VPS
-mkdir -p ~/walk-the-plot
-sudo cp walk-the-plot.conf /etc/nginx/sites-available/ && sudo ln -s /etc/nginx/sites-available/walk-the-plot.conf /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d $DOMAIN
+cd app && pnpm build && npx cap sync android
+cd android && ./gradlew assembleDebug
 ```
 
-**GitHub environment `production` secrets:** `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_PORT`, `GIT_TOKEN_DEPLOY` (a PAT with `read:packages`), `SARVAM_API_KEY`, `DB_PASSWORD`, `DOMAIN`, `WEB_PORT` (default `8090`; mdify uses `8000`).
-
-| Task | How |
-| --- | --- |
-| Deploy | Push to `main`, or *Actions → Deploy → Run workflow* |
-| Roll back | `ops/rollback.sh <commit-sha>` on the VPS (images are tagged by SHA) |
-| Backup | Nightly `pg_dump` cron into `~/walk-the-plot/backups`, kept 7 days |
-| Health | `curl https://$DOMAIN/api/v1/health` |
-
-## Environment variables
-
-See [`.env.example`](.env.example). The main ones:
-
-| Variable | Purpose |
-| --- | --- |
-| `SARVAM_API_KEY` | Sarvam API key (server only, never sent to the browser or APK) |
-| `SARVAM_DAILY_CAP_INR` | Daily Sarvam spending cap, default `150` |
-| `FEATURE_ECHO` | Live echo lines (turned off first when the budget is low) |
-| `DB_URL`, `DB_USER`, `DB_PASSWORD` | PostgreSQL connection |
-| `PUBLIC_ORIGIN` | Allowed CORS origin (the public site); `https://localhost` is always allowed for the Android app |
-| `DOMAIN` | Public subdomain (host nginx + certbot) |
-| `WEB_PORT` | Port the web container publishes on `127.0.0.1` (default `8090`) |
-
-## Working on this repo (people and agents)
-
-Two people run several coding agents in parallel, across machines. Before any work:
-
-1. Read [`AGENT.md`](AGENT.md) and the [48-hour plan](docs/plan/48h-plan.md).
-2. Claim a card in [`tasks/`](tasks/README.md), work in its own git worktree, and write only in its folders.
-3. Commit **straight to `main`** when the card is done, with a message like `B2: add SubmitAnswer use case`.
-4. No AI attribution in code, comments, commits or branch names. The hooks and CI enforce this.
-
-## Troubleshooting
-
-| Symptom | Fix |
-| --- | --- |
-| Motion or mic never asks for permission | The page must be HTTPS, and on iPhone the request must come from a tap |
-| Story stops when the screen locks | Expected on the web; keep the screen on (the app uses a wake lock) |
-| Android app can't reach the API | The server's CORS list must include `https://localhost`, and the domain must be HTTPS |
-| Answers always fall back to taps | Check `SARVAM_API_KEY`, the daily cap, and the server logs for 402, 403 or 429 |
-| `./gradlew` fails | Set `ANDROID_HOME` and install the SDK platform from `app/android/variables.gradle` |
+Server setup, backup, rollback and release APK steps are in [`ops/README.md`](ops/README.md). They are **not yet tested on the real server**, and the GitHub Actions deploy job it mentions is not in this repo yet.
 
 ## Privacy and safety
 
-- Watch the traffic, not the screen. Use one earbud or low volume. Walk familiar routes in daylight. **Not for emergencies.**
-- Voice is sent only for transcription and is never stored on our server. *(Sarvam's audio retention policy will be stated here before submission.)*
-- Only the point where you answered is saved, never your route. Reports stay private until you confirm them, and the public map shows no personal details.
-- A single report is labelled "reported by a walker", never "verified".
+**On our server**
 
-## Docs
+- **Voice:** used to get a transcript, then dropped. We store no recordings. The server handles them in memory, though nginx in front of it may hold an upload in a temporary file until the request ends.
+- **Transcripts:** erased from the database by an hourly job once they are 7 days old. Where nightly backups are on, a backup can hold a transcript for up to 7 more days.
+- **Location:** only the point where you answered, never your route. In review you can move the pin, or delete the report and its location.
+- **Reports:** private until you confirm them. Unconfirmed drafts are deleted after 24 hours. The public map shows the type, date, status and a point rounded to about 11 metres, with no names.
+- **Demo reports:** never appear on the public map.
 
-- [Product requirements](docs/brd/product-requirements.md)
-- [Technical solution](docs/prd/technical-solution.md)
-- [48-hour build plan](docs/plan/48h-plan.md)
-- [Task cards](tasks/README.md)
+**What leaves our server**
+
+- Sarvam receives the recording (Saaras), the transcript (Prism, and 105B for the echo line), and the confirmed complaint facts: type, rounded location, date and your note (105B).
+- **How long Sarvam keeps data is a workspace setting.** Its [data retention page](https://docs.sarvam.ai/api/platform/data-retention), read on 26 December 2026, says data is "retained indefinitely" until the workspace owner sets a period. It also says Model APIs support zero retention.
+- **TODO (person):** the workspace owner must choose "No retention" for Model APIs, then record the setting and date here. Until then, assume Sarvam keeps the recordings. The change does not affect data already stored.
+- Map images load from OpenStreetMap, which can see which area you view.
+
+**On the street:** watch the traffic, not the screen. Use one earbud or low volume, and walk a familiar route in daylight. This app is not for emergencies. One report means "reported by a walker", not "verified".
+
+## Known limits
+
+- Keep the screen on while you walk. The web app cannot follow a walk with the phone locked.
+- There is one story, three problem types and up to 8 voice answers per walk.
+- Complaints are for you to copy or share. We do not file them with the city.
+- Offline, only tap answers are queued. Voice answers need a connection.
+
+## Contributing
+
+Read [`AGENT.md`](AGENT.md) first, then claim a card in [`tasks/`](tasks/README.md). The [product requirements](docs/brd/product-requirements.md) and [48-hour plan](docs/plan/48h-plan.md) explain what we are building and when.
+
+**TODO (person):** add the team name, the members and the hackathon track. The track name must be confirmed on Discord.
