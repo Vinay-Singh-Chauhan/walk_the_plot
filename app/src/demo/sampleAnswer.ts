@@ -1,7 +1,7 @@
 import type { Recorder } from '../platform/audio/types.ts';
 import { DemoRecorder, createSyntheticWavBlob } from './demoRecorder.ts';
 
-export const SAMPLE_ANSWER_URL = '/demo/sample-answer.mp3';
+export const SAMPLE_ANSWER_URL = '/samples/sample-answer.mp3';
 /** The clip runs 3.58 s. */
 const SAMPLE_ANSWER_MS = 3700;
 
