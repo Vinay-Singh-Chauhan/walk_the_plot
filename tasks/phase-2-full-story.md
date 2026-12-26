@@ -81,7 +81,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd app && pnpm test:e2e -- screens`; screenshots in `quality/screenshots/E3/`
 
 ### F2 · All clips, captions and the content pack
-- **Lane:** F · **Owner:** P2 · **Status:** TODO
+- **Lane:** F · **Owner:** P2 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-26 14:05 IST
 - **Needs:** F1
 - **Writes in:** `story/packs/`, `app/public/packs/` (copy step), `story/tools/`
 - **Requirements:** T5, S1
