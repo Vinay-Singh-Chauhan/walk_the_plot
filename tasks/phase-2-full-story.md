@@ -34,7 +34,7 @@ All cards run **in parallel** once their Needs are `DONE`.
 - **Verify:** `cd server && ./mvnw -B verify -Dtest='*Controller*,*Contract*,*Ownership*'`
 
 ### C3 · 105B and Bulbul adapters (echo line and complaint)
-- **Lane:** C · **Owner:** P1 · **Status:** CLAIMED by P1/Claude Code on P1 laptop at 26 Dec 14:01 IST
+- **Lane:** C · **Owner:** P1 · **Status:** DONE (this commit)
 - **Needs:** K2
 - **Writes in:** `server/**/understanding/adapter/out/sarvam/language/`
 - **Requirements:** S7 (P1), R4, BRD "Echo line prompt" and "Complaint prompt"
