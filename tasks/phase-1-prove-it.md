@@ -72,7 +72,7 @@ All cards below run **in parallel** once K1 and K2 are on `main`. Agents may run
 - **Verify:** `cd app && pnpm test -- steps`
 
 ### D2 · Walk state machine
-- **Lane:** D · **Owner:** P2 · **Status:** TODO
+- **Lane:** D · **Owner:** P2 · **Status:** DONE (this commit)
 - **Needs:** K2
 - **Writes in:** `app/src/walk/state/`
 - **Requirements:** BRD "Walk states and rules", PRD "State machine"
