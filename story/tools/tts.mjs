@@ -266,9 +266,14 @@ export async function synthesizeLine({
   text,
   speaker,
   apiKey,
+  languageCode = DEFAULT_LANGUAGE_CODE,
+  model = DEFAULT_MODEL,
   baseUrl = DEFAULT_BASE_URL,
   pace = DEFAULT_PACE,
+  speechSampleRate = DEFAULT_SAMPLE_RATE,
+  outputAudioCodec = DEFAULT_AUDIO_CODEC,
   outDir = DEFAULT_SAMPLES_DIR,
+  outputFilename = null,
   timeoutMs = DEFAULT_TIMEOUT_MS,
   fetchImpl = globalThis.fetch,
 }) {
@@ -276,7 +281,15 @@ export async function synthesizeLine({
     throw new Error("Missing SARVAM_API_KEY (set it in process.env or repo .env)");
   }
 
-  const payload = buildTtsPayload({ text, speaker, pace });
+  const payload = buildTtsPayload({
+    text,
+    speaker,
+    languageCode,
+    model,
+    pace,
+    speechSampleRate,
+    outputAudioCodec,
+  });
   const endpoint = `${baseUrl.replace(/\/+$/, "")}/text-to-speech`;
   const startedAt = Date.now();
   let response;
@@ -356,7 +369,9 @@ export async function synthesizeLine({
   }
 
   await mkdir(outDir, { recursive: true });
-  const fileName = `${sanitizeFilenameSegment(beatId)}-${sanitizeFilenameSegment(speaker)}.mp3`;
+  const fileName =
+    outputFilename ||
+    `${sanitizeFilenameSegment(beatId)}-${sanitizeFilenameSegment(speaker)}.mp3`;
   const outputPath = path.join(outDir, fileName);
   await writeFile(outputPath, audioBytes);
 

@@ -10,6 +10,10 @@ Home for Case 1 (**Gayab Ghanti**) scripts, Bulbul `bulbul:v4-flash` tooling, an
 | `script/gayab-ghanti.md` | Human-readable script for Hindi-speaker review and sign-off. |
 | `tools/tts.mjs` | Zero-dependency Node 22+ ESM CLI calling `POST https://api.sarvam.ai/text-to-speech` (`bulbul:v4-flash`). |
 | `tools/tts.test.mjs` | `node --test` suite using a local stub HTTP server (no API key or network needed). |
+| `tools/sfx.mjs` | Deterministic pure-Node WAV SFX generator (`chime.wav`, `bell.wav`, `footsteps.wav`, 16-bit PCM, 22050 Hz, quiet normalized volume). |
+| `tools/mp3-duration.mjs` | Pure-Node MPEG Layer III & WAV duration parser plus SHA-256 helper (no `ffmpeg`/`ffprobe` needed). |
+| `tools/build-pack.mjs` | Single-command F2 pack generator supporting 12+ languages, full + 90s demo packs, `meta.json`, `approvals.md`, `--skip-existing`, `--copy-to`, and automatic schema validation. |
+| `tools/build-pack.test.mjs` | End-to-end `node --test` suite verifying SFX, duration parsing, mock Sarvam build, contract validation, non-Hindi scripts, and secret redaction. |
 | `samples/` | Generated voice samples (`*.mp3`). **Gitignored** in repo root `.gitignore` (`story/samples/`). |
 
 ## 1. Review the script
@@ -56,16 +60,44 @@ node story/tools/tts.mjs --sample B1 --speakers ishita_enhi_companion,simran_hi_
 node story/tools/tts.mjs --beat B1 --speakers simran_hi_conversation
 ```
 
-## 3. Record the approved Tara voice
+## 3. Approved Tara voice
 
-After a Hindi speaker approves the script and picks Tara's voice, update the table below and set `TARA_SPEAKER` in `.env` (do **not** commit `.env`).
+Person 1 listened to all three B1 Bulbul v4-flash samples and picked **`ishita_enhi_companion`**. Set `TARA_SPEAKER=ishita_enhi_companion` in `.env` (do **not** commit `.env`).
 
 | Field | Value |
 | --- | --- |
-| Script approval | `PENDING` (reviewer name + date) |
-| Chosen Tara speaker ID | `PENDING` (one of the verified IDs above) |
+| Script approval | `PENDING` (Hindi speaker sign-off on `script/gayab-ghanti.md` and generated clips in `approvals.md`) |
+| Chosen Tara speaker ID | `ishita_enhi_companion` |
 | Pace | `1.0` (adjust only if needed after listening) |
-| Sample review notes | `PENDING` |
+| Sample review notes | Picked by Person 1 after listening to all 3 B1 `bulbul:v4-flash` samples |
+
+## 4. Build the full pack and 90-second demo pack (Card F2)
+
+1. Preview plan, character count, credit estimate, and in-memory schema validation (zero API calls, zero files written):
+   ```bash
+   node story/tools/build-pack.mjs --speaker ishita_enhi_companion --dry-run
+   ```
+2. Generate all MP3 clips, subtle procedural WAV SFX (`chime.wav`, `bell.wav`, `footsteps.wav`), both schema-valid packs (`gayab-ghanti-hi/v1` and `gayab-ghanti-demo-hi/v1`), `meta.json`, and `approvals.md`, and copy both packs into `app/public/packs`:
+   ```bash
+   node story/tools/build-pack.mjs --lang hi --pack-id gayab-ghanti --version 1 --speaker ishita_enhi_companion --copy-to app/public/packs
+   ```
+   If interrupted, re-run with `--skip-existing` to resume without re-calling Sarvam for already generated clips.
+   To build another language (e.g. Tamil), pass a translated script JSON with `--script` and `--lang ta`:
+   ```bash
+   node story/tools/build-pack.mjs --lang ta --pack-id gayab-ghanti --version 1 --speaker ishita_enhi_companion --script story/script/gayab-ghanti-ta.lines.json --copy-to app/public/packs
+   ```
+3. Validate generated packs directly:
+   ```bash
+   cd app && pnpm validate:pack ../story/packs/gayab-ghanti-hi/v1/pack.json ../story/packs/gayab-ghanti-demo-hi/v1/pack.json
+   ```
+4. Complete Hindi-speaker review of every clip in `story/packs/gayab-ghanti-hi/v1/approvals.md` and `story/packs/gayab-ghanti-demo-hi/v1/approvals.md`.
+
+### Hindi-speaker sign-off checklist
+
+- [ ] Read `script/gayab-ghanti.md` aloud (tone, Hinglish phrasing, natural pauses)
+- [ ] Verify all 67 full-pack clips in `story/packs/gayab-ghanti-hi/v1/approvals.md`
+- [ ] Verify 90-second demo cut clips in `story/packs/gayab-ghanti-demo-hi/v1/approvals.md`
+- [ ] Confirm SFX (`chime.wav`, `bell.wav`, `footsteps.wav`) stay quieter than Tara on phone speakers
 
 ## Bulbul v4-flash request settings
 
