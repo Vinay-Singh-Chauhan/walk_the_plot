@@ -346,7 +346,9 @@ export function ReviewScreen({
                 className={isDeleted ? 'wtp-review-card--deleted' : undefined}
                 tabBadge={report.isDemo ? t('review.demoBadge') : undefined}
                 clueType={report.type}
-                title={t('review.cardTitle', { type: typeLabel })}
+                title={t(report.status === 'DRAFT' ? 'review.cardTitle' : 'review.confirmedCardTitle', {
+                  type: typeLabel,
+                })}
                 subtitle={t('review.reportedOn', { date: formattedDate })}
                 statusLabel={t(`reportStatus.${report.status}`)}
                 statusTone={STATUS_TONE_MAP[report.status]}

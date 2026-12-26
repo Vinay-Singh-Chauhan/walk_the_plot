@@ -188,7 +188,7 @@ export const handlers = [
     const walkId = crypto.randomUUID();
     const token = `mock-walk-token-${crypto.randomUUID()}`;
     walks.set(walkId, { token, finished: null, answers: new Map(), acceptedBeats: new Set() });
-    const res: S['WalkStart'] = { ...ex.walkStart, walkId, token, isDemo };
+    const res: S['WalkStart'] = { language: 'hi-IN', ...ex.walkStart, walkId, token, isDemo };
     return HttpResponse.json(res, { status: 201 });
   }),
 

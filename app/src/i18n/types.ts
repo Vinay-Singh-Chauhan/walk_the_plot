@@ -267,6 +267,8 @@ export interface MessageCatalog {
     readonly privateNotice: string;
     readonly confirmAllNotice: string;
     readonly cardTitle: string;
+    readonly confirmedCardTitle: string;
+    readonly confirmBeforeComplaint: string;
     readonly typeLabel: string;
     readonly locationLabel: string;
     readonly accuracyValue: string;
@@ -331,7 +333,7 @@ export interface MessageCatalog {
     readonly reportedByWalker: string;
     readonly reportedDate: string;
     readonly reportType: string;
-    readonly shareComplaintAction: string;
+    readonly shareReportAction: string;
     readonly demoExcludedNote: string;
     readonly locateMeAction: string;
     readonly zoomIn: string;
@@ -400,6 +402,7 @@ export interface MessageCatalog {
     readonly locationDenied: string;
     readonly locationInaccurate: string;
     readonly rateLimited: string;
+    readonly storyLanguageUnavailable: string;
     readonly dailyCapReached: string;
     readonly packLoadFailed: string;
     readonly audioLoadFailed: string;

@@ -28,9 +28,7 @@ export function StoryLanguageSheet({ t, locale, onAccept, onClose }: StoryLangua
         </>
       }
     >
-      <p>
-        {t('walk.title')} · {t('common.languageLabel')}: <strong lang={locale.bcp47}>{locale.nativeName}</strong>
-      </p>
+      <p>{t('errors.storyLanguageUnavailable', { language: t.meta.nativeName, other: locale.nativeName })}</p>
     </Sheet>
   );
 }

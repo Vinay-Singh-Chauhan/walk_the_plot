@@ -32,12 +32,15 @@ export const WALK_TOKEN_HEADER = 'X-Walk-Token';
 export class ApiError extends Error {
   readonly status: number;
   readonly problem: Problem | null;
+  /** From the Retry-After header, when it was sent as seconds. */
+  readonly retryAfterSeconds: number | null;
 
-  constructor(status: number, problem: Problem | null) {
+  constructor(status: number, problem: Problem | null, retryAfterSeconds: number | null = null) {
     super(problem ? `${problem.code}: ${problem.title}` : `HTTP ${status}`);
     this.name = 'ApiError';
     this.status = status;
     this.problem = problem;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
 
   get code(): string | null {
@@ -105,6 +108,11 @@ async function readProblem(res: Response): Promise<Problem | null> {
   return null;
 }
 
+function readRetryAfter(res: Response): number | null {
+  const seconds = Number.parseInt(res.headers.get('Retry-After') ?? '', 10);
+  return seconds > 0 ? seconds : null;
+}
+
 export function createApiClient(options: ApiClientOptions = {}) {
   const base = `${(options.baseUrl ?? readEnvBase()).replace(/\/+$/, '')}/api/v1`;
   const doFetch = options.fetchImpl ?? ((input: RequestInfo | URL, init?: RequestInit) => fetch(input, init));
@@ -130,7 +138,7 @@ export function createApiClient(options: ApiClientOptions = {}) {
       cache: 'no-store',
     });
 
-    if (!res.ok) throw new ApiError(res.status, await readProblem(res));
+    if (!res.ok) throw new ApiError(res.status, await readProblem(res), readRetryAfter(res));
     if (spec.expect === 'blob-or-empty') {
       return (res.status === 204 ? null : await res.blob()) as T;
     }

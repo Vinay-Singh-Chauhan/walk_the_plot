@@ -113,7 +113,7 @@ describe('MapScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: en('review.openMapAction') }));
     expect(onSelectReport).toHaveBeenCalledWith('pub-1');
 
-    fireEvent.click(screen.getByRole('button', { name: en('map.shareComplaintAction') }));
+    fireEvent.click(screen.getByRole('button', { name: en('map.shareReportAction') }));
     expect(onShareReport).toHaveBeenCalledWith(expect.objectContaining({ id: 'pub-1' }));
   });
 

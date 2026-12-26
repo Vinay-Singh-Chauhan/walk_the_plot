@@ -6,12 +6,12 @@ export interface AppMessage {
   readonly params?: TranslationParams;
 }
 
-/** The API client does not expose Retry-After, so ask for one full minute, the shortest server window. */
+/** Used when a 429 has no readable Retry-After: the shortest server window. */
 const RATE_LIMIT_WAIT_SECONDS = 60;
 
 const BY_CODE: Readonly<Record<string, MessageKey>> = {
   PACK_UNAVAILABLE: 'errors.packLoadFailed',
-  REPORT_NOT_CONFIRMED: 'review.confirmAllNotice',
+  REPORT_NOT_CONFIRMED: 'review.confirmBeforeComplaint',
   LOCATION_REQUIRED: 'review.missingLocationWarning',
 };
 
@@ -22,7 +22,8 @@ export function toMessage(error: unknown): AppMessage {
     if (error.status === 401) return { key: 'errors.unauthorized' };
     if (error.status === 404) return { key: 'errors.walkNotFound' };
     if (error.status === 409) return { key: 'errors.conflict' };
-    if (error.status === 429) return { key: 'errors.rateLimited', params: { seconds: RATE_LIMIT_WAIT_SECONDS } };
+    if (error.status === 429)
+      return { key: 'errors.rateLimited', params: { seconds: error.retryAfterSeconds ?? RATE_LIMIT_WAIT_SECONDS } };
     return { key: 'errors.generic' };
   }
   const name = error instanceof Error || error instanceof DOMException ? error.name : '';

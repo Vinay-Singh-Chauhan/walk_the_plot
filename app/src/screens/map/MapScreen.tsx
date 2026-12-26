@@ -184,7 +184,7 @@ export function MapScreen({
                           icon={<Icon name="share" size={20} />}
                           onClick={() => onShareReport(report)}
                         >
-                          {t('map.shareComplaintAction')}
+                          {t('map.shareReportAction')}
                         </Button>
                       ) : null}
                     </>

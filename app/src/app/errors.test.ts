@@ -13,7 +13,7 @@ describe('toMessage', () => {
     [apiError(401, 'WALK_TOKEN_INVALID'), 'errors.unauthorized'],
     [apiError(404), 'errors.walkNotFound'],
     [apiError(409, 'STALE_VERSION'), 'errors.conflict'],
-    [apiError(409, 'REPORT_NOT_CONFIRMED'), 'review.confirmAllNotice'],
+    [apiError(409, 'REPORT_NOT_CONFIRMED'), 'review.confirmBeforeComplaint'],
     [apiError(409, 'LOCATION_REQUIRED'), 'review.missingLocationWarning'],
     [apiError(429), 'errors.rateLimited'],
     [apiError(503, 'PACK_UNAVAILABLE'), 'errors.packLoadFailed'],
@@ -27,6 +27,7 @@ describe('toMessage', () => {
 
   it('fills in the wait of a rate limit', () => {
     expect(toMessage(apiError(429)).params).toEqual({ seconds: 60 });
+    expect(toMessage(new ApiError(429, null, 1800)).params).toEqual({ seconds: 1800 });
   });
 
   it('recognises refusals, lost tokens and conflicts', () => {

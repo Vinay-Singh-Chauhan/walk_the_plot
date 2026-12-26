@@ -46,6 +46,8 @@ export function LeafletReportsMap({
   const layerRef = useRef<L.LayerGroup | null>(null);
   const onSelectRef = useRef(onSelectReport);
   const onBoundsRef = useRef(onBoundsChange);
+  const hasFitted = useRef(false);
+  const centredOn = useRef<string | null>(null);
   const [mapFailed, setMapFailed] = useState(false);
 
   useEffect(() => {
@@ -99,6 +101,8 @@ export function LeafletReportsMap({
     return () => {
       layerRef.current = null;
       mapRef.current = null;
+      hasFitted.current = false;
+      centredOn.current = null;
       if (map) {
         try {
           map.remove();
@@ -129,18 +133,27 @@ export function LeafletReportsMap({
         marker.addTo(layer);
       }
 
-      if (selectedReportId) {
+      // Move the view only for a new selection or the first reports, so panning never snaps back.
+      if (!selectedReportId) {
+        centredOn.current = null;
+      } else if (centredOn.current !== selectedReportId) {
         const target = reports.find((item) => item.id === selectedReportId);
         if (target) {
+          centredOn.current = selectedReportId;
+          hasFitted.current = true;
           map.setView([target.lat, target.lng], Math.max(map.getZoom(), 15), { animate: false });
           return;
         }
       }
 
+      if (hasFitted.current || reports.length === 0) {
+        return;
+      }
+      hasFitted.current = true;
       if (reports.length === 1) {
         const only = reports[0];
         map.setView([only.lat, only.lng], 15, { animate: false });
-      } else if (reports.length > 1) {
+      } else {
         const bounds = L.latLngBounds(reports.map((item) => [item.lat, item.lng] as [number, number]));
         map.fitBounds(bounds, { padding: [36, 36], maxZoom: 16, animate: false });
       }
