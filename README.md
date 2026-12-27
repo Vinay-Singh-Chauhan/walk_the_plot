@@ -49,7 +49,6 @@ At a desk, choose **Try at your desk**. A Walk/Stop switch stands in for your fe
 - No accuracy result for real voices. Live Saaras and Prism got [48 of 50 clips right](quality/reports/accuracy-2026-12-26.md), but the clips are computer-generated speech. The first run got 41 right; we then improved our rules and ran the same clips again, so expect a lower score on new speech.
 - No five-person test, and no Hindi speaker has approved the story clips.
 - The desk demo answers with a recorded Hindi sentence, made with Bulbul, not a person's voice. On the live site that sentence goes through live Saaras and Prism. Without a key (local stack), the server's fake speech supplies the transcript, so the demo shows only the flow.
-- The live site runs the build from 45b7f77. The strict content security policy added in G3 is not deployed yet.
 - The Android download link on the live site does not serve a real APK yet.
 - The story exists only in Hindi (`hi-IN`). The interface is in English and Hinglish.
 
