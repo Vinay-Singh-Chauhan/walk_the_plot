@@ -13,3 +13,7 @@ src/walk/state/
 src/ui/tokens/
 src/ui/art/
 public/packs
+
+# Written by scripts/legal-pages.mjs
+public/privacy.html
+public/terms.html

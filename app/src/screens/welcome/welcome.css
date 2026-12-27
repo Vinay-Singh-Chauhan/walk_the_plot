@@ -162,6 +162,21 @@
   cursor: pointer;
 }
 
+.wtp-welcome-legal {
+  display: flex;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-welcome-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--wtp-touch-min);
+  padding: 0 var(--wtp-space-2);
+  color: var(--wtp-lavender-ink);
+  font-size: var(--wtp-text-xs);
+  text-underline-offset: 3px;
+}
+
 .wtp-welcome-install-btn:hover {
   background-color: var(--wtp-lavender-wash);
 }

@@ -22,6 +22,12 @@ describe('WelcomeScreen', () => {
     expect(props.onStartDemo).toHaveBeenCalledTimes(1);
   });
 
+  it('links to the privacy policy and the terms', () => {
+    setup();
+    expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy.html');
+    expect(screen.getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/terms.html');
+  });
+
   it('shows the language and case controls, and how it works only when asked to', () => {
     setup({ languageControl: <button>lang</button>, caseControl: <button>case</button>, showPromise: false });
     expect(button('lang')).toBeInTheDocument();

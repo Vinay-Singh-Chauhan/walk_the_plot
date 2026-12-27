@@ -177,7 +177,7 @@ Results from 27 December 2026, unless a row says otherwise.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| App unit tests | `cd app && pnpm test` | 481 Vitest and 42 node:test tests pass |
+| App unit tests | `cd app && pnpm test` | 484 Vitest and 42 node:test tests pass |
 | App in a browser, sample data | `cd app && pnpm test:e2e` | 62 of 62 pass in Chromium |
 | Server unit, database, API and architecture tests | `cd server && ./mvnw -B verify` | 582 run: 574 pass, 8 live Sarvam tests skipped |
 | API and pack contracts | `cd contracts && pnpm test` | 15 of 15 pass |
@@ -207,6 +207,8 @@ cd android && ./gradlew assembleDebug
 Server setup, backup, rollback and release APK steps are in [`ops/README.md`](ops/README.md). The [Deploy workflow](.github/workflows/deploy.yml) builds both images, pushes them to GHCR and starts them on the server; the live site is deployed with it. It runs when started by hand, or on every push to `main` once the `DEPLOY_ENABLED` repository variable is `true`.
 
 ## Privacy and safety
+
+For walkers: [privacy policy](docs/legal/privacy-policy.md) · [terms of use](docs/legal/terms-of-use.md). `node app/scripts/legal-pages.mjs` turns them into the site's `/privacy.html` and `/terms.html`.
 
 **On your device**
 

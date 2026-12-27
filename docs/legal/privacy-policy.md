@@ -1,0 +1,76 @@
+# Privacy Policy
+
+**Walk the Plot** (website https://walktheplot.stubdevs.in and Android app `in.stubdevs.wtp`)
+Effective date: 27 December 2026
+
+Walk the Plot is run by team **stubdevs** (Vineet Singh Chauhan and Vinay Singh Chauhan), India. In this policy, "we" means the team.
+Contact: stubdevs@gmail.com
+
+## In short
+
+- No account, no ads and no analytics trackers. We don't ask for your name, phone number or email.
+- We don't store voice recordings. We use them to understand your answer, then drop them.
+- We save the point where you answered, never your route.
+- Nothing goes on the public map until you confirm it.
+- We don't sell your data.
+
+## What we collect and why
+
+| Data | Why | How long we keep it |
+| --- | --- | --- |
+| **Your spoken answer** (only while Tara is listening) | To understand what you saw | Not stored by us. It is dropped once it has been processed |
+| **The text of your answer** | To choose the clue and draft reports | Erased from our database about 7 days later |
+| **Location when you answer**, with its accuracy | To place the report. You can move the pin or walk without location | With the report. See the next row |
+| **Reports:** problem type, location, date and any note you add | To show you drafts, write the complaint letter and show confirmed reports on the map | Unconfirmed drafts: about 24 hours. Confirmed reports: until they are removed |
+| **Walk details:** language, case, steps, active time and which clue each answer led to | To run the walk and show your summary | Unfinished walks: about 24 hours. Finished walks: until removed. They hold no name or contact details |
+| **IP address and basic request details** | To run the website, limit misuse and fix faults | In server logs, for as long as needed for these purposes |
+
+Backups can hold deleted data for up to 7 more days.
+
+## What stays on your device
+
+Your language, look, finished cases and latest walk are saved on your device so you can continue. Tap answers given offline wait there, with their location, until they are sent. Clear the site's or app's data to remove all of this.
+
+The "Case Closed" poster is made on your device. It can quote your own words and show your steps, clues and minutes. It is shared only if you share it.
+
+## Permissions
+
+Each one is optional, and you can turn it off in your phone's settings.
+
+- **Microphone:** for spoken answers. Without it, you tap.
+- **Location:** for the point where you answer. Without it, you place a pin.
+- **Motion sensors:** to tell when you are walking. The sensor readings stay on your device.
+- **Notifications (Android):** to show that a walk is in progress.
+
+During a walk you started, the Android app can keep playing, listening for answers and reading the answer point with the screen off. It shows a notification while it does this. It stops when the walk ends.
+
+## What other people can see
+
+A confirmed report shows its problem type, status, date and a location rounded to about 11 metres. It never shows your name, note or spoken words. Avoid confirming a report at your own home if you don't want that place on the map. Reports from the desk demo never appear there.
+
+## Who else receives data
+
+- **Sarvam AI** processes your spoken answer, its text, and the facts of a report you confirm (type, rounded location, date and your note) to write the complaint letter. Sarvam keeps data under its own terms and our account's retention setting, so it may keep it longer than we do. See https://www.sarvam.ai.
+- **OpenStreetMap** supplies the map images. It receives your IP address and can tell which area you are viewing.
+- **Our hosting provider** runs the server that holds the data above.
+- **Authorities**, only if the law requires it.
+
+If you send or share a complaint letter yourself, the person or service you choose receives it. We don't send it for you.
+
+## Your choices and rights
+
+You can edit or delete a draft report before you confirm it. You can also ask us to show, correct or delete your data, or withdraw your consent, by writing to stubdevs@gmail.com. As we don't know who you are, please give the date, place and type of the report so we can find it. We may not be able to match other data to you.
+
+If you are in India and are not satisfied with our reply, you may have the right to complain to the Data Protection Board of India.
+
+## Children
+
+Walk the Plot is not meant for anyone under 18 to use without a parent or guardian's permission. If you think a child has sent us data without it, write to us and we will delete what we can find.
+
+## Security
+
+Data is encrypted while it travels between your device and our server. Each walk has its own secret key, so other people can't open it. No system is perfectly secure, but we work to protect your data and fix problems quickly.
+
+## Changes
+
+If this policy changes, we will update this page and its date. We will point out important changes in the app or on the website.

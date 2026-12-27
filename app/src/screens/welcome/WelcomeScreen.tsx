@@ -88,6 +88,11 @@ export function WelcomeScreen({
           {t('welcome.installHint')}
         </button>
       ) : null}
+      {/* Both pages are in English only, so their names are too. */}
+      <nav className="wtp-welcome-legal" lang="en" aria-label="Legal">
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
     </div>
   );
 
