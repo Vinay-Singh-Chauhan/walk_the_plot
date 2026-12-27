@@ -4,16 +4,20 @@
 
 Walk the Plot is an audio detective story for people out on a walk. It plays while you walk and pauses when you stop. Inspector Tara asks what you see. When you answer aloud, one sentence does two things: it moves her case forward, and it drafts a report about a pothole, garbage or a broken streetlight. You check each report before anything is shared.
 
+**Five cases, 11 languages.** Solve one case to open the next.
+
 Built for the [Sarvam Year-End Hackathon 2026](https://www.sarvam.ai/year-end-hackathon) by team **stubdevs**.
 
-**Live:** <https://walktheplot.stubdevs.in> · **Desk demo:** <https://walktheplot.stubdevs.in/demo>
+**Live:** <https://walktheplot.stubdevs.in> · **Desk demo:** <https://walktheplot.stubdevs.in/demo> · **Android app:** [signed APK, 24 MB](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.0)
 
 <p>
-  <img src="quality/screenshots/E1/walk-playing-360.jpg" width="240" alt="Walk screen on a phone: a first-person painted street with lamps, people and shops, and Tara's caption with Pause and End buttons">
-  <img src="quality/screenshots/E1/clue-streetlight-360.jpg" width="240" alt="Clue screen on a phone: a dark street lamp and a case notebook card that says Broken streetlight, clue added">
+  <img src="quality/screenshots/DR3/walk-calm-360.jpg" width="200" alt="Walking screen: a painted street with one line from Inspector Tara and a Pause button">
+  <img src="quality/screenshots/S2/clue-notebook-360.png" width="200" alt="Clue screen: a pothole on the street, and Tara's notebook with a wheel mark found and two clues still to find">
+  <img src="quality/screenshots/S2/suspects-360.png" width="200" alt="Who did it? A choice of three suspects before the last clue">
+  <img src="quality/screenshots/S1/cases-360.png" width="200" alt="List of five cases, with the first open and four locked">
 </p>
 
-More: [walk on a laptop](quality/screenshots/E1/walk-playing-1440.jpg) · [clue on a laptop](quality/screenshots/E1/clue-streetlight-1440.jpg)
+More: [walk on a laptop](quality/screenshots/DR3/walk-calm-laptop.jpg) · [clue on a laptop](quality/screenshots/S2/clue-notebook-1440.png) · [share poster](quality/screenshots/S2/poster-pick.png)
 
 ### Demo video (88 seconds)
 
@@ -21,7 +25,7 @@ More: [walk on a laptop](quality/screenshots/E1/walk-playing-1440.jpg) · [clue 
 
 [Watch the video on Google Drive](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view) · [captions](story/video/walk-the-plot-desk-demo.srt) · [how it was made](story/video/build/README.md)
 
-A screen recording of the live desk demo, with Tara's real audio and an English narrator made with Bulbul. At a desk the Walk switch stands in for your feet and a recorded sample sentence stands in for a voice; the video says so on screen. The sentence goes through live Saaras and Prism. The street version in the [shot list](story/video/shot-list.md) has not been filmed yet.
+A screen recording of the live desk demo, with Tara's real audio and an English narrator made with Bulbul. At a desk the Walk switch stands in for your feet and a recorded sample sentence stands in for a voice; the video says so on screen. The sentence goes through live Saaras and Prism. It was recorded on 26 December, before the notebook, the suspects and the other languages were added. The street version in the [shot list](story/video/shot-list.md) has not been filmed yet.
 
 ## Try it
 
@@ -29,37 +33,39 @@ A screen recording of the live desk demo, with Tara's real audio and an English 
 | --- | --- |
 | Public link | <https://walktheplot.stubdevs.in>. On a phone, choose **Start walking** |
 | Desk demo | <https://walktheplot.stubdevs.in/demo>. No permissions or sign-up, about a minute. It plays in the chosen language |
+| Android app | [Signed APK](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.0). Allow your browser to install unknown apps when Android asks. Not yet tested on a street walk |
 | Demo video | [88-second desk demo](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view) (see [above](#demo-video-88-seconds)) |
 | On your machine, no Sarvam key | [Run it locally](#run-it-locally), then open <http://localhost:8090> |
 
 At a desk, choose **Try at your desk**. A Walk/Stop switch stands in for your feet, a sample street stands in for your location, and there is one question. It needs no permissions and no sign-up.
 
-## Status on 26 December 2026
+## Status on 27 December 2026
 
-**Works, checked today**
+**Works, checked**
 
-- The app is live at <https://walktheplot.stubdevs.in> on our server, with HTTPS. On the live site the desk demo runs end to end with live Sarvam: Saaras heard the sample sentence as "यहाँ बड़ा गड्ढा है और street light भी बंद है।", and Prism turned it into a pothole clue and two report drafts (pothole and broken streetlight).
-- With the Docker Compose stack and **no Sarvam key** (fake speech), a scripted browser finished the desk demo and the full walk with every permission denied, using taps. It then reviewed a report, placed the pin, confirmed it, opened the Hindi complaint and saw the report on the public map.
-- The automated tests and the lint check pass. See [Test results](#test-results).
-- The [release gate](quality/security/release-gate.md) passes on the local Docker stack: no open Critical or High findings. The checks were a ZAP baseline scan, 36 manual security checks and a load test with 50 walkers at once.
+- **Live site.** The opening, the notebook and the whole desk demo run in English in a phone-sized browser with no errors. On 26 December the Hindi desk demo ran there with live Sarvam: Saaras heard the sample sentence as "यहाँ बड़ा गड्ढा है और street light भी बंद है।", and Prism turned it into a pothole clue and two report drafts.
+- **Five cases, each in 11 languages.** All 55 combinations start on a local server. A scripted browser finished Case 1, and that opened Case 2.
+- **Without permissions or a Sarvam key.** On the local stack a scripted browser finished the full walk by tapping, reviewed a report, placed the pin, confirmed it, opened the complaint and saw the report on the public map.
+- **Tests and security.** The automated tests pass ([results](#test-results)), and the [release gate](quality/security/release-gate.md) has no open Critical or High findings on the local stack.
 
 **Not done yet**
 
-- No test on a real phone or a real street, so step detection is proven only on synthetic sensor recordings.
-- No accuracy result for real voices. Live Saaras and Prism got [48 of 50 clips right](quality/reports/accuracy-2026-12-26.md), but the clips are computer-generated speech. The first run got 41 right; we then improved our rules and ran the same clips again, so expect a lower score on new speech.
-- No five-person test, and no Hindi speaker has approved the story clips.
-- The desk demo answers with a recorded Hindi sentence, made with Bulbul, not a person's voice. On the live site that sentence goes through live Saaras and Prism. Without a key (local stack), the server's fake speech supplies the transcript, so the demo shows only the flow.
-- The Android download link on the live site does not serve a real APK yet.
-- Five cases, each in 11 languages. Solving one opens the next, and progress stays on the device.
-- Nine languages carry a **Beta** tag: Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. Sarvam 105B drafted their texts, we corrected them, and no native speaker has checked every line yet.
+- **No real street walk.** Step detection is proven only on synthetic sensor recordings, and walking with the phone locked is untested.
+- **No accuracy result for real voices.** Live Saaras and Prism got [48 of 50 clips right](quality/reports/accuracy-2026-12-26.md), but the clips are computer-generated speech. The first run got 41 right; we then improved our rules and ran the same clips again, so expect a lower score on new speech.
+- **Spoken answers are weaker outside Hindi and English.** In a small test with generated clips, "pothole" was understood in all 11 languages, but "the street light is out" in only 4. In most of the others the tap choices appeared; in Telugu it was taken for a pothole.
+- **Cases 2 to 5 have not been played to the end.** We checked that they load and start.
+- **No native speaker has checked nine languages.** Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu carry a **Beta** tag. Sarvam 105B drafted their texts and we corrected them. A Hindi speaker has not yet approved the Hindi clips either.
+- **No five-person test.**
+- **The desk demo's answer is a recorded sentence** made with Bulbul, not a person's voice, and the screen says so. With no key, fake speech supplies the transcript.
 
 ## How it works
 
-1. Tap **Start walking**. Every permission has a fallback: a Walk/Stop switch for motion, taps for the microphone, and a pin you place yourself for location.
+1. Choose a language and tap **Start walking**. Every permission has a fallback: a Walk/Stop switch for motion, taps for the microphone, and a pin you place yourself for location.
 2. The story plays while steps are detected and pauses after 4 seconds without one. If you stay stopped for 6 more seconds, Tara checks in once.
 3. Tara asks three questions. After a chime you say what you see, for example "bada gadda hai, light bhi band hai" (big pothole, and the light is out too).
-4. She plays the matching recorded clue, and each problem becomes a private draft. If your answer is unclear, you tap a choice instead.
-5. After the ending you change, move, delete or confirm each draft. A confirmed report gets a ready-made complaint and appears on the public map.
+4. She plays the matching recorded clue and adds an object to her notebook, and each problem becomes a private draft. If your answer is unclear, you tap a choice instead.
+5. Before the last clue you name a suspect. If you don't choose within 30 seconds, the story goes on.
+6. After the ending you change, move, delete or confirm each draft. A confirmed report gets a ready-made complaint and appears on the public map. You can also share a "Case Closed" poster, and the next case opens.
 
 ## What each Sarvam product does
 
@@ -67,8 +73,8 @@ At a desk, choose **Try at your desk**. A Walk/Stop switch stands in for your fe
 | --- | --- | --- | --- |
 | **Saaras** | Turns the spoken answer into text, with Hindi and English mixed. We send street words such as "gadda" as key terms | `saaras:v4`, `codemix` mode, `POST /speech-to-text` ([adapter](server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/speech/SaarasSpeechToText.java)) | Tap answers |
 | **Prism** | Gives a probability for pothole, garbage and streetlight, and for the answer overall: problem, clear, unclear or stop. Our own rules make the final decision | `sarvam-prism`, `POST /v2/systemone` ([adapter](server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/decision/PrismProblemClassifier.java)) | Keyword matching, then taps |
-| **Sarvam 105B** | Writes the complaint from confirmed facts, and a short line that echoes what you said | `sarvam-105b-conversations`, `POST /v2/chat/completions` ([adapter](server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/language/SarvamLineWriter.java)) | Fixed complaint template; recorded clue |
-| **Bulbul** | Tara's voice. The story clips were made in advance; the server also speaks the live echo line | `bulbul:v4-flash`, speaker `ishita_enhi_companion`, `POST /text-to-speech` ([adapter](server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/language/BulbulSpeechSynthesizer.java)) | Recorded clue |
+| **Sarvam 105B** | Writes the complaint in Hindi or English from confirmed facts (other languages use our fixed letter), and a short line that echoes what you said | `sarvam-105b-conversations`, `POST /v2/chat/completions` ([adapter](server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/language/SarvamLineWriter.java)) | Fixed complaint template; recorded clue |
+| **Bulbul** | Tara's voice in all 11 languages it speaks. The story clips were made in advance; the server also speaks the live echo line | `bulbul:v4-flash`, speaker `ishita_enhi_companion`, `POST /text-to-speech` ([adapter](server/src/main/java/com/walktheplot/understanding/adapter/out/sarvam/language/BulbulSpeechSynthesizer.java)) | Recorded clue |
 
 Every story line and clue is recorded in advance. If an answer isn't understood within 5 seconds, tap choices appear. Every call has a timeout, and a daily spending cap (₹150 by default) switches the walk to taps and recorded audio. The Sarvam key stays on the server.
 
@@ -113,7 +119,7 @@ docker compose -f ops/compose.yaml --env-file .env up --build
 
 Open <http://localhost:8090>. To check the server, run `curl http://localhost:8090/api/v1/health`; it should print `{"status":"healthy"}`.
 
-With no key, the server uses fake speech and a fixed complaint template. To use live Sarvam, set `SARVAM_API_KEY` in `.env` and start the stack again. Live calls cost money, and we have not yet checked a full walk with them.
+With no key, the server uses fake speech and a fixed complaint template. To use live Sarvam, set `SARVAM_API_KEY` in `.env` and start the stack again. Live calls cost money.
 
 ### For development
 
@@ -142,7 +148,7 @@ cd server && set -a && . ../.env && set +a && ./mvnw spring-boot:test-run
 cd app && pnpm dev                            # http://localhost:5173
 ```
 
-**On a phone,** sensors and the microphone need HTTPS, so use a deployed link or an HTTPS tunnel to port 8090. We have not tested this yet.
+**On a phone,** sensors and the microphone need HTTPS, so use the live link or an HTTPS tunnel to port 8090.
 
 ### Settings
 
@@ -167,21 +173,22 @@ cd app && pnpm dev                            # http://localhost:5173
 
 ## Test results
 
-Results from 26 December 2026.
+Results from 27 December 2026, unless a row says otherwise.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| App unit tests | `cd app && pnpm test` | 337 Vitest and 42 node:test tests pass |
-| App in a browser, sample data | `cd app && pnpm test:e2e` | 52 of 52 pass in Chromium |
-| Server unit, database, API and architecture tests | `cd server && ./mvnw -B verify` | 562 run: 554 pass, 8 live Sarvam tests skipped |
+| App unit tests | `cd app && pnpm test` | 481 Vitest and 42 node:test tests pass |
+| App in a browser, sample data | `cd app && pnpm test:e2e` | 62 of 62 pass in Chromium |
+| Server unit, database, API and architecture tests | `cd server && ./mvnw -B verify` | 582 run: 574 pass, 8 live Sarvam tests skipped |
 | API and pack contracts | `cd contracts && pnpm test` | 15 of 15 pass |
-| Story tools | `node --test story/tools/*.test.mjs` | 16 of 16 pass |
+| Story tools | `node --test story/tools/*.test.mjs` | 25 of 25 pass |
 | Story pack | `cd app && pnpm validate:pack ../story/packs/gayab-ghanti-hi/v1/pack.json` | Valid |
 | App build | `cd app && pnpm build` | Builds |
 | App lint | `cd app && pnpm lint` | Passes |
-| Live speech accuracy | [Report and clips](quality/reports/accuracy-2026-12-26.md) | 48 of 50 generated clips right, 95% of answers within 0.86 s on the server. One garbage answer became a pothole. **Not run** with real voices |
-| Security: ZAP baseline and manual checks | [`quality/security/manual-checks.sh`](quality/security/manual-checks.sh) | ZAP: 0 failures, one Low finding accepted. Manual: 36 of 36 pass. Local stack only, not yet run against the live site |
-| Load: 50 walkers at once, Sarvam faked | [`quality/load/`](quality/load/README.md) | 709 whole walks, 0 failed requests. Our server's share of an answer was 12.8 ms at p95 |
+| Live speech accuracy | [Report and clips](quality/reports/accuracy-2026-12-26.md) (26 Dec) | 48 of 50 generated clips right, 95% of answers within 0.86 s on the server. One garbage answer became a pothole. **Not run** with real voices |
+| Security: ZAP baseline and manual checks | [`quality/security/manual-checks.sh`](quality/security/manual-checks.sh) | ZAP: 0 failures, one Low finding accepted. Manual: 39 of 39 pass. Local stack only, not yet run against the live site |
+| Load: 50 walkers at once, Sarvam faked | [`quality/load/`](quality/load/README.md) | 714 whole walks, 0 failed requests. Our server's share of an answer was 11.9 ms at p95 |
+| Leaked keys | gitleaks on the full git history; search of the live site's files and the APK | None found |
 | Real phone, street and five-person tests | By hand | **Not run** |
 
 Before the browser tests, install the browser once with `pnpm exec playwright install chromium` (not re-run for this README).
@@ -190,16 +197,22 @@ Other evidence: [failure drill](quality/drills/2026-12-26.md) (server side only)
 
 ## Android and deployment
 
-A signed test APK was built and inspected, but it has not been published or installed on a phone. To build a debug APK you also need the Android SDK. These commands were **not run** for this README:
+The signed app is on the [Android 1.0 release](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.0) with its SHA-256. It was built from `15022c2`. We have no recorded install on a phone yet. To build a debug APK you also need the Android SDK. These commands were **not run** for this README:
 
 ```bash
 cd app && pnpm build && npx cap sync android
 cd android && ./gradlew assembleDebug
 ```
 
-Server setup, backup, rollback and release APK steps are in [`ops/README.md`](ops/README.md). The [Deploy workflow](.github/workflows/deploy.yml) builds both images, pushes them to GHCR and starts them on the server; the live site was deployed with it on 26 December. It runs when started by hand, or on every push to `main` once the `DEPLOY_ENABLED` repository variable is `true`.
+Server setup, backup, rollback and release APK steps are in [`ops/README.md`](ops/README.md). The [Deploy workflow](.github/workflows/deploy.yml) builds both images, pushes them to GHCR and starts them on the server; the live site is deployed with it. It runs when started by hand, or on every push to `main` once the `DEPLOY_ENABLED` repository variable is `true`.
 
 ## Privacy and safety
+
+**On your device**
+
+- Your latest walk is saved so you can resume it for 24 hours: progress, step count and the problems found. It holds no recording and no route. Tap answers given offline wait here, with their location, until they are sent.
+- Your language, look and finished cases are also saved. Clearing the site's or app's data removes all of this.
+- **The "Case Closed" poster can quote your own words** and shows your steps, clues and minutes. It is made on your device and goes only where you share it. It shows no location.
 
 **On our server**
 
@@ -207,6 +220,7 @@ Server setup, backup, rollback and release APK steps are in [`ops/README.md`](op
 - **Transcripts:** erased from the database by an hourly job once they are 7 days old. Where nightly backups are on, a backup can hold a transcript for up to 7 more days.
 - **Location:** only the point where you answered, never your route. In review you can move the pin, or delete the report and its location.
 - **Reports:** private until you confirm them. Unconfirmed drafts are deleted after 24 hours. The public map shows the type, date, status and a point rounded to about 11 metres, with no names.
+- **Logs:** our app writes no recordings, transcripts, locations or keys to its logs. Like any website, the web server's log can record your IP address and the pages you ask for.
 - **Demo reports:** never appear on the public map.
 
 **What leaves our server**
@@ -221,13 +235,13 @@ Server setup, backup, rollback and release APK steps are in [`ops/README.md`](op
 ## Known limits
 
 - In a browser, keep the screen on while you walk. The Android app is built to follow a walk with the screen off, but we have not yet tested that on a real phone.
-- There is one story, three problem types and up to 8 voice answers per walk.
+- There are three problem types and up to 8 voice answers per walk.
 - Complaints are for you to copy or share. We do not file them with the city.
 - Offline, only tap answers are queued. Voice answers need a connection.
 
 ## Contributing
 
-Read [`AGENT.md`](AGENT.md) first, then claim a card in [`tasks/`](tasks/README.md). The [product requirements](docs/brd/product-requirements.md) and [48-hour plan](docs/plan/48h-plan.md) explain what we are building and when.
+Read [`AGENT.md`](AGENT.md) first, then claim a card in [`tasks/`](tasks/README.md). The [submission text](docs/submission.md) is ready to paste. The [product requirements](docs/brd/product-requirements.md) and [48-hour plan](docs/plan/48h-plan.md) explain what we are building and when.
 
 ## Team
 

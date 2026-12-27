@@ -36,7 +36,7 @@
 - **Done when:** the video is public, with captions.
 
 ### W5 · Clean-device and privacy check
-- **Lane:** G · **Owner:** P1 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-27 14:20 IST (secrets, privacy note and APK download; real devices need people)
+- **Lane:** G · **Owner:** P1 · **Status:** BLOCKED: secrets, privacy note and APK download done (quality/privacy-check-2026-12-27.md); waiting for people to try real devices
 - **Needs:** W3
 - **Writes in:** `quality/`
 - **Steps:** the public link in a private window on Android, iPhone and a laptop; the APK on a clean phone; the desk demo with every permission denied; no secret in git history, web files or the APK (`gitleaks detect --log-opts="--all"`); the privacy note matches what the app actually does.
