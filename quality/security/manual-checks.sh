@@ -109,6 +109,13 @@ for h in 'x-content-type-options: nosniff' 'x-frame-options: deny' 'referrer-pol
   if echo "$headers" | grep -qi "^$h"; then pass "header $h"; else fail "header $h is missing"; fi
 done
 if echo "$headers" | grep -qiE '^server: .*[0-9]'; then fail "the server header shows a version"; else pass "the server header shows no version"; fi
+# Story packs are public files that the Android app reads cross-origin; nothing else may be shared.
+pack_acao=$(curl -s -o /dev/null -D - "$BASE/packs/gayab-ghanti-hi/v1/pack.json" | grep -i '^access-control-allow-origin' | tr -d '\r' || true)
+check "story packs allow any origin" "$(echo "$pack_acao" | sed 's/^[^:]*: *//')" '*'
+page_acao=$(curl -s -o /dev/null -D - -H 'Origin: https://evil.example' "$BASE/" | grep -i '^access-control-allow-origin' || true)
+if [ -z "$page_acao" ]; then pass "the app page gets no CORS allow header"; else fail "the app page is shared: $page_acao"; fi
+api_acao=$(curl -s -o /dev/null -D - "$API/health" | grep -i '^access-control-allow-origin' || true)
+if [ -z "$api_acao" ]; then pass "the API never sends a wildcard CORS header"; else fail "the API sends $api_acao"; fi
 
 # ---------- 6. limits (last: uses this IP's map budget for a minute) ----------
 last=200

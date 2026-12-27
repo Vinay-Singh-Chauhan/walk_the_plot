@@ -50,6 +50,28 @@
 
 ---
 
+## Drown pass (review of 27 Dec: "Walk the Plot: making players drown in it")
+
+Split in Crossroom on 27 Dec. Seat A = Vinay's side, seat B = Vineet's side. DR9 and DR10 are built but switched off until Vinay decides (see each card).
+
+| ID | Task | Owner | Status |
+| --- | --- | --- | --- |
+| DR1 | English language wall: a real English desk demo | Seat A | DONE (8ff6a72, with S1) |
+| DR2 | Honest silent answer: "Sample answer playing" in the desk demo, 11 languages | Seat B | DONE (acc07e0) |
+| DR3 | Clear walking screen: street, one subtitle line, small Pause; numbers at the ending | Seat B | DONE (c84eb56) |
+| DR4 | Sound world: traffic, murmur, footsteps on cadence, scooter, chai glasses, cooker; ducks under Tara, silent while listening, one bell after a stop | Seat B | DONE (26565ab) |
+| DR5 | Link preview: og and twitter tags, 1200x630 image | Seat B | DONE (d7b6bd9) |
+| DR6 | Cold open on a dark street with a bell that cuts off | Seat A | Waiting on Vinay |
+| DR7 | The answer changes the world: pothole with the thela's wheel track; Tara's echo of the walker's words | Seat B | DONE (ac30598) |
+| DR8 | Clues as objects in Tara's notebook | Seat B | BUILT (b9b4251); shows when WalkPage passes `notebook={{ packId, found: view.cluesCount, locale }}` to ClueFoundScreen |
+| DR9 | Accusation "Kisne kiya?" before the receipt, 3 suspects, Tara answers; 11 languages | Seat B | BUILT (5a73f1b, 4251828, fda5896); off until WalkPage passes `showsAccusation` and renders `AccusationScreen` |
+| DR10 | Share poster "Case Closed" with the walker's own words | Seat B | BUILT (a0820d9, fda5896); off until case closed renders `SharePosterButton`. Bell ending: Seat A |
+| DR11 | Real-street test with a phone | People | TODO (27 Dec evening) |
+| DR12 | Re-run the release gate (local and live) and re-record the video | Seat B | Local DONE (39/39 manual, ZAP 0 fail, load 0% failed: `quality/security/release-gate.md`); live and video after Vinay's deploy |
+| DR13 | Painted art for all four looks, or none | People | Optional |
+
+Spend for DR voice and text lines: `story/drown/spend.json` (cap ₹40), separate from the S1 ledger.
+
 ## Daily, both people (26, 27, 28, 29 Dec)
 
 - [ ] Real progress pushed to the public repo (points are given per commit day)

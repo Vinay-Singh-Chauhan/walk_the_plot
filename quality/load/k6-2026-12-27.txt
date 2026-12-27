@@ -1,0 +1,29 @@
+# k6 load run, main at fda5896 (DR9 and DR10 in 11 languages), 27 Dec 2026 12:40 IST, this laptop, Sarvam faked
+# Memory at the end: server 354 MiB, db 68 MiB, web 11 MiB
+  █ TOTAL RESULTS 
+    checks_total.......: 4284    24.099639/s
+    checks_succeeded...: 100.00% 4284 out of 4284
+    checks_failed......: 0.00%   0 out of 4284
+    ✓ walk started
+    ✓ answer accepted
+    ✓ walk finished
+    ✓ summary read
+    CUSTOM
+    answer_ms......................: avg=7.78ms min=4.35ms  med=7.2ms  max=80.38ms p(90)=10.04ms p(95)=11.93ms
+    HTTP
+    http_req_duration..............: avg=5.82ms min=854.5µs med=6.11ms max=80.38ms p(90)=8.59ms  p(95)=10.22ms
+      { expected_response:true }...: avg=5.82ms min=854.5µs med=6.11ms max=80.38ms p(90)=8.59ms  p(95)=10.22ms
+      { name:finish }..............: avg=5.3ms  min=2.54ms  med=4.91ms max=22.15ms p(90)=6.82ms  p(95)=8.31ms 
+      { name:start }...............: avg=4.23ms min=2.86ms  med=3.69ms max=40.15ms p(90)=6.07ms  p(95)=7.12ms 
+    http_req_failed................: 0.00%  0 out of 4284
+    http_reqs......................: 4284   24.099639/s
+    EXECUTION
+    iteration_duration.............: avg=10.53s min=6.65s   med=10.5s  max=14.72s  p(90)=12.65s  p(95)=13.12s 
+    iterations.....................: 714    4.016607/s
+    vus............................: 1      min=1         max=50
+    vus_max........................: 50     min=50        max=50
+    NETWORK
+    data_received..................: 7.5 MB 42 kB/s
+    data_sent......................: 126 MB 707 kB/s
+running (2m57.8s), 00/50 VUs, 714 complete and 0 interrupted iterations
+walkers ✓ [ 100% ] 00/50 VUs  2m50s
