@@ -8,7 +8,7 @@ Walk the Plot is an audio detective story for people out on a walk. It plays whi
 
 Built for the [Sarvam Year-End Hackathon 2026](https://www.sarvam.ai/year-end-hackathon) by team **stubdevs**.
 
-**Live:** <https://walktheplot.stubdevs.in> · **Desk demo:** <https://walktheplot.stubdevs.in/demo> · **Android app:** [signed APK, 24 MB](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.1)
+**Live:** <https://walktheplot.stubdevs.in> · **Desk demo:** <https://walktheplot.stubdevs.in/demo> · **Android app:** [signed APK, 24 MB](https://walktheplot.stubdevs.in/download)
 
 <p>
   <img src="quality/screenshots/DR3/walk-calm-360.jpg" width="200" alt="Walking screen: a painted street with one line from Inspector Tara and a Pause button">
@@ -33,7 +33,7 @@ A screen recording of the live desk demo, with Tara's real audio and an English 
 | --- | --- |
 | Public link | <https://walktheplot.stubdevs.in>. On a phone, choose **Start walking** |
 | Desk demo | <https://walktheplot.stubdevs.in/demo>. No permissions or sign-up, about a minute. It plays in the chosen language |
-| Android app | [Signed APK](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.1). Allow your browser to install unknown apps when Android asks. Not yet tested on a street walk |
+| Android app | [Signed APK](https://walktheplot.stubdevs.in/download), always the build the site runs. Allow your browser to install unknown apps when Android asks. Not yet tested on a street walk |
 | Demo video | [88-second desk demo](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view) (see [above](#demo-video-88-seconds)) |
 | On your machine, no Sarvam key | [Run it locally](#run-it-locally), then open <http://localhost:8090> |
 
@@ -197,7 +197,7 @@ Other evidence: [failure drill](quality/drills/2026-12-26.md) (server side only)
 
 ## Android and deployment
 
-The signed app is on the [Android 1.1 release](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.1) with its SHA-256. It was built from `7547865`. We have no recorded install on a phone yet. To build a debug APK you also need the Android SDK. These commands were **not run** for this README:
+The site's [download page](https://walktheplot.stubdevs.in/download) serves the signed app with its version and SHA-256. The Deploy workflow builds, signs and checks a new APK on every push to `main` (version `1.2.<run>`), publishes it to the [android-latest release](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-latest), and every deploy puts it on the site. Until the signing secrets are in GitHub, the site serves the hand-built [Android 1.1](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.1), built from `7547865`. We have no recorded install on a phone yet. To build a debug APK you also need the Android SDK. These commands were **not run** for this README:
 
 ```bash
 cd app && pnpm build && npx cap sync android

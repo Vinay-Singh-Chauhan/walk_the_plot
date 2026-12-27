@@ -11,7 +11,7 @@ Ready to paste into the Sarvam submission form (W6). Submit by **29 Dec, 20:00 I
 | Live link | https://walktheplot.stubdevs.in |
 | Desk demo | https://walktheplot.stubdevs.in/demo |
 | Code | https://github.com/Vinay-Singh-Chauhan/walk_the_plot |
-| Android app | https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.1 |
+| Android app | https://walktheplot.stubdevs.in/download |
 | Video | https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view (**TODO:** replace it if a newer one is recorded) |
 
 ## One line

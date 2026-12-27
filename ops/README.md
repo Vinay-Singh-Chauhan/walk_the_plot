@@ -130,9 +130,27 @@ allows backup, lacks the network security config, or contains an `.env` file or 
 like a Sarvam key. `--publish` copies it to `app/public/download/walk-the-plot.apk` plus
 `walk-the-plot.json` (version, size, SHA-256; both gitignored) for the `/download` page.
 
-The Deploy workflow takes both files from the GitHub release named in its `APK_RELEASE` setting, checks the
-SHA-256, and puts them in the web image. To publish a new build, raise `versionCode`, build with
-`--publish`, then make a release, change `APK_RELEASE` in `.github/workflows/deploy.yml`, and deploy:
+The Deploy workflow does this on every push to `main` that touches the app (and when started by hand).
+Its `apk` job runs `ops/build-apk.sh --publish` with version code `100 + run number` and version name
+`1.2.<run number>`, then uploads both files to the rolling `android-latest` release, moving its tag to the
+commit. The `build` job puts the newest of those in the web image (it checks the SHA-256), so each deploy
+serves the APK of the latest push at `/download/walk-the-plot.apk`. A failed Android build does not stop
+the web deploy; the site then keeps the last published APK.
+
+The job needs four repository secrets. Use the keystore that signed `android-1.0` and `android-1.1`, or
+phones that have them cannot update:
+
+```bash
+base64 -w0 <release keystore> | gh secret set ANDROID_KEYSTORE_BASE64
+gh secret set ANDROID_KEYSTORE_PASSWORD   # prompts; never pass a password on the command line
+gh secret set ANDROID_KEY_ALIAS
+gh secret set ANDROID_KEY_PASSWORD
+```
+
+Without them the job warns and skips, and the site serves `android-1.1`. Optional repository variable:
+`APK_API_BASE` (default `https://walktheplot.stubdevs.in`), the server the app talks to.
+
+To publish a build by hand instead, raise `versionCode`, build with `--publish`, then:
 
 ```bash
 gh release create android-<version> app/public/download/walk-the-plot.apk app/public/download/walk-the-plot.json \

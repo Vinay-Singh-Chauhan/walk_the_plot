@@ -27,8 +27,9 @@ android {
         applicationId "in.stubdevs.wtp"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.1"
+        // CI numbers every build (WTP_VERSION_CODE / WTP_VERSION_NAME), so each one installs over the last.
+        versionCode((System.getenv('WTP_VERSION_CODE') ?: '2') as int)
+        versionName(System.getenv('WTP_VERSION_NAME') ?: '1.1')
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
