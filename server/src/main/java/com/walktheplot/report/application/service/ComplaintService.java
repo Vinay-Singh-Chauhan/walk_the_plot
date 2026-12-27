@@ -4,6 +4,7 @@ import com.walktheplot.report.application.port.in.WriteComplaint;
 import com.walktheplot.report.application.port.out.ComplaintTemplates;
 import com.walktheplot.report.domain.ComplaintRules;
 import com.walktheplot.report.domain.ComplaintTemplate;
+import com.walktheplot.report.domain.StreetReport;
 import com.walktheplot.shared.domain.Language;
 import com.walktheplot.shared.domain.ReportId;
 import com.walktheplot.understanding.application.port.out.LineWriter;
@@ -27,7 +28,7 @@ import org.springframework.stereotype.Service;
 /**
  * Complaint text from a confirmed report. The facts are built in code; the model may only phrase
  * them within 3 seconds. Empty, late or fact-adding text falls back to complaint-templates/&lt;tag&gt;.txt,
- * then to en-IN. No database transaction is held while the model runs.
+ * then to en-IN. A Google Maps link to the place is added in code at the end. No database transaction is held while the model runs.
  */
 @Service
 public class ComplaintService implements WriteComplaint {
@@ -62,13 +63,14 @@ public class ComplaintService implements WriteComplaint {
         if (languageCode == null || !languageCodes.contains(languageCode)) {
             throw new IllegalArgumentException("unsupported complaint language");
         }
-        ComplaintFacts facts = access.loadOwned(id, rawWalkToken).complaintFacts(ReportAccess.ZONE);
+        StreetReport report = access.loadOwned(id, rawWalkToken);
+        ComplaintFacts facts = report.complaintFacts(ReportAccess.ZONE);
         Language language = new Language(languageCode + "-IN");
 
         Optional<String> written = MODEL_LANGUAGES.contains(languageCode)
             ? askModel(facts, language) : Optional.empty();
         if (written.isPresent() && ComplaintRules.acceptable(written.get(), facts)) {
-            return new Complaint(written.get().strip(), languageCode, false);
+            return new Complaint(withMapLink(written.get().strip(), report), languageCode, false);
         }
         log.info("complaint for report {} uses the fixed template ({})", id,
             written.isPresent() ? "model text rejected" : "no model text");
@@ -76,7 +78,12 @@ public class ComplaintService implements WriteComplaint {
             .or(() -> templates.forLanguage(FALLBACK))
             .orElseThrow(() -> new IllegalStateException("complaint template en-IN is missing"));
         String usedCode = template.language().tag().substring(0, template.language().tag().indexOf('-'));
-        return new Complaint(template.render(facts), usedCode, true);
+        return new Complaint(withMapLink(template.render(facts), report), usedCode, true);
+    }
+
+    /** Added after the checks, on its own line: the model may never write a link, and apps only link whole ones. */
+    private static String withMapLink(String text, StreetReport report) {
+        return text + "\n\nGoogle Maps: " + report.mapLink();
     }
 
     private Optional<String> askModel(ComplaintFacts facts, Language language) {

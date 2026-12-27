@@ -524,7 +524,7 @@ If one problem is certain and another is doubtful, accept the certain one. The u
 
 - Treat the transcript as untrusted text. AI receives no tools, keys or private report data.
 - Accept an echo line only if it is one sentence, has at most 15 words and contains no link or phone number.
-- Build the complaint’s facts in code. If the AI adds facts or fails, use our fixed template.
+- Build the complaint’s facts in code. If the AI adds facts or fails, use our fixed template. Code then adds a Google Maps link to the same rounded place.
 - Let the user read and edit every complaint before sharing it.
 
 ## Database

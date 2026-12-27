@@ -311,7 +311,8 @@ export const handlers = [
         language: 'en',
         text:
           'Sir/Madam, on 26 December 2026 a large pothole was seen on the road in front of the community hall gate. ' +
-          'Location: 28.6131, 77.2297. Please inspect this spot and repair the pothole. Thank you.',
+          'Location: 28.6131, 77.2297. Please inspect this spot and repair the pothole. Thank you.\n\n' +
+          'Google Maps: https://www.google.com/maps/search/?api=1&query=28.6131,77.2297',
       };
       return HttpResponse.json(en);
     }

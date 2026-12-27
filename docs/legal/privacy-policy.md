@@ -56,7 +56,7 @@ A confirmed report shows its problem type, status, date and a location rounded t
 - **Our hosting provider** runs the server that holds the data above.
 - **Authorities**, only if the law requires it.
 
-If you send or share a complaint letter yourself, the person or service you choose receives it. We don't send it for you.
+If you send or share a complaint letter yourself, the person or service you choose receives it. The letter includes the rounded location and a Google Maps link to it; Google receives data only if someone opens the link. We don't send it for you.
 
 ## Your choices and rights
 

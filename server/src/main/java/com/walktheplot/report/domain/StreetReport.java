@@ -155,6 +155,12 @@ public final class StreetReport {
         return new ComplaintFacts(type, place, LocalDate.ofInstant(createdAt, zone), note == null ? null : note.text());
     }
 
+    /** Opens the complaint's place in Google Maps, no more exactly than the complaint says it. */
+    public String mapLink() {
+        return String.format(Locale.ROOT, "https://www.google.com/maps/search/?api=1&query=%.4f,%.4f",
+            point.lat(), point.lng());
+    }
+
     /** Domain events since the last call, for example {@link ReportConfirmed}. */
     public List<Object> pullEvents() {
         var out = List.copyOf(events);
