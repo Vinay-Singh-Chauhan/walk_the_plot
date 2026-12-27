@@ -34,6 +34,7 @@ export interface WalkScreenProps {
   readonly walking?: boolean;
   readonly cadenceSpm?: number;
   readonly steps?: number;
+  /** Not shown while walking any more (DR3): the case-closed screen carries the walk's numbers. */
   readonly activeTimeFormatted?: string;
   readonly beatCurrent?: number;
   readonly beatTotal?: number;
@@ -126,11 +127,8 @@ export function WalkScreen({
   walking,
   cadenceSpm = 104,
   steps,
-  activeTimeFormatted,
   beatCurrent,
   beatTotal,
-  cluesCount,
-  draftsCount,
   darkLamp = false,
   clueType,
   cluePillLabel,
@@ -167,6 +165,11 @@ export function WalkScreen({
   const isWalking = walking ?? status === 'PLAYING';
   const resolvedMood = taraMood ?? defaultMoodForStatus(status);
   const badge = statusMeta(t, status, offline);
+  // While the story plays, eyes belong on the road: the street, one subtitle line and a small Pause.
+  // End stays one tap away in the pause sheet. The walk's numbers wait for the ending.
+  const calm = status === 'PLAYING' && !offline && !error;
+  const captionLines = splitCaption(captionText);
+  const currentLine = captionLines[Math.min(captionLine, Math.max(0, captionLines.length - 1))] ?? captionText;
 
   const handleEndClick = () => {
     if (confirmEnd) {
@@ -206,24 +209,16 @@ export function WalkScreen({
           {offline ? <Icon name="wifi-off" size={14} /> : null}
           <span>{badge.label}</span>
         </span>
-        {typeof steps === 'number' ? (
-          <span className="wtp-walk-steps-pill">
-            <Icon name="footsteps" size={14} />
-            <span>{t('walk.stepsValue', { count: steps })}</span>
-          </span>
-        ) : null}
       </div>
     </div>
   );
 
   const hasExtraControls = Boolean(onToggleMute || onReplay);
-  const showStatRow =
-    typeof activeTimeFormatted === 'string' || typeof cluesCount === 'number' || typeof draftsCount === 'number';
 
   const footer = (
     <div className="wtp-walk-safety-footer">
       <p className="wtp-walk-safety-line">{isStandingAllowed ? t('walk.standingAllowed') : t('safety.stopReminder')}</p>
-      {wakeLockActive !== undefined ? (
+      {wakeLockActive !== undefined && !calm ? (
         <p className="wtp-walk-safety-line">
           {t(
             screenOffWorks
@@ -253,7 +248,7 @@ export function WalkScreen({
           taraMood={resolvedMood}
           reducedMotion={reducedMotion}
           dim={isPaused}
-          topHud={topHud}
+          topHud={calm ? undefined : topHud}
           debugLabel={debugLabel}
           ariaLabel={t('walk.subtitle')}
         />
@@ -304,30 +299,14 @@ export function WalkScreen({
 
       <CaptionBar
         speaker={speaker ?? t('walk.taraLabel')}
-        text={captionText}
-        lines={splitCaption(captionText)}
-        activeLine={captionLine}
+        text={calm ? currentLine : captionText}
+        lines={calm ? [currentLine] : captionLines}
+        activeLine={calm ? 0 : captionLine}
         subtext={captionSubtext}
         mood={resolvedMood}
         loading={captionLoading}
         debugLabel={debugLabel}
       />
-
-      {showStatRow ? (
-        <div className="wtp-walk-stats-row">
-          {typeof activeTimeFormatted === 'string' ? (
-            <span className="wtp-walk-stat-chip">
-              {t('walk.activeTimeLabel')}: {t('walk.activeTimeValue', { time: activeTimeFormatted })}
-            </span>
-          ) : null}
-          {typeof cluesCount === 'number' ? (
-            <span className="wtp-walk-stat-chip">{t('walk.cluesFound', { count: cluesCount })}</span>
-          ) : null}
-          {typeof draftsCount === 'number' ? (
-            <span className="wtp-walk-stat-chip">{t('walk.draftsCount', { count: draftsCount })}</span>
-          ) : null}
-        </div>
-      ) : null}
 
       {deskMode ? (
         <div className="wtp-walk-switch" role="group" aria-label={t('walk.switchHint')}>
@@ -356,40 +335,48 @@ export function WalkScreen({
         </div>
       ) : null}
 
-      <div className={['wtp-walk-controls', hasExtraControls ? 'wtp-walk-controls--with-extra' : ''].join(' ')}>
-        {onReplay ? (
-          <Button variant="secondary" className="wtp-walk-extra-btn" icon={<Icon name="play" />} onClick={onReplay}>
-            {t('walk.controls.replay')}
-          </Button>
-        ) : onToggleMute ? (
-          <Button
-            variant="secondary"
-            className="wtp-walk-extra-btn"
-            icon={<Icon name={muted ? 'mic-off' : 'volume'} />}
-            onClick={onToggleMute}
-          >
-            {muted ? t('walk.controls.unmute') : t('walk.controls.mute')}
-          </Button>
-        ) : null}
-
-        {status === 'READY' && onStart ? (
-          <Button variant="primary" fullWidth icon={<Icon name="play" />} onClick={onStart}>
-            {t('welcome.startWalking')}
-          </Button>
-        ) : isPaused ? (
-          <Button variant="primary" fullWidth icon={<Icon name="play" />} onClick={onResume}>
-            {t('walk.controls.resume')}
-          </Button>
-        ) : (
-          <Button variant="secondary" fullWidth icon={<Icon name="pause" />} onClick={onPause}>
+      {calm ? (
+        <div className="wtp-walk-calm-controls">
+          <Button variant="secondary" className="wtp-walk-calm-pause" icon={<Icon name="pause" />} onClick={onPause}>
             {t('walk.controls.pause')}
           </Button>
-        )}
+        </div>
+      ) : (
+        <div className={['wtp-walk-controls', hasExtraControls ? 'wtp-walk-controls--with-extra' : ''].join(' ')}>
+          {onReplay ? (
+            <Button variant="secondary" className="wtp-walk-extra-btn" icon={<Icon name="play" />} onClick={onReplay}>
+              {t('walk.controls.replay')}
+            </Button>
+          ) : onToggleMute ? (
+            <Button
+              variant="secondary"
+              className="wtp-walk-extra-btn"
+              icon={<Icon name={muted ? 'mic-off' : 'volume'} />}
+              onClick={onToggleMute}
+            >
+              {muted ? t('walk.controls.unmute') : t('walk.controls.mute')}
+            </Button>
+          ) : null}
 
-        <Button variant="danger" fullWidth icon={<Icon name="close" />} onClick={handleEndClick}>
-          {t('walk.controls.end')}
-        </Button>
-      </div>
+          {status === 'READY' && onStart ? (
+            <Button variant="primary" fullWidth icon={<Icon name="play" />} onClick={onStart}>
+              {t('welcome.startWalking')}
+            </Button>
+          ) : isPaused ? (
+            <Button variant="primary" fullWidth icon={<Icon name="play" />} onClick={onResume}>
+              {t('walk.controls.resume')}
+            </Button>
+          ) : (
+            <Button variant="secondary" fullWidth icon={<Icon name="pause" />} onClick={onPause}>
+              {t('walk.controls.pause')}
+            </Button>
+          )}
+
+          <Button variant="danger" fullWidth icon={<Icon name="close" />} onClick={handleEndClick}>
+            {t('walk.controls.end')}
+          </Button>
+        </div>
+      )}
 
       <Sheet
         open={isPaused}

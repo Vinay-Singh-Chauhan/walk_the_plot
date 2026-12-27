@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { createTranslator } from '../../i18n/index.ts';
 import { WalkScreen, type WalkScreenProps } from './WalkScreen.tsx';
@@ -22,13 +22,35 @@ function setup(overrides: Partial<WalkScreenProps> = {}) {
 const button = (name: string) => screen.getByRole('button', { name });
 
 describe('WalkScreen', () => {
-  it('shows the caption and always offers Pause and End', () => {
-    const props = setup();
-    expect(screen.getByText('The bell is missing.')).toBeInTheDocument();
+  it('keeps the screen clear while the story plays: one subtitle line and a small Pause', () => {
+    const props = setup({
+      captionText: 'The bell is missing. Somebody took it at night.',
+      captionLine: 1,
+      steps: 420,
+      cluesCount: 2,
+      draftsCount: 1,
+      activeTimeFormatted: '4:10',
+      beatCurrent: 2,
+      beatTotal: 7,
+    });
+    expect(screen.getByText('Somebody took it at night.')).toBeInTheDocument();
+    expect(screen.queryByText('The bell is missing.')).toBeNull();
+    expect(screen.queryByText(en('walk.stepsValue', { count: 420 }))).toBeNull();
+    expect(screen.queryByText(en('walk.cluesFound', { count: 2 }))).toBeNull();
+    expect(screen.queryByText(en('walk.beatProgress', { current: 2, total: 7 }))).toBeNull();
+    expect(screen.queryByRole('button', { name: en('walk.controls.end') })).toBeNull();
     fireEvent.click(button(en('walk.controls.pause')));
-    fireEvent.click(button(en('walk.controls.end')));
     expect(props.onPause).toHaveBeenCalledTimes(1);
-    expect(props.onEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers End from the pause sheet and whenever the story is not playing', () => {
+    const paused = setup({ status: 'PAUSED' });
+    fireEvent.click(button(en('paused.endAction')));
+    expect(paused.onEnd).toHaveBeenCalledTimes(1);
+    cleanup();
+    const stopped = setup({ status: 'STOPPED' });
+    fireEvent.click(button(en('walk.controls.end')));
+    expect(stopped.onEnd).toHaveBeenCalledTimes(1);
   });
 
   it('asks why the walker stopped, and resumes on tap', () => {
@@ -47,7 +69,7 @@ describe('WalkScreen', () => {
   });
 
   it('confirms before ending when asked to', () => {
-    const props = setup({ confirmEnd: true });
+    const props = setup({ confirmEnd: true, status: 'ASKING' });
     fireEvent.click(button(en('walk.controls.end')));
     expect(props.onEnd).not.toHaveBeenCalled();
     fireEvent.click(button(en('walk.endConfirmAction')));

@@ -72,23 +72,6 @@
   -webkit-backdrop-filter: blur(8px);
 }
 
-.wtp-walk-steps-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--wtp-space-1);
-  padding: 4px var(--wtp-space-3);
-  border-radius: var(--wtp-radius-pill);
-  background-color: var(--wtp-paper);
-  background-color: color-mix(in srgb, var(--wtp-paper) 92%, transparent);
-  border: 1.5px solid var(--wtp-cream-line);
-  box-shadow: var(--wtp-shadow-panel);
-  font-family: var(--wtp-font-display);
-  font-size: var(--wtp-text-xs);
-  font-weight: var(--wtp-weight-bold);
-  color: var(--wtp-plum);
-  white-space: nowrap;
-}
-
 /* On a wide screen the look button goes last; on a phone it shares the first row with the case badge. */
 @media (min-width: 520px) {
   .wtp-walk-hud .wtp-theme-btn {
@@ -119,27 +102,6 @@
   font-size: var(--wtp-text-xs);
   font-weight: var(--wtp-weight-semibold);
   color: var(--wtp-orange-ink);
-}
-
-.wtp-walk-stats-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--wtp-space-2);
-  padding: 0 var(--wtp-space-1);
-}
-
-.wtp-walk-stat-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--wtp-space-1);
-  padding: 2px var(--wtp-space-2);
-  border-radius: var(--wtp-radius-pill);
-  background-color: var(--wtp-paper);
-  border: 1px solid var(--wtp-cream-line);
-  font-size: var(--wtp-text-xs);
-  font-weight: var(--wtp-weight-semibold);
-  color: var(--wtp-plum-soft);
 }
 
 /* Desk-mode Walk / Stop segmented switch */
@@ -193,6 +155,17 @@
   border-color: var(--wtp-orange);
   color: var(--wtp-orange-ink);
   box-shadow: var(--wtp-shadow-button);
+}
+
+/* While the story plays: one small Pause, centred. Still 56px tall for a thumb on the move. */
+.wtp-walk-calm-controls {
+  display: flex;
+  justify-content: center;
+}
+
+.wtp-walk-calm-pause {
+  min-width: 9.5rem;
+  padding: 0 var(--wtp-space-4);
 }
 
 /* Primary walk controls row (>= 56px tall) */

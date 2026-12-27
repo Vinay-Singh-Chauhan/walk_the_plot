@@ -52,7 +52,9 @@ test('a walk ended offline reaches the server the next time the app opens', asyn
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
   await page.waitForTimeout(1500);
   await context.setOffline(true);
-  await page.getByRole('button', { name: 'End', exact: true }).click();
+  // While the story plays the screen shows only Pause; End is in the pause sheet.
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('button', { name: 'End walk' }).click();
   await page.getByRole('button', { name: 'End and review' }).click();
   await expect(page).toHaveURL('/review');
   await expect(page.getByRole('heading', { name: 'Review your drafts' })).toBeVisible();
