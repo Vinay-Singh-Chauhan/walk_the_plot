@@ -37,18 +37,18 @@ Sarvam key, commit `eecb56a` plus the CSP change in this commit.
 | Answer accuracy, live Sarvam | 48 of 50, answer p95 855 ms | `quality/reports/accuracy-2026-12-26.md` |
 | Browser run with CSP: `/`, `/debug`, `/download`, `/map`, desk demo, review | no CSP violations; desk demo done in 43 s with the live API | `csp-demo-review-412.png` |
 
-## Rerun after the Drown pass (DR12): 27 Dec 2026, local stack at f4f130a
+## Rerun after the Drown pass (DR12): 27 Dec 2026, local stack at 15022c2
 
 The release gate run again on current `main` after DR2 to DR10 and S2 (cold open, accusation, poster,
-lamps), against the local Docker stack (`ops/compose.yaml`, port 8090). First run at fda5896 at 12:30 IST, rerun
-at f4f130a at 12:57 IST with the same results. **Not yet rerun on the live site:** it still serves b95cf1c, and a deploy
+lamps), against the local Docker stack (`ops/compose.yaml`, port 8090). First run at fda5896 at 12:30 IST, reruns
+at f4f130a (12:57 IST) and at 15022c2 (13:03 IST, the APK's commit) with the same results. **Not yet rerun on the live site:** it still serves b95cf1c, and a deploy
 needs Vinay's yes. The live rerun is step 2 below.
 
 | Check | Result | File |
 | --- | --- | --- |
 | Manual checks, with 3 new CORS-scope checks: `/packs/` sends `Access-Control-Allow-Origin: *`, the app page and `/api/` send none | **39 of 39 pass** | `manual-checks.sh`, `manual-checks-2026-12-27-local.txt` |
 | ZAP baseline (passive, spider) | 0 fail, 65 pass; the same 3 accepted warnings (cacheable content, modern web app, COEP) | `zap/zap-baseline-2026-12-27-local.html`, `.json` |
-| Browser run with a CSP listener: first visit through the cold open, then the whole desk demo | 0 CSP violations, 0 console errors | (this run) |
+| Browser run with a CSP listener at 360 px and 1280 px: first visit through the cold open, the whole desk demo, the notebook on the clue screen | 0 CSP violations, 0 console errors; the wheel mark drops into the notebook | (this run) |
 | Load: 50 walkers at once, Sarvam faked (at fda5896; no server change since) | 714 walks, 4,284 requests, **0 failed**; answer p95 11.9 ms, start p95 7.1 ms, finish p95 8.3 ms; server 354 MiB | `../load/k6-2026-12-27.txt` |
 | App tests | 58 files, 481 Vitest, 42 node and 62 Playwright tests pass; lint, Prettier and types clean | CI |
 
