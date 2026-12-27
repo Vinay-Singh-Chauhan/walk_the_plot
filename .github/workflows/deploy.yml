@@ -72,7 +72,7 @@ jobs:
       - name: Add the released APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          APK_RELEASE: android-1.0
+          APK_RELEASE: android-1.1
         run: |
           gh release download "$APK_RELEASE" --pattern 'walk-the-plot.*' --dir app/public/download
           cd app/public/download

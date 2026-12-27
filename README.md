@@ -8,7 +8,7 @@ Walk the Plot is an audio detective story for people out on a walk. It plays whi
 
 Built for the [Sarvam Year-End Hackathon 2026](https://www.sarvam.ai/year-end-hackathon) by team **stubdevs**.
 
-**Live:** <https://walktheplot.stubdevs.in> · **Desk demo:** <https://walktheplot.stubdevs.in/demo> · **Android app:** [signed APK, 24 MB](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.0)
+**Live:** <https://walktheplot.stubdevs.in> · **Desk demo:** <https://walktheplot.stubdevs.in/demo> · **Android app:** [signed APK, 24 MB](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.1)
 
 <p>
   <img src="quality/screenshots/DR3/walk-calm-360.jpg" width="200" alt="Walking screen: a painted street with one line from Inspector Tara and a Pause button">
@@ -33,7 +33,7 @@ A screen recording of the live desk demo, with Tara's real audio and an English 
 | --- | --- |
 | Public link | <https://walktheplot.stubdevs.in>. On a phone, choose **Start walking** |
 | Desk demo | <https://walktheplot.stubdevs.in/demo>. No permissions or sign-up, about a minute. It plays in the chosen language |
-| Android app | [Signed APK](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.0). Allow your browser to install unknown apps when Android asks. Not yet tested on a street walk |
+| Android app | [Signed APK](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.1). Allow your browser to install unknown apps when Android asks. Not yet tested on a street walk |
 | Demo video | [88-second desk demo](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view) (see [above](#demo-video-88-seconds)) |
 | On your machine, no Sarvam key | [Run it locally](#run-it-locally), then open <http://localhost:8090> |
 
@@ -177,8 +177,8 @@ Results from 27 December 2026, unless a row says otherwise.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| App unit tests | `cd app && pnpm test` | 484 Vitest and 42 node:test tests pass |
-| App in a browser, sample data | `cd app && pnpm test:e2e` | 62 of 62 pass in Chromium |
+| App unit tests | `cd app && pnpm test` | 490 Vitest and 42 node:test tests pass |
+| App in a browser, sample data | `cd app && pnpm test:e2e` | 66 of 66 pass in Chromium |
 | Server unit, database, API and architecture tests | `cd server && ./mvnw -B verify` | 582 run: 574 pass, 8 live Sarvam tests skipped |
 | API and pack contracts | `cd contracts && pnpm test` | 15 of 15 pass |
 | Story tools | `node --test story/tools/*.test.mjs` | 25 of 25 pass |
@@ -197,7 +197,7 @@ Other evidence: [failure drill](quality/drills/2026-12-26.md) (server side only)
 
 ## Android and deployment
 
-The signed app is on the [Android 1.0 release](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.0) with its SHA-256. It was built from `15022c2`. We have no recorded install on a phone yet. To build a debug APK you also need the Android SDK. These commands were **not run** for this README:
+The signed app is on the [Android 1.1 release](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.1) with its SHA-256. It was built from `7547865`. We have no recorded install on a phone yet. To build a debug APK you also need the Android SDK. These commands were **not run** for this README:
 
 ```bash
 cd app && pnpm build && npx cap sync android
