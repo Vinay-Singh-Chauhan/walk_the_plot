@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { createBrowserPorts, type WalkPorts } from './ports.ts';
 import type { UseWalkOptions, WalkActions, WalkView } from './types.ts';
 import { WalkHost } from './walkHost.ts';
+import { useAmbience } from '../ambience/useAmbience.ts';
 
 export function useWalkWithPorts(
   options: UseWalkOptions,
@@ -22,5 +23,6 @@ export function useWalkWithPorts(
 
 /** Runs the walk for `session` while the component is mounted. */
 export function useWalk(options: UseWalkOptions): { readonly view: WalkView; readonly actions: WalkActions } {
-  return useWalkWithPorts(options, () => createBrowserPorts(options.api));
+  const { view, actions } = useWalkWithPorts(options, () => createBrowserPorts(options.api));
+  return { view, actions: useAmbience(view, actions) };
 }
