@@ -1,5 +1,6 @@
+import { glyphDataUri, type NotebookObjectId } from '../notebook/index.ts';
 import { getArtDataUri } from '../ui/artUris.ts';
-import { formatCount, wrapLines } from './layout.ts';
+import { fitQuote, fitSize, formatCount } from './layout.ts';
 import type { ShareStrings } from './strings.ts';
 
 export interface PosterInput {
@@ -15,6 +16,8 @@ export interface PosterInput {
   readonly steps: number;
   readonly cluesCount: number;
   readonly activeSeconds: number;
+  /** DR8: the objects the walker found, drawn in place of the clue count. */
+  readonly objects?: readonly NotebookObjectId[];
 }
 
 export const POSTER_WIDTH = 1080;
@@ -96,17 +99,23 @@ export async function drawPoster(
   const bell = await loadImage(getArtDataUri('brassBell'), doc);
   if (bell) ctx.drawImage(bell, card.x + card.w - 84 - 150, 128, 150, 150);
 
+  // The title stays clear of the bell: smaller type for long titles and long scripts.
   ctx.fillStyle = c.plum;
-  ctx.font = `800 86px ${c.display}`;
+  const titleSize = fitSize([86, 76, 66, 58, 50], width - 150, (size) => {
+    ctx.font = `800 ${size}px ${c.display}`;
+    return ctx.measureText(input.caseTitle).width;
+  });
+  ctx.font = `800 ${titleSize}px ${c.display}`;
   ctx.fillText(input.caseTitle, left, 306);
 
   // The rubber stamp.
   ctx.save();
-  ctx.translate(left + 6, 404);
-  ctx.rotate((-5 * Math.PI) / 180);
   ctx.font = `800 46px ${c.display}`;
   const stamp = words.closed.toUpperCase();
   const stampWidth = ctx.measureText(stamp).width + 48;
+  ctx.translate(left + 6, 404);
+  // Tilted like a rubber stamp, but a long one tilts less so its far corner stays clear of the title.
+  ctx.rotate(-Math.min((5 * Math.PI) / 180, Math.asin(Math.min(1, 24 / stampWidth))));
   ctx.strokeStyle = c.coral;
   ctx.lineWidth = 6;
   ctx.beginPath();
@@ -123,25 +132,48 @@ export async function drawPoster(
   ctx.fillStyle = c.sand;
   ctx.font = `800 180px ${c.display}`;
   ctx.fillText('“', left - 14, 700);
+  // The quote, the suspect and the twist share the space above the walk's numbers.
+  const statY = card.y + card.h - 210;
+  const bottom = statY - 72 - 36;
+  const below = (input.suspectName ? 56 : 0) + (input.twist ? 56 : 0);
+  const quoteTop = 660 - 52;
+  const fit = fitQuote(
+    input.quote ?? words.noQuote,
+    width - 56,
+    bottom - quoteTop - 40 - below,
+    [60, 52, 46, 40],
+    (line, size) => {
+      ctx.font = `700 ${size}px ${c.display}`;
+      return ctx.measureText(line).width;
+    },
+  );
   ctx.fillStyle = c.plum;
-  ctx.font = `700 60px ${c.display}`;
-  const quote = input.quote ?? words.noQuote;
-  const quoteLines = wrapLines(quote, width - 56, (line) => ctx.measureText(line).width, 4);
-  quoteLines.forEach((line, i) => {
-    ctx.fillText(line, left + 56, 660 + i * 76);
+  ctx.font = `700 ${fit.size}px ${c.display}`;
+  fit.lines.forEach((line, i) => {
+    ctx.fillText(line, left + 56, 660 + i * fit.lineHeight);
   });
 
-  let y = 660 + quoteLines.length * 76 + 64;
-  ctx.font = `500 40px ${c.body}`;
+  let y = 660 + (fit.lines.length - 1) * fit.lineHeight + 40 + 56;
   if (input.suspectName) {
+    const suspected = words.suspected(input.suspectName);
+    const size = fitSize([40, 36, 32, 28], width, (s) => {
+      ctx.font = `500 ${s}px ${c.body}`;
+      return ctx.measureText(suspected).width;
+    });
     ctx.fillStyle = c.plumSoft;
-    ctx.fillText(words.suspected(input.suspectName), left, y);
+    ctx.font = `500 ${size}px ${c.body}`;
+    ctx.fillText(suspected, left, y);
     y += 56;
   }
   if (input.twist) {
+    const twist = input.twist;
+    const size = fitSize([44, 40, 36, 32], width, (s) => {
+      ctx.font = `700 ${s}px ${c.display}`;
+      return ctx.measureText(twist).width;
+    });
     ctx.fillStyle = c.coral;
-    ctx.font = `700 44px ${c.display}`;
-    ctx.fillText(input.twist, left, y);
+    ctx.font = `700 ${size}px ${c.display}`;
+    ctx.fillText(twist, left, y);
   }
 
   // The walk itself.
@@ -150,18 +182,28 @@ export async function drawPoster(
     [formatCount(input.cluesCount, input.locale), words.clues],
     [formatCount(input.activeSeconds / 60, input.locale), words.minutes],
   ] as const;
-  const statY = card.y + card.h - 210;
   ctx.strokeStyle = c.sand;
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(left, statY - 72);
   ctx.lineTo(left + width, statY - 72);
   ctx.stroke();
+  const objectImages = await Promise.all(
+    (input.objects ?? []).slice(0, 3).map((id) => {
+      const uri = glyphDataUri(id, 70, doc);
+      return uri ? loadImage(uri, doc) : Promise.resolve(null);
+    }),
+  );
+  const drawnObjects = objectImages.filter((image): image is HTMLImageElement => image !== null);
   stats.forEach(([value, label], i) => {
     const x = left + (width / 3) * i;
-    ctx.fillStyle = c.plum;
-    ctx.font = `800 64px ${c.display}`;
-    ctx.fillText(value, x, statY);
+    if (i === 1 && drawnObjects.length > 0) {
+      drawnObjects.forEach((image, k) => ctx.drawImage(image, x - 4 + k * 76, statY - 62, 70, 70));
+    } else {
+      ctx.fillStyle = c.plum;
+      ctx.font = `800 64px ${c.display}`;
+      ctx.fillText(value, x, statY);
+    }
     ctx.fillStyle = c.plumSoft;
     ctx.font = `500 32px ${c.body}`;
     ctx.fillText(label, x, statY + 44);

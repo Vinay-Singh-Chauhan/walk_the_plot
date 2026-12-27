@@ -1,3 +1,4 @@
+import { notebookFor } from '../notebook/index.ts';
 import { useState, type ReactElement } from 'react';
 import { accusationStrings, type SuspectId } from '../accusation/index.ts';
 import { Button, Icon } from '../ui/index.ts';
@@ -52,6 +53,7 @@ export function SharePosterButton({
         steps,
         cluesCount,
         activeSeconds,
+        objects: notebookFor(`${caseId}-${locale.split('-')[0] ?? 'en'}`)?.slice(0, cluesCount) ?? [],
       });
       setState(await sharePoster(blob, { title: words.shareTitle, body: words.shareText }, target));
     } catch {

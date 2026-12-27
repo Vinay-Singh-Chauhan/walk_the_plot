@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { formatCount, wrapLines } from './layout.ts';
+import { fitQuote, fitSize, formatCount, wrapLines } from './layout.ts';
 import type { PosterInput } from './poster.ts';
 import { SharePosterButton } from './SharePosterButton.tsx';
 import { sharePoster } from './sharePoster.ts';
@@ -11,6 +11,34 @@ const png = new Blob([new Uint8Array([137, 80, 78, 71])], { type: 'image/png' })
 
 afterEach(() => {
   vi.restoreAllMocks();
+});
+
+describe('poster fitting', () => {
+  // 10 px a character at size 40, scaling with size.
+  const at = (text: string, size: number) => text.length * (size / 4);
+
+  it('picks the largest title size that fits, else the smallest', () => {
+    expect(fitSize([86, 66, 50], 400, (size) => at('The Missing Bell', size))).toBe(86);
+    expect(fitSize([86, 66, 50], 300, (size) => at('The Missing Bell', size))).toBe(66);
+    expect(fitSize([86, 66, 50], 10, (size) => at('The Missing Bell', size))).toBe(50);
+  });
+
+  it('shrinks a long quote before it ever cuts it', () => {
+    const quote = 'one two three four five six seven eight nine ten eleven twelve';
+    const roomy = fitQuote(quote, 400, 400, [60, 40], at);
+    expect(roomy.size).toBe(60);
+    const tight = fitQuote(quote, 400, 160, [60, 40], at);
+    expect(tight.size).toBe(40);
+    expect(tight.lines.join(' ')).toBe(quote);
+    expect(tight.lines.length * tight.lineHeight).toBeLessThanOrEqual(160);
+  });
+
+  it('cuts with an ellipsis only when even the smallest size cannot fit', () => {
+    const quote = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen';
+    const cut = fitQuote(quote, 200, 60, [60, 40], at);
+    expect(cut.lines).toHaveLength(1);
+    expect(cut.lines[0]).toMatch(/…$/);
+  });
 });
 
 describe('wrapLines', () => {
@@ -83,6 +111,7 @@ describe('SharePosterButton', () => {
         suspectName: 'Ramu Kaka',
         steps: 1840,
         cluesCount: 3,
+        objects: ['wheel-mark', 'brass-flake', 'repair-receipt'],
       }),
     );
   });

@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactElement } from 'react';
+import { accusationStrings } from '../accusation/index.ts';
 import { SharePosterButton } from './SharePosterButton.tsx';
 import { drawPoster } from './poster.ts';
 import { shareStrings } from './strings.ts';
@@ -19,9 +20,10 @@ export function PosterPreview(): ReactElement {
         caseTitle: locale === 'hi' ? 'Gayab Ghanti' : 'The Missing Bell',
         twist: shareStrings(locale).twist,
         quote,
-        suspectName: 'Ramu Kaka',
+        suspectName: accusationStrings(locale).suspects.RAMU.name,
         steps: 1840,
         cluesCount: 3,
+        objects: ['wheel-mark', 'brass-flake', 'repair-receipt'],
         activeSeconds: 960,
       });
     }

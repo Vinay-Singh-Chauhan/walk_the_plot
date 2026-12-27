@@ -34,3 +34,38 @@ export function formatCount(value: number, locale: string): string {
     return String(Math.max(0, Math.round(value)));
   }
 }
+
+/** The largest size from `sizes` at which one line of text fits `maxWidth`; the smallest if none does. */
+export function fitSize(sizes: readonly number[], maxWidth: number, measureAt: (size: number) => number): number {
+  for (const size of sizes) if (measureAt(size) <= maxWidth) return size;
+  return sizes[sizes.length - 1] ?? 0;
+}
+
+export interface QuoteFit {
+  readonly size: number;
+  readonly lineHeight: number;
+  readonly lines: string[];
+}
+
+/**
+ * The quote's size and lines so that it and the lines below it fit the space given: the largest size
+ * whose wrapped lines fit, else the smallest size cut to the lines that fit (ending with "…").
+ */
+export function fitQuote(
+  text: string,
+  maxWidth: number,
+  maxHeight: number,
+  sizes: readonly number[],
+  measureAt: (line: string, size: number) => number,
+): QuoteFit {
+  const lineHeightOf = (size: number) => Math.round(size * 1.27);
+  for (const size of sizes) {
+    const lineHeight = lineHeightOf(size);
+    const lines = wrapLines(text, maxWidth, (line) => measureAt(line, size), 99);
+    if (lines.length * lineHeight <= maxHeight) return { size, lineHeight, lines };
+  }
+  const size = sizes[sizes.length - 1] ?? 46;
+  const lineHeight = lineHeightOf(size);
+  const most = Math.max(1, Math.floor(maxHeight / lineHeight));
+  return { size, lineHeight, lines: wrapLines(text, maxWidth, (line) => measureAt(line, size), most) };
+}
