@@ -192,7 +192,7 @@ export function placeUpright(item: StreetItem, z: number, view: Viewport): Place
   return {
     visible: true,
     opacity: haze(z),
-    transform: `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${elementScale.toFixed(4)}) translate(-50%, ${(-item.foot * 100).toFixed(1)}%)`,
+    transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${elementScale.toFixed(4)}) translate(-50%, ${(-item.foot * 100).toFixed(1)}%)`,
   };
 }
 
@@ -223,7 +223,7 @@ export function placeCap(item: StreetItem, z: number, view: Viewport): Placement
   return {
     visible: true,
     opacity: haze(z),
-    transform: `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${(scale / view.unit).toFixed(4)})`,
+    transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${(scale / view.unit).toFixed(4)})`,
   };
 }
 

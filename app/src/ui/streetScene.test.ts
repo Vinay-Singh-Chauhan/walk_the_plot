@@ -38,10 +38,11 @@ describe('streetScene', () => {
     const walker = STREET_ITEMS.filter((item) => item.id === 'walker-r-0')[0];
     const far = numbers(placeUpright(walker, 20, view).transform);
     const near = numbers(placeUpright(walker, 6, view).transform);
-    // [3d, x, y, z, scale, ...]
+    // [x, y, scale, ...]: a flat translate, so a standing street needs no layer per item.
+    expect(placeUpright(walker, 6, view).transform).toMatch(/^translate\(/);
+    expect(near[0]).toBeGreaterThan(far[0]);
     expect(near[1]).toBeGreaterThan(far[1]);
     expect(near[2]).toBeGreaterThan(far[2]);
-    expect(near[4]).toBeGreaterThan(far[4]);
     expect(placeUpright(walker, 1, view).visible).toBe(false);
   });
 

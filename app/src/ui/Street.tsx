@@ -213,7 +213,7 @@ export function Street({
     rafId = requestAnimationFrame(step);
     return () => {
       if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
-      if (world) world.style.transform = 'translate3d(0, 0, 0)';
+      if (world) world.style.transform = 'none';
     };
   }, [isMoving, effectiveCadence, view]);
 
@@ -261,7 +261,7 @@ export function Street({
     >
       <div
         className="wtp-street-camera"
-        style={{ transform: `translate3d(0, ${-cameraLift(view, dockHeight)}px, 0)` }}
+        style={{ transform: `translateY(${-cameraLift(view, dockHeight)}px)` }}
         aria-hidden="true"
       >
         <div ref={worldRef} className="wtp-street-world">

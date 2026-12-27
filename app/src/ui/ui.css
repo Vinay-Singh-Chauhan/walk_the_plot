@@ -758,7 +758,6 @@
 .wtp-street-world {
   position: absolute;
   inset: 0;
-  will-change: transform;
 }
 
 /* A lamp that is not lit yet. The broken one has its own drawing. */
@@ -800,7 +799,6 @@
   height: 13px;
   color: var(--wtp-plum-soft);
   opacity: 0.6;
-  will-change: transform;
   animation: wtp-bird-glide 24s linear infinite;
 }
 
@@ -823,22 +821,35 @@
   animation-delay: -15s;
 }
 
+/* A paused animation still takes a layer of its own, so a standing street draws its birds where they were paused. */
 .wtp-street--still .wtp-street-bird {
-  animation-play-state: paused;
+  animation: none;
+}
+
+.wtp-street--still .wtp-street-bird--a {
+  transform: translate(calc((50vw + 40px) * 0.667), -10.7px);
+}
+
+.wtp-street--still .wtp-street-bird--b {
+  transform: translate(calc((50vw + 40px) * 0.567), -9.1px);
+}
+
+.wtp-street--still .wtp-street-bird--c {
+  visibility: hidden;
 }
 
 @keyframes wtp-bird-glide {
   from {
-    transform: translate3d(0, 0, 0);
+    transform: translate(0, 0);
   }
   25% {
-    transform: translate3d(calc(50vw + 40px), -16px, 0);
+    transform: translate(calc(50vw + 40px), -16px);
   }
   50% {
-    transform: translate3d(calc(100vw + 80px), 6px, 0);
+    transform: translate(calc(100vw + 80px), 6px);
   }
   to {
-    transform: translate3d(calc(100vw + 80px), 6px, 0);
+    transform: translate(calc(100vw + 80px), 6px);
   }
 }
 
@@ -863,7 +874,6 @@
   left: 50%;
   top: var(--wtp-street-horizon);
   transform-origin: 0 0;
-  will-change: transform;
 }
 
 /* Road marks the walker's answer leaves: a pothole, and the thela's wheel track through it. */
@@ -974,6 +984,19 @@
   left: 0;
   top: 0;
   transform-origin: 0 0;
+}
+
+/*
+ * Own layers only while the street moves. A standing street with forty layers needs more tile
+ * memory than an Android WebView gives a page, and it then shows a half-drawn frame until a tap.
+ */
+.wtp-street--walking .wtp-street-world,
+.wtp-street--walking .wtp-street-ground,
+.wtp-street--walking .wtp-street-bird {
+  will-change: transform;
+}
+
+.wtp-street--walking .wtp-street-item {
   will-change: transform, opacity;
 }
 
