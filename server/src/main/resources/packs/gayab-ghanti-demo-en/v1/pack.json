@@ -1,0 +1,238 @@
+{
+  "packId": "gayab-ghanti-demo-en",
+  "version": 1,
+  "title": "The Missing Bell (Demo)",
+  "language": "en-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "demo_intro",
+  "beats": [
+    {
+      "id": "demo_intro",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/demo_intro.mp3",
+        "caption": "Hello, assistant. I am Inspector Tara. The community hall's brass bell is missing. Come, let us look for clues from your desk.",
+        "durationMs": 9326,
+        "sha256": "f47c9768a932875d0ecf3e50e97113684c630c186594ce33a6157dbeaecb805e"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q1.mp3",
+        "caption": "The thief ran with a cart. How is the road ahead?",
+        "durationMs": 3631,
+        "sha256": "d7f3587defd8e31c2d0e987c5516954b4d7aa0e4324a88d775eda435a257448e"
+      },
+      "next": "demo_reveal",
+      "question": "The thief ran with a cart. How is the road ahead?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q1_pothole_1.mp3",
+            "caption": "A pothole! The cart must have got stuck here. Look at the wheel marks. This case is not straight.",
+            "durationMs": 7314,
+            "sha256": "05bbc81e6279d88f33ac06c250e0d0bff91032a99a1fe0bfc0fee8cd995ec33c"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q1_garbage_1.mp3",
+            "caption": "He stopped near the garbage. The easiest place to hide evidence. He was clever.",
+            "durationMs": 6034,
+            "sha256": "9b37105e43be426bb581b3d314139ae13515282c5486816a3e9f8352afeb4b05"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q1_streetlight_1.mp3",
+            "caption": "The light is out. So nobody saw a face. Darkness is the biggest excuse.",
+            "durationMs": 5799,
+            "sha256": "d5bb56da99f19c54da7b37f2b17d37596386cfac3158448f1efde4f49eb98112"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q1_clear_1.mp3",
+            "caption": "The road is clear. So he left without stopping. That is useful.",
+            "durationMs": 5068,
+            "sha256": "adcba16395eaffead8416859a3994ea2bf6ae65cd2b6082d9b06fab6ce4d7dec"
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo_reveal",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/demo_reveal.mp3",
+        "caption": "Here is the real twist. Nobody stole the bell. Ramu Kaka took it to be repaired. It had been broken for months. Things don't break in a day. We stop looking.",
+        "durationMs": 10684,
+        "sha256": "1b6a303ab08868eea496da92e6e70747abbab25e80191b051c0ff3ad8452e8d0"
+      },
+      "next": "demo_hook"
+    },
+    {
+      "id": "demo_hook",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/demo_hook.mp3",
+        "caption": "See, one sentence from you changed the case and made a report. Try the full walk on your phone.",
+        "durationMs": 6844,
+        "sha256": "b56232a5aac348a261e2f807f8b048ec95bf6bc7ae104f9ecfd74eb3d5671a48"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/stop_1.mp3",
+        "caption": "Why did you stop? No problem, I am right here. Watch the traffic.",
+        "durationMs": 4598,
+        "sha256": "bce6a3c7e56c4e528aee07a669262c9d81d3ac1eb35ec94fa58316cbf9936577"
+      },
+      {
+        "file": "audio/stop_2.mp3",
+        "caption": "Did you spot a tea stall? No hurry. Walk when you are ready.",
+        "durationMs": 4127,
+        "sha256": "02bf616c16f82ca859972cae9f77d7d97f2f133064bf5245ff8f2a2dcbfd7f1a"
+      },
+      {
+        "file": "audio/stop_3.mp3",
+        "caption": "A small break is only fair. This case is not running away.",
+        "durationMs": 4754,
+        "sha256": "f511566d987e29390ba415b1441c8d12c2febbe2999ce3974ccec0abf0c3c553"
+      },
+      {
+        "file": "audio/stop_4.mp3",
+        "caption": "Your steps have stopped. If you are crossing, look after yourself first.",
+        "durationMs": 4441,
+        "sha256": "d38445bd3c1d08c72911d70f0b54b34dc2077b94ce379a8e19b0f2de8c66c591"
+      },
+      {
+        "file": "audio/stop_5.mp3",
+        "caption": "I am on pause. Breathe, look around, then we will go on.",
+        "durationMs": 5564,
+        "sha256": "fe4cb31890c21c4d66aa2172575e38aeee8a833bb55d4a4c580146e9f410d7e2"
+      },
+      {
+        "file": "audio/stop_6.mp3",
+        "caption": "The detective's diary is still open. Take the next step when you like.",
+        "durationMs": 4833,
+        "sha256": "b18423e1372926057336f1c66762c59ef91b80cfc28b70f92cbdeb7448222cc6"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/filler_1.mp3",
+        "caption": "Hmm, wait, let me check the file.",
+        "durationMs": 3553,
+        "sha256": "9ec37b197ef772988257f0733a9e681c19fd8e6fc7d60e7cbbe03e93f4e904a0"
+      },
+      {
+        "file": "audio/filler_2.mp3",
+        "caption": "Really? One second, let me write that down.",
+        "durationMs": 3474,
+        "sha256": "a2e0f3ccc87634a9c03e3f356143e60ef8e48d9c6098da1bddc499111780c4f1"
+      },
+      {
+        "file": "audio/filler_3.mp3",
+        "caption": "I heard you. Let me join the dots.",
+        "durationMs": 2926,
+        "sha256": "0fd62b8872915eb38528fbba71b56aab0d6a30aee58832a67928457d2275c59b"
+      },
+      {
+        "file": "audio/filler_4.mp3",
+        "caption": "Interesting. Give me a moment, assistant.",
+        "durationMs": 2847,
+        "sha256": "0fdfd745ce044eb00da7823be3ba5400ab5549f673c9b6954a0500980fb8e73c"
+      },
+      {
+        "file": "audio/filler_5.mp3",
+        "caption": "All right, I am switching on my brain.",
+        "durationMs": 2847,
+        "sha256": "0e81e8f77bc32d14668ba008ce69fd1ef769533d1e8f34c0749e451c69c3a44a"
+      }
+    ],
+    "safety": [
+      {
+        "file": "audio/safety_1.mp3",
+        "caption": "Traffic first, Tara second. Use one earbud, or keep the volume low. Do not walk while looking at the screen.",
+        "durationMs": 7784,
+        "sha256": "16617ae5c06a21ae083a1b885b73017cc637dc355e117cfd89ebdfa2dc6bab62"
+      },
+      {
+        "file": "audio/safety_confirm.mp3",
+        "caption": "Very good. This app is not for emergencies. Walk on a street you know. Let us begin.",
+        "durationMs": 6034,
+        "sha256": "d2d4fc05b0dc700086c05b278a8dc58ada5c523728b139ce8f19cff9daf9cfda"
+      }
+    ],
+    "retry": [
+      {
+        "file": "audio/retry_1.mp3",
+        "caption": "Maybe a car was too loud. Say it once more, I am listening.",
+        "durationMs": 4833,
+        "sha256": "05ea41dde49c017cf5105ea4f18893d949fa446126623395331a09a3e71d384f"
+      },
+      {
+        "file": "audio/retry_2.mp3",
+        "caption": "I did not catch that. Just say: pothole, garbage, light, or clear.",
+        "durationMs": 5146,
+        "sha256": "8692b6023bf77129d778b5661ef09a1778cab6d351883e6800a2349f8ab0921a"
+      },
+      {
+        "file": "audio/needs_tap_1.mp3",
+        "caption": "Never mind. If not your voice, then your finger. Pick a button below.",
+        "durationMs": 4362,
+        "sha256": "c6118be64126636fedccaba9a383293dac7637a4d3dd79c61a70045190207d15"
+      }
+    ],
+    "tapPrompt": [
+      {
+        "file": "audio/tap_pothole.mp3",
+        "caption": "Pothole noted. Let us move on.",
+        "durationMs": 2586,
+        "sha256": "398570ada50160b65fc4662c6ab66ae78e9f8e22e0cabafc68a573c3c998a79f"
+      },
+      {
+        "file": "audio/tap_garbage.mp3",
+        "caption": "Garbage noted. Let us move on.",
+        "durationMs": 3004,
+        "sha256": "942408279252318829a60fd77df963be0b6587623b5a6b778a32e9133c55416c"
+      },
+      {
+        "file": "audio/tap_streetlight.mp3",
+        "caption": "Broken light noted. Let us move on.",
+        "durationMs": 3082,
+        "sha256": "c158abe65ef99155a6763928b2baff806d8c70a2f54bf9440184b34b67bd928c"
+      },
+      {
+        "file": "audio/tap_clear.mp3",
+        "caption": "The road is clear. Noted.",
+        "durationMs": 2508,
+        "sha256": "d99b979cfeaa8dfe7c3c848c2d4658081eeffba58e5a384328ad00c43974482c"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "sfx/chime.wav",
+      "durationMs": 450,
+      "sha256": "9598b08c21258e23ed2e06969f36c23dce456cf909ddabb3bdb712860442dddc"
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "durationMs": 1200,
+      "sha256": "8da8c02893a6b7f0c86320611755c369f2fe9c093610b63f4287dbd1aedbc943"
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "durationMs": 2000,
+      "sha256": "b0b7d042772f014e9b927fb7a71de28fa311994552439dca350534a7983f2186"
+    }
+  }
+}

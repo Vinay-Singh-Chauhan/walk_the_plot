@@ -24,6 +24,7 @@ import com.walktheplot.walk.application.SubmitTapAnswer;
 import com.walktheplot.walk.application.SubmitVoiceAnswer;
 import com.walktheplot.walk.application.WalkAccess;
 import com.walktheplot.walk.application.port.in.VerifyWalkToken;
+import com.walktheplot.walk.domain.CaseId;
 import java.io.IOException;
 import java.util.Optional;
 import java.util.UUID;
@@ -78,7 +79,8 @@ public class WalkController {
         boolean demo = body != null && Boolean.TRUE.equals(body.demo());
         Optional<Language> language = Optional.ofNullable(body == null ? null : body.language())
             .map(WalkController::language);
-        StartWalk.StartedWalk walk = startWalk.handle(new StartWalk.Command(demo, language));
+        Optional<CaseId> caseId = Optional.ofNullable(body == null ? null : body.caseId()).map(WalkController::caseId);
+        StartWalk.StartedWalk walk = startWalk.handle(new StartWalk.Command(demo, language, caseId));
         return ResponseEntity.status(HttpStatus.CREATED).cacheControl(NO_STORE).body(WalkStartResponse.of(walk));
     }
 
@@ -177,6 +179,14 @@ public class WalkController {
             return new Language(tag);
         } catch (RuntimeException e) {
             throw WalkRequestException.badRequest("LANGUAGE_INVALID", "language must look like hi-IN");
+        }
+    }
+
+    private static CaseId caseId(String value) {
+        try {
+            return new CaseId(value);
+        } catch (RuntimeException e) {
+            throw WalkRequestException.badRequest("CASE_INVALID", "case must look like ulti-ghadi");
         }
     }
 

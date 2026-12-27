@@ -1,0 +1,12 @@
+# Fixed complaint in Telugu, used when the AI text fails our checks. See ComplaintTemplate for the keys.
+# Only these slots are filled: {date} {type} {place} {fix} {noteLine}; {note} only inside note.line.
+# Not yet checked by a native speaker.
+type.POTHOLE = రోడ్డుపై ఒక గుంత
+type.GARBAGE = చెత్త కుప్ప
+type.STREETLIGHT = పాడైన వీధి దీపం
+fix.POTHOLE = గుంతను మరమ్మతు చేయించగలరని
+fix.GARBAGE = చెత్తను తొలగించగలరని
+fix.STREETLIGHT = వీధి దీపాన్ని మరమ్మతు చేయించగలరని
+date.pattern = d MMMM yyyy
+note.line = గమనిక: {note}.
+body = గౌరవనీయులైన సర్/మేడమ్, {date} న {type} కనిపించింది. స్థలం: {place}. {noteLine} దయచేసి ఈ స్థలాన్ని పరిశీలించి {fix} కోరుతున్నాను. ధన్యవాదాలు.

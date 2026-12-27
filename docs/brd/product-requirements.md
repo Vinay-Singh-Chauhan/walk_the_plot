@@ -15,7 +15,7 @@ Dec 26, 2026 · @Vineet Singh Chauhan
 
 | In the hackathon | After the hackathon |
 | --- | --- |
-| One 10-minute Hindi and Hinglish story | More cases and languages |
+| Five short cases in 11 languages, each opened by finishing the one before (added 27 Dec) | More cases |
 | Potholes, garbage, broken streetlights | More problem types and photo proof |
 | Map, report review, ready-to-send complaint | Direct filing with city bodies |
 | Web app and Android app from one codebase, plus a desktop demo mode | iPhone app and locked-screen walking |

@@ -1,0 +1,30 @@
+{
+  "title": "The Backward Clock",
+  "hook": "The park clock has started running backwards.",
+  "reveal": "The clock had been dead for six years. Meenu and D'Souza Uncle made it run backwards so that people would look up.",
+  "closing": "Nobody looks at a stopped clock. So it had to run backwards.",
+  "lines": {
+    "B1": "Welcome back, assistant. Tara here. Today's case is a strange one. The tall clock in the park is running backwards. At seven in the morning it showed five. By eight, it showed four. People are standing below it, taking photos. Some say it is a ghost. I say ghosts do not carry screwdrivers. Come, walk slowly. Keep one ear for me, and one for the road. We have three questions today. Let us begin.",
+    "B2": "There are three names in my diary. First, Shanta Tai, the gardener. She has the only key to the clock tower. Second, D'Souza Uncle. He repaired watches for forty years. His shop closed last winter. And third, Meenu, from class seven. She was seen here after school, with a long ladder. A ladder is a heavy thing. Whoever carried it came by this road. So let us check the road first.",
+    "Q1": "Someone carried a long ladder this way. How is the road ahead?",
+    "B3": "Written down. Now I have met Shanta Tai. Her key was in her pocket, but it was shining. A key that nobody uses does not shine. She smiled and said nothing. Then she gave me one sentence. Inspector, ask when the clock last worked. So I asked twenty people in the park. Twenty people, and twenty different answers. One said last week. One said last month. Nobody was sure. Strange, is it not? They walk below it every day.",
+    "Q2": "They worked in the evening, and nobody noticed. How is the light around you?",
+    "B4": "That fits. Next, D'Souza Uncle's house. On his table lay a small brass wheel, freshly oiled. He did not hide it. He said, I wrote three letters about that clock. The first in the rainy season. The last one in winter. No reply ever came. Then a girl knocked on my door. She asked me one question. Uncle, does a clock feel sad when it stops? My tea went cold that day. Now look around you once more, assistant.",
+    "Q3": "They left one small thing behind. What do you see around you?",
+    "B5": "Good eyes. Here is what I found below the tower. A page from a school notebook, folded four times. On it was a drawing of the clock. Beside it, a list of dates. Every date had one line. Nobody looked up today. Nobody looked up today. Sixty days, and the same line. And on the last page, a new plan. If they do not see it standing still, let it walk backwards.",
+    "B6": "Case solved. There is no ghost. The clock had been dead for six years. Not one week, not one month. Six years. Everybody passed below it, and nobody saw. So Meenu made a plan. Shanta Tai opened the door, and D'Souza Uncle turned the wheels. They made it run backwards on purpose. And look what happened. In one morning, the whole colony looked up. Today, three people have already asked for it to be repaired.",
+    "B7": "Stop and listen. Nobody looks at a stopped clock. So it had to run backwards. Your street also has things that have stopped. You looked at them today, and you said it aloud. Your words are now in a draft report. Check it, and send it if it is right. Meenu will be proud of you. Until the next walk, assistant. They say water is heard at night in the dry fountain. Sleep well.",
+    "q1_pothole_1": "A pothole! With a long ladder on the shoulder, that is dangerous. So two people carried it.",
+    "q1_garbage_1": "Garbage on the way. The ladder must have been lifted over it. One person cannot do that.",
+    "q1_streetlight_1": "The light is out. A ladder in the dark? Then someone was holding a torch. So, two people.",
+    "q1_clear_1": "The road is clear. So the ladder went by easily. And nobody even asked why.",
+    "q2_pothole_1": "A pothole again. Everyone watches the ground here. No wonder nobody looked at the tower.",
+    "q2_garbage_1": "Garbage here too. People turn their face and walk fast. Nobody sees the sky that way.",
+    "q2_streetlight_1": "The light is out. The whole tower must have been in shadow. A perfect hour for the work.",
+    "q2_clear_1": "All fine here. So they worked in full light. People saw, and still did not notice.",
+    "q3_pothole_1": "A pothole! Papers jump out of a school bag right here. Remember this spot.",
+    "q3_garbage_1": "There is garbage here. A page can hide in it for days. Do not touch it, I will look.",
+    "q3_streetlight_1": "This light is dead too. Like the clock, it stopped, and nobody said so. Noted.",
+    "q3_clear_1": "Nothing here. Then the clue is waiting below the tower. Come with me."
+  }
+}

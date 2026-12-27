@@ -1,13 +1,13 @@
 import { useEffect, useState, type ReactElement } from 'react';
 import type { ApiClient, Complaint, Report } from '../../api/client.ts';
-import type { Translator } from '../../i18n/index.ts';
+import { LOCALE_METADATA, SUPPORTED_LOCALES, type Translator } from '../../i18n/index.ts';
 import type { OfflineStore } from '../../offline/index.ts';
 import { ComplaintScreen, type ComplaintLanguage } from '../../screens/complaint/index.ts';
 import { toMessage, type AppMessage } from '../errors.ts';
 import { findCredentials, timeoutSignal, type LiveSession, type WalkCredentials } from '../session.ts';
 
-/** The server has complaint templates for these two only (server/src/main/resources/complaint-templates). */
-const TEMPLATE_LANGUAGES: readonly ComplaintLanguage[] = ['hi', 'en'];
+/** The server has a complaint template for each of these (server/src/main/resources/complaint-templates). */
+const COMPLAINT_LANGUAGES = SUPPORTED_LOCALES.map((code) => ({ code, label: LOCALE_METADATA[code].nativeName }));
 
 export interface ComplaintPageProps {
   readonly t: Translator;
@@ -23,9 +23,7 @@ export function ComplaintPage({ t, api, store, session, reportId, online, onBack
   const [credentials, setCredentials] = useState<WalkCredentials | null>(null);
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState<AppMessage | null>(null);
-  const [language, setLanguage] = useState<ComplaintLanguage>(
-    TEMPLATE_LANGUAGES.includes(t.locale) ? t.locale : TEMPLATE_LANGUAGES[0],
-  );
+  const [language, setLanguage] = useState<ComplaintLanguage>(t.locale);
 
   useEffect(() => {
     let live = true;
@@ -65,6 +63,7 @@ export function ComplaintPage({ t, api, store, session, reportId, online, onBack
       t={t}
       report={report}
       language={language}
+      languages={COMPLAINT_LANGUAGES}
       onChangeLanguage={setLanguage}
       state={error ? 'error' : online ? 'ready' : 'offline'}
       errorMessage={error ? t(error.key, error.params) : undefined}

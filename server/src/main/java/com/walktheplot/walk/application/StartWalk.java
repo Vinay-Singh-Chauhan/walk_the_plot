@@ -4,6 +4,7 @@ import com.walktheplot.shared.domain.Language;
 import com.walktheplot.shared.domain.WalkId;
 import com.walktheplot.walk.application.port.out.ContentCatalog;
 import com.walktheplot.walk.application.port.out.WalkRepository;
+import com.walktheplot.walk.domain.CaseId;
 import com.walktheplot.walk.domain.StoryPack;
 import com.walktheplot.walk.domain.TokenHash;
 import com.walktheplot.walk.domain.Walk;
@@ -13,7 +14,7 @@ import java.util.Base64;
 import java.util.Objects;
 import java.util.Optional;
 
-/** Starts a walk: picks the pack for the language, makes a 256-bit token, stores only its hash. */
+/** Starts a walk: picks the pack for the case and language, makes a 256-bit token, stores only its hash. */
 public final class StartWalk {
     private static final int TOKEN_BYTES = 32;
 
@@ -32,9 +33,10 @@ public final class StartWalk {
         this.clock = clock;
     }
 
-    public record Command(boolean demo, Optional<Language> language) {
+    public record Command(boolean demo, Optional<Language> language, Optional<CaseId> caseId) {
         public Command {
             language = language == null ? Optional.empty() : language;
+            caseId = caseId == null ? Optional.empty() : caseId;
         }
     }
 
@@ -49,8 +51,12 @@ public final class StartWalk {
 
     public StartedWalk handle(Command command) {
         Language language = command.language().orElse(defaultLanguage);
-        StoryPack pack = catalog.current(language, command.demo())
+        StoryPack firstCase = catalog.current(language, command.demo())
             .orElseThrow(() -> new NoPackForLanguageException(language, command.language().isPresent()));
+        StoryPack pack = command.caseId()
+            .map(id -> catalog.ofCase(id, language, command.demo())
+                .orElseThrow(() -> new NoPackForCaseException(id, language)))
+            .orElse(firstCase);
         String token = newToken();
         Walk walk = Walk.start(WalkId.random(), TokenHash.of(token), pack, command.demo(), clock.instant());
         walks.insert(walk);
@@ -62,6 +68,13 @@ public final class StartWalk {
         byte[] bytes = new byte[TOKEN_BYTES];
         random.nextBytes(bytes);
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+    }
+
+    /** The language has stories, but not the one that was asked for. */
+    public static final class NoPackForCaseException extends RuntimeException {
+        public NoPackForCaseException(CaseId caseId, Language language) {
+            super("no content pack for case " + caseId + " in " + language);
+        }
     }
 
     /**

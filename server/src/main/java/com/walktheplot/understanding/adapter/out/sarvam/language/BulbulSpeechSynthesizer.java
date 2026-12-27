@@ -8,6 +8,7 @@ import com.walktheplot.understanding.domain.SarvamProduct;
 import com.walktheplot.understanding.domain.UnderstandingUnavailableException;
 import java.time.Duration;
 import java.util.Base64;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Pattern;
@@ -34,18 +35,22 @@ public final class BulbulSpeechSynthesizer implements SpeechSynthesizer {
     private final UsageBudget budget;
     private final String model;
     private final String speaker;
+    private final Map<String, String> speakers;
     private final JsonMapper json = JsonMapper.builder().build();
 
     /**
      * @param live false in fake mode or without a key: every call is then empty and Sarvam is never
      *             contacted
+     * @param speaker  Tara's voice for a language that speakers does not name
+     * @param speakers Tara's voice per language tag
      */
     public BulbulSpeechSynthesizer(SarvamClient client, boolean live, UsageBudget budget, String model,
-                                   String speaker) {
+                                   String speaker, Map<String, String> speakers) {
         this.client = Objects.requireNonNull(client, "client");
         this.live = live;
         this.budget = Objects.requireNonNull(budget, "budget");
         this.model = Objects.requireNonNull(model, "model");
+        this.speakers = Map.copyOf(speakers);
         this.speaker = speaker == null ? "" : speaker.strip();
         if (!SPEAKER.matcher(this.speaker).matches()) {
             log.warn("Tara's speaker (wtp.tara.speaker) is missing or not valid; live speech is off");
@@ -54,7 +59,11 @@ public final class BulbulSpeechSynthesizer implements SpeechSynthesizer {
 
     @Override
     public Optional<byte[]> synthesize(String text, Language language, Duration budgetLeft) {
-        if (text == null || text.isBlank() || language == null || !SPEAKER.matcher(speaker).matches()) {
+        if (text == null || text.isBlank() || language == null) {
+            return Optional.empty();
+        }
+        String voice = speakers.getOrDefault(language.tag(), speaker);
+        if (!SPEAKER.matcher(voice).matches()) {
             return Optional.empty();
         }
         String spoken = text.strip();
@@ -71,7 +80,7 @@ public final class BulbulSpeechSynthesizer implements SpeechSynthesizer {
         ObjectNode body = json.createObjectNode();
         body.put("text", spoken);
         body.put("language_code", language.tag());
-        body.put("speaker", speaker);
+        body.put("speaker", voice);
         body.put("model", model);
         body.put("output_audio_codec", "mp3");
         String reply;

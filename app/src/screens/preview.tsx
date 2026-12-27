@@ -6,7 +6,10 @@ import { PosterPreview } from '../share/PosterPreview.tsx';
 import { restoreTheme } from '../ui/index.ts';
 import { StrictMode, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createTranslator } from '../i18n/index.ts';
+import { CasePicker } from '../app/CasePicker.tsx';
+import { LanguagePicker } from '../app/LanguagePicker.tsx';
+import { ThemePicker } from '../app/ThemePicker.tsx';
+import { createTranslator, loadLocale } from '../i18n/index.ts';
 import { CaseClosedScreen } from './case-closed/index.ts';
 import { ClueFoundScreen } from './clue/index.ts';
 import { ComplaintScreen } from './complaint/index.ts';
@@ -20,6 +23,7 @@ import { WelcomeScreen } from './welcome/index.ts';
 
 restoreTheme();
 const params = new URLSearchParams(window.location.search);
+await loadLocale(params.get('lang') ?? 'en');
 const t = createTranslator(params.get('lang') ?? 'en');
 const noop = () => undefined;
 
@@ -60,12 +64,20 @@ const publicReports: PublicReport[] = [
   },
 ];
 
-const welcome = { t, onSelectLocale: noop, onStartWalk: noop, onStartDemo: noop };
+const welcome = {
+  t,
+  onStartWalk: noop,
+  onStartDemo: noop,
+  themeControl: <ThemePicker t={t} showLabel />,
+  languageControl: <LanguagePicker t={t} onSelect={noop} />,
+  caseControl: <CasePicker t={t} selected="ulti-ghadi" solved={['gayab-ghanti']} onSelect={noop} />,
+};
 const permissions = { t, onRequestPermission: noop, onConfirmWalk: noop, onBack: noop };
 const asked = { motion: 'pending', microphone: 'pending', location: 'pending' } as const;
 const blocked = { motion: 'denied', microphone: 'denied', location: 'denied' } as const;
 const walk = {
   t,
+  caseTitle: t('cases.gayab-ghanti.title'),
   captionText: t('stopped.subtitle'),
   steps: 420,
   beatCurrent: 2,
@@ -75,7 +87,18 @@ const walk = {
   onEnd: noop,
 };
 const answer = { t, onUseTap: noop, onDone: noop, onPause: noop, onEnd: noop };
-const closed = { t, steps: 1240, cluesCount: 3, draftsCount: 2, activeSeconds: 612, onReview: noop, onOpenMap: noop };
+const closed = {
+  t,
+  caseId: 'gayab-ghanti',
+  nextCaseId: 'ulti-ghadi',
+  onNextCase: noop,
+  steps: 1240,
+  cluesCount: 3,
+  draftsCount: 2,
+  activeSeconds: 612,
+  onReview: noop,
+  onOpenMap: noop,
+} as const;
 const review = { t, onPatchReport: noop, onOpenComplaint: noop, onOpenMap: noop, onBack: noop };
 const map = { t, onBack: noop, onShareReport: noop };
 const complaint = { t, onBack: noop, onGenerate: () => undefined };

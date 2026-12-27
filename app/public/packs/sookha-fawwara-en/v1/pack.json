@@ -1,0 +1,374 @@
+{
+  "packId": "sookha-fawwara-en",
+  "version": 1,
+  "title": "The Dry Fountain",
+  "language": "en-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "B1",
+  "beats": [
+    {
+      "id": "B1",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B1.mp3",
+        "caption": "Good to see you, assistant. This is Tara. Tonight's case has a sound, but no water. There is an old fountain behind the park. It has been dry for years. Children keep their cricket bats in it. But every night, people hear water flowing there. Soft, like someone pouring tea. In the morning, the stone is dry. Nobody goes near it now after dinner. I want to go. And you are coming with me. Slowly, and with your eyes open.",
+        "durationMs": 29179,
+        "sha256": "f8c900ac5e6d8b6f6cf6af4074509a2117bed4f5c8539dffb632055e3fc81de4"
+      },
+      "next": "B2"
+    },
+    {
+      "id": "B2",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B2.mp3",
+        "caption": "Three people live close to the fountain. First, Kamala Aunty. She is seventy, and she hears everything. Second, Farhan, who sells flowers beside it. He fills his buckets from somewhere, but where? And third, Mister Rao, from the water office. He says all the pipes here are perfect. He said it very quickly. When someone answers before the question, I open a new page. Let us walk the same road that the water would take.",
+        "durationMs": 28134,
+        "sha256": "80e227b76bb92f64b70d50c8539461105812bd856d8ff544815d7aa826a25fcf"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q1.mp3",
+        "caption": "Water always finds the weak place in a road. How is the road ahead?",
+        "durationMs": 5146,
+        "sha256": "5f72cd874b1998991b53b7b08a5a9cddc1ede1e84a1ec6bffcaa6b5e7b393ffb"
+      },
+      "next": "B3",
+      "question": "Water always finds the weak place in a road. How is the road ahead?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q1_pothole_1.mp3",
+            "caption": "A pothole! When the ground below goes soft, the road falls in. This is a big clue.",
+            "durationMs": 6113,
+            "sha256": "5dbf2435cc6be859f77d4d34dbaa17e31ef09989c92241b35631728a9c92d8f5"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q1_garbage_1.mp3",
+            "caption": "Garbage here. If it blocks the drain, water looks for a new way. Noted.",
+            "durationMs": 5721,
+            "sha256": "dacdab54ed4cc51144ed1df8ba8dd2da6d81cca9c8c8494ada74a4421b692531"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q1_streetlight_1.mp3",
+            "caption": "The light is out. So even if the road were wet, who would see it at night?",
+            "durationMs": 5329,
+            "sha256": "5840c92c2592262aba9a0bedbd526eeba26bf4da95d2a070ed720e2c0e77f865"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q1_clear_1.mp3",
+            "caption": "The road is clear and dry. So the water is hiding below. It is clever.",
+            "durationMs": 5564,
+            "sha256": "af220ade6bc293d28cc9d04fe562168e5248861241839796535cfca05e7a35aa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B3",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B3.mp3",
+        "caption": "Very interesting. I went to Farhan first. His buckets were full. He took me to a public tap, two lanes away. So it is not him. But he told me something. Lady Inspector, my flowers fall over every week. The ground below my table is sinking. I put a brick under it. Then I put another one. Now there are four bricks. I looked at the bricks for a long time. Dry stone above, and soft ground below.",
+        "durationMs": 28056,
+        "sha256": "ad6fa2df3cfedbc2d13e25baf963653aaf0278ac1551d2dc4f53ba3c8d008a28"
+      },
+      "next": "Q2"
+    },
+    {
+      "id": "Q2",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q2.mp3",
+        "caption": "Farhan closes his shop after dark. How is the light around you?",
+        "durationMs": 4284,
+        "sha256": "ea1a6673e348948ea59d42231652ab61aa3d529ebe7df7f6a4e49418876123fd"
+      },
+      "next": "B4",
+      "question": "Farhan closes his shop after dark. How is the light around you?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q2_pothole_1.mp3",
+            "caption": "Another pothole. Farhan's bricks and this hole are telling the same story.",
+            "durationMs": 5721,
+            "sha256": "5a9ce2274f6d3e0fad1bbeb7009bf88b01be9a4a14741fac31c0e13f77c95f2d"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q2_garbage_1.mp3",
+            "caption": "Garbage at this corner too. After dark, people avoid it. So nobody stays to listen.",
+            "durationMs": 6504,
+            "sha256": "b116f75b0926d6be56b9a4a84063a8fc6f8b8819dd046453c9629674962d0338"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q2_streetlight_1.mp3",
+            "caption": "A dead light. In the dark, people hear a ghost, not a pipe. Fear is lazy.",
+            "durationMs": 6191,
+            "sha256": "1819502db6d57af79004995ee2cb9c4e70c08b09daacebb745ad4c19cde9b7ee"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q2_clear_1.mp3",
+            "caption": "There is light, and all is well. So people could look. They only chose to be afraid.",
+            "durationMs": 6609,
+            "sha256": "137468d33d6b308ebbbb14b403e18f0f5e6274eb3d3a45abaca02c6a930b4d39"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B4",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B4.mp3",
+        "caption": "I have marked it. Then I knocked at Kamala Aunty's door. She was sitting by the window with a notebook. She said, at last, somebody has come. For five months I have heard that water. I told my son. He said, Mother, it is your age. I told the neighbours. They said, Aunty, it is a ghost. So I started writing. Every night, the time, and how loud it was. Inspector, it is getting louder.",
+        "durationMs": 28865,
+        "sha256": "8966e12a87c68aab35f2074e2f105d73dc56226c74a76d8e33eb5fe43ef5fa59"
+      },
+      "next": "Q3"
+    },
+    {
+      "id": "Q3",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q3.mp3",
+        "caption": "A sinking street always leaves signs. What do you see around you?",
+        "durationMs": 4519,
+        "sha256": "b7001865588b01f169d61fa3487170e0956606f29d232826db783b05da07834d"
+      },
+      "next": "B5",
+      "question": "A sinking street always leaves signs. What do you see around you?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q3_pothole_1.mp3",
+            "caption": "A pothole! The ground is speaking, and quite loudly. I am writing every word.",
+            "durationMs": 6504,
+            "sha256": "eeb071c9c477e7b95eee5cab9350a6c9ffedf80aa8b6c8873ac3db5249729869"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q3_garbage_1.mp3",
+            "caption": "Garbage again. Dirt hides the cracks below it. Stay away, I have marked the place.",
+            "durationMs": 6348,
+            "sha256": "8eedbb1fc6c78af038af486111f92b424c148d8857fd4396e552e7945a85d408"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q3_streetlight_1.mp3",
+            "caption": "This lamp is dead too. A dark street keeps its secrets longer. Not today.",
+            "durationMs": 5956,
+            "sha256": "595a714e985bf8e9e4e0429c10935db1f2517087c562978682318e38d972c1d7"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q3_clear_1.mp3",
+            "caption": "No signs here. Good, this part is still safe. Then the trouble is closer to the fountain.",
+            "durationMs": 6191,
+            "sha256": "d0bcc19063939f575ab881da374742423b7e11577f6cfeee1f6460b58d9a96af"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B5.mp3",
+        "caption": "That helps me. I took Kamala Aunty's notebook, and I put my ear to the road. Not to the fountain. To the road. And there it was. Water, running below the stones. By day, the traffic hides it. At night, the street becomes quiet. And the empty fountain works like a big ear. It catches the sound and makes it larger. The fountain was never the thief of our sleep. It was the witness.",
+        "durationMs": 27664,
+        "sha256": "f9a4a83c36efd37f2c93b291094535581192ecd5cb1ea54f2359e2dad9cf3cef"
+      },
+      "next": "B6"
+    },
+    {
+      "id": "B6",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B6.mp3",
+        "caption": "Case solved. No ghost, no spirit. An old pipe below the road has been broken for five months. Drop by drop, it was eating the ground. One more rainy season, and this road could have fallen in. Mister Rao checked his papers. He never checked the street. Only one person listened. And everyone told her that she was imagining it. This evening, a team opened the road. Kamala Aunty stood there with her notebook, and she corrected their timings.",
+        "durationMs": 27820,
+        "sha256": "1aebfc030089f566d80d21927defb2bc5039b4464846f4569fe353c71c28242e"
+      },
+      "next": "B7"
+    },
+    {
+      "id": "B7",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/B7.mp3",
+        "caption": "Stop and listen. A street speaks softly, long before it breaks. Today, you listened to yours. What you told me is now a draft report. Read it once, and send it if it is true. Somewhere, a Kamala Aunty is waiting for one person to believe her. Thank you, assistant. Rest your feet now. Next time, bring your courage. A red umbrella stands on an empty road every night. And nobody knows whose it is.",
+        "durationMs": 26854,
+        "sha256": "104162d1999231d61afe80ba22fc789effb321393195a555444c506a0f61b182"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/stop_1.mp3",
+        "caption": "Why did you stop? No problem, I am right here. Watch the traffic.",
+        "durationMs": 4598,
+        "sha256": "bce6a3c7e56c4e528aee07a669262c9d81d3ac1eb35ec94fa58316cbf9936577"
+      },
+      {
+        "file": "audio/stop_2.mp3",
+        "caption": "Did you spot a tea stall? No hurry. Walk when you are ready.",
+        "durationMs": 4127,
+        "sha256": "02bf616c16f82ca859972cae9f77d7d97f2f133064bf5245ff8f2a2dcbfd7f1a"
+      },
+      {
+        "file": "audio/stop_3.mp3",
+        "caption": "A small break is only fair. This case is not running away.",
+        "durationMs": 4754,
+        "sha256": "f511566d987e29390ba415b1441c8d12c2febbe2999ce3974ccec0abf0c3c553"
+      },
+      {
+        "file": "audio/stop_4.mp3",
+        "caption": "Your steps have stopped. If you are crossing, look after yourself first.",
+        "durationMs": 4441,
+        "sha256": "d38445bd3c1d08c72911d70f0b54b34dc2077b94ce379a8e19b0f2de8c66c591"
+      },
+      {
+        "file": "audio/stop_5.mp3",
+        "caption": "I am on pause. Breathe, look around, then we will go on.",
+        "durationMs": 5564,
+        "sha256": "fe4cb31890c21c4d66aa2172575e38aeee8a833bb55d4a4c580146e9f410d7e2"
+      },
+      {
+        "file": "audio/stop_6.mp3",
+        "caption": "The detective's diary is still open. Take the next step when you like.",
+        "durationMs": 4833,
+        "sha256": "b18423e1372926057336f1c66762c59ef91b80cfc28b70f92cbdeb7448222cc6"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/filler_1.mp3",
+        "caption": "Hmm, wait, let me check the file.",
+        "durationMs": 3553,
+        "sha256": "9ec37b197ef772988257f0733a9e681c19fd8e6fc7d60e7cbbe03e93f4e904a0"
+      },
+      {
+        "file": "audio/filler_2.mp3",
+        "caption": "Really? One second, let me write that down.",
+        "durationMs": 3474,
+        "sha256": "a2e0f3ccc87634a9c03e3f356143e60ef8e48d9c6098da1bddc499111780c4f1"
+      },
+      {
+        "file": "audio/filler_3.mp3",
+        "caption": "I heard you. Let me join the dots.",
+        "durationMs": 2926,
+        "sha256": "0fd62b8872915eb38528fbba71b56aab0d6a30aee58832a67928457d2275c59b"
+      },
+      {
+        "file": "audio/filler_4.mp3",
+        "caption": "Interesting. Give me a moment, assistant.",
+        "durationMs": 2847,
+        "sha256": "0fdfd745ce044eb00da7823be3ba5400ab5549f673c9b6954a0500980fb8e73c"
+      },
+      {
+        "file": "audio/filler_5.mp3",
+        "caption": "All right, I am switching on my brain.",
+        "durationMs": 2847,
+        "sha256": "0e81e8f77bc32d14668ba008ce69fd1ef769533d1e8f34c0749e451c69c3a44a"
+      }
+    ],
+    "safety": [
+      {
+        "file": "audio/safety_1.mp3",
+        "caption": "Traffic first, Tara second. Use one earbud, or keep the volume low. Do not walk while looking at the screen.",
+        "durationMs": 7784,
+        "sha256": "16617ae5c06a21ae083a1b885b73017cc637dc355e117cfd89ebdfa2dc6bab62"
+      },
+      {
+        "file": "audio/safety_confirm.mp3",
+        "caption": "Very good. This app is not for emergencies. Walk on a street you know. Let us begin.",
+        "durationMs": 6034,
+        "sha256": "d2d4fc05b0dc700086c05b278a8dc58ada5c523728b139ce8f19cff9daf9cfda"
+      }
+    ],
+    "retry": [
+      {
+        "file": "audio/retry_1.mp3",
+        "caption": "Maybe a car was too loud. Say it once more, I am listening.",
+        "durationMs": 4833,
+        "sha256": "05ea41dde49c017cf5105ea4f18893d949fa446126623395331a09a3e71d384f"
+      },
+      {
+        "file": "audio/retry_2.mp3",
+        "caption": "I did not catch that. Just say: pothole, garbage, light, or clear.",
+        "durationMs": 5146,
+        "sha256": "8692b6023bf77129d778b5661ef09a1778cab6d351883e6800a2349f8ab0921a"
+      },
+      {
+        "file": "audio/needs_tap_1.mp3",
+        "caption": "Never mind. If not your voice, then your finger. Pick a button below.",
+        "durationMs": 4362,
+        "sha256": "c6118be64126636fedccaba9a383293dac7637a4d3dd79c61a70045190207d15"
+      }
+    ],
+    "tapPrompt": [
+      {
+        "file": "audio/tap_pothole.mp3",
+        "caption": "Pothole noted. Let us move on.",
+        "durationMs": 2586,
+        "sha256": "398570ada50160b65fc4662c6ab66ae78e9f8e22e0cabafc68a573c3c998a79f"
+      },
+      {
+        "file": "audio/tap_garbage.mp3",
+        "caption": "Garbage noted. Let us move on.",
+        "durationMs": 3004,
+        "sha256": "942408279252318829a60fd77df963be0b6587623b5a6b778a32e9133c55416c"
+      },
+      {
+        "file": "audio/tap_streetlight.mp3",
+        "caption": "Broken light noted. Let us move on.",
+        "durationMs": 3082,
+        "sha256": "c158abe65ef99155a6763928b2baff806d8c70a2f54bf9440184b34b67bd928c"
+      },
+      {
+        "file": "audio/tap_clear.mp3",
+        "caption": "The road is clear. Noted.",
+        "durationMs": 2508,
+        "sha256": "d99b979cfeaa8dfe7c3c848c2d4658081eeffba58e5a384328ad00c43974482c"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "sfx/chime.wav",
+      "durationMs": 450,
+      "sha256": "9598b08c21258e23ed2e06969f36c23dce456cf909ddabb3bdb712860442dddc"
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "durationMs": 1200,
+      "sha256": "8da8c02893a6b7f0c86320611755c369f2fe9c093610b63f4287dbd1aedbc943"
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "durationMs": 2000,
+      "sha256": "b0b7d042772f014e9b927fb7a71de28fa311994552439dca350534a7983f2186"
+    }
+  }
+}

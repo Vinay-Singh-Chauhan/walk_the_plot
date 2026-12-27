@@ -28,7 +28,7 @@ A screen recording of the live desk demo, with Tara's real audio and an English 
 | Where | How |
 | --- | --- |
 | Public link | <https://walktheplot.stubdevs.in>. On a phone, choose **Start walking** |
-| Desk demo | <https://walktheplot.stubdevs.in/demo>. No permissions or sign-up, about a minute. The story is in Hinglish; an English browser is offered Hinglish first |
+| Desk demo | <https://walktheplot.stubdevs.in/demo>. No permissions or sign-up, about a minute. It plays in the chosen language |
 | Demo video | [88-second desk demo](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view) (see [above](#demo-video-88-seconds)) |
 | On your machine, no Sarvam key | [Run it locally](#run-it-locally), then open <http://localhost:8090> |
 
@@ -50,7 +50,8 @@ At a desk, choose **Try at your desk**. A Walk/Stop switch stands in for your fe
 - No five-person test, and no Hindi speaker has approved the story clips.
 - The desk demo answers with a recorded Hindi sentence, made with Bulbul, not a person's voice. On the live site that sentence goes through live Saaras and Prism. Without a key (local stack), the server's fake speech supplies the transcript, so the demo shows only the flow.
 - The Android download link on the live site does not serve a real APK yet.
-- The story exists only in Hindi (`hi-IN`). The interface is in English and Hinglish.
+- Five cases, each in 11 languages. Solving one opens the next, and progress stays on the device.
+- Nine languages carry a **Beta** tag: Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. Sarvam 105B drafted their texts, we corrected them, and no native speaker has checked every line yet.
 
 ## How it works
 

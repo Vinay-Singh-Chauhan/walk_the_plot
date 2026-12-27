@@ -1,0 +1,374 @@
+{
+  "packId": "laal-chhatri-en",
+  "version": 1,
+  "title": "The Red Umbrella",
+  "language": "en-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "B1",
+  "beats": [
+    {
+      "id": "B1",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B1.mp3",
+        "caption": "Assistant, you came. Tara speaking. Look at the sky. No rain, no cloud. Yet every night, a red umbrella stands on the back road. It is open, and it is alone. By sunrise, it is gone. Some people think it is a secret signal. Some think it is a love story. I like love stories. But I like evidence more. Walk with me today, gently. We will find the hand that holds this umbrella.",
+        "durationMs": 27350,
+        "sha256": "d09d2c0640e74d9e1a646395eb66759863b34098f803892e7ca1a0d9778936a6"
+      },
+      "next": "B2"
+    },
+    {
+      "id": "B2",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B2.mp3",
+        "caption": "Here are today's three names. First, Neelam, who studies late for her exams. Her window opens on that road. Second, Salim Bhai, who runs the night tea stall. He knows every face after midnight. And third, Mister Kapoor. He lost a red umbrella last month, and he wants it back. Remember one thing. The umbrella always stands at the same spot. Not one step left, not one step right. That is not a habit. That is a message. Let us read the road.",
+        "durationMs": 30929,
+        "sha256": "c3c4a8c0d63a226825f5709cf9716de3ca78307cb970b48e0e535d60120b9f1b"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q1.mp3",
+        "caption": "Why that exact spot on the road? How is the road ahead?",
+        "durationMs": 4206,
+        "sha256": "3041116138d5ea637059f0f14884256214b1147cbc6e2434c6574cc31a80f1ea"
+      },
+      "next": "B3",
+      "question": "Why that exact spot on the road? How is the road ahead?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q1_pothole_1.mp3",
+            "caption": "A pothole! At night, a scooter would never see it. Now I understand that exact spot.",
+            "durationMs": 6766,
+            "sha256": "65e7b5d634e9bd08bc07025d6a379cb5ca46892f79a766ae441c1f994baedcd5"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q1_garbage_1.mp3",
+            "caption": "Garbage on the road. People step around it, straight into danger. Mark this place.",
+            "durationMs": 5799,
+            "sha256": "9325820acf1928c84e1b3ef84f311e6157885d6a381bf54b58fc37c26494fd3d"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q1_streetlight_1.mp3",
+            "caption": "The light is out. On a dark road, red is the only colour that shouts. Clever.",
+            "durationMs": 6609,
+            "sha256": "42925056e55adb64e6e70dec6a7a54d551b553f45ea4e60abd0406abb1373879"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q1_clear_1.mp3",
+            "caption": "All clear here. So the danger is in one spot only. That makes it worse.",
+            "durationMs": 6426,
+            "sha256": "72a71418159031056a72d08135ec94db3f84bb6204d992e520b5de4ce9e14988"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B3",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B3.mp3",
+        "caption": "I am drawing a map from your words. Now listen to Neelam. She saw the umbrella from her window. Eleven nights in a row. Every night, a scooter came fast down the road. Every night it saw the red colour, and turned away. She said, Inspector, it looks like the umbrella is guarding something. Guarding. I underlined that word twice. A signal calls people closer. But this umbrella sends people away.",
+        "durationMs": 29492,
+        "sha256": "067b6bbfe0e2793756e7c948f61f06887efbfc07378ff342303718003d42a6f5"
+      },
+      "next": "Q2"
+    },
+    {
+      "id": "Q2",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q2.mp3",
+        "caption": "The scooters come fast at night. How is the light around you?",
+        "durationMs": 3944,
+        "sha256": "9b6d6e2efb13b273aa6ec90c6130d49539eb4be391977952134fc9b928ddfd39"
+      },
+      "next": "B4",
+      "question": "The scooters come fast at night. How is the light around you?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q2_pothole_1.mp3",
+            "caption": "A pothole, and fast scooters. That is not a road, that is a trap. Noted.",
+            "durationMs": 7158,
+            "sha256": "96fac8702bf82d4bf1ef97d19c746edaab20fbed8e58e5c49c2ad56caa171c05"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q2_garbage_1.mp3",
+            "caption": "Garbage again. A wheel slips on it easily. The umbrella was not only for show.",
+            "durationMs": 6034,
+            "sha256": "a5ecc8a82de976efcf80c47dcfc3ecf3dce69797e1fa7f4285a2d6b3d7fd24a7"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q2_streetlight_1.mp3",
+            "caption": "No light at all. Then the umbrella was doing the work of a street lamp.",
+            "durationMs": 4911,
+            "sha256": "f420baeb48086585542aeefbf74aeaf2cb179cce003ddbda3684683f7ad3d77e"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q2_clear_1.mp3",
+            "caption": "Good light here. The back road is not so lucky. Somebody had to help it.",
+            "durationMs": 5068,
+            "sha256": "35e24ed7b31501461ed42c23b98f466ae9bda3f4e5db7fe4f466857696591616"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B4",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B4.mp3",
+        "caption": "Thank you, that matters. Mister Kapoor came running to meet me. Yes, it is my umbrella, he said. I left it at the tea stall. I was angry. Then one night, I followed it. And what did you see, I asked. He looked at his shoes. My grandson rides a scooter on that road, he said. Since that night, I have stopped asking for my umbrella. Assistant, when an angry man goes quiet, the truth is near.",
+        "durationMs": 26697,
+        "sha256": "21e7e838c91e1828df184ad63640f0012058e753d5a190edcc7b4e90b0147130"
+      },
+      "next": "Q3"
+    },
+    {
+      "id": "Q3",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q3.mp3",
+        "caption": "What is the umbrella guarding? What do you see around you?",
+        "durationMs": 4127,
+        "sha256": "3717da13a944fb6c184c525d3cecea9e3762357268f03fe64e924576748eb6b6"
+      },
+      "next": "B5",
+      "question": "What is the umbrella guarding? What do you see around you?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q3_pothole_1.mp3",
+            "caption": "A pothole! This is exactly what somebody was afraid of. Step around it, assistant.",
+            "durationMs": 6269,
+            "sha256": "4e54ba49d16dc7157017150835f836681b5e4860908b28f6506ab93b3a772d76"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q3_garbage_1.mp3",
+            "caption": "Garbage here. An open hole hides easily below it. Keep your distance, I have noted it.",
+            "durationMs": 6348,
+            "sha256": "c690f04cad4889adb404bd0b51315e0e2befc3549aad4da8d8274121a7ea8064"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q3_streetlight_1.mp3",
+            "caption": "Another dead lamp. One umbrella cannot guard every dark corner. But a report can.",
+            "durationMs": 7001,
+            "sha256": "1cd367f9e89861160753efb3bb06192cb966e6b6af25fa6f50940cc0e319ac61"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q3_clear_1.mp3",
+            "caption": "Nothing dangerous here. I am glad. Now let us go to the back road.",
+            "durationMs": 4989,
+            "sha256": "dd3fe829c2e13ec4d3443e4d32dc61133af9dc795aec5a87df1622e353fe6e34"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B5.mp3",
+        "caption": "You see well. I went to the back road at midnight. The umbrella stood there, shining red in one small torch. I bent down and lifted it. Below it, there was no road. There was an open drain, as deep as a child is tall. The iron cover was gone. Around it, someone had placed bricks in a neat circle. And on the handle hung a small paper. It said, please go slowly, somebody is waiting for you at home.",
+        "durationMs": 27977,
+        "sha256": "dedf1a711d1b845caa79809d4a3181c358e660daf64837d58ad69e2f8382fda4"
+      },
+      "next": "B6"
+    },
+    {
+      "id": "B6",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B6.mp3",
+        "caption": "Case solved. It was Salim Bhai. Two months ago, a boy fell into that drain. Salim Bhai pulled him out with his own hands. He told the shopkeepers. He told the drivers. Everyone said, how terrible. And then everyone went home. So each night, after his last cup of tea, he put the umbrella there. Each morning he took it away and slept two hours. For sixty nights, one tired man did the work of an iron cover.",
+        "durationMs": 27429,
+        "sha256": "7d9a2709ce695104a960d6950a2b37d78ceb5aed692ae2c34ed1ba64e49c01bb"
+      },
+      "next": "B7"
+    },
+    {
+      "id": "B7",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/B7.mp3",
+        "caption": "Stop and listen. A warning can save one night. Only a repair saves the street. Salim Bhai gave his sleep. You gave your eyes and your voice. That is now a draft report, waiting for you. Look at it, and send it if it is right. Then a tired man may finally sleep. Thank you, assistant. One last case is left in my diary. Someone has been writing letters to me. And I think it is about you.",
+        "durationMs": 26619,
+        "sha256": "134583d9709fb019a3c60b65f3135f753a3eb260ccaa297f12ab2f0a09c7409c"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/stop_1.mp3",
+        "caption": "Why did you stop? No problem, I am right here. Watch the traffic.",
+        "durationMs": 4598,
+        "sha256": "bce6a3c7e56c4e528aee07a669262c9d81d3ac1eb35ec94fa58316cbf9936577"
+      },
+      {
+        "file": "audio/stop_2.mp3",
+        "caption": "Did you spot a tea stall? No hurry. Walk when you are ready.",
+        "durationMs": 4127,
+        "sha256": "02bf616c16f82ca859972cae9f77d7d97f2f133064bf5245ff8f2a2dcbfd7f1a"
+      },
+      {
+        "file": "audio/stop_3.mp3",
+        "caption": "A small break is only fair. This case is not running away.",
+        "durationMs": 4754,
+        "sha256": "f511566d987e29390ba415b1441c8d12c2febbe2999ce3974ccec0abf0c3c553"
+      },
+      {
+        "file": "audio/stop_4.mp3",
+        "caption": "Your steps have stopped. If you are crossing, look after yourself first.",
+        "durationMs": 4441,
+        "sha256": "d38445bd3c1d08c72911d70f0b54b34dc2077b94ce379a8e19b0f2de8c66c591"
+      },
+      {
+        "file": "audio/stop_5.mp3",
+        "caption": "I am on pause. Breathe, look around, then we will go on.",
+        "durationMs": 5564,
+        "sha256": "fe4cb31890c21c4d66aa2172575e38aeee8a833bb55d4a4c580146e9f410d7e2"
+      },
+      {
+        "file": "audio/stop_6.mp3",
+        "caption": "The detective's diary is still open. Take the next step when you like.",
+        "durationMs": 4833,
+        "sha256": "b18423e1372926057336f1c66762c59ef91b80cfc28b70f92cbdeb7448222cc6"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/filler_1.mp3",
+        "caption": "Hmm, wait, let me check the file.",
+        "durationMs": 3553,
+        "sha256": "9ec37b197ef772988257f0733a9e681c19fd8e6fc7d60e7cbbe03e93f4e904a0"
+      },
+      {
+        "file": "audio/filler_2.mp3",
+        "caption": "Really? One second, let me write that down.",
+        "durationMs": 3474,
+        "sha256": "a2e0f3ccc87634a9c03e3f356143e60ef8e48d9c6098da1bddc499111780c4f1"
+      },
+      {
+        "file": "audio/filler_3.mp3",
+        "caption": "I heard you. Let me join the dots.",
+        "durationMs": 2926,
+        "sha256": "0fd62b8872915eb38528fbba71b56aab0d6a30aee58832a67928457d2275c59b"
+      },
+      {
+        "file": "audio/filler_4.mp3",
+        "caption": "Interesting. Give me a moment, assistant.",
+        "durationMs": 2847,
+        "sha256": "0fdfd745ce044eb00da7823be3ba5400ab5549f673c9b6954a0500980fb8e73c"
+      },
+      {
+        "file": "audio/filler_5.mp3",
+        "caption": "All right, I am switching on my brain.",
+        "durationMs": 2847,
+        "sha256": "0e81e8f77bc32d14668ba008ce69fd1ef769533d1e8f34c0749e451c69c3a44a"
+      }
+    ],
+    "safety": [
+      {
+        "file": "audio/safety_1.mp3",
+        "caption": "Traffic first, Tara second. Use one earbud, or keep the volume low. Do not walk while looking at the screen.",
+        "durationMs": 7784,
+        "sha256": "16617ae5c06a21ae083a1b885b73017cc637dc355e117cfd89ebdfa2dc6bab62"
+      },
+      {
+        "file": "audio/safety_confirm.mp3",
+        "caption": "Very good. This app is not for emergencies. Walk on a street you know. Let us begin.",
+        "durationMs": 6034,
+        "sha256": "d2d4fc05b0dc700086c05b278a8dc58ada5c523728b139ce8f19cff9daf9cfda"
+      }
+    ],
+    "retry": [
+      {
+        "file": "audio/retry_1.mp3",
+        "caption": "Maybe a car was too loud. Say it once more, I am listening.",
+        "durationMs": 4833,
+        "sha256": "05ea41dde49c017cf5105ea4f18893d949fa446126623395331a09a3e71d384f"
+      },
+      {
+        "file": "audio/retry_2.mp3",
+        "caption": "I did not catch that. Just say: pothole, garbage, light, or clear.",
+        "durationMs": 5146,
+        "sha256": "8692b6023bf77129d778b5661ef09a1778cab6d351883e6800a2349f8ab0921a"
+      },
+      {
+        "file": "audio/needs_tap_1.mp3",
+        "caption": "Never mind. If not your voice, then your finger. Pick a button below.",
+        "durationMs": 4362,
+        "sha256": "c6118be64126636fedccaba9a383293dac7637a4d3dd79c61a70045190207d15"
+      }
+    ],
+    "tapPrompt": [
+      {
+        "file": "audio/tap_pothole.mp3",
+        "caption": "Pothole noted. Let us move on.",
+        "durationMs": 2586,
+        "sha256": "398570ada50160b65fc4662c6ab66ae78e9f8e22e0cabafc68a573c3c998a79f"
+      },
+      {
+        "file": "audio/tap_garbage.mp3",
+        "caption": "Garbage noted. Let us move on.",
+        "durationMs": 3004,
+        "sha256": "942408279252318829a60fd77df963be0b6587623b5a6b778a32e9133c55416c"
+      },
+      {
+        "file": "audio/tap_streetlight.mp3",
+        "caption": "Broken light noted. Let us move on.",
+        "durationMs": 3082,
+        "sha256": "c158abe65ef99155a6763928b2baff806d8c70a2f54bf9440184b34b67bd928c"
+      },
+      {
+        "file": "audio/tap_clear.mp3",
+        "caption": "The road is clear. Noted.",
+        "durationMs": 2508,
+        "sha256": "d99b979cfeaa8dfe7c3c848c2d4658081eeffba58e5a384328ad00c43974482c"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "sfx/chime.wav",
+      "durationMs": 450,
+      "sha256": "9598b08c21258e23ed2e06969f36c23dce456cf909ddabb3bdb712860442dddc"
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "durationMs": 1200,
+      "sha256": "8da8c02893a6b7f0c86320611755c369f2fe9c093610b63f4287dbd1aedbc943"
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "durationMs": 2000,
+      "sha256": "b0b7d042772f014e9b927fb7a71de28fa311994552439dca350534a7983f2186"
+    }
+  }
+}

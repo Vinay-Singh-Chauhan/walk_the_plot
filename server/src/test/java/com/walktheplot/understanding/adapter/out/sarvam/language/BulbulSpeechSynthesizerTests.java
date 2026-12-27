@@ -21,6 +21,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -64,7 +65,7 @@ class BulbulSpeechSynthesizerTests {
 
     private BulbulSpeechSynthesizer bulbul(String speaker) {
         return new BulbulSpeechSynthesizer(SarvamTestClients.client(wireMock.baseUrl(), KEY), true, budget,
-            "bulbul:v4-flash", speaker);
+            "bulbul:v4-flash", speaker, Map.of("ta-IN", "meenakshi_ta_narration"));
     }
 
     private static String audioReply(String base64) {
@@ -97,6 +98,7 @@ class BulbulSpeechSynthesizerTests {
         bulbul("ishita_enhi_companion").synthesize("vanakkam", new Language("ta-IN"), BUDGET);
 
         wireMock.verify(postRequestedFor(urlEqualTo("/text-to-speech"))
+            .withRequestBody(matchingJsonPath("$.speaker", equalTo("meenakshi_ta_narration")))
             .withRequestBody(matchingJsonPath("$.language_code", equalTo("ta-IN"))));
     }
 

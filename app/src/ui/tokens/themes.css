@@ -52,7 +52,7 @@
   --wtp-vignette-bottom: linear-gradient(180deg, rgba(29, 20, 51, 0) 0%, rgba(29, 20, 51, 0.65) 68%, #1d1433 100%);
   --wtp-grain-opacity: 0.3;
 
-  --wtp-font-display: 'Yeseva One', 'Baloo 2', 'Noto Sans Devanagari', ui-serif, Georgia, serif;
+  --wtp-font-display: 'Yeseva One', 'Baloo 2', var(--wtp-font-scripts), 'Noto Sans Devanagari', ui-serif, Georgia, serif;
 
   --wtp-shadow-panel: 0 10px 28px rgba(12, 6, 26, 0.45);
   --wtp-shadow-notebook: 0 12px 28px rgba(12, 6, 26, 0.5);
@@ -109,7 +109,7 @@
   --wtp-vignette-bottom: linear-gradient(180deg, rgba(5, 8, 15, 0) 0%, rgba(5, 8, 15, 0.7) 68%, #05080f 100%);
   --wtp-grain-opacity: 0.2;
 
-  --wtp-font-display: 'Yeseva One', 'Baloo 2', 'Noto Sans Devanagari', ui-serif, Georgia, serif;
+  --wtp-font-display: 'Yeseva One', 'Baloo 2', var(--wtp-font-scripts), 'Noto Sans Devanagari', ui-serif, Georgia, serif;
 
   --wtp-shadow-panel: none;
   --wtp-shadow-notebook: none;
@@ -168,8 +168,8 @@
   --wtp-vignette-bottom: none;
   --wtp-grain-opacity: 0;
 
-  --wtp-font-display: 'Bangers', 'Kalam', 'Noto Sans Devanagari', system-ui, sans-serif;
-  --wtp-font-body: 'Kalam', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --wtp-font-display: 'Bangers', 'Kalam', var(--wtp-font-scripts), 'Noto Sans Devanagari', system-ui, sans-serif;
+  --wtp-font-body: 'Kalam', var(--wtp-font-scripts), 'Noto Sans Devanagari', system-ui, sans-serif;
 
   --wtp-radius-xs: 0;
   --wtp-radius-sm: 0;

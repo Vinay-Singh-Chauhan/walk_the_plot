@@ -166,14 +166,20 @@
   border: 1.5px solid var(--wtp-lavender);
 }
 
+.wtp-closed-next-eyebrow {
+  margin: 0;
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-semibold);
+  color: var(--wtp-lavender-ink);
+}
+
 .wtp-closed-next-title {
   margin: 0;
   font-family: var(--wtp-font-display);
-  font-size: var(--wtp-text-xs);
+  font-size: var(--wtp-text-lg);
   font-weight: var(--wtp-weight-bold);
-  color: var(--wtp-lavender-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-plum);
 }
 
 .wtp-closed-next-hook {
@@ -182,6 +188,10 @@
   font-weight: var(--wtp-weight-medium);
   line-height: var(--wtp-leading-snug);
   color: var(--wtp-plum);
+}
+
+.wtp-closed-next-card .wtp-btn {
+  margin-top: var(--wtp-space-2);
 }
 
 .wtp-closed-qr-ticket {

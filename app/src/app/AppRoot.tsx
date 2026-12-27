@@ -1,5 +1,13 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
-import { LOCALE_STORAGE_KEY, createTranslator, pickInitialLocale, type LocaleMeta } from '../i18n/index.ts';
+import { currentCase, markSolved, readSolved, type CaseId } from '../cases/index.ts';
+import {
+  LOCALE_STORAGE_KEY,
+  createTranslator,
+  htmlLang,
+  loadLocale,
+  pickInitialLocale,
+  type LocaleMeta,
+} from '../i18n/index.ts';
 import type { PermissionKind } from '../screens/permissions/index.ts';
 import type { AccessState, WalkAccess, WalkEndInfo } from '../walk/controller/index.ts';
 import { NO_ACCESS_ASKED } from './access.ts';
@@ -68,6 +76,10 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
   const lateDeliveries = useOwedWalks(store, api, online);
   const [locale, setLocale] = useState(() => pickInitialLocale());
   const t = useMemo(() => createTranslator(locale), [locale]);
+  const [localeFailed, setLocaleFailed] = useState(false);
+  const [solved, setSolved] = useState(() => readSolved(storage));
+  /** Null means the next unsolved case. */
+  const [chosenCase, setChosenCase] = useState<CaseId | null>(null);
   const [session, setSession] = useState<LiveSession | null>(null);
   const [access, setAccess] = useState<WalkAccess>(NO_ACCESS_ASKED);
 
@@ -75,7 +87,7 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
   if (route.name === 'welcome' && session && !session.ended) setSession(null);
 
   useEffect(() => {
-    document.documentElement.lang = t.meta.bcp47;
+    document.documentElement.lang = htmlLang(t.meta.bcp47);
   }, [t]);
 
   const theme = useTheme();
@@ -102,7 +114,10 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
   );
   const starter = useStartWalk(services, t.meta.bcp47, onStarted);
 
-  const selectLocale = (next: LocaleMeta<string>) => {
+  const selectLocale = async (next: LocaleMeta<string>) => {
+    const ready = await loadLocale(next.code);
+    setLocaleFailed(!ready);
+    if (!ready) return;
     try {
       storage?.setItem(LOCALE_STORAGE_KEY, next.code);
     } catch {
@@ -117,9 +132,17 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
     (info: WalkEndInfo) => {
       setSession((current) => (current ? { ...current, ended: info } : current));
       // "The mystery is solved" is only true for a finished story.
-      if (info.reason !== 'COMPLETED') router.navigate({ name: 'review' }, { replace: true });
+      if (info.reason !== 'COMPLETED') {
+        router.navigate({ name: 'review' }, { replace: true });
+        return;
+      }
+      if (session && !session.walk.isDemo && session.caseId) {
+        const { caseId } = session;
+        setSolved((current) => markSolved(storage, current, caseId));
+        setChosenCase(null);
+      }
     },
-    [router],
+    [router, session, storage],
   );
 
   const leaveDemo = () => {
@@ -136,7 +159,12 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
             store={store}
             online={online}
             starter={starter}
-            onSelectLocale={selectLocale}
+            onSelectLocale={(next) => void selectLocale(next)}
+            localeFailed={localeFailed}
+            onDismissLocaleError={() => setLocaleFailed(false)}
+            caseId={chosenCase ?? currentCase(solved)}
+            solved={solved}
+            onSelectCase={setChosenCase}
             onStartDemo={() => {
               setSession(null);
               starter.clear();
@@ -184,7 +212,9 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
             onEnded={onEnded}
             onReview={() => go('review')}
             onOpenMap={() => go('map')}
+            onNextCase={goHome}
             onRestart={() => {
+              setChosenCase(demo ? null : session.caseId);
               setSession(null);
               if (!demo) goHome();
             }}

@@ -84,7 +84,7 @@ class SarvamLanguageLiveTests {
         assertThat(forty).hasSize(40);
         BulbulSpeechSynthesizer bulbul = new BulbulSpeechSynthesizer(SarvamTestClients.client(
             env("SARVAM_BASE_URL", "https://api.sarvam.ai"), env("SARVAM_API_KEY", "")), true, OPEN,
-            "bulbul:v4-flash", env("TARA_SPEAKER", "ishita_enhi_companion"));
+            "bulbul:v4-flash", env("TARA_SPEAKER", "ishita_enhi_companion"), java.util.Map.of());
 
         long start = System.nanoTime();
         Optional<byte[]> mp3 = bulbul.synthesize(forty, new Language("hi-IN"), Duration.ofSeconds(3));

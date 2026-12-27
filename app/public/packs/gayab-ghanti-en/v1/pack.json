@@ -1,0 +1,518 @@
+{
+  "packId": "gayab-ghanti-en",
+  "version": 1,
+  "title": "The Missing Bell",
+  "language": "en-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "B1",
+  "beats": [
+    {
+      "id": "B1",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B1.mp3",
+        "caption": "Hello, assistant. I am Inspector Tara. Today's walk is not an ordinary one. The brass bell outside the community hall is missing. It rang every single morning. And this morning? Only an empty hook. People say a thief took it. I trust noise less, and evidence more. Come, walk slowly. Today your feet are my car. And your eyes are my glasses. I will ask, you just look and tell me. Mind the traffic. Ready? Let us begin.",
+        "durationMs": 30067,
+        "sha256": "5a32ca9b1e16984bcbda6caf817d9ad093635e3af11f42ecf45883e7f89082aa"
+      },
+      "next": "B2"
+    },
+    {
+      "id": "B2",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B2.mp3",
+        "caption": "Now picture the main gate. The same old iron hook is swinging in the wind. The bell was heavy. One person could not just run off with it. So the suspicion falls on a handcart. There are three names in this case. First, Raju Bhaiya. He passes here every evening with his cart. Second, Bhatia Ji. The sound of the bell spoiled his sleep. And third, our watchman, Ramu Kaka. He has guarded this gate for twenty years. Strangely, his stool is empty today too. One minute, look at the road ahead.",
+        "durationMs": 32705,
+        "sha256": "def95630302fc070e11610cc233ae649794aff5d569a317c50f3e6b7e996a5cf"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q1.mp3",
+        "caption": "The thief ran with a cart. How is the road ahead?",
+        "durationMs": 3631,
+        "sha256": "d7f3587defd8e31c2d0e987c5516954b4d7aa0e4324a88d775eda435a257448e"
+      },
+      "next": "B3",
+      "question": "The thief ran with a cart. How is the road ahead?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q1_pothole_1.mp3",
+            "caption": "A pothole! The cart must have got stuck here. Look at the wheel marks. This case is not straight.",
+            "durationMs": 7314,
+            "sha256": "05bbc81e6279d88f33ac06c250e0d0bff91032a99a1fe0bfc0fee8cd995ec33c"
+          },
+          {
+            "file": "audio/q1_pothole_2.mp3",
+            "caption": "A broken road and a heavy cart. A hard pair. He had to stop here.",
+            "durationMs": 5224,
+            "sha256": "e08c838308dc7dd3a898eaac1bb71eef9e318143fb34a250ad66926fb757f8b5"
+          },
+          {
+            "file": "audio/q1_pothole_3.mp3",
+            "caption": "Another pothole, right at the turn. Someone surely felt a jolt here. Noted.",
+            "durationMs": 6269,
+            "sha256": "421da70d997cb9c7701b2b6236d9a6c78761d6055dc0ab23828937ab6623c4c6"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q1_garbage_1.mp3",
+            "caption": "He stopped near the garbage. The easiest place to hide evidence. He was clever.",
+            "durationMs": 6034,
+            "sha256": "9b37105e43be426bb581b3d314139ae13515282c5486816a3e9f8352afeb4b05"
+          },
+          {
+            "file": "audio/q1_garbage_2.mp3",
+            "caption": "A dirty pile, and a narrow road. Nobody turns quickly here. That is a good clue.",
+            "durationMs": 6034,
+            "sha256": "ec53ed6dee21cfa94260a533df46221a9fee50583515d2fe12109e133dd7721a"
+          },
+          {
+            "file": "audio/q1_garbage_3.mp3",
+            "caption": "The cart must have gone around the garbage. Something hidden may have fallen.",
+            "durationMs": 4833,
+            "sha256": "cf7d2c5f090021e832f8d2ba239524ead90a30ea2471255df5ac0db4ab6f95c1"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q1_streetlight_1.mp3",
+            "caption": "The light is out. So nobody saw a face. Darkness is the biggest excuse.",
+            "durationMs": 5799,
+            "sha256": "d5bb56da99f19c54da7b37f2b17d37596386cfac3158448f1efde4f49eb98112"
+          },
+          {
+            "file": "audio/q1_streetlight_2.mp3",
+            "caption": "The pole is silent, the light is gone. Walk carefully from here, assistant.",
+            "durationMs": 4911,
+            "sha256": "727d55c2cecbdea418ef448ed086f3523e8ec87ef7fa6277bf1acb88d39e5319"
+          },
+          {
+            "file": "audio/q1_streetlight_3.mp3",
+            "caption": "Here even evening feels like night. The man with the cart used this darkness.",
+            "durationMs": 5799,
+            "sha256": "34920e141679541bdc815e49366e41838ff8456e24637d61df0cf8ddfb737967"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q1_clear_1.mp3",
+            "caption": "The road is clear. So he left without stopping. That is useful.",
+            "durationMs": 5068,
+            "sha256": "adcba16395eaffead8416859a3994ea2bf6ae65cd2b6082d9b06fab6ce4d7dec"
+          },
+          {
+            "file": "audio/q1_clear_2.mp3",
+            "caption": "Nothing in the way here. Good news. Let us look ahead and walk.",
+            "durationMs": 4598,
+            "sha256": "d427e86918006ca31381ef2373d294b5effd4082ae249842d808cc449f31f4d1"
+          },
+          {
+            "file": "audio/q1_clear_3.mp3",
+            "caption": "A clean lane, nothing blocking it. Still, leaving no trace is hard. Keep walking.",
+            "durationMs": 6766,
+            "sha256": "a6161b73233f1c548639d70cc2fc28de1827c2d4dd324d4380122aaf2af102af"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B3",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B3.mp3",
+        "caption": "Noted. That detail is useful. There is a faint line on the ground near the gate. As if a heavy cart was pulled slowly. There was no hurry. It was taken with care. I called Raju Bhaiya. He has already had his cart checked. Only newspapers and old tins came out. But he told me one thing. Last evening he sat late over his tea. A white handkerchief was hanging on the hall gate. Only Ramu Kaka carries one like that. One more question, keep your mind open.",
+        "durationMs": 29414,
+        "sha256": "f626dde8efc525ccd5a733d42c9249148a23f08b18497ccbdcbedf8f0648de1f"
+      },
+      "next": "Q2"
+    },
+    {
+      "id": "Q2",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q2.mp3",
+        "caption": "Why did nobody see him here? How is the light around you?",
+        "durationMs": 4049,
+        "sha256": "b9bae3b4a13faa1067a1fec34f36613a2a5426ae9959a17b671d8aa991e4c559"
+      },
+      "next": "B4",
+      "question": "Why did nobody see him here? How is the light around you?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q2_pothole_1.mp3",
+            "caption": "A pothole! People were busy saving their step. They forgot to look up.",
+            "durationMs": 4519,
+            "sha256": "57629789591e6b98263e784d2c97c07e30e83fb1015ec900bafae877e664baea"
+          },
+          {
+            "file": "audio/q2_pothole_2.mp3",
+            "caption": "When the road is bad, everyone looks down. The cart slipped away easily.",
+            "durationMs": 5224,
+            "sha256": "b1e935323eb87f9e678b6319992498fb00631599adb18ff33fe72a50274fa35d"
+          },
+          {
+            "file": "audio/q2_pothole_3.mp3",
+            "caption": "You must watch your feet here. Maybe that is why nobody saw the bell go.",
+            "durationMs": 5224,
+            "sha256": "7b28c39d19175eb33c50a97bd7425fe61bd32f653d026198f7a2b758c77bc377"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q2_garbage_1.mp3",
+            "caption": "He stopped near the garbage. People cover their nose and hurry past. Who would look?",
+            "durationMs": 5224,
+            "sha256": "f349bc6325464903189014b0a3a3b6be83f0b6d1166f6bcbcf80b8196bb2e3d3"
+          },
+          {
+            "file": "audio/q2_garbage_2.mp3",
+            "caption": "The dirt makes this corner feel deserted. He found a good place to hide.",
+            "durationMs": 4676,
+            "sha256": "2de0dc5fd77dfceda0262048013f8788ce459dfd7a7864b8f3e562badbf9c9a4"
+          },
+          {
+            "file": "audio/q2_garbage_3.mp3",
+            "caption": "Everyone keeps away from a pile of garbage. That is why nobody saw.",
+            "durationMs": 4754,
+            "sha256": "49d92bb2825359be48ee9c75a0c2617d4d1759b32feb39eaebb49e3d2a319428"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q2_streetlight_1.mp3",
+            "caption": "The light is out. So nobody saw a face. There were only shadows in the lane.",
+            "durationMs": 5799,
+            "sha256": "7b94d394d141c1f009a9db39c6707d420b199134199e68d90922da834b026b2b"
+          },
+          {
+            "file": "audio/q2_streetlight_2.mp3",
+            "caption": "The lamp is dead. This part goes quiet after sunset. Noted.",
+            "durationMs": 5146,
+            "sha256": "d6257859a927961d03d66f56739387c4ccb570f5fb58400edcd3069c4192fccb"
+          },
+          {
+            "file": "audio/q2_streetlight_3.mp3",
+            "caption": "One broken light makes a whole lane forgotten. This is the proof we are looking for.",
+            "durationMs": 6034,
+            "sha256": "c38f7c040aada031d6d3dc0f18e50743feb9e40bab6400ae6b1db1e344c7b460"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q2_clear_1.mp3",
+            "caption": "The road is clear. The light seems fine too. Then why did nobody see?",
+            "durationMs": 5486,
+            "sha256": "d9dffe09f879ef2b44fe0ab2f77807afdfa548fdf0a48e03799038142d14bf18"
+          },
+          {
+            "file": "audio/q2_clear_2.mp3",
+            "caption": "Everything is visible here. So he was not hiding. That is worth thinking about.",
+            "durationMs": 5486,
+            "sha256": "95877e6c2383cf70561aced3f2745e03cdd6b68af370d155af61a4e22988663d"
+          },
+          {
+            "file": "audio/q2_clear_3.mp3",
+            "caption": "There is light, and the road is open. Maybe people thought it was ordinary work.",
+            "durationMs": 5564,
+            "sha256": "b13b8cf18308bcd740a878163304123eae2045b81b610c3ba0d5bbbecab11100"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B4",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B4.mp3",
+        "caption": "I see. In darkness and silence, a person can hide anything. Now I have spoken to Bhatia Ji. He looked a little ashamed. He said, yes, I did complain. But why would I steal a bell? It was only its cracked sound that hurt me. One second. A cracked sound? So the bell had a crack in it. Still, people heard it every morning and walked past. Meanwhile, Ramu Kaka's room is locked. His torch is gone. His keys are on the desk. Last question, look carefully once more.",
+        "durationMs": 32209,
+        "sha256": "d4b9ca7b98c2b90352badaae67f87f58e9e22f98b4bbf01fafa44c1a05d3cd8b"
+      },
+      "next": "Q3"
+    },
+    {
+      "id": "Q3",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q3.mp3",
+        "caption": "He must have dropped something. What do you see around you?",
+        "durationMs": 3944,
+        "sha256": "41cf918f68aea1d4c484de6c5a347d0801fb78d41af9c9baf8bec598a40a93ed"
+      },
+      "next": "B5",
+      "question": "He must have dropped something. What do you see around you?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q3_pothole_1.mp3",
+            "caption": "A pothole! The cart must have jumped here. Something surely slipped from his hand.",
+            "durationMs": 5486,
+            "sha256": "3bb06761e86c3678e00eff957bda7c7e1cabaaf0867a56fcf6aea33bf3fc652c"
+          },
+          {
+            "file": "audio/q3_pothole_2.mp3",
+            "caption": "This pothole tells the real story of the road. I have put it in the file.",
+            "durationMs": 4441,
+            "sha256": "920a7a0e225fbc568648c4a8c4c586605f9353131ad839a1be3dc081ecd4e9cb"
+          },
+          {
+            "file": "audio/q3_pothole_3.mp3",
+            "caption": "Everyone is silent about this wound in the road. Not us, not today.",
+            "durationMs": 5799,
+            "sha256": "766363bcfb5aecf02a8f442afa8465ff439eabfb7b76bc8090111df378fdc21a"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q3_garbage_1.mp3",
+            "caption": "He stopped near the garbage. The easiest place to hide evidence. But we saw it.",
+            "durationMs": 5956,
+            "sha256": "15597d74b883fcbd63e5f3286fe83bdc8ce2359fec7c0dfef24574b63eaa5121"
+          },
+          {
+            "file": "audio/q3_garbage_2.mp3",
+            "caption": "A slip or a rope may be in this pile. Do not touch it, I have noted it.",
+            "durationMs": 5146,
+            "sha256": "e2c55f74079965fded07cf6e68ea395305dfcaf0572ffe19e690d80ed2cc882c"
+          },
+          {
+            "file": "audio/q3_garbage_3.mp3",
+            "caption": "Garbage is scattered around here. We need clean streets, and also the truth. Both noted.",
+            "durationMs": 6504,
+            "sha256": "19115a72e9d5c9340980d490b9cec1f128ca7ee2701ab28f795aa0d9b1bb0af5"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q3_streetlight_1.mp3",
+            "caption": "The light is out. So nobody saw a face. What fell on the ground is hidden too.",
+            "durationMs": 5878,
+            "sha256": "2e63e4a0f3cb15be9864fe0e763b089b2404bd76e5078ebd07e371c6ae55b62f"
+          },
+          {
+            "file": "audio/q3_streetlight_2.mp3",
+            "caption": "Small things get lost in the dark. I have added this pole to the report.",
+            "durationMs": 4754,
+            "sha256": "04e9a87fdb5cef45c34cd784988528518cb93e211cf97fb57f9eff0889b14406"
+          },
+          {
+            "file": "audio/q3_streetlight_3.mp3",
+            "caption": "That dead light again. Good that you told me. Step carefully.",
+            "durationMs": 4362,
+            "sha256": "fd61c56da39f1e026970fdba0875f27b6a6a235744c93688eeade271d50495bf"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q3_clear_1.mp3",
+            "caption": "The road is clear. So he left without stopping. He dropped nothing at all.",
+            "durationMs": 4833,
+            "sha256": "aa336c7e7c13ca7c1470cc338be4b06dc34498912b1b8e5d3e5ad413cc25935e"
+          },
+          {
+            "file": "audio/q3_clear_2.mp3",
+            "caption": "Nothing scattered here. That is a clue too. Thieves usually make mistakes.",
+            "durationMs": 6113,
+            "sha256": "e3648f1bcc755e0f8bbb1d56671dbb1bc61c21af2dae266e5df9108801ba76b8"
+          },
+          {
+            "file": "audio/q3_clear_3.mp3",
+            "caption": "A clean spot makes the heart lighter. I think the answer is hidden at the gate.",
+            "durationMs": 4989,
+            "sha256": "5eba30ab5d556f7c9cfde95d0ce5181c0d36a2c77dd7ab37d5dc09489edddb46"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B5.mp3",
+        "caption": "Well done, assistant. Now hear what I found. A blue slip was stuck under the gate register. It was not wet, only neatly folded. On top, by hand, was written: Old Brass Shop. Below it, a date and the weight of some brass. And with it, a small note. The bell's hook is loose. Welding will be done by Wednesday evening. A thief does not need a receipt. You keep a receipt when you plan to bring something back. Now walk towards the last turn.",
+        "durationMs": 29727,
+        "sha256": "ea65456b9cf75e7927a7add94c9a44b6baf777b36ed2ea3774f2823e9fae604f"
+      },
+      "next": "B6"
+    },
+    {
+      "id": "B6",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B6.mp3",
+        "caption": "Case solved. Nobody stole the bell. Ramu Kaka himself took it to the brass shop on a cart. Why? Because the bell had been broken for months. Its voice was cracked, and the hook could have fallen any day. He had told people three times. Everyone said, we will see. But nobody saw. We all look away. Then someone quietly takes the responsibility. That same bell will soon come back shining. I think this story was never only about a bell.",
+        "durationMs": 29179,
+        "sha256": "e766ee4e678a45c5a77f119529ae3f39f5dd953c41e387f4aab990705c1d1ffb"
+      },
+      "next": "B7"
+    },
+    {
+      "id": "B7",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/B7.mp3",
+        "caption": "Stop and listen. Things don't break in a day. We stop looking. Today you did not just solve a case. What you saw on the way is now a draft report. Check it once, and send it if it looks right. Then no other Ramu Kaka will have to do it alone. Thank you for walking with me, assistant. We will meet on the next walk. I hear the park clock has started running backwards. Be ready.",
+        "durationMs": 23745,
+        "sha256": "2811acd2c53f4b263a5baa45bfba2e4ab7744723e773f5af0e3edb460bf4c083"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/stop_1.mp3",
+        "caption": "Why did you stop? No problem, I am right here. Watch the traffic.",
+        "durationMs": 4598,
+        "sha256": "bce6a3c7e56c4e528aee07a669262c9d81d3ac1eb35ec94fa58316cbf9936577"
+      },
+      {
+        "file": "audio/stop_2.mp3",
+        "caption": "Did you spot a tea stall? No hurry. Walk when you are ready.",
+        "durationMs": 4127,
+        "sha256": "02bf616c16f82ca859972cae9f77d7d97f2f133064bf5245ff8f2a2dcbfd7f1a"
+      },
+      {
+        "file": "audio/stop_3.mp3",
+        "caption": "A small break is only fair. This case is not running away.",
+        "durationMs": 4754,
+        "sha256": "f511566d987e29390ba415b1441c8d12c2febbe2999ce3974ccec0abf0c3c553"
+      },
+      {
+        "file": "audio/stop_4.mp3",
+        "caption": "Your steps have stopped. If you are crossing, look after yourself first.",
+        "durationMs": 4441,
+        "sha256": "d38445bd3c1d08c72911d70f0b54b34dc2077b94ce379a8e19b0f2de8c66c591"
+      },
+      {
+        "file": "audio/stop_5.mp3",
+        "caption": "I am on pause. Breathe, look around, then we will go on.",
+        "durationMs": 5564,
+        "sha256": "fe4cb31890c21c4d66aa2172575e38aeee8a833bb55d4a4c580146e9f410d7e2"
+      },
+      {
+        "file": "audio/stop_6.mp3",
+        "caption": "The detective's diary is still open. Take the next step when you like.",
+        "durationMs": 4833,
+        "sha256": "b18423e1372926057336f1c66762c59ef91b80cfc28b70f92cbdeb7448222cc6"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/filler_1.mp3",
+        "caption": "Hmm, wait, let me check the file.",
+        "durationMs": 3553,
+        "sha256": "9ec37b197ef772988257f0733a9e681c19fd8e6fc7d60e7cbbe03e93f4e904a0"
+      },
+      {
+        "file": "audio/filler_2.mp3",
+        "caption": "Really? One second, let me write that down.",
+        "durationMs": 3474,
+        "sha256": "a2e0f3ccc87634a9c03e3f356143e60ef8e48d9c6098da1bddc499111780c4f1"
+      },
+      {
+        "file": "audio/filler_3.mp3",
+        "caption": "I heard you. Let me join the dots.",
+        "durationMs": 2926,
+        "sha256": "0fd62b8872915eb38528fbba71b56aab0d6a30aee58832a67928457d2275c59b"
+      },
+      {
+        "file": "audio/filler_4.mp3",
+        "caption": "Interesting. Give me a moment, assistant.",
+        "durationMs": 2847,
+        "sha256": "0fdfd745ce044eb00da7823be3ba5400ab5549f673c9b6954a0500980fb8e73c"
+      },
+      {
+        "file": "audio/filler_5.mp3",
+        "caption": "All right, I am switching on my brain.",
+        "durationMs": 2847,
+        "sha256": "0e81e8f77bc32d14668ba008ce69fd1ef769533d1e8f34c0749e451c69c3a44a"
+      }
+    ],
+    "safety": [
+      {
+        "file": "audio/safety_1.mp3",
+        "caption": "Traffic first, Tara second. Use one earbud, or keep the volume low. Do not walk while looking at the screen.",
+        "durationMs": 7784,
+        "sha256": "16617ae5c06a21ae083a1b885b73017cc637dc355e117cfd89ebdfa2dc6bab62"
+      },
+      {
+        "file": "audio/safety_confirm.mp3",
+        "caption": "Very good. This app is not for emergencies. Walk on a street you know. Let us begin.",
+        "durationMs": 6034,
+        "sha256": "d2d4fc05b0dc700086c05b278a8dc58ada5c523728b139ce8f19cff9daf9cfda"
+      }
+    ],
+    "retry": [
+      {
+        "file": "audio/retry_1.mp3",
+        "caption": "Maybe a car was too loud. Say it once more, I am listening.",
+        "durationMs": 4833,
+        "sha256": "05ea41dde49c017cf5105ea4f18893d949fa446126623395331a09a3e71d384f"
+      },
+      {
+        "file": "audio/retry_2.mp3",
+        "caption": "I did not catch that. Just say: pothole, garbage, light, or clear.",
+        "durationMs": 5146,
+        "sha256": "8692b6023bf77129d778b5661ef09a1778cab6d351883e6800a2349f8ab0921a"
+      },
+      {
+        "file": "audio/needs_tap_1.mp3",
+        "caption": "Never mind. If not your voice, then your finger. Pick a button below.",
+        "durationMs": 4362,
+        "sha256": "c6118be64126636fedccaba9a383293dac7637a4d3dd79c61a70045190207d15"
+      }
+    ],
+    "tapPrompt": [
+      {
+        "file": "audio/tap_pothole.mp3",
+        "caption": "Pothole noted. Let us move on.",
+        "durationMs": 2586,
+        "sha256": "398570ada50160b65fc4662c6ab66ae78e9f8e22e0cabafc68a573c3c998a79f"
+      },
+      {
+        "file": "audio/tap_garbage.mp3",
+        "caption": "Garbage noted. Let us move on.",
+        "durationMs": 3004,
+        "sha256": "942408279252318829a60fd77df963be0b6587623b5a6b778a32e9133c55416c"
+      },
+      {
+        "file": "audio/tap_streetlight.mp3",
+        "caption": "Broken light noted. Let us move on.",
+        "durationMs": 3082,
+        "sha256": "c158abe65ef99155a6763928b2baff806d8c70a2f54bf9440184b34b67bd928c"
+      },
+      {
+        "file": "audio/tap_clear.mp3",
+        "caption": "The road is clear. Noted.",
+        "durationMs": 2508,
+        "sha256": "d99b979cfeaa8dfe7c3c848c2d4658081eeffba58e5a384328ad00c43974482c"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "sfx/chime.wav",
+      "durationMs": 450,
+      "sha256": "9598b08c21258e23ed2e06969f36c23dce456cf909ddabb3bdb712860442dddc"
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "durationMs": 1200,
+      "sha256": "8da8c02893a6b7f0c86320611755c369f2fe9c093610b63f4287dbd1aedbc943"
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "durationMs": 2000,
+      "sha256": "b0b7d042772f014e9b927fb7a71de28fa311994552439dca350534a7983f2186"
+    }
+  }
+}

@@ -12,7 +12,7 @@ test('every permission can be denied and safety must be confirmed', async ({ pag
   await expect(page.getByText('Blocked', { exact: true })).toHaveCount(3);
   await page.getByRole('button', { name: 'Continue without access' }).click();
   await expect(page.getByText('Traffic first, Tara second.')).toBeVisible();
-  const start = page.getByRole('button', { name: 'Start Case 1' });
+  const start = page.getByRole('button', { name: 'Start the case' });
   await expect(start).toBeDisabled();
   await page.getByRole('checkbox').check();
   await start.click();

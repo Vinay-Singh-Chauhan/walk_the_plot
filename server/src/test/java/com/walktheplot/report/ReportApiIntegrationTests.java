@@ -21,6 +21,8 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -292,6 +294,18 @@ class ReportApiIntegrationTests {
             String body = okBody(complaint(id, TOKEN, "{\"language\":\"hi\"}"), "Complaint");
 
             assertThat(body).contains("\"language\":\"hi\"", "महोदय", "गड्ढा", "28.6131, 77.2297", "gate ke saamne");
+        }
+
+        @ParameterizedTest
+        @ValueSource(strings = {"bn", "gu", "kn", "ml", "mr", "od", "pa", "ta", "te"})
+        void every_voiced_language_gets_its_own_fixed_letter_and_never_model_text(String code) {
+            var id = confirmed(null);
+            model.replyWith("Pothole at 28.6131, 77.2297.");
+
+            String body = okBody(complaint(id, TOKEN, "{\"language\":\"" + code + "\"}"), "Complaint");
+
+            assertThat(body).contains("\"language\":\"" + code + "\"", "28.6131, 77.2297")
+                .doesNotContain("Pothole at", "Dear Sir");
         }
 
         @Test

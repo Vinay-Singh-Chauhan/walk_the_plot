@@ -20,7 +20,7 @@ test('a laptop user with every permission denied finishes the demo', async ({ pa
   await expect(comparison.getByText('Report draft')).toBeVisible();
   await expect(comparison.getByText('Demo reports stay off the public map.')).toBeVisible();
 
-  await expect(page.getByRole('heading', { name: 'The bell mystery is solved' })).toBeVisible({ timeout: 90_000 });
+  await expect(page.getByRole('heading', { name: 'The Missing Bell' })).toBeVisible({ timeout: 90_000 });
   expect(Date.now() - started).toBeLessThan(95_000);
   await expect(page.getByAltText('QR code to open Walk the Plot on a phone')).toBeVisible();
 

@@ -1,0 +1,12 @@
+# Fixed complaint in Punjabi, used when the AI text fails our checks. See ComplaintTemplate for the keys.
+# Only these slots are filled: {date} {type} {place} {fix} {noteLine}; {note} only inside note.line.
+# Not yet checked by a native speaker.
+type.POTHOLE = ਸੜਕ ਉੱਤੇ ਇੱਕ ਟੋਆ
+type.GARBAGE = ਕੂੜੇ ਦਾ ਢੇਰ
+type.STREETLIGHT = ਇੱਕ ਖ਼ਰਾਬ ਸਟਰੀਟ ਲਾਈਟ
+fix.POTHOLE = ਟੋਏ ਦੀ ਮੁਰੰਮਤ
+fix.GARBAGE = ਕੂੜੇ ਦੀ ਸਫ਼ਾਈ
+fix.STREETLIGHT = ਸਟਰੀਟ ਲਾਈਟ ਦੀ ਮੁਰੰਮਤ
+date.pattern = d MMMM yyyy
+note.line = ਨੋਟ: {note}।
+body = ਸ੍ਰੀਮਾਨ/ਸ੍ਰੀਮਤੀ ਜੀ, ਮਿਤੀ {date} ਨੂੰ ਇਹ ਸਮੱਸਿਆ ਵੇਖੀ ਗਈ: {type}। ਸਥਾਨ: {place}। {noteLine} ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਥਾਂ ਦੀ ਜਾਂਚ ਕਰਵਾ ਕੇ {fix} ਕਰਵਾਓ। ਧੰਨਵਾਦ।

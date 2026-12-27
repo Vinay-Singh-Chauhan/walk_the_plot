@@ -1,0 +1,238 @@
+{
+  "packId": "gayab-ghanti-demo-gu",
+  "version": 1,
+  "title": "ખોવાયેલી ઘંટડી (Demo)",
+  "language": "gu-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "demo_intro",
+  "beats": [
+    {
+      "id": "demo_intro",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/demo_intro.mp3",
+        "caption": "હેલો, આસિસ્ટન્ટ. હું ઇન્સ્પેક્ટર તારા છું. કોમ્યુનિટી હોલની પિત્તળની ઘંટડી ગાયબ થઈ ગઈ છે. આવો, આપણે તમારા ડેસ્ક પરથી જ સુરાગ શોધીએ.",
+        "durationMs": 10109,
+        "sha256": "70188980e46d385d358ba7981cbf980e72f998c996c46bb07fc433134d942535"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q1.mp3",
+        "caption": "ચોર ગાડી લઈને ભાગી ગયો. આગળનો રસ્તો કેવો છે?",
+        "durationMs": 4049,
+        "sha256": "4a63355d381f1b8c75ef70e84459915c7acf645e46586e3112fe935bdb3e3bea"
+      },
+      "next": "demo_reveal",
+      "question": "ચોર ગાડી લઈને ભાગી ગયો. આગળનો રસ્તો કેવો છે?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q1_pothole_1.mp3",
+            "caption": "એક ખાડો! ગાડી અહીં અટવાઈ ગઈ હશે. પૈડાંના નિશાન જુઓ. આ કેસ સીધો નથી.",
+            "durationMs": 6687,
+            "sha256": "179b7a34794baa10cb6f502a9a20084d9f33bc47d9dd19f6858701d20a484497"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q1_garbage_1.mp3",
+            "caption": "તે કચરા પાસે રોકાયો. પુરાવા છુપાવવા માટેની સૌથી સરળ જગ્યા. તે હોશિયાર હતો.",
+            "durationMs": 6687,
+            "sha256": "11bcfaf239ad0c361b90aadc15ba841f08aafe6cef0749bbd8ea7a2e78bcd3c1"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q1_streetlight_1.mp3",
+            "caption": "લાઇટ બંધ છે. તેથી કોઈએ ચહેરો જોયો નથી. અંધકાર એ સૌથી મોટું બહાનું છે.",
+            "durationMs": 6113,
+            "sha256": "687dc6cf08534809ee61d5a671d60d11789e91da5fbccb6a151e1b4693f91d0a"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q1_clear_1.mp3",
+            "caption": "રસ્તો સાફ છે. તેથી તે રોકાયા વિના જતો રહ્યો. તે ઉપયોગી છે.",
+            "durationMs": 5329,
+            "sha256": "c96101725de2151bbdc7a5d9a812d3409d66c68928e3caa3ae4cece59a4671f0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo_reveal",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/demo_reveal.mp3",
+        "caption": "અહીં અસલી ટ્વિસ્ટ એ છે કે, કોઈએ ઘંટડી ચોરી નથી. રામુ કાકા તેને રિપેર કરાવવા લઈ ગયા હતા. તે મહિનાઓથી તૂટેલી હતી. વસ્તુઓ એક દિવસમાં નથી તૂટતી. આપણે જોવાનું બંધ કરી દઈએ છીએ.",
+        "durationMs": 13558,
+        "sha256": "54d2f557771635f0cda72a4018df793c710f514b24aaba9ea59d6edeb9a7c5f2"
+      },
+      "next": "demo_hook"
+    },
+    {
+      "id": "demo_hook",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/demo_hook.mp3",
+        "caption": "જુઓ, તમારા એક વાક્યથી કેસ બદલાઈ ગયો અને રિપોર્ટ બની ગયો. તમારા ફોન પર પૂરી ચાલ અજમાવો.",
+        "durationMs": 7079,
+        "sha256": "04f43e857907a62a57b9b6f2ce3a801ff0d43fb9963a59f43b5df0cf08731279"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/stop_1.mp3",
+        "caption": "તમે કેમ ઊભા રહી ગયા? કોઈ વાંધો નહીં, હું અહીં જ છું. ટ્રાફિકનું ધ્યાન રાખજો.",
+        "durationMs": 5224,
+        "sha256": "bab7b851c8d352b2b9e95ecddeef8ffd9ab2ca008f5444a1bc1a66b50b4d2abd"
+      },
+      {
+        "file": "audio/stop_2.mp3",
+        "caption": "કોઈ ચાની દુકાન દેખાઈ? કોઈ ઉતાવળ નથી. જ્યારે તૈયાર હોવ ત્યારે ચાલો.",
+        "durationMs": 5564,
+        "sha256": "8ab7105f3b67ac8312be3416a6cac2353f1443249379cfc1384818342ad3939b"
+      },
+      {
+        "file": "audio/stop_3.mp3",
+        "caption": "નાનો બ્રેક લેવો બરાબર છે. આ કેસ ક્યાંય ભાગી નથી જવાનો.",
+        "durationMs": 4911,
+        "sha256": "a7918cc9e02f4cbfee512caef7cb73c4a01a838adafab259657291097a55220d"
+      },
+      {
+        "file": "audio/stop_4.mp3",
+        "caption": "તમારા પગલાં અટકી ગયા છે. જો તમે રસ્તો ક્રોસ કરતા હોવ, તો પહેલાં તમારું ધ્યાન રાખો.",
+        "durationMs": 6348,
+        "sha256": "d38631a03aa132ce2276236f50438f19b52a7c2e9f644d220e0514df43594b4b"
+      },
+      {
+        "file": "audio/stop_5.mp3",
+        "caption": "હું પોઝ પર છું. શ્વાસ લો, આસપાસ જુઓ, પછી આપણે આગળ વધીશું.",
+        "durationMs": 5486,
+        "sha256": "4dfe01c88c5c1c7ec2039c1de1c7c3981cb7d583f52149c0520649392e2c6013"
+      },
+      {
+        "file": "audio/stop_6.mp3",
+        "caption": "ડિટેક્ટિવની ડાયરી હજુ પણ ખુલ્લી છે. જ્યારે તમને ગમે ત્યારે આગળનો સ્ટેપ લો.",
+        "durationMs": 5799,
+        "sha256": "3ff05c5e7f80d03c7fc6cb78aefd090d0882ab476b93a2127a8dd60afebfb2f4"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/filler_1.mp3",
+        "caption": "હમ્મ, ઊભા રહો, મને ફાઈલ ચેક કરવા દો.",
+        "durationMs": 3239,
+        "sha256": "09f3fbeec029799929c0215075c5605f77fa60d7bc8b1570c6555d540bbcbff5"
+      },
+      {
+        "file": "audio/filler_2.mp3",
+        "caption": "ખરેખર? એક સેકન્ડ, મને તે લખી લેવા દો.",
+        "durationMs": 3318,
+        "sha256": "883b204da712958f16ce1eeb77cc08b8f4e719bb40c44c347a9a257e32b61ec8"
+      },
+      {
+        "file": "audio/filler_3.mp3",
+        "caption": "મેં તમને સાંભળ્યા. મને કડીઓ જોડવા દો.",
+        "durationMs": 3161,
+        "sha256": "47b3af740d3a4bbb598088b428874f2762e4d2cb32d22d96e947a6c7be09b539"
+      },
+      {
+        "file": "audio/filler_4.mp3",
+        "caption": "રસપ્રદ. મને એક ક્ષણ આપો, આસિસ્ટન્ટ.",
+        "durationMs": 3318,
+        "sha256": "fc111f976dce03a1719e1221a932cff49b6e87986b9a0111914bb1d0a118e190"
+      },
+      {
+        "file": "audio/filler_5.mp3",
+        "caption": "ઠીક છે, હું મારું મગજ ચાલુ કરી રહી છું.",
+        "durationMs": 2926,
+        "sha256": "4940f0a230fdc3e4ce0590196379c38254c0f923d1251e6ab55c5cbcf3638587"
+      }
+    ],
+    "safety": [
+      {
+        "file": "audio/safety_1.mp3",
+        "caption": "પહેલાં ટ્રાફિક, પછી તારા. એક ઈયરબડ વાપરો, અથવા વોલ્યુમ ઓછું રાખો. સ્ક્રીન જોતા જોતા ન ચાલો.",
+        "durationMs": 7967,
+        "sha256": "9ffdd6ccf8c3ab5d19d895ee4061c44da310ace606a663c346326543ecafed95"
+      },
+      {
+        "file": "audio/safety_confirm.mp3",
+        "caption": "ખૂબ સરસ. આ એપ ઈમરજન્સી માટે નથી. તમને ખબર હોય તેવા રસ્તા પર ચાલો. ચાલો શરૂ કરીએ.",
+        "durationMs": 7158,
+        "sha256": "2b2f0f522c3fee29ca628d47083169eff8311b6a3cefa923afba2bde0549d859"
+      }
+    ],
+    "retry": [
+      {
+        "file": "audio/retry_1.mp3",
+        "caption": "કદાચ કોઈ કાર બહુ અવાજ કરતી હતી. ફરી એકવાર કહો, હું સાંભળી રહી છું.",
+        "durationMs": 5068,
+        "sha256": "98031d2bfb97bb56bb585c05a4cdcefe129096bc82d455533859c724bd64fd08"
+      },
+      {
+        "file": "audio/retry_2.mp3",
+        "caption": "મને સમજાયું નહીં. બસ આટલું કહો: ખાડો, કચરો, લાઈટ, અથવા સાફ.",
+        "durationMs": 6609,
+        "sha256": "ca5d093ad2ba5614db9de06a8816c1c3f82f5f1a9a9e1933bbd28dcf32e269a0"
+      },
+      {
+        "file": "audio/needs_tap_1.mp3",
+        "caption": "કંઈ વાંધો નહીં. જો અવાજ નહીં, તો તમારી આંગળી. નીચેનું બટન દબાવો.",
+        "durationMs": 5407,
+        "sha256": "256f5a493a3f903b8eae8076b63ffcfa5045e7a398953bf60740525c138e306e"
+      }
+    ],
+    "tapPrompt": [
+      {
+        "file": "audio/tap_pothole.mp3",
+        "caption": "ખાડો નોંધી લીધો. ચાલો આગળ વધીએ.",
+        "durationMs": 2926,
+        "sha256": "da22562d667b4b8437740a2a00b404d10b6a5b78829606f8d3ada3d99ec8c593"
+      },
+      {
+        "file": "audio/tap_garbage.mp3",
+        "caption": "કચરો નોંધી લીધો. ચાલો આગળ વધીએ.",
+        "durationMs": 2926,
+        "sha256": "34ae95f1ce74bd2ee85b013c504214eb52566911c50132e71baeed5d08cd8d3c"
+      },
+      {
+        "file": "audio/tap_streetlight.mp3",
+        "caption": "બ્રોકન લાઈટ નોટ કર્યો. ચાલો આગળ વધીએ.",
+        "durationMs": 3161,
+        "sha256": "3abce70416903a26e8ea3e814b8677bf15889549c0b8635d06b4746ec0289587"
+      },
+      {
+        "file": "audio/tap_clear.mp3",
+        "caption": "રસ્તો ક્લિયર છે. નોટ કર્યો.",
+        "durationMs": 2429,
+        "sha256": "ed62a4acac1a7c60b8fb05ecfceae4597230bdf71ee1e0363ac60f54795f8a9e"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "sfx/chime.wav",
+      "durationMs": 450,
+      "sha256": "9598b08c21258e23ed2e06969f36c23dce456cf909ddabb3bdb712860442dddc"
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "durationMs": 1200,
+      "sha256": "8da8c02893a6b7f0c86320611755c369f2fe9c093610b63f4287dbd1aedbc943"
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "durationMs": 2000,
+      "sha256": "b0b7d042772f014e9b927fb7a71de28fa311994552439dca350534a7983f2186"
+    }
+  }
+}

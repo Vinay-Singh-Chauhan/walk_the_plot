@@ -34,6 +34,8 @@ public class ComplaintService implements WriteComplaint {
 
     private static final Logger log = LoggerFactory.getLogger(ComplaintService.class);
     private static final Pattern CODE = Pattern.compile("^[a-z]{2,3}$");
+    /** ComplaintRules knows invented facts in these only. Other languages always get the fixed template. */
+    private static final Set<String> MODEL_LANGUAGES = Set.of("hi", "en");
     static final Language FALLBACK = new Language("en-IN");
 
     private final ReportAccess access;
@@ -44,7 +46,7 @@ public class ComplaintService implements WriteComplaint {
     private final Duration aiBudget;
 
     public ComplaintService(ReportAccess access, LineWriter lineWriter, UsageBudget budget, ComplaintTemplates templates,
-                            @Value("${wtp.complaint.languages:hi,en}") String languageCodes,
+                            @Value("${wtp.complaint.languages:hi,en,bn,gu,kn,ml,mr,od,pa,ta,te}") String languageCodes,
                             @Value("${wtp.complaint.ai-budget:3s}") Duration aiBudget) {
         this.access = access;
         this.lineWriter = lineWriter;
@@ -63,7 +65,8 @@ public class ComplaintService implements WriteComplaint {
         ComplaintFacts facts = access.loadOwned(id, rawWalkToken).complaintFacts(ReportAccess.ZONE);
         Language language = new Language(languageCode + "-IN");
 
-        Optional<String> written = askModel(facts, language);
+        Optional<String> written = MODEL_LANGUAGES.contains(languageCode)
+            ? askModel(facts, language) : Optional.empty();
         if (written.isPresent() && ComplaintRules.acceptable(written.get(), facts)) {
             return new Complaint(written.get().strip(), languageCode, false);
         }

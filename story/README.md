@@ -2,6 +2,32 @@
 
 Home for Case 1 (**Gayab Ghanti**) scripts, Bulbul `bulbul:v4-flash` tooling, and (in F2) exported content packs.
 
+## The five cases in eleven languages (S1)
+
+| What | Where |
+| --- | --- |
+| Order of the cases | `script/cases/cases.json` |
+| English masters, and every translation | `script/cases/<language>/<case>.json`, plus `shared.json` for lines all cases use |
+| Hinglish captions for the Hindi voice text | `script/cases/hi/*.captions.json` |
+| Screen texts | `app/src/i18n/locales/<language>.json` |
+| Voice for each language | `tools/languages.mjs` |
+| What was spent, with the ₹600 cap | `spend.json` |
+
+```bash
+node story/tools/translate.mjs                   # draft missing stories with Sarvam 105B
+node story/tools/translate.mjs --kind screens    # draft missing screen texts, redo those that break a rule
+node story/tools/build-cases.mjs --dry-run       # clips still to record, and their cost
+node story/tools/build-cases.mjs --langs ta      # record them, write the packs for app and server
+node --test story/tools/*.test.mjs               # no key or network needed
+```
+
+**To correct a line** as a native speaker, edit it in `script/cases/<language>/`, then run `build-cases.mjs` for
+that language. Only the changed clip is recorded again. After every line of a language is approved, remove its
+Beta tag in `app/src/i18n/registry.ts`. A published pack version should not change once people use it: raise
+`VERSION` in `build-cases.mjs` first.
+
+Hindi Case 1 (`gayab-ghanti-hi`) keeps the script and tools described below.
+
 ## Files
 
 | Path | Purpose |

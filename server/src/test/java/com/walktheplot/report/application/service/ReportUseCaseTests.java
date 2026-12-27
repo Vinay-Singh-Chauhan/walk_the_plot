@@ -367,7 +367,7 @@ class ReportUseCaseTests {
         @Test
         void a_configured_language_without_its_own_template_falls_back_to_english() {
             var id = confirmedWithNote(null);
-            var withTamil = new ComplaintService(new ReportAccess(reports, tokens), model, new UsageBudget() {
+            var withUrdu = new ComplaintService(new ReportAccess(reports, tokens), model, new UsageBudget() {
                 @Override
                 public boolean allows(SarvamProduct product) {
                     return true;
@@ -376,9 +376,9 @@ class ReportUseCaseTests {
                 @Override
                 public void record(SarvamProduct product, long units) {
                 }
-            }, new ClasspathComplaintTemplates(), "hi,en,ta", Duration.ofMillis(300));
+            }, new ClasspathComplaintTemplates(), "hi,en,ur", Duration.ofMillis(300));
 
-            var complaint = withTamil.write(id, TOKEN, "ta");
+            var complaint = withUrdu.write(id, TOKEN, "ur");
 
             assertThat(complaint.languageCode()).isEqualTo("en");
             assertThat(complaint.text()).startsWith("Dear Sir or Madam");

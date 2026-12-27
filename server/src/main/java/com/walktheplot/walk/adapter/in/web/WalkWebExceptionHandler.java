@@ -50,6 +50,12 @@ public class WalkWebExceptionHandler {
         return ProblemDetailsHandler.problem(request, e.status(), e.code(), e.title());
     }
 
+    @ExceptionHandler(StartWalk.NoPackForCaseException.class)
+    ResponseEntity<ProblemDetailsHandler.Problem> noCase(HttpServletRequest request) {
+        return ProblemDetailsHandler.problem(request, HttpStatus.BAD_REQUEST, "CASE_NOT_AVAILABLE",
+            "This case is not available in this language yet");
+    }
+
     @ExceptionHandler(StartWalk.NoPackForLanguageException.class)
     ResponseEntity<ProblemDetailsHandler.Problem> noPack(StartWalk.NoPackForLanguageException e,
                                                          HttpServletRequest request) {

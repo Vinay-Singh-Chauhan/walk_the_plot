@@ -64,8 +64,9 @@ paths:
                 $ref: '#/components/schemas/WalkStart'
         '400':
           description: >-
-            `LANGUAGE_INVALID` (not a BCP 47 tag such as hi-IN) or `LANGUAGE_NOT_AVAILABLE` (no story
-            pack in that language), as problem+json.
+            `LANGUAGE_INVALID` (not a BCP 47 tag such as hi-IN), `LANGUAGE_NOT_AVAILABLE` (no story pack
+            in that language), `CASE_INVALID` (not a case ID) or `CASE_NOT_AVAILABLE` (that case has no
+            pack in the language), as problem+json.
           content:
             application/problem+json:
               schema:
@@ -531,6 +532,10 @@ components:
           type: string
           pattern: '^[a-z]{2,3}-[A-Z]{2}$'
           description: BCP 47 tag of the story and answer language, for example hi-IN or ta-IN. Omitted means the server default. A language without a pack returns 400.
+        case:
+          type: string
+          pattern: '^[a-z0-9][a-z0-9-]{0,59}$'
+          description: ID of the case to play, for example ulti-ghadi. Omitted means the first case.
     WalkStart:
       type: object
       additionalProperties: false

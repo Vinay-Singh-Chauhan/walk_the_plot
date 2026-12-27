@@ -1,0 +1,374 @@
+{
+  "packId": "ulti-ghadi-en",
+  "version": 1,
+  "title": "The Backward Clock",
+  "language": "en-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "B1",
+  "beats": [
+    {
+      "id": "B1",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B1.mp3",
+        "caption": "Welcome back, assistant. Tara here. Today's case is a strange one. The tall clock in the park is running backwards. At seven in the morning it showed five. By eight, it showed four. People are standing below it, taking photos. Some say it is a ghost. I say ghosts do not carry screwdrivers. Come, walk slowly. Keep one ear for me, and one for the road. We have three questions today. Let us begin.",
+        "durationMs": 27977,
+        "sha256": "d0b77e9fefa56a55c4367471802557b4c042c1e3ce137f3e611266ef3b921c9c"
+      },
+      "next": "B2"
+    },
+    {
+      "id": "B2",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B2.mp3",
+        "caption": "There are three names in my diary. First, Shanta Tai, the gardener. She has the only key to the clock tower. Second, D'Souza Uncle. He repaired watches for forty years. His shop closed last winter. And third, Meenu, from class seven. She was seen here after school, with a long ladder. A ladder is a heavy thing. Whoever carried it came by this road. So let us check the road first.",
+        "durationMs": 27089,
+        "sha256": "e31dac5d90ceaa18892b6ca4e9cf5d377a53ea07283d0a6d7644f644a7946714"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q1.mp3",
+        "caption": "Someone carried a long ladder this way. How is the road ahead?",
+        "durationMs": 4284,
+        "sha256": "b01530e7ea361448035040f7096c91bc02af4e0c7267cae431f1ff718f89041e"
+      },
+      "next": "B3",
+      "question": "Someone carried a long ladder this way. How is the road ahead?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q1_pothole_1.mp3",
+            "caption": "A pothole! With a long ladder on the shoulder, that is dangerous. So two people carried it.",
+            "durationMs": 7001,
+            "sha256": "8adab62ae5cfa56975fbfe03dbed10d085e8902baeb172334a0ddff4baa9e360"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q1_garbage_1.mp3",
+            "caption": "Garbage on the way. The ladder must have been lifted over it. One person cannot do that.",
+            "durationMs": 6348,
+            "sha256": "aa3104247729ecd213e22296863593db03707a2309317ff0e622b90a504ae4d8"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q1_streetlight_1.mp3",
+            "caption": "The light is out. A ladder in the dark? Then someone was holding a torch. So, two people.",
+            "durationMs": 6269,
+            "sha256": "9ccd61e02c336cb62afec90beb02ce764bd3cf15276913602843fa9123437cda"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q1_clear_1.mp3",
+            "caption": "The road is clear. So the ladder went by easily. And nobody even asked why.",
+            "durationMs": 5956,
+            "sha256": "3b00acb6b4f8a902864ab19747eba00f9f0536763badba7e3e384a29aa2a2969"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B3",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B3.mp3",
+        "caption": "Written down. Now I have met Shanta Tai. Her key was in her pocket, but it was shining. A key that nobody uses does not shine. She smiled and said nothing. Then she gave me one sentence. Inspector, ask when the clock last worked. So I asked twenty people in the park. Twenty people, and twenty different answers. One said last week. One said last month. Nobody was sure. Strange, is it not? They walk below it every day.",
+        "durationMs": 29414,
+        "sha256": "a9c8089148081a5a62b2d4f065ef7407ab8560da18a4b88ad890a9a0f360e87f"
+      },
+      "next": "Q2"
+    },
+    {
+      "id": "Q2",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q2.mp3",
+        "caption": "They worked in the evening, and nobody noticed. How is the light around you?",
+        "durationMs": 4911,
+        "sha256": "4607fb80cd82d40296e25a4b38df77ec38ff1b5f65656eae59a570a11349a89e"
+      },
+      "next": "B4",
+      "question": "They worked in the evening, and nobody noticed. How is the light around you?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q2_pothole_1.mp3",
+            "caption": "A pothole again. Everyone watches the ground here. No wonder nobody looked at the tower.",
+            "durationMs": 6844,
+            "sha256": "2a8f0e81564e90d3ed534fde2b3133d21e996ea19034daccbae9af3b4881e574"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q2_garbage_1.mp3",
+            "caption": "Garbage here too. People turn their face and walk fast. Nobody sees the sky that way.",
+            "durationMs": 5956,
+            "sha256": "d10196b66db54085f7c7b515970fcd26563f2d888f43b6a383a0f397debabf3d"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q2_streetlight_1.mp3",
+            "caption": "The light is out. The whole tower must have been in shadow. A perfect hour for the work.",
+            "durationMs": 6609,
+            "sha256": "d7dec758d6eb9425498461b987e363fd9e3d4643784ece1f9f184049f6dae213"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q2_clear_1.mp3",
+            "caption": "All fine here. So they worked in full light. People saw, and still did not notice.",
+            "durationMs": 6922,
+            "sha256": "a4e398dc836fcdc37d5c35b873c613c6223250b25c03053f89ceef00d03e0602"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B4",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B4.mp3",
+        "caption": "That fits. Next, D'Souza Uncle's house. On his table lay a small brass wheel, freshly oiled. He did not hide it. He said, I wrote three letters about that clock. The first in the rainy season. The last one in winter. No reply ever came. Then a girl knocked on my door. She asked me one question. Uncle, does a clock feel sad when it stops? My tea went cold that day. Now look around you once more, assistant.",
+        "durationMs": 29022,
+        "sha256": "e0944085af66eef72340ad32f7424e14bf7f19fc81bafc53b5ef0fb516b50334"
+      },
+      "next": "Q3"
+    },
+    {
+      "id": "Q3",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q3.mp3",
+        "caption": "They left one small thing behind. What do you see around you?",
+        "durationMs": 4598,
+        "sha256": "2bde775da367ac0fde9b06c7cdf80a177c792b07f84b3e18ccbee91b9a2d9ef7"
+      },
+      "next": "B5",
+      "question": "They left one small thing behind. What do you see around you?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q3_pothole_1.mp3",
+            "caption": "A pothole! Papers jump out of a school bag right here. Remember this spot.",
+            "durationMs": 5721,
+            "sha256": "1ee04f474f0468a4446671fa898a04b2cc5fec26b2ad48ed428efb2a828e8995"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q3_garbage_1.mp3",
+            "caption": "There is garbage here. A page can hide in it for days. Do not touch it, I will look.",
+            "durationMs": 6113,
+            "sha256": "b95298f68c0d24be5dc121223037243587674b0d2ae3945be6a7bcbe97a450ea"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q3_streetlight_1.mp3",
+            "caption": "This light is dead too. Like the clock, it stopped, and nobody said so. Noted.",
+            "durationMs": 5878,
+            "sha256": "103f4eb5cba2dd4f4fc897ae538dcf42ae3665666dc20d0df04cd61501ccf6b2"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q3_clear_1.mp3",
+            "caption": "Nothing here. Then the clue is waiting below the tower. Come with me.",
+            "durationMs": 4754,
+            "sha256": "1faaa48b3d3d62aac3f4beb133a950e41155837084ffd6459d6cbf973b769c83"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B5.mp3",
+        "caption": "Good eyes. Here is what I found below the tower. A page from a school notebook, folded four times. On it was a drawing of the clock. Beside it, a list of dates. Every date had one line. Nobody looked up today. Nobody looked up today. Sixty days, and the same line. And on the last page, a new plan. If they do not see it standing still, let it walk backwards.",
+        "durationMs": 25182,
+        "sha256": "b0dcea67802b54501d42f23f22a05aa3e45ecd3c04faadd832d00408fa80d0e4"
+      },
+      "next": "B6"
+    },
+    {
+      "id": "B6",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B6.mp3",
+        "caption": "Case solved. There is no ghost. The clock had been dead for six years. Not one week, not one month. Six years. Everybody passed below it, and nobody saw. So Meenu made a plan. Shanta Tai opened the door, and D'Souza Uncle turned the wheels. They made it run backwards on purpose. And look what happened. In one morning, the whole colony looked up. Today, three people have already asked for it to be repaired.",
+        "durationMs": 29414,
+        "sha256": "02e5a18d882634ddcb8a9adc1fc7f1656d3757361f2972c64ef4752a144a25c3"
+      },
+      "next": "B7"
+    },
+    {
+      "id": "B7",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/B7.mp3",
+        "caption": "Stop and listen. Nobody looks at a stopped clock. So it had to run backwards. Your street also has things that have stopped. You looked at them today, and you said it aloud. Your words are now in a draft report. Check it, and send it if it is right. Meenu will be proud of you. Until the next walk, assistant. They say water is heard at night in the dry fountain. Sleep well.",
+        "durationMs": 26697,
+        "sha256": "8d1bd228962711a054a4bd0d7b831b560c3678d0b6eda26615539db3651860e8"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/stop_1.mp3",
+        "caption": "Why did you stop? No problem, I am right here. Watch the traffic.",
+        "durationMs": 4598,
+        "sha256": "bce6a3c7e56c4e528aee07a669262c9d81d3ac1eb35ec94fa58316cbf9936577"
+      },
+      {
+        "file": "audio/stop_2.mp3",
+        "caption": "Did you spot a tea stall? No hurry. Walk when you are ready.",
+        "durationMs": 4127,
+        "sha256": "02bf616c16f82ca859972cae9f77d7d97f2f133064bf5245ff8f2a2dcbfd7f1a"
+      },
+      {
+        "file": "audio/stop_3.mp3",
+        "caption": "A small break is only fair. This case is not running away.",
+        "durationMs": 4754,
+        "sha256": "f511566d987e29390ba415b1441c8d12c2febbe2999ce3974ccec0abf0c3c553"
+      },
+      {
+        "file": "audio/stop_4.mp3",
+        "caption": "Your steps have stopped. If you are crossing, look after yourself first.",
+        "durationMs": 4441,
+        "sha256": "d38445bd3c1d08c72911d70f0b54b34dc2077b94ce379a8e19b0f2de8c66c591"
+      },
+      {
+        "file": "audio/stop_5.mp3",
+        "caption": "I am on pause. Breathe, look around, then we will go on.",
+        "durationMs": 5564,
+        "sha256": "fe4cb31890c21c4d66aa2172575e38aeee8a833bb55d4a4c580146e9f410d7e2"
+      },
+      {
+        "file": "audio/stop_6.mp3",
+        "caption": "The detective's diary is still open. Take the next step when you like.",
+        "durationMs": 4833,
+        "sha256": "b18423e1372926057336f1c66762c59ef91b80cfc28b70f92cbdeb7448222cc6"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/filler_1.mp3",
+        "caption": "Hmm, wait, let me check the file.",
+        "durationMs": 3553,
+        "sha256": "9ec37b197ef772988257f0733a9e681c19fd8e6fc7d60e7cbbe03e93f4e904a0"
+      },
+      {
+        "file": "audio/filler_2.mp3",
+        "caption": "Really? One second, let me write that down.",
+        "durationMs": 3474,
+        "sha256": "a2e0f3ccc87634a9c03e3f356143e60ef8e48d9c6098da1bddc499111780c4f1"
+      },
+      {
+        "file": "audio/filler_3.mp3",
+        "caption": "I heard you. Let me join the dots.",
+        "durationMs": 2926,
+        "sha256": "0fd62b8872915eb38528fbba71b56aab0d6a30aee58832a67928457d2275c59b"
+      },
+      {
+        "file": "audio/filler_4.mp3",
+        "caption": "Interesting. Give me a moment, assistant.",
+        "durationMs": 2847,
+        "sha256": "0fdfd745ce044eb00da7823be3ba5400ab5549f673c9b6954a0500980fb8e73c"
+      },
+      {
+        "file": "audio/filler_5.mp3",
+        "caption": "All right, I am switching on my brain.",
+        "durationMs": 2847,
+        "sha256": "0e81e8f77bc32d14668ba008ce69fd1ef769533d1e8f34c0749e451c69c3a44a"
+      }
+    ],
+    "safety": [
+      {
+        "file": "audio/safety_1.mp3",
+        "caption": "Traffic first, Tara second. Use one earbud, or keep the volume low. Do not walk while looking at the screen.",
+        "durationMs": 7784,
+        "sha256": "16617ae5c06a21ae083a1b885b73017cc637dc355e117cfd89ebdfa2dc6bab62"
+      },
+      {
+        "file": "audio/safety_confirm.mp3",
+        "caption": "Very good. This app is not for emergencies. Walk on a street you know. Let us begin.",
+        "durationMs": 6034,
+        "sha256": "d2d4fc05b0dc700086c05b278a8dc58ada5c523728b139ce8f19cff9daf9cfda"
+      }
+    ],
+    "retry": [
+      {
+        "file": "audio/retry_1.mp3",
+        "caption": "Maybe a car was too loud. Say it once more, I am listening.",
+        "durationMs": 4833,
+        "sha256": "05ea41dde49c017cf5105ea4f18893d949fa446126623395331a09a3e71d384f"
+      },
+      {
+        "file": "audio/retry_2.mp3",
+        "caption": "I did not catch that. Just say: pothole, garbage, light, or clear.",
+        "durationMs": 5146,
+        "sha256": "8692b6023bf77129d778b5661ef09a1778cab6d351883e6800a2349f8ab0921a"
+      },
+      {
+        "file": "audio/needs_tap_1.mp3",
+        "caption": "Never mind. If not your voice, then your finger. Pick a button below.",
+        "durationMs": 4362,
+        "sha256": "c6118be64126636fedccaba9a383293dac7637a4d3dd79c61a70045190207d15"
+      }
+    ],
+    "tapPrompt": [
+      {
+        "file": "audio/tap_pothole.mp3",
+        "caption": "Pothole noted. Let us move on.",
+        "durationMs": 2586,
+        "sha256": "398570ada50160b65fc4662c6ab66ae78e9f8e22e0cabafc68a573c3c998a79f"
+      },
+      {
+        "file": "audio/tap_garbage.mp3",
+        "caption": "Garbage noted. Let us move on.",
+        "durationMs": 3004,
+        "sha256": "942408279252318829a60fd77df963be0b6587623b5a6b778a32e9133c55416c"
+      },
+      {
+        "file": "audio/tap_streetlight.mp3",
+        "caption": "Broken light noted. Let us move on.",
+        "durationMs": 3082,
+        "sha256": "c158abe65ef99155a6763928b2baff806d8c70a2f54bf9440184b34b67bd928c"
+      },
+      {
+        "file": "audio/tap_clear.mp3",
+        "caption": "The road is clear. Noted.",
+        "durationMs": 2508,
+        "sha256": "d99b979cfeaa8dfe7c3c848c2d4658081eeffba58e5a384328ad00c43974482c"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "sfx/chime.wav",
+      "durationMs": 450,
+      "sha256": "9598b08c21258e23ed2e06969f36c23dce456cf909ddabb3bdb712860442dddc"
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "durationMs": 1200,
+      "sha256": "8da8c02893a6b7f0c86320611755c369f2fe9c093610b63f4287dbd1aedbc943"
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "durationMs": 2000,
+      "sha256": "b0b7d042772f014e9b927fb7a71de28fa311994552439dca350534a7983f2186"
+    }
+  }
+}

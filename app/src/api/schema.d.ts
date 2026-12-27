@@ -272,6 +272,8 @@ export interface components {
             demo?: boolean;
             /** @description BCP 47 tag of the story and answer language, for example hi-IN or ta-IN. Omitted means the server default. A language without a pack returns 400. */
             language?: string;
+            /** @description ID of the case to play, for example ulti-ghadi. Omitted means the first case. */
+            case?: string;
         };
         WalkStart: {
             /** @description Language of the chosen pack. */
@@ -537,7 +539,7 @@ export interface operations {
                     "application/json": components["schemas"]["WalkStart"];
                 };
             };
-            /** @description `LANGUAGE_INVALID` (not a BCP 47 tag such as hi-IN) or `LANGUAGE_NOT_AVAILABLE` (no story pack in that language), as problem+json. */
+            /** @description `LANGUAGE_INVALID` (not a BCP 47 tag such as hi-IN), `LANGUAGE_NOT_AVAILABLE` (no story pack in that language), `CASE_INVALID` (not a case ID) or `CASE_NOT_AVAILABLE` (that case has no pack in the language), as problem+json. */
             400: {
                 headers: {
                     [name: string]: unknown;

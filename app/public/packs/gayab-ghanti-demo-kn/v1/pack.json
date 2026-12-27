@@ -1,0 +1,238 @@
+{
+  "packId": "gayab-ghanti-demo-kn",
+  "version": 1,
+  "title": "ಕಾಣೆಯಾದ ಗಂಟೆ (Demo)",
+  "language": "kn-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "demo_intro",
+  "beats": [
+    {
+      "id": "demo_intro",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/demo_intro.mp3",
+        "caption": "ಹಲೋ, ಅಸಿಸ್ಟೆಂಟ್. ನಾನು ಇನ್ಸ್‌ಪೆಕ್ಟರ್ ತಾರಾ. ಕಮ್ಯುನಿಟಿ ಹಾಲ್‌ನ ಹಿತ್ತಾಳೆ ಗಂಟೆ ಕಾಣೆಯಾಗಿದೆ. ಬನ್ನಿ, ನಿಮ್ಮ ಡೆಸ್ಕ್‌ನಿಂದ ಸುಳಿವುಗಳನ್ನು ಹುಡುಕೋಣ.",
+        "durationMs": 9064,
+        "sha256": "ec1d756c7249cb49c4c485dcfe252fb230e724fd2b763f1a73fce4858582227c"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q1.mp3",
+        "caption": "ಕಳ್ಳ ಗಾಡಿಯೊಂದಿಗೆ ಓಡಿಹೋದನು. ಮುಂದಿನ ರಸ್ತೆ ಹೇಗಿದೆ?",
+        "durationMs": 3944,
+        "sha256": "9986c5354f46b21565e418117fcdd779ca7c2878f4e7afb02978cdee14668f7b"
+      },
+      "next": "demo_reveal",
+      "question": "ಕಳ್ಳ ಗಾಡಿಯೊಂದಿಗೆ ಓಡಿಹೋದನು. ಮುಂದಿನ ರಸ್ತೆ ಹೇಗಿದೆ?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q1_pothole_1.mp3",
+            "caption": "ಒಂದು ಗುಂಡಿ! ಗಾಡಿ ಇಲ್ಲಿ ಸಿಕ್ಕಿಹಾಕಿಕೊಂಡಿರಬೇಕು. ಚಕ್ರದ ಗುರುತುಗಳನ್ನು ನೋಡಿ. ಈ ಕೇಸ್ ನೇರವಲ್ಲ.",
+            "durationMs": 7001,
+            "sha256": "ec2528d0f3f4639f32b9164f3ac0d2b248ad5dd34a79418fe08e734626a9f13d"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q1_garbage_1.mp3",
+            "caption": "ಅವನು ಕಸದ ಬಳಿ ನಿಲ್ಲಿಸಿದನು. ಸಾಕ್ಷ್ಯವನ್ನು ಬಚ್ಚಿಡಲು ಸುಲಭವಾದ ಸ್ಥಳ. ಅವನು ಬುದ್ಧಿವಂತನಾಗಿದ್ದ.",
+            "durationMs": 6766,
+            "sha256": "363446c5ddc4fb141971717bf7467a618fa386a35c4c37ba813dd8d2c8d25850"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q1_streetlight_1.mp3",
+            "caption": "ಬೆಳಕು ಆರಿಹೋಗಿದೆ. ಹಾಗಾಗಿ ಯಾರೂ ಮುಖ ನೋಡಲಿಲ್ಲ. ಕತ್ತಲೆ ದೊಡ್ಡ ನೆಪ.",
+            "durationMs": 6191,
+            "sha256": "8af9fd2f2d1c78d81e24361e236be92578e9abb61acab56dbfd77f9859caf339"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q1_clear_1.mp3",
+            "caption": "ರಸ್ತೆ ಸ್ಪಷ್ಟವಾಗಿದೆ. ಹಾಗಾಗಿ ಅವನು ನಿಲ್ಲಿಸದೆ ಹೋದನು. ಅದು ಉಪಯುಕ್ತ.",
+            "durationMs": 5799,
+            "sha256": "5c754615ecf640f08fe45bcede626fa1880b17b778f05568df087d5f228b2f90"
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo_reveal",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/demo_reveal.mp3",
+        "caption": "ಇಲ್ಲಿ ನಿಜವಾದ ಟ್ವಿಸ್ಟ್ ಇದೆ. ಯಾರೂ ಗಂಟೆಯನ್ನು ಕದ್ದಿಲ್ಲ. ರಾಮು ಕಾಕಾ ಅದನ್ನು ರಿಪೇರಿ ಮಾಡಲು ತೆಗೆದುಕೊಂಡು ಹೋದರು, ತಿಂಗಳುಗಟ್ಟಲೆ ನಿರ್ಲಕ್ಷ್ಯ ಮಾಡಿದ ನಂತರ.",
+        "durationMs": 10188,
+        "sha256": "343e53c6ae715f83e478312021fc03802ff7a9f2ee91250099dcaba902cda9e9"
+      },
+      "next": "demo_hook"
+    },
+    {
+      "id": "demo_hook",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/demo_hook.mp3",
+        "caption": "ನೋಡಿ, ನಿಮ್ಮ ಒಂದು ವಾಕ್ಯ ಕೇಸ್ ಬದಲಾಯಿಸಿತು ಮತ್ತು ರಿಪೋರ್ಟ್ ಮಾಡಿತು. ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಪೂರ್ಣ ವಾಕ್ ಟ್ರೈ ಮಾಡಿ.",
+        "durationMs": 7314,
+        "sha256": "d650a84ba119b5f2067c1abfe9013489785266a8aa5eb81d6b38951e5595996b"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/stop_1.mp3",
+        "caption": "ನೀವು ಯಾಕೆ ನಿಂತಿದ್ದೀರಿ? ತೊಂದ್ರೆ ಇಲ್ಲ, ನಾನು ಇಲ್ಲೇ ಇದ್ದೀನಿ. ಟ್ರಾಫಿಕ್ ಕಡೆ ಗಮನ ಇರಲಿ.",
+        "durationMs": 5878,
+        "sha256": "723386c86ec7cbd540005825e184292951ef69b604ff63b6d85c57614637c6a6"
+      },
+      {
+        "file": "audio/stop_2.mp3",
+        "caption": "ಟೀ ಸ್ಟಾಲ್ ಕಂಡಿತಾ? ಆತುರ ಬೇಡ. ನಿಮಗೆ ರೆಡಿ ಆದಾಗ ನಡೆ.",
+        "durationMs": 4206,
+        "sha256": "69406ad985f964759ea3569b745ce7f83a82975d5d2656e2af0523622ec0e43c"
+      },
+      {
+        "file": "audio/stop_3.mp3",
+        "caption": "ಒಂದು ಸಣ್ಣ ಬ್ರೇಕ್ ತಗೊಳ್ಳೋದು ಸರಿ. ಈ ಕೇಸ್ ಎಲ್ಲೂ ಓಡಿ ಹೋಗಲ್ಲ.",
+        "durationMs": 4206,
+        "sha256": "37b1635554c711465d19af72aa241202d85a17b692d7cf3dab731d13e71a50c3"
+      },
+      {
+        "file": "audio/stop_4.mp3",
+        "caption": "ನಿಮ್ಮ ಹೆಜ್ಜೆಗಳು ನಿಂತಿವೆ. ನೀವು ರಸ್ತೆ ದಾಟುತ್ತಿದ್ದರೆ, ಮೊದಲು ನಿಮ್ಮ ಬಗ್ಗೆ ಗಮನ ಕೊಡಿ.",
+        "durationMs": 6034,
+        "sha256": "146fd5533ca1ea08bfcf7deb2e8dc94d76919c33a0bce35ce9007d7d110b68d0"
+      },
+      {
+        "file": "audio/stop_5.mp3",
+        "caption": "ನಾನು ಪಾಸ್‌ನಲ್ಲಿದ್ದೀನಿ. ಉಸಿರಾಡಿ, ಸುತ್ತಮುತ್ತ ನೋಡಿ, ಸುತ್ತಮುತ್ತ ನೋಡಿ, ಆಮೇಲೆ ನಾವು ಮುಂದೆ ಹೋಗೋಣ.",
+        "durationMs": 6609,
+        "sha256": "69b50c0d886b3cf8fca2b57784478e0ecf9c542cb42d015f8b53fd856d51f648"
+      },
+      {
+        "file": "audio/stop_6.mp3",
+        "caption": "ಡಿಟೆಕ್ಟಿವ್‌ನ ಡೈರಿ ಇನ್ನೂ ಓಪನ್ ಇದೆ. ನಿಮಗೆ ಇಷ್ಟ ಬಂದಾಗ ಮುಂದಿನ ಹೆಜ್ಜೆ ಇಡಿ.",
+        "durationMs": 5486,
+        "sha256": "b6fa495c06d8e50836e3a03020dab7e27ea525a248991e655b745d70c4f8f48d"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/filler_1.mp3",
+        "caption": "ಹ್ಮ್ಮ್, ವೇಟ್, ಫೈಲ್ ಚೆಕ್ ಮಾಡ್ತೀನಿ.",
+        "durationMs": 2586,
+        "sha256": "0a7b8b7662ab9a446f14f5083372d6551f9b0585464495e0ad69fd30508dec50"
+      },
+      {
+        "file": "audio/filler_2.mp3",
+        "caption": "ರಿಯಲಿ? ಒಂದು ಸೆಕೆಂಡ್, ಅದನ್ನ ಬರ್ಕೊಳ್ತೀನಿ.",
+        "durationMs": 3082,
+        "sha256": "d3e27c31c4715d437fe72f888644bf31412ed6e4de3d3f8b374f80077e47705b"
+      },
+      {
+        "file": "audio/filler_3.mp3",
+        "caption": "ನಾನು ನಿಮ್ಮ ಮಾತು ಕೇಳಿಸಿಕೊಂಡೆ. ಡೋಟ್ಸ್ ಕನೆಕ್ಟ್ ಮಾಡ್ತೀನಿ.",
+        "durationMs": 4206,
+        "sha256": "29c7470c6c1ecddfb32f4b96d843ed8f2166fb4fa110059714c0d837612b7a66"
+      },
+      {
+        "file": "audio/filler_4.mp3",
+        "caption": "ಇಂಟರೆಸ್ಟಿಂಗ್. ಒಂದು ನಿಮಿಷ ಕೊಡಿ, ಅಸಿಸ್ಟೆಂಟ್.",
+        "durationMs": 3004,
+        "sha256": "09d334c616a336c46b0f609b2ef3914494ea967cf80c54dae00d45adc78c42ae"
+      },
+      {
+        "file": "audio/filler_5.mp3",
+        "caption": "ಓಕೆ, ನಾನು ನನ್ನ ಬ್ರೈನ್ ಆನ್ ಮಾಡ್ತಿದ್ದೀನಿ.",
+        "durationMs": 3082,
+        "sha256": "e76ffed5b0891e6bb1682e4b5a4b3dd8d3913e3af9e355b466da455ff53e5ec8"
+      }
+    ],
+    "safety": [
+      {
+        "file": "audio/safety_1.mp3",
+        "caption": "ಟ್ರಾಫಿಕ್ ಫಸ್ಟ್, ತಾರಾ ಸೆಕೆಂಡ್. ಒಂದು ಇಯರ್‌ಬಡ್ ಬಳಸಿ, ಅಥವಾ ವಾಲ್ಯೂಮ್ ಕಡಿಮೆ ಇಡಿ. ಸ್ಕ್ರೀನ್ ನೋಡ್ತಾ ನಡೆಯಬೇಡಿ.",
+        "durationMs": 7314,
+        "sha256": "0d5213442062e6da44eb545b78d5642c78850e7ee8a68aa6acf8d50911739c79"
+      },
+      {
+        "file": "audio/safety_confirm.mp3",
+        "caption": "ತುಂಬಾ ಒಳ್ಳೇದು. ಈ ಆ್ಯಪ್ ಎಮರ್ಜೆನ್ಸಿಗೆ ಅಲ್ಲ. ನಿಮಗೆ ಗೊತ್ತಿರೋ ರಸ್ತೆಲಿ ನಡೆ. ಶುರು ಮಾಡೋಣ.",
+        "durationMs": 5956,
+        "sha256": "639e6f61affd9fea6689a7e020068de3ffe5689791e02fbb581285afd4c52fd2"
+      }
+    ],
+    "retry": [
+      {
+        "file": "audio/retry_1.mp3",
+        "caption": "ಬಹುಶಃ ಕಾರು ತುಂಬಾ ಜೋರಾಗಿತ್ತೇನೋ. ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ, ನಾನು ಕೇಳ್ತಿದ್ದೀನಿ.",
+        "durationMs": 5407,
+        "sha256": "b377f5d2246681fee9d078ad7130dc75ad0966c2a3ddbb05f4d5de4d29bd6a1b"
+      },
+      {
+        "file": "audio/retry_2.mp3",
+        "caption": "ನನಗೆ ಅದು ಅರ್ಥ ಆಗ್ಲಿಲ್ಲ. ಬರೀ ಹೀಗೆ ಹೇಳಿ: ಗುಂಡಿ, ಕಸ, ಲೈಟ್, ಅಥವಾ ಕ್ಲಿಯರ್.",
+        "durationMs": 6687,
+        "sha256": "ae65770600e38ce29d49cd3aa9e94e10866a8c88709d77a80efcf3967cab72d0"
+      },
+      {
+        "file": "audio/needs_tap_1.mp3",
+        "caption": "ಪರವಾಗಿಲ್ಲ. ನಿಮ್ಮ ವಾಯ್ಸ್ ಬರದಿದ್ರೆ, ನಿಮ್ಮ ಬೆರಳು ಚಲಿಸಲಿ. ಕೆಳಗಿರೋ ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡಿ.",
+        "durationMs": 5564,
+        "sha256": "9e363c251261601d1e9da4e0ff03bf0dfb1b7693bb461a5cf34cd286fb941454"
+      }
+    ],
+    "tapPrompt": [
+      {
+        "file": "audio/tap_pothole.mp3",
+        "caption": "ಗುಂಡಿ ನೋಟ್ ಮಾಡಿದ್ದೀನಿ. ಮುಂದೆ ಹೋಗೋಣ.",
+        "durationMs": 2926,
+        "sha256": "3e6a35532e246879f8d13b0a9d10936b80772102a09add87e60611db7ad89c0f"
+      },
+      {
+        "file": "audio/tap_garbage.mp3",
+        "caption": "ಕಸ ನೋಟ್ ಮಾಡಿದ್ದೀನಿ. ಮುಂದೆ ಹೋಗೋಣ.",
+        "durationMs": 2769,
+        "sha256": "613b356f655b27aee61b7c049081751f22146140b58582f34789058fe6926714"
+      },
+      {
+        "file": "audio/tap_streetlight.mp3",
+        "caption": "ಬ್ರೋಕನ್ ಲೈಟ್ ನೋಟ್ ಮಾಡಿದ್ದೀನಿ. ಮುಂದೆ ಹೋಗೋಣ.",
+        "durationMs": 3161,
+        "sha256": "09a3243865f23b580be98fb75ee9ee4e29c1673c49d25a2e8ccd20dab48366fe"
+      },
+      {
+        "file": "audio/tap_clear.mp3",
+        "caption": "ರಸ್ತೆ ಕ್ಲಿಯರ್ ಇದೆ. ನೋಟ್ ಮಾಡಿದ್ದೀನಿ.",
+        "durationMs": 2769,
+        "sha256": "e4ae3260acb10444997115de071631be78c33c33ecb3e0c6d4815921c4c04a47"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "sfx/chime.wav",
+      "durationMs": 450,
+      "sha256": "9598b08c21258e23ed2e06969f36c23dce456cf909ddabb3bdb712860442dddc"
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "durationMs": 1200,
+      "sha256": "8da8c02893a6b7f0c86320611755c369f2fe9c093610b63f4287dbd1aedbc943"
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "durationMs": 2000,
+      "sha256": "b0b7d042772f014e9b927fb7a71de28fa311994552439dca350534a7983f2186"
+    }
+  }
+}

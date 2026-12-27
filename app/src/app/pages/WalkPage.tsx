@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactElement } from 'react';
 import type { ApiClient } from '../../api/client.ts';
+import { FIRST_CASE, nextCase } from '../../cases/index.ts';
 import type { Translator } from '../../i18n/index.ts';
 import { CaseClosedScreen } from '../../screens/case-closed/index.ts';
 import { ClueFoundScreen } from '../../screens/clue/index.ts';
@@ -22,11 +23,13 @@ export interface WalkPageProps {
   readonly onReview: () => void;
   readonly onOpenMap: () => void;
   readonly onRestart: () => void;
+  readonly onNextCase: () => void;
   readonly onHome: () => void;
 }
 
 export function WalkPage(props: WalkPageProps): ReactElement {
-  const { t, session, online, onReview, onOpenMap, onRestart } = props;
+  const { t, session, online, onReview, onOpenMap, onRestart, onNextCase } = props;
+  const caseId = session.caseId ?? FIRST_CASE;
   const qr = usePhoneQr(session.walk.isDemo && session.ended !== null, t.meta.bcp47);
 
   if (!session.ended) return <LiveWalk key={session.walk.walkId} {...props} />;
@@ -35,6 +38,9 @@ export function WalkPage(props: WalkPageProps): ReactElement {
   return (
     <CaseClosedScreen
       t={t}
+      caseId={caseId}
+      nextCaseId={nextCase(caseId)}
+      onNextCase={session.walk.isDemo ? undefined : onNextCase}
       steps={steps}
       cluesCount={cluesCount}
       draftsCount={draftsCount}
@@ -140,6 +146,7 @@ function LiveWalk({ t, api, session, access, onEnded, onHome }: WalkPageProps): 
       return (
         <WalkScreen
           t={t}
+          caseTitle={t(`cases.${session.caseId ?? FIRST_CASE}.title`)}
           status={view.status}
           captionText={view.caption || t('walk.subtitle')}
           captionLine={view.captionLine}

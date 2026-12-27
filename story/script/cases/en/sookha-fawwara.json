@@ -1,0 +1,30 @@
+{
+  "title": "The Dry Fountain",
+  "hook": "Water is heard every night in a fountain that has been dry for years.",
+  "reveal": "There was no spirit in the fountain. A pipe below the road had been leaking for months, and only Kamala Aunty was listening.",
+  "closing": "A street speaks softly, long before it breaks.",
+  "lines": {
+    "B1": "Good to see you, assistant. This is Tara. Tonight's case has a sound, but no water. There is an old fountain behind the park. It has been dry for years. Children keep their cricket bats in it. But every night, people hear water flowing there. Soft, like someone pouring tea. In the morning, the stone is dry. Nobody goes near it now after dinner. I want to go. And you are coming with me. Slowly, and with your eyes open.",
+    "B2": "Three people live close to the fountain. First, Kamala Aunty. She is seventy, and she hears everything. Second, Farhan, who sells flowers beside it. He fills his buckets from somewhere, but where? And third, Mister Rao, from the water office. He says all the pipes here are perfect. He said it very quickly. When someone answers before the question, I open a new page. Let us walk the same road that the water would take.",
+    "Q1": "Water always finds the weak place in a road. How is the road ahead?",
+    "B3": "Very interesting. I went to Farhan first. His buckets were full. He took me to a public tap, two lanes away. So it is not him. But he told me something. Lady Inspector, my flowers fall over every week. The ground below my table is sinking. I put a brick under it. Then I put another one. Now there are four bricks. I looked at the bricks for a long time. Dry stone above, and soft ground below.",
+    "Q2": "Farhan closes his shop after dark. How is the light around you?",
+    "B4": "I have marked it. Then I knocked at Kamala Aunty's door. She was sitting by the window with a notebook. She said, at last, somebody has come. For five months I have heard that water. I told my son. He said, Mother, it is your age. I told the neighbours. They said, Aunty, it is a ghost. So I started writing. Every night, the time, and how loud it was. Inspector, it is getting louder.",
+    "Q3": "A sinking street always leaves signs. What do you see around you?",
+    "B5": "That helps me. I took Kamala Aunty's notebook, and I put my ear to the road. Not to the fountain. To the road. And there it was. Water, running below the stones. By day, the traffic hides it. At night, the street becomes quiet. And the empty fountain works like a big ear. It catches the sound and makes it larger. The fountain was never the thief of our sleep. It was the witness.",
+    "B6": "Case solved. No ghost, no spirit. An old pipe below the road has been broken for five months. Drop by drop, it was eating the ground. One more rainy season, and this road could have fallen in. Mister Rao checked his papers. He never checked the street. Only one person listened. And everyone told her that she was imagining it. This evening, a team opened the road. Kamala Aunty stood there with her notebook, and she corrected their timings.",
+    "B7": "Stop and listen. A street speaks softly, long before it breaks. Today, you listened to yours. What you told me is now a draft report. Read it once, and send it if it is true. Somewhere, a Kamala Aunty is waiting for one person to believe her. Thank you, assistant. Rest your feet now. Next time, bring your courage. A red umbrella stands on an empty road every night. And nobody knows whose it is.",
+    "q1_pothole_1": "A pothole! When the ground below goes soft, the road falls in. This is a big clue.",
+    "q1_garbage_1": "Garbage here. If it blocks the drain, water looks for a new way. Noted.",
+    "q1_streetlight_1": "The light is out. So even if the road were wet, who would see it at night?",
+    "q1_clear_1": "The road is clear and dry. So the water is hiding below. It is clever.",
+    "q2_pothole_1": "Another pothole. Farhan's bricks and this hole are telling the same story.",
+    "q2_garbage_1": "Garbage at this corner too. After dark, people avoid it. So nobody stays to listen.",
+    "q2_streetlight_1": "A dead light. In the dark, people hear a ghost, not a pipe. Fear is lazy.",
+    "q2_clear_1": "There is light, and all is well. So people could look. They only chose to be afraid.",
+    "q3_pothole_1": "A pothole! The ground is speaking, and quite loudly. I am writing every word.",
+    "q3_garbage_1": "Garbage again. Dirt hides the cracks below it. Stay away, I have marked the place.",
+    "q3_streetlight_1": "This lamp is dead too. A dark street keeps its secrets longer. Not today.",
+    "q3_clear_1": "No signs here. Good, this part is still safe. Then the trouble is closer to the fountain."
+  }
+}

@@ -175,6 +175,30 @@ importers:
       '@fontsource/baloo-2':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/baloo-bhai-2':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/baloo-bhaina-2':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/baloo-chettan-2':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/baloo-da-2':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/baloo-paaji-2':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/baloo-tamma-2':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/baloo-tammudu-2':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/baloo-thambi-2':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/bangers':
         specifier: ^6.0.0
         version: 6.0.0
@@ -479,6 +503,30 @@ packages:
 
   '@fontsource/baloo-2@5.3.1':
     resolution: {integrity: sha512-2rhPp7Ael9UFdXDTN5jTXfc4EiLUSzR6XsTBlE4o5n500mzcgb+BOVN9O7w7cx4I9mPg3+K3eVYbCEJJoQZRLA==}
+
+  '@fontsource/baloo-bhai-2@6.0.0':
+    resolution: {integrity: sha512-vrCtraRcicsM2waIl8DSgRnYgRML1ZpirHzXST7D9FFJAsuPEgZsra5HF211I8xrcxizJw2QZICY3KIa+5KI0Q==}
+
+  '@fontsource/baloo-bhaina-2@6.0.0':
+    resolution: {integrity: sha512-yL/yJ/dyh7C1gYkLY3jjPPDkYv4sylO+WqHSo9St6PixwNEc3qYRnPuMXTMoVoQUqxzQjzQwju+6oqJBLraO+Q==}
+
+  '@fontsource/baloo-chettan-2@6.0.0':
+    resolution: {integrity: sha512-cRQzVg80c3uT2BxyIducmbZOqT7NcZPygpI4SyaUfHuQFyhLKvYAMk+xFeX7mF/01+1J3GMDAzROzYe+Sk1dEw==}
+
+  '@fontsource/baloo-da-2@6.0.0':
+    resolution: {integrity: sha512-Fg+Oxq75pcZOx01BRS5CiV7OijrabPiSE32vbDV9bJgTVKVP9uakOWVoWkXci/4LrJgBMfSbLxHCGCjvcmA96w==}
+
+  '@fontsource/baloo-paaji-2@6.0.0':
+    resolution: {integrity: sha512-pKQUOFmBBdIZi/IVfSo6ssKvnPjj6nuTV8wpB9umhqf5CZZpSkLD1KDGJatuy4nhlG5oz4NeFdzmU1/4MMb1WQ==}
+
+  '@fontsource/baloo-tamma-2@6.0.0':
+    resolution: {integrity: sha512-Hh/LZNvUHmR3kqlDltJCBcKGTEspfFkBq4Enn/h8Zo5HywFAUqfnhpXFN559hSzzqd9cye7cKCfep+aficB64w==}
+
+  '@fontsource/baloo-tammudu-2@6.0.0':
+    resolution: {integrity: sha512-LCYy5kcWHrML/P8KdPvInDuXyzJMLzok7s3ARktGQ091bjJKcyK9WsJyTK/sMxc7JEyDi7wQv5+vosjtZZe/Ew==}
+
+  '@fontsource/baloo-thambi-2@6.0.0':
+    resolution: {integrity: sha512-3TlpKO/9MjE2q/azjomADuRDjqByAMCXH1ox95ZA1R0q5TSYvMsGL8ZGPO7rN+yl4Q9NhzT0PtnX8+z5fM0bJw==}
 
   '@fontsource/bangers@6.0.0':
     resolution: {integrity: sha512-FT12pfxZU8C5iozm1qV185nTWjH67jqfChPcXu8YtE4+NgfgZOuUcis+AkAI8RNrLQYEe4R6cRSQ1JVSJ7GWyw==}
@@ -2424,6 +2472,22 @@ snapshots:
   '@exodus/bytes@1.16.0': {}
 
   '@fontsource/baloo-2@5.3.1': {}
+
+  '@fontsource/baloo-bhai-2@6.0.0': {}
+
+  '@fontsource/baloo-bhaina-2@6.0.0': {}
+
+  '@fontsource/baloo-chettan-2@6.0.0': {}
+
+  '@fontsource/baloo-da-2@6.0.0': {}
+
+  '@fontsource/baloo-paaji-2@6.0.0': {}
+
+  '@fontsource/baloo-tamma-2@6.0.0': {}
+
+  '@fontsource/baloo-tammudu-2@6.0.0': {}
+
+  '@fontsource/baloo-thambi-2@6.0.0': {}
 
   '@fontsource/bangers@6.0.0': {}
 

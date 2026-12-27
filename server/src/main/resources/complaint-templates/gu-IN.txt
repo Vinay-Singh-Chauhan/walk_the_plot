@@ -1,0 +1,12 @@
+# Fixed complaint in Gujarati, used when the AI text fails our checks. See ComplaintTemplate for the keys.
+# Only these slots are filled: {date} {type} {place} {fix} {noteLine}; {note} only inside note.line.
+# Not yet checked by a native speaker.
+type.POTHOLE = રસ્તા પર એક ખાડો
+type.GARBAGE = કચરાનો ઢગલો
+type.STREETLIGHT = એક ખરાબ સ્ટ્રીટલાઇટ
+fix.POTHOLE = ખાડાનું સમારકામ
+fix.GARBAGE = કચરાની સફાઈ
+fix.STREETLIGHT = સ્ટ્રીટલાઇટનું સમારકામ
+date.pattern = d MMMM yyyy
+note.line = નોંધ: {note}.
+body = માનનીય સાહેબ/મેડમ, {date} ના રોજ આ સમસ્યા જોવા મળી: {type}. સ્થળ: {place}. {noteLine} કૃપા કરીને આ સ્થળની તપાસ કરાવી {fix} કરાવશો. આભાર.

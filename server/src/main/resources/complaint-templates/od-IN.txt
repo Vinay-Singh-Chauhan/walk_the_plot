@@ -1,0 +1,12 @@
+# Fixed complaint in Odia, used when the AI text fails our checks. See ComplaintTemplate for the keys.
+# Only these slots are filled: {date} {type} {place} {fix} {noteLine}; {note} only inside note.line.
+# Not yet checked by a native speaker.
+type.POTHOLE = ରାସ୍ତାରେ ଏକ ଗାତ
+type.GARBAGE = ଅଳିଆ ଗଦା
+type.STREETLIGHT = ଏକ ଖରାପ ଷ୍ଟ୍ରିଟ୍ ଲାଇଟ୍
+fix.POTHOLE = ଗାତଟି ମରାମତି
+fix.GARBAGE = ଅଳିଆ ସଫା
+fix.STREETLIGHT = ଷ୍ଟ୍ରିଟ୍ ଲାଇଟ୍‌ଟି ମରାମତି
+date.pattern = d MMMM yyyy
+note.line = ଟିପ୍ପଣୀ: {note}।
+body = ମହାଶୟ/ମହାଶୟା, {date} ରେ {type} ଦେଖାଯାଇଛି। ସ୍ଥାନ: {place}। {noteLine} ଦୟାକରି ଏହି ସ୍ଥାନ ଯାଞ୍ଚ କରି {fix} କରାନ୍ତୁ। ଧନ୍ୟବାଦ।

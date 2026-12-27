@@ -1,0 +1,30 @@
+{
+  "title": "The Red Umbrella",
+  "hook": "An open red umbrella stands on an empty road every night.",
+  "reveal": "Salim Bhai placed the umbrella over an open drain every night, so that nobody would fall in.",
+  "closing": "A warning can save one night. Only a repair saves the street.",
+  "lines": {
+    "B1": "Assistant, you came. Tara speaking. Look at the sky. No rain, no cloud. Yet every night, a red umbrella stands on the back road. It is open, and it is alone. By sunrise, it is gone. Some people think it is a secret signal. Some think it is a love story. I like love stories. But I like evidence more. Walk with me today, gently. We will find the hand that holds this umbrella.",
+    "B2": "Here are today's three names. First, Neelam, who studies late for her exams. Her window opens on that road. Second, Salim Bhai, who runs the night tea stall. He knows every face after midnight. And third, Mister Kapoor. He lost a red umbrella last month, and he wants it back. Remember one thing. The umbrella always stands at the same spot. Not one step left, not one step right. That is not a habit. That is a message. Let us read the road.",
+    "Q1": "Why that exact spot on the road? How is the road ahead?",
+    "B3": "I am drawing a map from your words. Now listen to Neelam. She saw the umbrella from her window. Eleven nights in a row. Every night, a scooter came fast down the road. Every night it saw the red colour, and turned away. She said, Inspector, it looks like the umbrella is guarding something. Guarding. I underlined that word twice. A signal calls people closer. But this umbrella sends people away.",
+    "Q2": "The scooters come fast at night. How is the light around you?",
+    "B4": "Thank you, that matters. Mister Kapoor came running to meet me. Yes, it is my umbrella, he said. I left it at the tea stall. I was angry. Then one night, I followed it. And what did you see, I asked. He looked at his shoes. My grandson rides a scooter on that road, he said. Since that night, I have stopped asking for my umbrella. Assistant, when an angry man goes quiet, the truth is near.",
+    "Q3": "What is the umbrella guarding? What do you see around you?",
+    "B5": "You see well. I went to the back road at midnight. The umbrella stood there, shining red in one small torch. I bent down and lifted it. Below it, there was no road. There was an open drain, as deep as a child is tall. The iron cover was gone. Around it, someone had placed bricks in a neat circle. And on the handle hung a small paper. It said, please go slowly, somebody is waiting for you at home.",
+    "B6": "Case solved. It was Salim Bhai. Two months ago, a boy fell into that drain. Salim Bhai pulled him out with his own hands. He told the shopkeepers. He told the drivers. Everyone said, how terrible. And then everyone went home. So each night, after his last cup of tea, he put the umbrella there. Each morning he took it away and slept two hours. For sixty nights, one tired man did the work of an iron cover.",
+    "B7": "Stop and listen. A warning can save one night. Only a repair saves the street. Salim Bhai gave his sleep. You gave your eyes and your voice. That is now a draft report, waiting for you. Look at it, and send it if it is right. Then a tired man may finally sleep. Thank you, assistant. One last case is left in my diary. Someone has been writing letters to me. And I think it is about you.",
+    "q1_pothole_1": "A pothole! At night, a scooter would never see it. Now I understand that exact spot.",
+    "q1_garbage_1": "Garbage on the road. People step around it, straight into danger. Mark this place.",
+    "q1_streetlight_1": "The light is out. On a dark road, red is the only colour that shouts. Clever.",
+    "q1_clear_1": "All clear here. So the danger is in one spot only. That makes it worse.",
+    "q2_pothole_1": "A pothole, and fast scooters. That is not a road, that is a trap. Noted.",
+    "q2_garbage_1": "Garbage again. A wheel slips on it easily. The umbrella was not only for show.",
+    "q2_streetlight_1": "No light at all. Then the umbrella was doing the work of a street lamp.",
+    "q2_clear_1": "Good light here. The back road is not so lucky. Somebody had to help it.",
+    "q3_pothole_1": "A pothole! This is exactly what somebody was afraid of. Step around it, assistant.",
+    "q3_garbage_1": "Garbage here. An open hole hides easily below it. Keep your distance, I have noted it.",
+    "q3_streetlight_1": "Another dead lamp. One umbrella cannot guard every dark corner. But a report can.",
+    "q3_clear_1": "Nothing dangerous here. I am glad. Now let us go to the back road."
+  }
+}

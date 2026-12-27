@@ -5,6 +5,7 @@ import com.walktheplot.shared.domain.BeatId;
 import com.walktheplot.shared.domain.EvaluatorType;
 import com.walktheplot.shared.domain.Language;
 import com.walktheplot.walk.application.port.out.ContentCatalog;
+import com.walktheplot.walk.domain.CaseId;
 import com.walktheplot.walk.domain.StoryPack;
 import java.io.IOException;
 import java.io.InputStream;
@@ -68,6 +69,18 @@ public class PackFileCatalog implements ContentCatalog {
             .sorted()
             .findFirst()
             .flatMap(packId -> latest(candidates.stream().filter(p -> p.packId().equals(packId)).toList()));
+    }
+
+    /** Pack IDs are {@code <case>-<language code>}, and {@code <case>-demo-<language code>} for a demo cut. */
+    @Override
+    public Optional<StoryPack> ofCase(CaseId caseId, Language language, boolean demo) {
+        String code = language.tag().substring(0, language.tag().indexOf('-'));
+        Optional<StoryPack> demoCut = demo ? latest(named(caseId + "-demo-" + code, language)) : Optional.empty();
+        return demoCut.or(() -> latest(named(caseId + "-" + code, language)));
+    }
+
+    private List<StoryPack> named(String packId, Language language) {
+        return packs.stream().filter(p -> p.packId().equals(packId) && p.language().equals(language)).toList();
     }
 
     @Override

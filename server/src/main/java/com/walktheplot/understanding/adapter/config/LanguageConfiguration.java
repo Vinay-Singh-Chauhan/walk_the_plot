@@ -64,7 +64,8 @@ public class LanguageConfiguration {
     BulbulSpeechSynthesizer bulbulSpeechSynthesizer(DailySpendBudget budget, SarvamClient client,
                                                     SarvamProperties sarvam,
                                                     @Value("${wtp.sarvam.voice.model:bulbul:v4-flash}") String model,
-                                                    @Value("${wtp.tara.speaker:ishita_enhi_companion}") String speaker) {
-        return new BulbulSpeechSynthesizer(client, sarvam.live(), budget, model, speaker);
+                                                    @Value("${wtp.tara.speaker:ishita_enhi_companion}") String speaker,
+                                                    @Value("#{${wtp.tara.speakers:{:}}}") Map<String, String> speakers) {
+        return new BulbulSpeechSynthesizer(client, sarvam.live(), budget, model, speaker, speakers);
     }
 }

@@ -1,0 +1,12 @@
+# Fixed complaint in Tamil, used when the AI text fails our checks. See ComplaintTemplate for the keys.
+# Only these slots are filled: {date} {type} {place} {fix} {noteLine}; {note} only inside note.line.
+# Not yet checked by a native speaker.
+type.POTHOLE = சாலையில் ஒரு பள்ளம்
+type.GARBAGE = குப்பைக் குவியல்
+type.STREETLIGHT = பழுதடைந்த தெருவிளக்கு
+fix.POTHOLE = பள்ளத்தைச் சரிசெய்யுமாறு
+fix.GARBAGE = குப்பையை அகற்றுமாறு
+fix.STREETLIGHT = தெருவிளக்கைச் சரிசெய்யுமாறு
+date.pattern = d MMMM yyyy
+note.line = குறிப்பு: {note}.
+body = மதிப்பிற்குரிய ஐயா/அம்மா, {date} அன்று {type} காணப்பட்டது. இடம்: {place}. {noteLine} தயவுசெய்து இந்த இடத்தை ஆய்வு செய்து {fix} கேட்டுக்கொள்கிறேன். நன்றி.

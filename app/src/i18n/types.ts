@@ -1,4 +1,5 @@
 import type { components } from '../api/schema.d.ts';
+import type { CaseId } from '../cases/cases.ts';
 
 export type ProblemType = components['schemas']['ProblemType'];
 export type ClueKey = components['schemas']['ClueKey'];
@@ -6,21 +7,18 @@ export type Outcome = components['schemas']['Outcome'];
 export type ReportStatus = components['schemas']['ReportStatus'];
 export type ComplaintLanguage = components['schemas']['ComplaintLanguage'];
 
-/** Locales bundled and active in this build. */
-export type SupportedLocale = 'en' | 'hi';
-
-/** Future Indian language codes prepared for one-file catalog drop-ins. */
-export type FutureLocale = 'bn' | 'ta' | 'te' | 'kn' | 'ml' | 'mr' | 'gu' | 'pa' | 'or' | 'as';
-
-/** All 12 planned locales for Walk the Plot. */
-export type PlannedLocale = SupportedLocale | FutureLocale;
+/** The languages Tara speaks. Codes are Sarvam's, so Odia is `od`. */
+export type SupportedLocale = 'en' | 'hi' | 'bn' | 'gu' | 'kn' | 'ml' | 'mr' | 'od' | 'pa' | 'ta' | 'te';
 
 export type TextDirection = 'ltr' | 'rtl';
 
-export interface LocaleMeta<TCode extends string = PlannedLocale> {
+export interface LocaleMeta<TCode extends string = SupportedLocale> {
   readonly code: TCode;
   readonly bcp47: string;
   readonly nativeName: string;
+  readonly englishName: string;
+  /** True until a native speaker has approved the text and the clips. */
+  readonly beta: boolean;
   readonly packSlug: string;
   readonly direction: TextDirection;
 }
@@ -41,6 +39,14 @@ export interface TapChoiceCopy {
   readonly label: string;
   readonly shortLabel: string;
   readonly hint: string;
+}
+
+export interface CaseCopy {
+  readonly title: string;
+  readonly hook: string;
+  /** Shown only after the case is solved. */
+  readonly reveal: string;
+  readonly closing: string;
 }
 
 export interface MessageCatalog {
@@ -88,6 +94,24 @@ export interface MessageCatalog {
     readonly comic: string;
     readonly comicHint: string;
   };
+  readonly caseList: {
+    readonly title: string;
+    readonly open: string;
+    readonly number: string;
+    readonly solved: string;
+    readonly locked: string;
+    readonly nextOpen: string;
+    readonly startNext: string;
+    readonly allSolved: string;
+  };
+  readonly languages: {
+    readonly title: string;
+    readonly subtitle: string;
+    readonly open: string;
+    readonly beta: string;
+    readonly betaHint: string;
+  };
+  readonly cases: Readonly<Record<CaseId, CaseCopy>>;
   readonly welcome: {
     readonly eyebrow: string;
     readonly title: string;
@@ -251,10 +275,6 @@ export interface MessageCatalog {
   };
   readonly caseClosed: {
     readonly eyebrow: string;
-    readonly title: string;
-    readonly caseTitle: string;
-    readonly revealSummary: string;
-    readonly closingLine: string;
     readonly stats: {
       readonly steps: string;
       readonly activeTime: string;
@@ -262,7 +282,6 @@ export interface MessageCatalog {
       readonly drafts: string;
     };
     readonly nextCaseTitle: string;
-    readonly nextCaseHook: string;
     readonly reviewReportsAction: string;
     readonly openMapAction: string;
     readonly walkAgainAction: string;
@@ -315,8 +334,6 @@ export interface MessageCatalog {
     readonly title: string;
     readonly subtitle: string;
     readonly languageLabel: string;
-    readonly languageHindi: string;
-    readonly languageEnglish: string;
     readonly generateAction: string;
     readonly generating: string;
     readonly regenerateAction: string;
@@ -423,6 +440,7 @@ export interface MessageCatalog {
     readonly walkNotFound: string;
     readonly walkExpired: string;
     readonly conflict: string;
+    readonly caseUnavailable: string;
     readonly unauthorized: string;
     readonly payloadTooLarge: string;
     readonly unsupportedAudio: string;

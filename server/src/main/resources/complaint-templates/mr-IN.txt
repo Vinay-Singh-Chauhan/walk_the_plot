@@ -1,0 +1,12 @@
+# Fixed complaint in Marathi, used when the AI text fails our checks. See ComplaintTemplate for the keys.
+# Only these slots are filled: {date} {type} {place} {fix} {noteLine}; {note} only inside note.line.
+# Not yet checked by a native speaker.
+type.POTHOLE = रस्त्यावर एक खड्डा
+type.GARBAGE = कचऱ्याचा ढीग
+type.STREETLIGHT = एक बंद पथदिवा
+fix.POTHOLE = खड्डा दुरुस्त करावा
+fix.GARBAGE = कचरा उचलावा
+fix.STREETLIGHT = पथदिवा दुरुस्त करावा
+date.pattern = d MMMM yyyy
+note.line = टीप: {note}.
+body = महोदय/महोदया, {date} रोजी ही समस्या आढळली: {type}. ठिकाण: {place}. {noteLine} कृपया या ठिकाणाची पाहणी करून {fix}, ही विनंती. धन्यवाद.

@@ -1,0 +1,374 @@
+{
+  "packId": "aakhri-chiraag-hi",
+  "version": 1,
+  "title": "Aakhri Chiraag",
+  "language": "hi-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "B1",
+  "beats": [
+    {
+      "id": "B1",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B1.mp3",
+        "caption": "Assistant, ek pal baitho. Nahi, ruko, mat baitho. Chalo. Main Tara hoon, aur yeh meri diary ka aakhri panna hai. Mere office mein chaar chitthiyan aayi hain. Na naam, na ticket. Har chitthi mein bas ek line hai. Aaj raat, is gali mein ek chiraag jalega. Aur har raat, wahan sach mein ek chiraag jalta hai. Chhota sa, peeli lau wala. Koi mujhe kuch dikhana chahta hai. Is baar, detective main nahi hoon. Is baar mujhe bulaya ja raha hai.",
+        "durationMs": 29727,
+        "sha256": "cda4e33f08c35cbfa2b63522d5af3251178d7f2c0a31fb5ba00827c5f2aa8ddc"
+      },
+      "next": "B2"
+    },
+    {
+      "id": "B2",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B2.mp3",
+        "caption": "Maine chaaron chitthiyan mez par rakhi. Pehli se peetal ki polish ki mehek aa rahi thi. Doosri school ki copy ke panne par likhi thi. Teesri par samay likha tha, minute tak sahi. Chauthi par ek gol nishaan tha, chai ke cup ka. Kuch jaana-pehchana lag raha hai? Abhi mat batana. Achha detective pehle chalta hai, phir bolta hai. Pehla chiraag aisi hi ek gali mein tha. Mere liye aage dekho.",
+        "durationMs": 26305,
+        "sha256": "e4258256d1ab7a3b1058cbc44caf8f286a84221a145f371c7213d1811b8630e3"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q1.mp3",
+        "caption": "Koi yahan chiraag kyun jalayega? Aage ki sadak kaisi hai?",
+        "durationMs": 3788,
+        "sha256": "2ed2437117431b23026228bf11c825d8d00ce5bd38c29e8e5e9794add4699937"
+      },
+      "next": "B3",
+      "question": "Koi yahan chiraag kyun jalayega? Aage ki sadak kaisi hai?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q1_pothole_1.mp3",
+            "caption": "Ek gaddha. Toh Chirag ek chetavni tha. Kisi ko yahan chalne walon ki fikr hai.",
+            "durationMs": 5564,
+            "sha256": "939cf398b605e39c133f51a2580708b31c78688f13fbaecae35d7a1742bf789c"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q1_garbage_1.mp3",
+            "caption": "Kachra. Koi chahta tha ki roshni us par pade jise hum sab andekha karte hain. Himmat ki baat hai.",
+            "durationMs": 6922,
+            "sha256": "96057d44c75fa22242fd74432fee2a10c8c32bfbc5df8df2f529c4a2b7b5df4e"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q1_streetlight_1.mp3",
+            "caption": "Light bujhi hai. Toh Chirag uski jagah bhar raha tha. Bas itni si baat.",
+            "durationMs": 4989,
+            "sha256": "24a0b3d988415bdf9f215040ec12a34571611e428d8946a308b5583bd11f947c"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q1_clear_1.mp3",
+            "caption": "Sab saaf hai? Toh Chirag pareshani ke baare mein nahi hai. Ab yeh asli paheli hai.",
+            "durationMs": 5799,
+            "sha256": "925c26a4958e1c2b1cdb2a341f2d4a969fe944ca4ba7ab28454d56b4a39e5f6e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B3",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B3.mp3",
+        "caption": "Haan. Mujhe bhi yahi laga. Din mein main chaaron galiyon mein gayi. Pehli gali mein, sadak tooti hui thi. Doosri mein, hafton se kachra pada tha. Teesri mein, light bujhi hui thi. Aur chauthi gali? Chauthi bilkul saaf thi. Main wahan uljhan mein khadi rahi. Phir ek chhote ladke ne bataya. Yahan bhi bura haal tha. Phir kisi ne shikayat ki, aur woh theek karne aaye. Woh chiraag pareshani nahi dikha raha tha. Woh shukriya keh raha tha.",
+        "durationMs": 27664,
+        "sha256": "62d1b6a20ad2f55941e37d5a0aef833d329861c962ab4a4ce36c41da40d49d18"
+      },
+      "next": "Q2"
+    },
+    {
+      "id": "Q2",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q2.mp3",
+        "caption": "Chiraag wahin chahiye jahan andhera ho. Tumhare aas-paas roshni kaisi hai?",
+        "durationMs": 5407,
+        "sha256": "8193436fea4a7e244113d8ad0a31c99cca5534d10dae1a7bcdfadc674c8ae715"
+      },
+      "next": "B4",
+      "question": "Chiraag wahin chahiye jahan andhera ho. Tumhare aas-paas roshni kaisi hai?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q2_pothole_1.mp3",
+            "caption": "Yahan bhi ek gaddha. Tumne mujhse pehle dhoondh liya. Main toh bas ab likh rahi hoon.",
+            "durationMs": 5486,
+            "sha256": "ec3bb8c8f4ad9e9a72e26239e2d0349e4efc90e654ce915738b429c8aeee0ac1"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q2_garbage_1.mp3",
+            "caption": "Phir kachra. Tumne nazrein nahi churayin. Tumne mujhe bataya. Yahi fark hai.",
+            "durationMs": 5407,
+            "sha256": "be7bd1d82b62df635d3c5ba8f3214b19b4855092d68b57abceaf7c7d1a5d4902"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q2_streetlight_1.mp3",
+            "caption": "Andhera hai. Pata hai, ek awaaz bhi light jaga sakti hai. Tumhari awaaz ne abhi shuruat ki.",
+            "durationMs": 6766,
+            "sha256": "b7238491c8100e69f0957981f9a6579d54199b2045710d34e471839d9c4c25b0"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q2_clear_1.mp3",
+            "caption": "Achhi roshni. Kabhi kisi ne iske liye awaaz uthayi hogi. Hum unka naam kabhi nahi jaan paate.",
+            "durationMs": 6504,
+            "sha256": "4b0b5d343ecfcf691a00c348117dcc9b9e4f87817fddbf5b988c34c1bc982eb0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B4",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B4.mp3",
+        "caption": "Yeh bhi jod liya. Kal raat main gali mein, neem ke ped ke peeche intezaar kar rahi thi. Nau baje, kadmon ki aahat aayi. Ek insaan nahi. Chaar. Ek buzurg aadmi, haath mein torch liye. Ek ladki, school bag ke saath. Ek aurat, copy liye. Aur ek thaka hua aadmi, chai ki ketli liye. Unhone milkar chiraag jalaya. Phir chupchaap uske chaaron or khade ho gaye. Ladki ne poochha, kya woh naye wale ko saath layegi? Naya wala, assistant. Woh kiski baat kar rahi thi?",
+        "durationMs": 29649,
+        "sha256": "c606a81b49268b35d5015c170e16c80809b7d658e196aa0838eda54157bf833f"
+      },
+      "next": "Q3"
+    },
+    {
+      "id": "Q3",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q3.mp3",
+        "caption": "Ek aakhri baar, meri aankhein bano. Tumhe apne aas-paas kya dikh raha hai?",
+        "durationMs": 5068,
+        "sha256": "f13c9502ab7acb34acb9162aa734a5d6e4fe726ef1ef39c537756d53f13ca5bb"
+      },
+      "next": "B5",
+      "question": "Ek aakhri baar, meri aankhein bano. Tumhe apne aas-paas kya dikh raha hai?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q3_pothole_1.mp3",
+            "caption": "Ek gaddha. Note kar liya, detective. Kya maine detective kaha? Is par jald hi baat karenge.",
+            "durationMs": 6191,
+            "sha256": "ffb08d8c122267be3b80dd1fdbf3216aff534e33b73115b215b8f06d7da62486"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q3_garbage_1.mp3",
+            "caption": "Kachra. Note kar liya, yeh file mein jayega. Tumhari aankhen mere chashme se zyada tez hain.",
+            "durationMs": 6191,
+            "sha256": "03d039603bb4f7a614d275589005b2d41c6cae1459f35d11247379e860fcaf8c"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q3_streetlight_1.mp3",
+            "caption": "Ek bujhi hui light. Note kar liya. Tumhare bataye har andhere kone mein thodi roshni aa jati hai.",
+            "durationMs": 7393,
+            "sha256": "5e2b7841a0d528c7eb0bf160641361b6ba755134d97df994013993a63f498104"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q3_clear_1.mp3",
+            "caption": "Sab saaf hai. Ek pal iska maza lo. Isi ke liye toh hum chal rahe the.",
+            "durationMs": 4989,
+            "sha256": "02e27a2f030f46aac28ea97836eca6ac5e4c30c53f901baadaa3936dc929b5e4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B5.mp3",
+        "caption": "Bahut badhiya. Ab tum mera intezaar bhi nahi karte. Tum dekhte ho, aur bol dete ho. Pehle din, tum in cheezon ke paas se guzre gaye the. Hum sab guzre the. Main ped ke peeche se bahar aayi. Ramu Kaka sabse pehle hanse. Meenu ne taali bajayi. Kamala Aunty ne ghadi dekhi aur bolin, tum chaar minute late ho. Salim Bhai ne mujhe chai di. Aur zameen par, Chirag ke paas, panchvin chitthi padi thi. Woh mere liye nahi thi. Us par tumhara naam tha.",
+        "durationMs": 28526,
+        "sha256": "58c3be642a95e609236ddcbd7b33aed9fa5691375a9731f06e57f1ace079bd03"
+      },
+      "next": "B6"
+    },
+    {
+      "id": "B6",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B6.mp3",
+        "caption": "Case sulajh gaya, aur yeh sabse bada case tha. Charon ne akele ek-ek cheez theek ki thi. Ghanti. Ghadi. Paani. Naali. Phir ve ek-doosre se mile. Aur ek baat samjhi. Chaar log poore shehar ko nahi dekh sakte. Isliye unhone Chirag jalaye, aur dekhne walon ko dhoondha. Chitthi mein yeh likha hai. Pyare Assistant, tumne dhyan diya. Tumne zor se kaha. Tumne nazrein nahi pherin. Aaj se, tum hum mein se ek ho.",
+        "durationMs": 27977,
+        "sha256": "fa9a848b3c61216faa6313a10a63af9bb99fb248131f66cf66103f03b6a97a1b"
+      },
+      "next": "B7"
+    },
+    {
+      "id": "B7",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/B7.mp3",
+        "caption": "Ruko aur suno. Gali ko ek mahan detective nahi chahiye. Use bahut saare dekhne wale chahiye. Yeh meri diary ka aakhiri raaz tha. Tumhari report ka draft taiyar hai. Use check karo, aur sahi lage toh bhej do. Kisi bhi sadak par koi bhi case phir se chal sakte ho. Har sadak ki apni kahani hoti hai. Jab bhi bulaoge, main tumhare kaan mein rahungi. Abhi ke liye alvida, detective. Haan, tumne sahi suna. Assistant nahi. Detective.",
+        "durationMs": 30380,
+        "sha256": "c64f8db4c2ecf2a27a8d6e6e2c7848f3e6ab2167837ab07ac379256b698af139"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/stop_1.mp3",
+        "caption": "Kyun ruke? Koi baat nahi, main yahin hoon. Traffic dekh lo.",
+        "durationMs": 3866,
+        "sha256": "c1659dfaeeaf7837ac507f805383580852e417bb1c945d750aefd356ce3779c0"
+      },
+      {
+        "file": "audio/stop_2.mp3",
+        "caption": "Kya tumhe chai ki dukan dikhi? Koi jaldi nahi. Jab taiyar ho jao, tab chalna.",
+        "durationMs": 5799,
+        "sha256": "9da49c4193d8f5d8469b1ec10f3721989155ee425c69901dc8e1ab2de92679c6"
+      },
+      {
+        "file": "audio/stop_3.mp3",
+        "caption": "Ek chhota sa break lena sahi hai. Yeh case kahin nahi bhag raha.",
+        "durationMs": 4676,
+        "sha256": "53f2ec3c4eaf7795675d7b60d6c705e827b539786ed368ea69886db0e9c9429b"
+      },
+      {
+        "file": "audio/stop_4.mp3",
+        "caption": "Tumhare kadam ruk gaye hain. Agar tum paar kar rahe ho, to pehle apna dhyan rakho.",
+        "durationMs": 5642,
+        "sha256": "6f9b6fa36b5a958bc86c0538e76aaecee5954f3e2d28cb0051834373838e32f9"
+      },
+      {
+        "file": "audio/stop_5.mp3",
+        "caption": "Main pause par hoon. Gehri saans lo, charo aur dekho, phir hum aage badhenge.",
+        "durationMs": 5329,
+        "sha256": "734ec03a0123398784af1e40bc2c83831765cb3158b9431e91e17be7ae4464ae"
+      },
+      {
+        "file": "audio/stop_6.mp3",
+        "caption": "Detective ki diary abhi bhi khuli hai. Jab chaho agla kadam uthao.",
+        "durationMs": 4441,
+        "sha256": "ef3548e2c11b74a99b50365d04691a1854e4c6e955502c237ecfc43dbe2d1cbe"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/filler_1.mp3",
+        "caption": "Hmm, ruko, mujhe file check karne do.",
+        "durationMs": 3082,
+        "sha256": "49cdddd67c5563eef2ec0796dbc8ef80de78bd48d1c791a6ef496ea082407e10"
+      },
+      {
+        "file": "audio/filler_2.mp3",
+        "caption": "Sach mein? Ek second, main ise likh leti hoon.",
+        "durationMs": 3239,
+        "sha256": "bfd755fc537a37340be4793adfef4d2715f7426eaee55dcc66214ab864c199d5"
+      },
+      {
+        "file": "audio/filler_3.mp3",
+        "caption": "Maine sun liya. Mujhe kadiyan jodne do.",
+        "durationMs": 2769,
+        "sha256": "ca6b7fe5c88cf8bab496dec8de1adda9f69b3474e90730489d699946d81dd7bd"
+      },
+      {
+        "file": "audio/filler_4.mp3",
+        "caption": "Dilchasp. Mujhe ek pal do.",
+        "durationMs": 2508,
+        "sha256": "1fa9fb703f108635b8a52fd525962967a797c843d0a5270135d4ec1aa51f3c3d"
+      },
+      {
+        "file": "audio/filler_5.mp3",
+        "caption": "Theek hai, main apna dimag chalu kar rahi hoon.",
+        "durationMs": 2586,
+        "sha256": "644115dde8a53252a2e628319b4d04da8bb9f85633369835ba9683d9108c78eb"
+      }
+    ],
+    "safety": [
+      {
+        "file": "audio/safety_1.mp3",
+        "caption": "Pehle traffic, phir Tara. Ek earbud lagao, ya volume kam rakho. Screen dekhte hue mat chalna.",
+        "durationMs": 7236,
+        "sha256": "0c7bdcf725e2d1c5899ec58a0f1349f49c58b7fc5fb63b28b96f0664ddfabad3"
+      },
+      {
+        "file": "audio/safety_confirm.mp3",
+        "caption": "Bahut achha. Yeh app emergency ke liye nahi hai. Jaani-pehchani sadak par chalo. Chalo shuru karte hain.",
+        "durationMs": 6844,
+        "sha256": "a4c63e6f1d5df0e77cf4b7a0f1082c7438c9aef28a5f6521e1103f83865eda60"
+      }
+    ],
+    "retry": [
+      {
+        "file": "audio/retry_1.mp3",
+        "caption": "Shayad koi car bahut shor kar rahi thi. Ek baar aur bolo, main sun rahi hoon.",
+        "durationMs": 5878,
+        "sha256": "7de3972fa65c4942bf0df72c0969cfd4ff64f91e6b44980930c7473b8e51905b"
+      },
+      {
+        "file": "audio/retry_2.mp3",
+        "caption": "Main samajh nahi payi. Bas itna kaho: gaddha, kachra, light, ya saaf.",
+        "durationMs": 6269,
+        "sha256": "1a2a557b62e590063887ba658e575c26939cc18c5ba7b8c7e4f0191794c5cbd1"
+      },
+      {
+        "file": "audio/needs_tap_1.mp3",
+        "caption": "Koi baat nahi. Agar awaaz nahi, to ungli se kaam chalao. Neeche koi button chuno.",
+        "durationMs": 5799,
+        "sha256": "8b86e909c1186ff4b41c1fe24dc9ac9e05eb6bfb1cc487c93094d93ed8068f9e"
+      }
+    ],
+    "tapPrompt": [
+      {
+        "file": "audio/tap_pothole.mp3",
+        "caption": "Gaddha note kar liya. Chalo aage badhte hain.",
+        "durationMs": 3004,
+        "sha256": "e3750652e1d9acdfb78adb8e196a09be5e169d8b41608d706e1e5c2eaf9f9f7c"
+      },
+      {
+        "file": "audio/tap_garbage.mp3",
+        "caption": "Kachra note kar liya. Chalo aage badhte hain.",
+        "durationMs": 3239,
+        "sha256": "8b18333447b7e220b6c48e3ee7812e6bce9000c1c6da8b62317096c3483c0db3"
+      },
+      {
+        "file": "audio/tap_streetlight.mp3",
+        "caption": "Tooti light note kar li. Chalo aage badhte hain.",
+        "durationMs": 3318,
+        "sha256": "02d0ebc6e559667d7789c3b72812321b883fc11e2338a4adc0aefa97e2f9915d"
+      },
+      {
+        "file": "audio/tap_clear.mp3",
+        "caption": "Sadak saaf hai. Note kar liya.",
+        "durationMs": 2429,
+        "sha256": "95b8ed6ab5154c607042221a8ab96f32dabfc6bff9d1f25e6cfef6e778739528"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "sfx/chime.wav",
+      "durationMs": 450,
+      "sha256": "9598b08c21258e23ed2e06969f36c23dce456cf909ddabb3bdb712860442dddc"
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "durationMs": 1200,
+      "sha256": "8da8c02893a6b7f0c86320611755c369f2fe9c093610b63f4287dbd1aedbc943"
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "durationMs": 2000,
+      "sha256": "b0b7d042772f014e9b927fb7a71de28fa311994552439dca350534a7983f2186"
+    }
+  }
+}

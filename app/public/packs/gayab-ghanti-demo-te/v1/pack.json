@@ -1,0 +1,238 @@
+{
+  "packId": "gayab-ghanti-demo-te",
+  "version": 1,
+  "title": "తప్పిపోయిన గంట (Demo)",
+  "language": "te-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "demo_intro",
+  "beats": [
+    {
+      "id": "demo_intro",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/demo_intro.mp3",
+        "caption": "హలో, అసిస్టెంట్. నేను ఇన్‌స్పెక్టర్ తారా. కమ్యూనిటీ హాల్ ఇత్తడి గంట మాయమైంది. రండి, మీ డెస్క్ నుంచి ఆధారాలు వెతుకుదాం.",
+        "durationMs": 8202,
+        "sha256": "f949941d71a92de67f0cee20c51c969a91d269fdeec0211a6e89f1572a5f7995"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q1.mp3",
+        "caption": "దొంగ బండితో పారిపోయాడు. ముందున్న రోడ్డు ఎలా ఉంది?",
+        "durationMs": 3866,
+        "sha256": "26a39651947d0bb5655f67165632d5093b2f696057bb7f76454ed5434312b5a0"
+      },
+      "next": "demo_reveal",
+      "question": "దొంగ బండితో పారిపోయాడు. ముందున్న రోడ్డు ఎలా ఉంది?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q1_pothole_1.mp3",
+            "caption": "ఒక గుంత! బండి ఇక్కడే ఇరుక్కుని ఉంటుంది. చక్రాల గుర్తులు చూడండి. ఈ కేసు సూటిగా లేదు.",
+            "durationMs": 5799,
+            "sha256": "ed4c30a45f7c24ae2cbc836ec48e473f7113384707b6457ecb3d9cb23944d592"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q1_garbage_1.mp3",
+            "caption": "అతను చెత్త దగ్గర ఆగాడు. ఆధారాలు దాచడానికి సులభమైన ప్రదేశం. అతను తెలివైనవాడు.",
+            "durationMs": 6191,
+            "sha256": "c6afd98bb72ac206ff898bc7287a171832ccac61be44df8e2b27564358785bd2"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q1_streetlight_1.mp3",
+            "caption": "లైట్ ఆరిపోయింది. కాబట్టి ఎవరూ ముఖం చూడలేదు. చీకటి అతిపెద్ద సాకు.",
+            "durationMs": 5068,
+            "sha256": "1682402caf02e70420f20d38c36b004047d16788135685fe615c7c860c327a2e"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q1_clear_1.mp3",
+            "caption": "రోడ్డు క్లియర్‌గా ఉంది. కాబట్టి అతను ఆగకుండా వెళ్లిపోయాడు. అది ఉపయోగకరం.",
+            "durationMs": 4833,
+            "sha256": "aaa3407314fe88c08be20c28d4a1f699b9c28188900d00641bdb228b9f88b38f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo_reveal",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/demo_reveal.mp3",
+        "caption": "ఇక్కడే అసలు ట్విస్ట్ ఉంది. ఎవరూ గంటను దొంగిలించలేదు. రాము కాకా దాన్ని రిపేర్ చేయడానికి తీసుకెళ్లారు. అది నెలల తరబడి పాడై ఉంది. వస్తువులు ఒక్క రోజులో పగిలిపోవు. మనం చూడడం మానేస్తాం.",
+        "durationMs": 11964,
+        "sha256": "9188dea0e1ff6f66efef77e15855eb724520e642ff991fef5954547527273ebf"
+      },
+      "next": "demo_hook"
+    },
+    {
+      "id": "demo_hook",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/demo_hook.mp3",
+        "caption": "చూడండి, మీ ఒక్క మాట కేసును మార్చేసి రిపోర్ట్ తయారు చేసింది. మీ ఫోన్‌లో పూర్తి వాక్‌ని ట్రై చేయండి.",
+        "durationMs": 7158,
+        "sha256": "534025a47efb0b58839ac6438570dba71001ade4a971c59ec4685c1064d7c71c"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/stop_1.mp3",
+        "caption": "ఎందుకు ఆపారు? సమస్య లేదు, నేను ఇక్కడే ఉన్నాను. ట్రాఫిక్ చూడండి.",
+        "durationMs": 4598,
+        "sha256": "6d5c909a7e251eb8c70a5163eae090142d0a9c3b6b2f8639fef14e014366320a"
+      },
+      {
+        "file": "audio/stop_2.mp3",
+        "caption": "ఏదైనా టీ స్టాల్ కనిపించిందా? తొందర లేదు. మీకు సిద్ధంగా ఉన్నప్పుడు నడవండి.",
+        "durationMs": 4911,
+        "sha256": "69702db47626856588f33b15a83617ec1d4dc5d4d95ae51dfa0e949b8066c2e0"
+      },
+      {
+        "file": "audio/stop_3.mp3",
+        "caption": "చిన్న బ్రేక్ తీసుకోవడం న్యాయమే. ఈ కేస్ ఎక్కడికీ పారిపోదు.",
+        "durationMs": 3553,
+        "sha256": "0af223db551c601c3dea4cc0807b8065d62e116a22d65bd565be451c9209b526"
+      },
+      {
+        "file": "audio/stop_4.mp3",
+        "caption": "మీరు అడుగులు ఆపారు. రోడ్డు దాటుతున్నట్లయితే, ముందుగా మిమ్మల్ని మీరు చూసుకోండి.",
+        "durationMs": 5068,
+        "sha256": "1abf92b48209fc5210eb90c63a623205a2f79869c9987109b1eb0e9d3fad5fde"
+      },
+      {
+        "file": "audio/stop_5.mp3",
+        "caption": "నేను పాజ్ లో ఉన్నాను. ఊపిరి పీల్చుకోండి, చుట్టూ చూడండి, ఆ తర్వాత మనం ముందుకు వెళ్దాం.",
+        "durationMs": 6113,
+        "sha256": "93f21c212e4e3a55c40abc3d08cb2ea7c376ebbd2d8e3b3cde227d409fd472d1"
+      },
+      {
+        "file": "audio/stop_6.mp3",
+        "caption": "డిటెక్టివ్ డైరీ ఇంకా తెరిచే ఉంది. మీకు నచ్చినప్పుడు తదుపరి అడుగు వేయండి.",
+        "durationMs": 4833,
+        "sha256": "57c37db14a130d4130124122423cca9d487d669b0bbb19a661c4ee236f0c80ac"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/filler_1.mp3",
+        "caption": "హ్మ్, ఆగండి, ఫైల్ చూస్తాను.",
+        "durationMs": 2664,
+        "sha256": "924e6cf320bc8b6559f30b4eb6f97c3836ada6d8558088080075f52f5b34e4be"
+      },
+      {
+        "file": "audio/filler_2.mp3",
+        "caption": "నిజంగానా? ఒక్క క్షణం, దాన్ని రాసుకుంటాను.",
+        "durationMs": 2926,
+        "sha256": "b50a172cf5c649cc5cabd23d7bdeff855f4bfa69b8918716760e722c9b7c32d2"
+      },
+      {
+        "file": "audio/filler_3.mp3",
+        "caption": "నేను విన్నాను. నేను పాయింట్స్ కలపనివ్వండి.",
+        "durationMs": 3004,
+        "sha256": "33e6c19c7990823c966a64a04e45a1bf3c259f7039ffc0e0d0236f0fd1f757d6"
+      },
+      {
+        "file": "audio/filler_4.mp3",
+        "caption": "ఆసక్తికరంగా ఉంది. ఒక్క క్షణం ఉండండి, అసిస్టెంట్.",
+        "durationMs": 3553,
+        "sha256": "a8bd0efc5c79773dc75b5f74705c6eeed6e5384bc02d617c30e5808749364e83"
+      },
+      {
+        "file": "audio/filler_5.mp3",
+        "caption": "సరే, నేను నా బ్రెయిన్ ఆన్ చేస్తున్నాను.",
+        "durationMs": 2508,
+        "sha256": "97f3210e6b7d835378dd63dee81e2632af61fe10c177375ad50e7124df76f414"
+      }
+    ],
+    "safety": [
+      {
+        "file": "audio/safety_1.mp3",
+        "caption": "ముందు ట్రాఫిక్, తర్వాత తారా. ఒక ఇయర్ బడ్ మాత్రమే వాడండి, లేదా వాల్యూమ్ తక్కువగా ఉంచండి. స్క్రీన్ చూస్తూ నడవకండి.",
+        "durationMs": 7784,
+        "sha256": "c0f32aecc0c95bc1fe92d174beac0b805652339c08031550536fff5a4bd527d1"
+      },
+      {
+        "file": "audio/safety_confirm.mp3",
+        "caption": "చాలా బాగుంది. ఈ యాప్ ఎమర్జెన్సీల కోసం కాదు. మీకు తెలిసిన వీధిలో నడవండి. మొదలుపెడదాం.",
+        "durationMs": 5956,
+        "sha256": "2ea2d1aa1ecec0328500bb992fe5fe866b67603f59c7b60f88b9b7bf71745e95"
+      }
+    ],
+    "retry": [
+      {
+        "file": "audio/retry_1.mp3",
+        "caption": "బహుశా కారు శబ్దం ఎక్కువగా ఉండి ఉండవచ్చు. మళ్ళీ ఒకసారి చెప్పండి, నేను వింటున్నాను.",
+        "durationMs": 5329,
+        "sha256": "7463ef2550d4678a2865960cad57bb0e55963448ac2bc534a89606f00f13cbfe"
+      },
+      {
+        "file": "audio/retry_2.mp3",
+        "caption": "నాకు అది అర్థం కాలేదు. కేవలం ఇలా చెప్పండి: గుంత, చెత్త, లైట్, లేదా క్లియర్.",
+        "durationMs": 6113,
+        "sha256": "91544983307a07ade182b2d8e206378dcdbfc18f712bf68f3ac4e020c16b01ca"
+      },
+      {
+        "file": "audio/needs_tap_1.mp3",
+        "caption": "పర్వాలేదు. మీ వాయిస్ కాకపోతే, మీ వేలు. కింద ఒక బటన్ ఎంచుకోండి.",
+        "durationMs": 4441,
+        "sha256": "5fb447e4a42d89be244ff76eeccce2009740bbc68dcbb8e51702458e9d2b2b1b"
+      }
+    ],
+    "tapPrompt": [
+      {
+        "file": "audio/tap_pothole.mp3",
+        "caption": "గుంత నోట్ చేశాను. ముందుకు వెళ్దాం.",
+        "durationMs": 2508,
+        "sha256": "2fc5b719438ecacd9edc3166c23663f27ef71e29bf6507224bfa8a61c067571f"
+      },
+      {
+        "file": "audio/tap_garbage.mp3",
+        "caption": "చెత్త నోట్ చేశాను. ముందుకు వెళ్దాం.",
+        "durationMs": 2508,
+        "sha256": "456ad3fb0769d379b795b64fb6ab7385537beea73708a014b2d6f2629258be58"
+      },
+      {
+        "file": "audio/tap_streetlight.mp3",
+        "caption": "బ్రోకెన్ లైట్ నోట్ చేశాను. ముందుకు వెళ్దాం.",
+        "durationMs": 2847,
+        "sha256": "7de5412fc7764d3ba3c282a60dad82fe406bd09aadb69209ed56778264538007"
+      },
+      {
+        "file": "audio/tap_clear.mp3",
+        "caption": "రోడ్ క్లియర్ గా ఉంది. నోట్ చేశాను.",
+        "durationMs": 2351,
+        "sha256": "22114a19563637c1002b4b438a0cae6a04208374a6f8b81822cebc939bf41538"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "sfx/chime.wav",
+      "durationMs": 450,
+      "sha256": "9598b08c21258e23ed2e06969f36c23dce456cf909ddabb3bdb712860442dddc"
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "durationMs": 1200,
+      "sha256": "8da8c02893a6b7f0c86320611755c369f2fe9c093610b63f4287dbd1aedbc943"
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "durationMs": 2000,
+      "sha256": "b0b7d042772f014e9b927fb7a71de28fa311994552439dca350534a7983f2186"
+    }
+  }
+}

@@ -22,6 +22,7 @@ export type WalkScreenStatus =
 
 export interface WalkScreenProps {
   readonly t: Translator;
+  readonly caseTitle?: string;
   readonly status: WalkScreenStatus;
   readonly captionText: string;
   /** The caption line being spoken, from 0. */
@@ -114,6 +115,7 @@ function statusMeta(
 
 export function WalkScreen({
   t,
+  caseTitle,
   status,
   captionText,
   captionLine = 0,
@@ -188,11 +190,11 @@ export function WalkScreen({
         <div className="wtp-walk-case-badge">
           <BrandBell size={24} />
           <div className="wtp-walk-case-copy">
-            <p className="wtp-walk-case-title">{t('walk.title')}</p>
+            <p className="wtp-walk-case-title">{caseTitle ?? t('walk.title')}</p>
             {typeof beatCurrent === 'number' && typeof beatTotal === 'number' ? (
               <p className="wtp-walk-case-meta">{t('walk.beatProgress', { current: beatCurrent, total: beatTotal })}</p>
             ) : (
-              <p className="wtp-walk-case-meta">{t('common.caseLabel', { count: 1 })}</p>
+              <p className="wtp-walk-case-meta">{t('common.appName')}</p>
             )}
           </div>
         </div>

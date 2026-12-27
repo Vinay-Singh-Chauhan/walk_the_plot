@@ -1,0 +1,25 @@
+{
+  "lines": {
+    "stop_1": "Why did you stop? No problem, I am right here. Watch the traffic.",
+    "stop_2": "Did you spot a tea stall? No hurry. Walk when you are ready.",
+    "stop_3": "A small break is only fair. This case is not running away.",
+    "stop_4": "Your steps have stopped. If you are crossing, look after yourself first.",
+    "stop_5": "I am on pause. Breathe, look around, then we will go on.",
+    "stop_6": "The detective's diary is still open. Take the next step when you like.",
+    "filler_1": "Hmm, wait, let me check the file.",
+    "filler_2": "Really? One second, let me write that down.",
+    "filler_3": "I heard you. Let me join the dots.",
+    "filler_4": "Interesting. Give me a moment, assistant.",
+    "filler_5": "All right, I am switching on my brain.",
+    "safety_1": "Traffic first, Tara second. Use one earbud, or keep the volume low. Do not walk while looking at the screen.",
+    "safety_confirm": "Very good. This app is not for emergencies. Walk on a street you know. Let us begin.",
+    "retry_1": "Maybe a car was too loud. Say it once more, I am listening.",
+    "retry_2": "I did not catch that. Just say: pothole, garbage, light, or clear.",
+    "needs_tap_1": "Never mind. If not your voice, then your finger. Pick a button below.",
+    "tap_pothole": "Pothole noted. Let us move on.",
+    "tap_garbage": "Garbage noted. Let us move on.",
+    "tap_streetlight": "Broken light noted. Let us move on.",
+    "tap_clear": "The road is clear. Noted.",
+    "end_early": "All right, we stop here today. I have saved your notes. See you later."
+  }
+}

@@ -12,7 +12,7 @@ async function startDeniedWalk(page: Page): Promise<void> {
   await expect(page.getByText('Blocked', { exact: true })).toHaveCount(3);
   await page.getByRole('button', { name: 'Continue without access' }).click();
   await page.getByRole('checkbox').check();
-  await page.getByRole('button', { name: 'Start Case 1' }).click();
+  await page.getByRole('button', { name: 'Start the case' }).click();
   await page.getByRole('button', { name: 'Start walking' }).click();
   await page.getByRole('button', { name: 'Walk', exact: true }).click();
 }
@@ -26,7 +26,8 @@ test('a whole walk with every permission denied ends in review', async ({ page }
   await pothole.click();
   await expect(page.getByText('Case notebook')).toBeVisible();
 
-  await expect(page.getByRole('heading', { name: 'The bell mystery is solved' })).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByRole('heading', { name: 'The Missing Bell' })).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByRole('button', { name: 'Go to case 2' })).toBeVisible();
   await page.getByRole('button', { name: 'Review report drafts' }).click();
   await expect(page.getByRole('heading', { name: 'Pothole draft' })).toBeVisible();
 });
@@ -41,7 +42,7 @@ test('a refresh in the middle offers to resume the walk', async ({ page }) => {
   await page.getByRole('button', { name: 'Resume walk' }).click();
   await page.getByRole('button', { name: /^Continue/ }).click();
   await page.getByRole('checkbox').check();
-  await page.getByRole('button', { name: 'Start Case 1' }).click();
+  await page.getByRole('button', { name: 'Start the case' }).click();
   await expect(page).toHaveURL('/walk');
   await expect(page.getByRole('button', { name: 'Start walking' })).toBeVisible();
 });

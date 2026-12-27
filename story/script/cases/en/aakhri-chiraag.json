@@ -1,0 +1,30 @@
+{
+  "title": "The Last Lantern",
+  "hook": "Someone lights a lantern in a different lane every night, and writes to Tara.",
+  "reveal": "Ramu Kaka, Meenu, Kamala Aunty and Salim Bhai wrote the letters. They were looking for one more person who sees. It was you.",
+  "closing": "A street does not need one great detective. It needs many people who look.",
+  "lines": {
+    "B1": "Assistant, sit down for a moment. No, wait, do not sit. Walk. This is Tara, and this is the last page of my diary. Four letters have come to my office. No name, no stamp. Every letter has only one line. Tonight, a lantern will burn in this lane. And every night, a lantern really burns there. A small one, with a yellow flame. Somebody wants to show me something. This time, I am not the detective. I am the one being called.",
+    "B2": "I put the four letters on my table. The first one smells of brass polish. The second is written on a school notebook page. The third has a time written on it, correct to the minute. The fourth has a round mark, from a cup of tea. Does something sound familiar? Do not say it yet. A good detective walks first, and speaks later. The first lantern was in a lane just like this one. Look ahead for me.",
+    "Q1": "Why would someone light a lantern here? How is the road ahead?",
+    "B3": "Yes. I thought so. I went to all four lanes in the daytime. In the first lane, the road was broken. In the second, garbage had been lying for weeks. In the third, the lamp was dead. And the fourth lane? The fourth was perfectly clean. I stood there, confused. Then a small boy told me. It was bad here too, he said. Then someone reported it, and they came. The lantern was not marking trouble. It was saying thank you.",
+    "Q2": "A lantern is only needed where it is dark. How is the light around you?",
+    "B4": "I will add that. Last night I waited in the lane, behind a neem tree. At nine, I heard footsteps. Not one person. Four. An old man with a torch. A girl with a school bag. A lady with a notebook. And a tired man carrying a kettle. They lit the lantern together. Then they stood around it, quietly. The girl said, do you think she will bring the new one? The new one, assistant. Whom did she mean?",
+    "Q3": "One last time, be my eyes. What do you see around you?",
+    "B5": "Beautiful. You do not even wait for me now. You look, and you say it. On the first day, you walked past things. We all did. I came out from behind the tree. Ramu Kaka laughed first. Meenu clapped. Kamala Aunty checked her watch and said, you are four minutes late. Salim Bhai poured me a cup of tea. And on the ground, beside the lantern, lay a fifth letter. It was not for me. It had your name on it.",
+    "B6": "Case solved, and this was the biggest one. The four of them had each fixed one thing, alone. The bell. The clock. The water. The drain. Then they found each other. And they understood something. Four people cannot watch a whole city. So they lit lanterns, and they looked for people who see. The letter says this. Dear assistant, you noticed. You said it aloud. You did not look away. From today, you are one of us.",
+    "B7": "Stop and listen. A street does not need one great detective. It needs many people who look. That was the last secret in my diary. Your final report is ready as a draft. Check it, and send it if it is right. You can walk any case again, on any street. Every street has its own story. I will be in your ear, whenever you call. Goodbye for now, detective. Yes, you heard me. Not assistant. Detective.",
+    "q1_pothole_1": "A pothole. So the lantern was a warning. Someone loves these feet more than the road does.",
+    "q1_garbage_1": "Garbage. Somebody wanted light to fall on what we all avoid. A brave idea.",
+    "q1_streetlight_1": "The light is out. So the lantern was filling an empty place. As simple as that.",
+    "q1_clear_1": "All clear? Then the lantern is not about trouble. Now that is a real puzzle.",
+    "q2_pothole_1": "A pothole here too. You found it before I did. I am only writing now.",
+    "q2_garbage_1": "Garbage again. You did not cover your eyes. You told me. That is the difference.",
+    "q2_streetlight_1": "It is dark. You know, one voice can light a lamp. Yours just did.",
+    "q2_clear_1": "Well lit. Somebody, somewhere, once cared enough to speak. We never learn their names.",
+    "q3_pothole_1": "A pothole. Noted, detective. Did I say detective? We will talk about that soon.",
+    "q3_garbage_1": "Garbage. Noted, and it goes in the file. Your eyes are sharper than my glasses.",
+    "q3_streetlight_1": "A dead lamp. Noted. Every dark corner that you name becomes a little less dark.",
+    "q3_clear_1": "All clear. Enjoy it for a moment. This is what we were walking for."
+  }
+}

@@ -1,0 +1,12 @@
+# Fixed complaint in Bengali, used when the AI text fails our checks. See ComplaintTemplate for the keys.
+# Only these slots are filled: {date} {type} {place} {fix} {noteLine}; {note} only inside note.line.
+# Not yet checked by a native speaker.
+type.POTHOLE = রাস্তায় একটি গর্ত
+type.GARBAGE = আবর্জনার স্তূপ
+type.STREETLIGHT = একটি খারাপ রাস্তার আলো
+fix.POTHOLE = গর্তটি মেরামত করার
+fix.GARBAGE = আবর্জনা পরিষ্কার করার
+fix.STREETLIGHT = রাস্তার আলোটি মেরামত করার
+date.pattern = d MMMM yyyy
+note.line = মন্তব্য: {note}।
+body = মহাশয়/মহাশয়া, {date} তারিখে {type} দেখা গেছে। স্থান: {place}। {noteLine} অনুগ্রহ করে জায়গাটি পরিদর্শন করে {fix} ব্যবস্থা করুন। ধন্যবাদ।

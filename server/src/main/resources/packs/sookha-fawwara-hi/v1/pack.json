@@ -1,0 +1,374 @@
+{
+  "packId": "sookha-fawwara-hi",
+  "version": 1,
+  "title": "Sookha Fawwara",
+  "language": "hi-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "B1",
+  "beats": [
+    {
+      "id": "B1",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B1.mp3",
+        "caption": "Phir milkar achha laga, assistant. Main Tara hoon. Aaj ke case mein awaaz hai, par paani nahi. Park ke peeche ek purana fawwara hai. Yeh saalon se sookha hai. Bachche ismein apne cricket bats rakhte hain. Par har raat, log wahan paani behne ki awaaz sunte hain. Halki si, jaise koi chai daal raha ho. Subah, patthar sookha rehta hai. Raat ke khaane ke baad ab koi iske paas nahi jaata. Main jaana chahti hoon. Aur tum mere saath chaloge. Dheere se, aur aankhein khuli rakhkar.",
+        "durationMs": 31190,
+        "sha256": "38aa938eb5e65ecfebb5e9ce43c44a6b49846c312bc61e355bec1da1bb594b95"
+      },
+      "next": "B2"
+    },
+    {
+      "id": "B2",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B2.mp3",
+        "caption": "Fawware ke paas teen log rehte hain. Pehle, Kamala Aunty. Woh sattar saal ki hain, aur woh sab sunti hain. Dusre, Farhan, jo iske bagal mein phool bechta hai. Woh apni baaltiyan kahin se bharta hai, lekin kahan se? Aur teesre, Mr Rao, paani waale office se. Woh kehte hain ki yahan ke saare pipes ekdam theek hain. Unhone yeh bahut jaldi mein kaha. Jab koi sawaal se pehle jawab de de, toh main ek naya page kholti hoon. Chalo usi raaste chalte hain jahan se paani behta.",
+        "durationMs": 30694,
+        "sha256": "1b8df6d641b0da20b51f39d07775c5d4e4be18731852ab1586d64f005c28e70a"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q1.mp3",
+        "caption": "Paani hamesha sadak mein kamzor jagah dhoondh leta hai. Aage ki sadak kaisi hai?",
+        "durationMs": 5329,
+        "sha256": "ed43015135f78ed8ca116be265c61f802d17f095d3bdf282c743805dc764ddbd"
+      },
+      "next": "B3",
+      "question": "Paani hamesha sadak mein kamzor jagah dhoondh leta hai. Aage ki sadak kaisi hai?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q1_pothole_1.mp3",
+            "caption": "Ek gaddha! Jab neeche ki zameen naram ho jati hai, to sadak gir jati hai. Yeh ek bada suraag hai.",
+            "durationMs": 7079,
+            "sha256": "0a88604e93b8b20f5a3a04f0ca27d382303826828b2b57a2af1c3bff534cb62b"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q1_garbage_1.mp3",
+            "caption": "Yahan kachra hai. Agar yeh drain ko rok de, to pani naya rasta dhoondhta hai. Note kar liya.",
+            "durationMs": 6113,
+            "sha256": "1bfd0aee51f0d005c69c4f5c4f4455d693346ea801a8abf87e398fbcc5884ac6"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q1_streetlight_1.mp3",
+            "caption": "Light bujhi hui hai. To agar sadak geeli bhi ho, to raat mein kaun dekhega?",
+            "durationMs": 5329,
+            "sha256": "2f229de67f166c38e87795b99d7ff19e20040d3f02c42ff177c0187fa75ac46d"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q1_clear_1.mp3",
+            "caption": "Sadak saaf aur sookhi hai. To pani neeche chhipa hai. Woh chaalak hai.",
+            "durationMs": 4911,
+            "sha256": "a529e350a9230501e1f28f6804b2ffb2812508214ab779fdec501d3891278447"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B3",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B3.mp3",
+        "caption": "Bahut dilchasp. Main pehle Farhan ke paas gayi. Uski baaltiyan bhari thi. Woh mujhe do galiyon door ek public tap par le gaya. Toh woh nahi hai. Par usne mujhe kuch bataya. Lady Inspector, mere phool har hafte gir jaate hain. Meri mez ke neeche ki zameen dhans rahi hai. Maine uske neeche ek eint rakhi. Phir ek aur rakhi. Ab wahan chaar eint hain. Maine eenton ko der tak dekha. Sookha patthar upar, aur naram zameen neeche.",
+        "durationMs": 27664,
+        "sha256": "9cb498f19c9ab378c120b6ee98254ea8c4976d6be94feba46b3208540afefcaf"
+      },
+      "next": "Q2"
+    },
+    {
+      "id": "Q2",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q2.mp3",
+        "caption": "Farhan andhera hone ke baad apni dukan band kar deta hai. Tumhare aas-paas ki light kaisi hai?",
+        "durationMs": 6348,
+        "sha256": "85848d75ebe065096ecd20b54aee0f4a34f4b734703c9df6a1d4825a97b82872"
+      },
+      "next": "B4",
+      "question": "Farhan andhera hone ke baad apni dukan band kar deta hai. Tumhare aas-paas ki light kaisi hai?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q2_pothole_1.mp3",
+            "caption": "Ek aur gaddha. Farhan ki eentein aur yeh gaddha ek hi kahani keh rahe hain.",
+            "durationMs": 5564,
+            "sha256": "1ace1e220698189cce1af26d2fb85b9540282793e4de87c3ffbbb6032b4b7c06"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q2_garbage_1.mp3",
+            "caption": "Is kone par bhi kachra. Andhera hone ke baad, log isse bachte hain. To koi sunne ke liye nahi rukta.",
+            "durationMs": 6609,
+            "sha256": "d7f846b3cd086aff4195137d881f498b2e29658c1f5e20030667173688495673"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q2_streetlight_1.mp3",
+            "caption": "Ek bujhi hui light. Andhere mein, log bhoot sunte hain, pipe nahi. Dar aalsi hota hai.",
+            "durationMs": 6844,
+            "sha256": "4ab81294ad6d50b3dbcdb2410feb486967b297cf48a7c27d19d21f9d5f07f414"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q2_clear_1.mp3",
+            "caption": "Light hai, aur sab theek hai. To log dekh sakte the. Unhone bas darna chuna.",
+            "durationMs": 5329,
+            "sha256": "050d63a459520c08f4a3d8262d4d371fd5e4a0c99a2954d6da2b48f871a3ca45"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B4",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B4.mp3",
+        "caption": "Maine ise mark kar diya hai. Phir maine Kamala Aunty ka darwaza khatkhataya. Woh khidki ke paas ek notebook lekar baithi thi. Unhone kaha, aakhirkaar, koi aaya. Paanch mahine se main woh paani sun rahi hoon. Maine apne bete ko bataya. Usne kaha, Maa, yeh tumhari umr ka asar hai. Maine padosiyon ko bataya. Unhone kaha, Aunty, yeh bhoot hai. Toh maine likhna shuru kiya. Har raat, samay, aur kitni tez awaaz thi. Inspector, yeh aur tez ho rahi hai.",
+        "durationMs": 29492,
+        "sha256": "308c756187cc0cb8b15365978c4d03369ec476837008732f48b5840f69339dab"
+      },
+      "next": "Q3"
+    },
+    {
+      "id": "Q3",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q3.mp3",
+        "caption": "Dhansati sadak hamesha nishan chhodti hai. Tumhe apne aas-paas kya dikh raha hai?",
+        "durationMs": 5564,
+        "sha256": "b9a479b0455cd785726aec58b7aad326aeee9578c9aa1b08854417f71cb4a4df"
+      },
+      "next": "B5",
+      "question": "Dhansati sadak hamesha nishan chhodti hai. Tumhe apne aas-paas kya dikh raha hai?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q3_pothole_1.mp3",
+            "caption": "Ek gaddha! Zameen bol rahi hai, aur kafi zor se. Main har ek shabd likh rahi hoon.",
+            "durationMs": 5486,
+            "sha256": "46883c08545f74a099413811e2f65d8030047fa22dd1aa64cfcfe91844f12283"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q3_garbage_1.mp3",
+            "caption": "Phir se kachra. Gandagi neeche ki dararon ko chhipa deti hai. Door raho, maine jagah mark kar di hai.",
+            "durationMs": 6687,
+            "sha256": "0327064221783c357977f2464ea7736ff41e5f5a7366e1ecee6cd50c3f64e35c"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q3_streetlight_1.mp3",
+            "caption": "Yeh lamp bhi bujha hua hai. Ek andheri sadak apne raaz zyada der tak chhipati hai. Aaj nahi.",
+            "durationMs": 6348,
+            "sha256": "dff3e1d9827d20ce81181c957147717535af1de4e2af69ebb4fc5a7cac103980"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q3_clear_1.mp3",
+            "caption": "Yahan koi nishan nahi. Achha, yeh hissa abhi bhi surakshit hai. To gadbad fawwara ke zyada paas hai.",
+            "durationMs": 6922,
+            "sha256": "e6bed45fb2a56cc09067379456ab5bf28d5a506b37f0435107d5b10f79c882ef"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B5.mp3",
+        "caption": "Yeh meri madad karta hai. Maine Kamala Aunty ki notebook li, aur sadak par kaan lagaya. Fawware par nahi. Sadak par. Aur wahan yeh tha. Pani, pattharon ke neeche beh raha tha. Din mein, traffic ise chhipa leta hai. Raat mein, sadak shant ho jati hai. Aur khali fawwara ek bade kaan ki tarah kaam karta hai. Yeh awaaz pakadta hai aur use bada kar deta hai. Fawwara kabhi hamari neend ka chor nahi tha. Woh gawah tha.",
+        "durationMs": 27089,
+        "sha256": "8bf209ca9b0183668eeea45ad0792408f20c839fb865a3350cdd93da30aeabaf"
+      },
+      "next": "B6"
+    },
+    {
+      "id": "B6",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B6.mp3",
+        "caption": "Case sulajh gaya. Koi bhoot nahi, koi aatma nahi. Sadak ke neeche ek purana pipe paanch mahine se toota hua tha. Boond-boond se, woh zameen kha raha tha. Ek aur barsat ka mausam, aur yeh sadak dhans sakti thi. Mr Rao ne apne papers check kiye. Unhone kabhi sadak nahi dekhi. Sirf ek insaan ne suna. Aur sabne unse kaha ki yeh bas unka woham hai. Aaj shaam, ek team ne sadak kholi. Kamala Aunty apni notebook lekar wahan khadi rahin, aur unke time bhi theek karwaye.",
+        "durationMs": 29910,
+        "sha256": "d85e227c15a9982561d299cb3cd967038f6dec3d6d75017bcb71f50c7205654f"
+      },
+      "next": "B7"
+    },
+    {
+      "id": "B7",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/B7.mp3",
+        "caption": "Ruko aur suno. Ek sadak tootne se bahut pehle dheere se bolti hai. Aaj, tumne apni sadak ki suni. Tumne mujhe jo bataya woh ab ek draft report hai. Ise ek baar padho, aur agar sach hai to bhej do. Kahin, ek Kamala Aunty kisi ek insaan ke vishwas karne ka intezar kar rahi hai. Dhanyavad, assistant. Ab apne pairon ko aaram do. Agli baar, apni himmat saath lana. Har raat ek khali sadak par laal chhatri khadi rehti hai. Aur koi nahi jaanta ki woh kiski hai.",
+        "durationMs": 32131,
+        "sha256": "5e302db25c84dcddddf40059c3899851b37f548a1097519a28ff8a5896dd6706"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/stop_1.mp3",
+        "caption": "Kyun ruke? Koi baat nahi, main yahin hoon. Traffic dekh lo.",
+        "durationMs": 3866,
+        "sha256": "c1659dfaeeaf7837ac507f805383580852e417bb1c945d750aefd356ce3779c0"
+      },
+      {
+        "file": "audio/stop_2.mp3",
+        "caption": "Kya tumhe chai ki dukan dikhi? Koi jaldi nahi. Jab taiyar ho jao, tab chalna.",
+        "durationMs": 5799,
+        "sha256": "9da49c4193d8f5d8469b1ec10f3721989155ee425c69901dc8e1ab2de92679c6"
+      },
+      {
+        "file": "audio/stop_3.mp3",
+        "caption": "Ek chhota sa break lena sahi hai. Yeh case kahin nahi bhag raha.",
+        "durationMs": 4676,
+        "sha256": "53f2ec3c4eaf7795675d7b60d6c705e827b539786ed368ea69886db0e9c9429b"
+      },
+      {
+        "file": "audio/stop_4.mp3",
+        "caption": "Tumhare kadam ruk gaye hain. Agar tum paar kar rahe ho, to pehle apna dhyan rakho.",
+        "durationMs": 5642,
+        "sha256": "6f9b6fa36b5a958bc86c0538e76aaecee5954f3e2d28cb0051834373838e32f9"
+      },
+      {
+        "file": "audio/stop_5.mp3",
+        "caption": "Main pause par hoon. Gehri saans lo, charo aur dekho, phir hum aage badhenge.",
+        "durationMs": 5329,
+        "sha256": "734ec03a0123398784af1e40bc2c83831765cb3158b9431e91e17be7ae4464ae"
+      },
+      {
+        "file": "audio/stop_6.mp3",
+        "caption": "Detective ki diary abhi bhi khuli hai. Jab chaho agla kadam uthao.",
+        "durationMs": 4441,
+        "sha256": "ef3548e2c11b74a99b50365d04691a1854e4c6e955502c237ecfc43dbe2d1cbe"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/filler_1.mp3",
+        "caption": "Hmm, ruko, mujhe file check karne do.",
+        "durationMs": 3082,
+        "sha256": "49cdddd67c5563eef2ec0796dbc8ef80de78bd48d1c791a6ef496ea082407e10"
+      },
+      {
+        "file": "audio/filler_2.mp3",
+        "caption": "Sach mein? Ek second, main ise likh leti hoon.",
+        "durationMs": 3239,
+        "sha256": "bfd755fc537a37340be4793adfef4d2715f7426eaee55dcc66214ab864c199d5"
+      },
+      {
+        "file": "audio/filler_3.mp3",
+        "caption": "Maine sun liya. Mujhe kadiyan jodne do.",
+        "durationMs": 2769,
+        "sha256": "ca6b7fe5c88cf8bab496dec8de1adda9f69b3474e90730489d699946d81dd7bd"
+      },
+      {
+        "file": "audio/filler_4.mp3",
+        "caption": "Dilchasp. Mujhe ek pal do.",
+        "durationMs": 2508,
+        "sha256": "1fa9fb703f108635b8a52fd525962967a797c843d0a5270135d4ec1aa51f3c3d"
+      },
+      {
+        "file": "audio/filler_5.mp3",
+        "caption": "Theek hai, main apna dimag chalu kar rahi hoon.",
+        "durationMs": 2586,
+        "sha256": "644115dde8a53252a2e628319b4d04da8bb9f85633369835ba9683d9108c78eb"
+      }
+    ],
+    "safety": [
+      {
+        "file": "audio/safety_1.mp3",
+        "caption": "Pehle traffic, phir Tara. Ek earbud lagao, ya volume kam rakho. Screen dekhte hue mat chalna.",
+        "durationMs": 7236,
+        "sha256": "0c7bdcf725e2d1c5899ec58a0f1349f49c58b7fc5fb63b28b96f0664ddfabad3"
+      },
+      {
+        "file": "audio/safety_confirm.mp3",
+        "caption": "Bahut achha. Yeh app emergency ke liye nahi hai. Jaani-pehchani sadak par chalo. Chalo shuru karte hain.",
+        "durationMs": 6844,
+        "sha256": "a4c63e6f1d5df0e77cf4b7a0f1082c7438c9aef28a5f6521e1103f83865eda60"
+      }
+    ],
+    "retry": [
+      {
+        "file": "audio/retry_1.mp3",
+        "caption": "Shayad koi car bahut shor kar rahi thi. Ek baar aur bolo, main sun rahi hoon.",
+        "durationMs": 5878,
+        "sha256": "7de3972fa65c4942bf0df72c0969cfd4ff64f91e6b44980930c7473b8e51905b"
+      },
+      {
+        "file": "audio/retry_2.mp3",
+        "caption": "Main samajh nahi payi. Bas itna kaho: gaddha, kachra, light, ya saaf.",
+        "durationMs": 6269,
+        "sha256": "1a2a557b62e590063887ba658e575c26939cc18c5ba7b8c7e4f0191794c5cbd1"
+      },
+      {
+        "file": "audio/needs_tap_1.mp3",
+        "caption": "Koi baat nahi. Agar awaaz nahi, to ungli se kaam chalao. Neeche koi button chuno.",
+        "durationMs": 5799,
+        "sha256": "8b86e909c1186ff4b41c1fe24dc9ac9e05eb6bfb1cc487c93094d93ed8068f9e"
+      }
+    ],
+    "tapPrompt": [
+      {
+        "file": "audio/tap_pothole.mp3",
+        "caption": "Gaddha note kar liya. Chalo aage badhte hain.",
+        "durationMs": 3004,
+        "sha256": "e3750652e1d9acdfb78adb8e196a09be5e169d8b41608d706e1e5c2eaf9f9f7c"
+      },
+      {
+        "file": "audio/tap_garbage.mp3",
+        "caption": "Kachra note kar liya. Chalo aage badhte hain.",
+        "durationMs": 3239,
+        "sha256": "8b18333447b7e220b6c48e3ee7812e6bce9000c1c6da8b62317096c3483c0db3"
+      },
+      {
+        "file": "audio/tap_streetlight.mp3",
+        "caption": "Tooti light note kar li. Chalo aage badhte hain.",
+        "durationMs": 3318,
+        "sha256": "02d0ebc6e559667d7789c3b72812321b883fc11e2338a4adc0aefa97e2f9915d"
+      },
+      {
+        "file": "audio/tap_clear.mp3",
+        "caption": "Sadak saaf hai. Note kar liya.",
+        "durationMs": 2429,
+        "sha256": "95b8ed6ab5154c607042221a8ab96f32dabfc6bff9d1f25e6cfef6e778739528"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "sfx/chime.wav",
+      "durationMs": 450,
+      "sha256": "9598b08c21258e23ed2e06969f36c23dce456cf909ddabb3bdb712860442dddc"
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "durationMs": 1200,
+      "sha256": "8da8c02893a6b7f0c86320611755c369f2fe9c093610b63f4287dbd1aedbc943"
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "durationMs": 2000,
+      "sha256": "b0b7d042772f014e9b927fb7a71de28fa311994552439dca350534a7983f2186"
+    }
+  }
+}

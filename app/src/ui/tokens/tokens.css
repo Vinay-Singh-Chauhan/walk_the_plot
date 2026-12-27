@@ -94,8 +94,10 @@
   --wtp-on-danger: var(--wtp-white);
 
   /* Typography */
-  --wtp-font-display: 'Baloo 2', 'Noto Sans Devanagari', 'Kohinoor Devanagari', ui-rounded, system-ui, sans-serif;
-  --wtp-font-body: 'Mukta', 'Noto Sans Devanagari', 'Kohinoor Devanagari', system-ui, -apple-system, sans-serif;
+  --wtp-font-scripts:
+    'Baloo Da 2', 'Baloo Bhai 2', 'Baloo Tamma 2', 'Baloo Chettan 2', 'Baloo Bhaina 2', 'Baloo Paaji 2', 'Baloo Thambi 2', 'Baloo Tammudu 2';
+  --wtp-font-display: 'Baloo 2', var(--wtp-font-scripts), 'Noto Sans Devanagari', 'Kohinoor Devanagari', ui-rounded, system-ui, sans-serif;
+  --wtp-font-body: 'Mukta', var(--wtp-font-scripts), 'Noto Sans Devanagari', 'Kohinoor Devanagari', system-ui, -apple-system, sans-serif;
 
   /* Type scale (mobile-first, generous line-height for Devanagari matras) */
   --wtp-text-xs: 0.8125rem;   /* 13px */

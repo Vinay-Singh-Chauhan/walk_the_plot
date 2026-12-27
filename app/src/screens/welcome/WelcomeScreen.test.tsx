@@ -6,7 +6,7 @@ import { WelcomeScreen, type WelcomeScreenProps } from './WelcomeScreen.tsx';
 const en = createTranslator('en');
 
 function setup(overrides: Partial<WelcomeScreenProps> = {}) {
-  const props = { t: en, onSelectLocale: vi.fn(), onStartWalk: vi.fn(), onStartDemo: vi.fn(), ...overrides };
+  const props = { t: en, onStartWalk: vi.fn(), onStartDemo: vi.fn(), ...overrides };
   render(<WelcomeScreen {...props} />);
   return props;
 }
@@ -22,11 +22,11 @@ describe('WelcomeScreen', () => {
     expect(props.onStartDemo).toHaveBeenCalledTimes(1);
   });
 
-  it('hands back the full locale, so the walk can send its BCP 47 tag', () => {
-    const props = setup();
-    expect(button('English')).toHaveAttribute('aria-pressed', 'true');
-    fireEvent.click(screen.getByRole('button', { name: /हिन्दी/ }));
-    expect(props.onSelectLocale).toHaveBeenCalledWith(expect.objectContaining({ code: 'hi', bcp47: 'hi-IN' }));
+  it('shows the language and case controls, and how it works only when asked to', () => {
+    setup({ languageControl: <button>lang</button>, caseControl: <button>case</button>, showPromise: false });
+    expect(button('lang')).toBeInTheDocument();
+    expect(button('case')).toBeInTheDocument();
+    expect(screen.queryByText(en('welcome.promise'))).toBeNull();
   });
 
   it('offers resume and start fresh when a walk was interrupted', () => {

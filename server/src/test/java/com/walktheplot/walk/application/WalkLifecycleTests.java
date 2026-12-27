@@ -15,6 +15,7 @@ import com.walktheplot.shared.domain.ProblemType;
 import com.walktheplot.shared.domain.StepCount;
 import com.walktheplot.shared.domain.WalkId;
 import com.walktheplot.walk.application.port.out.WalkRepository;
+import com.walktheplot.walk.domain.CaseId;
 import com.walktheplot.walk.domain.TokenHash;
 import com.walktheplot.walk.domain.Walk;
 import com.walktheplot.walk.fakes.FakeUnderstandAnswer;
@@ -49,7 +50,7 @@ class WalkLifecycleTests {
     void a_new_walk_plays_the_default_language_pack_unless_another_language_is_asked_for() {
         StartWalk.StartedWalk hindi = fx.start(false);
         StartWalk.StartedWalk tamil =
-            fx.startWalk.handle(new StartWalk.Command(true, Optional.of(new Language("ta-IN"))));
+            fx.startWalk.handle(new StartWalk.Command(true, Optional.of(new Language("ta-IN")), Optional.empty()));
 
         assertThat(hindi.packId()).isEqualTo("sample-hi");
         assertThat(hindi.packVersion()).isEqualTo(1);
@@ -60,20 +61,33 @@ class WalkLifecycleTests {
         assertThat(tamil.packId()).isEqualTo("sample-ta");
         assertThat(tamil.demo()).isTrue();
         assertThat(fx.walks.find(tamil.walkId()).orElseThrow().language()).isEqualTo(new Language("ta-IN"));
-        assertThat(new StartWalk.Command(false, null).language()).isEmpty();
+        assertThat(new StartWalk.Command(false, null, null).language()).isEmpty();
     }
 
     @Test
     void a_language_without_a_pack_is_refused() {
-        assertThatThrownBy(() -> fx.startWalk.handle(new StartWalk.Command(false, Optional.of(new Language("bn-IN")))))
+        assertThatThrownBy(() -> fx.startWalk.handle(new StartWalk.Command(false, Optional.of(new Language("bn-IN")),
+                Optional.empty())))
             .isInstanceOfSatisfying(StartWalk.NoPackForLanguageException.class,
                 e -> assertThat(e.requested()).isTrue());
         var noDefault = new StartWalk(fx.walks, fx.catalog, new Language("bn-IN"), new SecureRandom(), fx.clock);
-        assertThatThrownBy(() -> noDefault.handle(new StartWalk.Command(false, Optional.empty())))
+        assertThatThrownBy(() -> noDefault.handle(new StartWalk.Command(false, Optional.empty(), Optional.empty())))
             .isInstanceOfSatisfying(StartWalk.NoPackForLanguageException.class,
                 e -> assertThat(e.requested()).isFalse());
         assertThatThrownBy(() -> new StartWalk(fx.walks, fx.catalog, null, new SecureRandom(), fx.clock))
             .isInstanceOf(NullPointerException.class);
+    }
+
+    @Test
+    void a_walk_plays_the_case_that_was_asked_for_or_refuses_an_unknown_one() {
+        var known = fx.startWalk.handle(
+            new StartWalk.Command(false, Optional.empty(), Optional.of(new CaseId("sample"))));
+        assertThat(known.packId()).isEqualTo("sample-hi");
+
+        assertThatThrownBy(() -> fx.startWalk.handle(
+                new StartWalk.Command(false, Optional.empty(), Optional.of(new CaseId("no-such-case")))))
+            .isInstanceOf(StartWalk.NoPackForCaseException.class);
+        assertThatThrownBy(() -> new CaseId("../etc")).isInstanceOf(IllegalArgumentException.class);
     }
 
     // ---------- FinishWalk and summary ----------

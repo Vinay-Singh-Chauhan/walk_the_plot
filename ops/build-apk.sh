@@ -56,10 +56,17 @@ else
   [[ "$api_base" == https://* ]] || die "VITE_API_BASE must be https://"
 fi
 
+# Only the first case, in the two bundled languages, ships inside the APK. Every other pack comes from
+# VITE_API_BASE when it is played; all 57 would make the download several times larger.
+bundled_packs="gayab-ghanti-hi,gayab-ghanti-demo-hi,gayab-ghanti-en,gayab-ghanti-demo-en"
+
 log "web build (mocks off)"
 cd "$APP"
 [[ -d node_modules ]] || pnpm install --frozen-lockfile
-VITE_USE_MOCKS=false VITE_API_BASE="$api_base" pnpm build
+VITE_USE_MOCKS=false VITE_API_BASE="$api_base" VITE_BUNDLED_PACKS="$bundled_packs" pnpm build
+for dir in dist/packs/*/; do
+  case ",$bundled_packs," in *",$(basename "$dir"),"*) ;; *) rm -rf "$dir" ;; esac
+done
 # The service-worker mock is only for pnpm dev:mock; keep it out of the APK.
 rm -f dist/mockServiceWorker.js
 # Never ship a previously published APK inside the APK.

@@ -5,6 +5,7 @@ import { AppRoot } from './app/AppRoot.tsx';
 import { createRouter } from './app/router.ts';
 import type { AppServices } from './app/services.ts';
 import { ApiError, type ApiClient, type Report } from './api/client.ts';
+import * as i18n from './i18n/index.ts';
 import { createInMemoryOfflineStore, type SavedWalkProgress } from './offline/index.ts';
 import type { UseWalkOptions, WalkActions, WalkEndInfo, WalkView } from './walk/controller/index.ts';
 
@@ -14,6 +15,7 @@ const walk = vi.hoisted(() => ({
   actions: {} as Record<string, unknown>,
 }));
 
+vi.mock('./i18n/index.ts', { spy: true });
 vi.mock('./walk/controller/index.ts', () => ({
   useWalk: (options: unknown) => {
     walk.options = options;
@@ -95,7 +97,7 @@ async function walkToStart() {
   await screen.findByRole('heading', { name: 'Allow access to walk' });
   click('Continue');
   fireEvent.click(screen.getByRole('checkbox'));
-  click('Start Case 1');
+  click('Start the case');
 }
 
 beforeEach(() => {
@@ -146,11 +148,14 @@ describe('App', () => {
   it('starts a walk with the chosen language and passes the session to the controller', async () => {
     const { client, show } = setup();
     show();
-    fireEvent.click(screen.getByRole('button', { name: 'Hinglish (हिन्दी)' }));
-    expect(localStorage.getItem('wtp.locale')).toBe('hi');
-    fireEvent.click(screen.getByRole('button', { name: 'English' }));
+    click('Change the language. Now: English');
+    click(/हिन्दी/);
+    await waitFor(() => expect(localStorage.getItem('wtp.locale')).toBe('hi'));
+    click('Bhasha badlo. Abhi: हिन्दी');
+    click(/^English/);
+    await screen.findByRole('button', { name: 'Start walking' });
     await walkToStart();
-    expect(client.startWalk.mock.calls[0][0]).toEqual({ language: 'en-IN', demo: false });
+    expect(client.startWalk.mock.calls[0][0]).toEqual({ language: 'en-IN', demo: false, case: 'gayab-ghanti' });
     expect(window.location.pathname).toBe('/walk');
     expect(options()).toMatchObject({
       session: { walkId: 'w1', isDemo: false },
@@ -174,7 +179,7 @@ describe('App', () => {
     }
     click('Continue without access');
     fireEvent.click(screen.getByRole('checkbox'));
-    click('Start Case 1');
+    click('Start the case');
     expect(options().access).toEqual({ motion: 'denied', microphone: 'denied', location: 'denied' });
   });
 
@@ -184,7 +189,7 @@ describe('App', () => {
     client.startWalk.mockRejectedValueOnce(problem(400, 'LANGUAGE_NOT_AVAILABLE'));
     show();
     click('Start walking');
-    fireEvent.click(await screen.findByRole('button', { name: 'Continue · Hinglish (हिन्दी)' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Continue · हिन्दी' }));
     // Still English on screen: only the story changes language.
     await screen.findByRole('heading', { name: 'Allow access to walk' });
     expect(client.startWalk.mock.calls.map(([input]) => input.language)).toEqual(['en-IN', 'hi-IN']);
@@ -209,7 +214,7 @@ describe('App', () => {
     expect(window.location.pathname).toBe('/permissions');
     click('Continue');
     fireEvent.click(screen.getByRole('checkbox'));
-    click('Start Case 1');
+    click('Start the case');
     expect(options()).toMatchObject({ session: { walkId: 'w-saved' }, resumeFromSaved: true });
   });
 
@@ -243,10 +248,42 @@ describe('App', () => {
     show();
     await walkToStart();
     act(() => options().onEnded(finished));
-    expect(screen.getByRole('heading', { name: 'The bell mystery is solved' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'The Missing Bell' })).toBeInTheDocument();
+    expect(localStorage.getItem('wtp.cases')).toBe('["gayab-ghanti"]');
     click('Review report drafts');
     expect(await screen.findByRole('heading', { name: 'Pothole draft' })).toBeInTheDocument();
     expect(window.location.pathname).toBe('/review');
+  });
+
+  it('opens the next case once one is solved, and remembers it', async () => {
+    const { client, show } = setup();
+    show();
+    await walkToStart();
+    act(() => options().onEnded(finished));
+    click('Go to case 2');
+    expect(screen.getByRole('button', { name: /^Case 2 of 5: The Backward Clock/ })).toBeInTheDocument();
+    click('Start walking');
+    await screen.findByRole('heading', { name: 'Allow access to walk' });
+    expect(client.startWalk.mock.calls[1][0]).toMatchObject({ case: 'ulti-ghadi' });
+  });
+
+  it('does not count the desk demo as a solved case', async () => {
+    const { show } = setup('/demo');
+    show();
+    await screen.findByRole('button', { name: 'Start walking' });
+    act(() => options().onEnded(finished));
+    expect(localStorage.getItem('wtp.cases')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Go to case 2' })).toBeNull();
+  });
+
+  it('keeps the old language when the new one cannot be fetched', async () => {
+    const { show } = setup();
+    vi.spyOn(i18n, 'loadLocale').mockResolvedValue(false);
+    show();
+    click('Change the language. Now: English');
+    click(/বাংলা/);
+    expect(await screen.findByText('Cannot reach the server. Check your connection.')).toBeInTheDocument();
+    expect(localStorage.getItem('wtp.locale')).toBeNull();
   });
 
   it('goes straight to review when the walk ends early', async () => {

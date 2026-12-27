@@ -10,6 +10,7 @@ export interface AppMessage {
 const RATE_LIMIT_WAIT_SECONDS = 60;
 
 const BY_CODE: Readonly<Record<string, MessageKey>> = {
+  CASE_NOT_AVAILABLE: 'errors.caseUnavailable',
   PACK_UNAVAILABLE: 'errors.packLoadFailed',
   REPORT_NOT_CONFIRMED: 'review.confirmBeforeComplaint',
   LOCATION_REQUIRED: 'review.missingLocationWarning',
@@ -34,7 +35,7 @@ export function toMessage(error: unknown): AppMessage {
 
 /** 400 for a language that has no story pack (contracts/openapi.yaml, WalkStartRequest.language). */
 export function isLanguageRefusal(error: unknown): boolean {
-  return error instanceof ApiError && error.status === 400;
+  return error instanceof ApiError && error.status === 400 && error.code !== 'CASE_NOT_AVAILABLE';
 }
 
 export function isUnauthorized(error: unknown): boolean {

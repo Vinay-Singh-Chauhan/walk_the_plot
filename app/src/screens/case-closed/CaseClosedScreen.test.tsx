@@ -14,10 +14,14 @@ describe('CaseClosedScreen', () => {
     const onShowQr = vi.fn();
     const onRestart = vi.fn();
     const onOpenMap = vi.fn();
+    const onNextCase = vi.fn();
 
     render(
       <CaseClosedScreen
         t={en}
+        caseId="gayab-ghanti"
+        nextCaseId="ulti-ghadi"
+        onNextCase={onNextCase}
         steps={842}
         activeSeconds={545}
         cluesCount={4}
@@ -30,16 +34,19 @@ describe('CaseClosedScreen', () => {
     );
 
     expect(document.querySelector('.wtp-brand-bell')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: en('caseClosed.title') })).toBeInTheDocument();
-    expect(screen.getByText(en('caseClosed.closingLine'))).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: en('cases.gayab-ghanti.title') })).toBeInTheDocument();
+    expect(screen.getByText(en('cases.gayab-ghanti.closing'))).toBeInTheDocument();
     expect(screen.getByText('842')).toBeInTheDocument();
     expect(screen.getByText('9:05')).toBeInTheDocument();
     expect(screen.getByText('4')).toBeInTheDocument();
     expect(screen.getByText('3')).toBeInTheDocument();
-    expect(screen.getByText(en('caseClosed.nextCaseHook'))).toBeInTheDocument();
+    expect(screen.getByText(en('cases.ulti-ghadi.hook'))).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: en('caseClosed.reviewReportsAction') }));
     expect(onReview).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: en('caseList.startNext', { count: 2 }) }));
+    expect(onNextCase).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole('button', { name: en('caseClosed.handoffCreate') }));
     expect(onShowQr).toHaveBeenCalledTimes(1);
@@ -51,10 +58,27 @@ describe('CaseClosedScreen', () => {
     expect(onRestart).toHaveBeenCalledTimes(1);
   });
 
+  it('after the last case says that every case is solved', () => {
+    render(
+      <CaseClosedScreen
+        t={en}
+        caseId="aakhri-chiraag"
+        nextCaseId={null}
+        onNextCase={vi.fn()}
+        steps={1}
+        cluesCount={1}
+        draftsCount={1}
+        onReview={vi.fn()}
+      />,
+    );
+    expect(screen.getByText(en('caseList.allSolved'))).toBeInTheDocument();
+  });
+
   it('renders D6 handoff QR ticket when qrDataUrl is provided', () => {
     render(
       <CaseClosedScreen
         t={en}
+        caseId="gayab-ghanti"
         steps={400}
         cluesCount={2}
         draftsCount={2}
@@ -74,16 +98,27 @@ describe('CaseClosedScreen', () => {
     const onRetry = vi.fn();
 
     const { rerender } = render(
-      <CaseClosedScreen t={en} steps={300} cluesCount={2} draftsCount={0} onReview={vi.fn()} />,
+      <CaseClosedScreen t={en} caseId="gayab-ghanti" steps={300} cluesCount={2} draftsCount={0} onReview={vi.fn()} />,
     );
     expect(screen.getByText(en('review.emptyBody'))).toBeInTheDocument();
 
-    rerender(<CaseClosedScreen t={en} steps={0} cluesCount={0} draftsCount={0} loading onReview={vi.fn()} />);
+    rerender(
+      <CaseClosedScreen
+        t={en}
+        caseId="gayab-ghanti"
+        steps={0}
+        cluesCount={0}
+        draftsCount={0}
+        loading
+        onReview={vi.fn()}
+      />,
+    );
     expect(screen.getByRole('status')).toHaveTextContent(en('common.loading'));
 
     rerender(
       <CaseClosedScreen
         t={hi}
+        caseId="gayab-ghanti"
         steps={100}
         cluesCount={1}
         draftsCount={1}

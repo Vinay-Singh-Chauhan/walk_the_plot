@@ -1,0 +1,12 @@
+# Fixed complaint in Kannada, used when the AI text fails our checks. See ComplaintTemplate for the keys.
+# Only these slots are filled: {date} {type} {place} {fix} {noteLine}; {note} only inside note.line.
+# Not yet checked by a native speaker.
+type.POTHOLE = ರಸ್ತೆಯಲ್ಲಿ ಗುಂಡಿ
+type.GARBAGE = ಕಸದ ರಾಶಿ
+type.STREETLIGHT = ಕೆಟ್ಟುಹೋದ ಬೀದಿ ದೀಪ
+fix.POTHOLE = ಗುಂಡಿಯನ್ನು ದುರಸ್ತಿ ಮಾಡಿಸಿ
+fix.GARBAGE = ಕಸವನ್ನು ತೆರವುಗೊಳಿಸಿ
+fix.STREETLIGHT = ಬೀದಿ ದೀಪವನ್ನು ದುರಸ್ತಿ ಮಾಡಿಸಿ
+date.pattern = d MMMM yyyy
+note.line = ಟಿಪ್ಪಣಿ: {note}.
+body = ಮಾನ್ಯರೇ, {date} ರಂದು {type} ಕಂಡುಬಂದಿದೆ. ಸ್ಥಳ: {place}. {noteLine} ದಯವಿಟ್ಟು ಈ ಸ್ಥಳವನ್ನು ಪರಿಶೀಲಿಸಿ, {fix}. ಧನ್ಯವಾದಗಳು.

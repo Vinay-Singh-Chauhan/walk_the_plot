@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { caseNumber, type CaseId } from '../../cases/index.ts';
 import type { Translator } from '../../i18n/index.ts';
 import { BrandBell, Button, Icon, ScreenShell, Street, Toast, useReducedMotion } from '../../ui/index.ts';
 import './case-closed.css';
@@ -7,6 +8,10 @@ export type CaseClosedQrVariant = 'phone' | 'laptop';
 
 export interface CaseClosedScreenProps {
   t: Translator;
+  caseId: CaseId;
+  /** Null after the last case. */
+  nextCaseId?: CaseId | null;
+  onNextCase?: () => void;
   steps: number;
   cluesCount: number;
   draftsCount: number;
@@ -35,6 +40,9 @@ function formatDuration(seconds: number): string {
 
 export function CaseClosedScreen({
   t,
+  caseId,
+  nextCaseId = null,
+  onNextCase,
   steps,
   cluesCount,
   draftsCount,
@@ -94,11 +102,11 @@ export function CaseClosedScreen({
             <BrandBell size={62} />
           </div>
           <p className="wtp-closed-eyebrow">{t('caseClosed.eyebrow')}</p>
-          <h1 className="wtp-closed-title">{t('caseClosed.title')}</h1>
-          <p className="wtp-closed-summary">{t('caseClosed.revealSummary')}</p>
+          <h1 className="wtp-closed-title">{t(`cases.${caseId}.title`)}</h1>
+          <p className="wtp-closed-summary">{t(`cases.${caseId}.reveal`)}</p>
         </header>
 
-        <blockquote className="wtp-closed-quote">{t('caseClosed.closingLine')}</blockquote>
+        <blockquote className="wtp-closed-quote">{t(`cases.${caseId}.closing`)}</blockquote>
 
         {loading ? (
           <div className="wtp-closed-loading-box" role="status" aria-live="polite">
@@ -137,10 +145,22 @@ export function CaseClosedScreen({
 
         {!loading && draftsCount === 0 ? <p className="wtp-closed-empty-note">{t('review.emptyBody')}</p> : null}
 
-        <section className="wtp-closed-next-card" aria-label={t('caseClosed.nextCaseTitle')}>
-          <h2 className="wtp-closed-next-title">{t('caseClosed.nextCaseTitle')}</h2>
-          <p className="wtp-closed-next-hook">{t('caseClosed.nextCaseHook')}</p>
-        </section>
+        {nextCaseId ? (
+          <section className="wtp-closed-next-card" aria-label={t('caseClosed.nextCaseTitle')}>
+            <p className="wtp-closed-next-eyebrow">
+              {onNextCase ? t('caseList.nextOpen', { count: caseNumber(nextCaseId) }) : t('caseClosed.nextCaseTitle')}
+            </p>
+            <h2 className="wtp-closed-next-title">{t(`cases.${nextCaseId}.title`)}</h2>
+            <p className="wtp-closed-next-hook">{t(`cases.${nextCaseId}.hook`)}</p>
+            {onNextCase ? (
+              <Button variant="secondary" fullWidth onClick={onNextCase}>
+                {t('caseList.startNext', { count: caseNumber(nextCaseId) })}
+              </Button>
+            ) : null}
+          </section>
+        ) : onNextCase ? (
+          <p className="wtp-closed-empty-note">{t('caseList.allSolved')}</p>
+        ) : null}
 
         {qrDataUrl ? (
           <figure className="wtp-closed-qr-ticket">

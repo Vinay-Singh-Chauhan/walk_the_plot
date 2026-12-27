@@ -112,7 +112,7 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Verify:** `cd app && pnpm lint && pnpm test && pnpm test:e2e`; screenshots in `quality/screenshots/U8/`
 
 ### S1 · Five cases in eleven languages, unlocked one by one
-- **Lane:** F + E + B · **Owner:** P1 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-27 11:11 IST
+- **Lane:** F + E + B · **Owner:** P1 · **Status:** DONE (this commit)
 - **Needs:** F2, D6, U8. **Person input:** given 27 Dec by Vinay: five cases, voice spend up to ₹600 in all, the optional `case` field on `POST /walks` (both people agree), a Beta tag on unchecked languages
 - **Writes in:** `docs/`, `contracts/`, `story/`, `app/`, `server/`, `quality/screenshots/S1/`
 - **Steps:** the doc, then the contract; scripts for Cases 2 to 5; every script and every screen in the 11 languages Bulbul speaks (en, hi, bn, gu, kn, ml, mr, od, pa, ta, te); finishing a case opens the next one, kept on the device; one compact language picker; packs outside Hindi Case 1 load from the server, so the APK stays small.

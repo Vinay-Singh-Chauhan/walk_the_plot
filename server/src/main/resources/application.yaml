@@ -94,6 +94,8 @@ wtp:
       model: bulbul:v4-flash
   tara:
     speaker: ${TARA_SPEAKER:ishita_enhi_companion}
+    # The same voices as the recorded clips (story/tools/languages.mjs). Hindi and Punjabi use speaker above.
+    speakers: "{'en-IN': 'ishita_en_stories', 'bn-IN': 'roopa_bn_conversational', 'gu-IN': 'pooja_gu_conversational', 'kn-IN': 'chaitra_kn_narration', 'ml-IN': 'anagha_ml_companion', 'mr-IN': 'ishita_mr_conversational', 'od-IN': 'barsha_or_stories', 'ta-IN': 'meenakshi_ta_narration', 'te-IN': 'lavanya_te_narration'}"
   features:
     echo: ${FEATURE_ECHO:true}
   # Decision thresholds (C2, BRD "Decision contract"): accept at 0.75, ask for a tap from 0.45.
@@ -138,8 +140,8 @@ wtp:
     # preferred pack for their language; desk demo walks try demo-preferred first.
     location: ${PACKS_LOCATION:classpath:packs/}
     default-language: ${PACKS_DEFAULT_LANGUAGE:hi-IN}
-    preferred: ${PACKS_PREFERRED:gayab-ghanti-hi,sample-hi}
-    demo-preferred: ${PACKS_DEMO_PREFERRED:gayab-ghanti-demo-hi}
+    preferred: ${PACKS_PREFERRED:gayab-ghanti-hi,gayab-ghanti-en,gayab-ghanti-bn,gayab-ghanti-gu,gayab-ghanti-kn,gayab-ghanti-ml,gayab-ghanti-mr,gayab-ghanti-od,gayab-ghanti-pa,gayab-ghanti-ta,gayab-ghanti-te,sample-hi}
+    demo-preferred: ${PACKS_DEMO_PREFERRED:gayab-ghanti-demo-hi,gayab-ghanti-demo-en,gayab-ghanti-demo-bn,gayab-ghanti-demo-gu,gayab-ghanti-demo-kn,gayab-ghanti-demo-ml,gayab-ghanti-demo-mr,gayab-ghanti-demo-od,gayab-ghanti-demo-pa,gayab-ghanti-demo-ta,gayab-ghanti-demo-te}
     url-template: /packs/{packId}/v{version}/pack.json
   features:
     echo: ${FEATURE_ECHO:false}

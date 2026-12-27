@@ -1,0 +1,193 @@
+/* Language and case sheets, and the case card on the start screen. Tokens only. */
+
+.wtp-lang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wtp-space-2);
+}
+
+.wtp-lang-option {
+  appearance: none;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: var(--wtp-space-2) var(--wtp-space-3);
+  border: 2px solid var(--wtp-cream-line);
+  border-radius: var(--wtp-radius-md);
+  background-color: var(--wtp-cream);
+  color: var(--wtp-plum);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.wtp-lang-option[aria-pressed='true'],
+.wtp-case-option[aria-pressed='true'] {
+  border-color: var(--wtp-lavender-btn);
+  background-color: var(--wtp-lavender-wash);
+}
+
+.wtp-lang-native {
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-lg);
+  font-weight: var(--wtp-weight-bold);
+  line-height: var(--wtp-leading-snug);
+}
+
+.wtp-lang-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wtp-space-2);
+  font-size: var(--wtp-text-xs);
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-lang-beta {
+  padding: 0 var(--wtp-space-2);
+  border: 1px solid var(--wtp-sandstone-deep);
+  border-radius: var(--wtp-radius-pill);
+  font-weight: var(--wtp-weight-semibold);
+}
+
+.wtp-picker-note {
+  margin: var(--wtp-space-3) 0 0;
+  font-size: var(--wtp-text-sm);
+  line-height: var(--wtp-leading-body);
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-case-pick {
+  appearance: none;
+  display: grid;
+  flex-shrink: 0;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--wtp-touch-lg);
+  padding: var(--wtp-space-3);
+  border: 1.5px solid var(--wtp-cream-line);
+  border-radius: var(--wtp-radius-md);
+  background-color: var(--wtp-paper);
+  color: var(--wtp-plum);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.wtp-case-pick-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-case-pick-number {
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-semibold);
+  color: var(--wtp-orange-ink);
+}
+
+.wtp-case-pick-title {
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-lg);
+  font-weight: var(--wtp-weight-bold);
+  line-height: var(--wtp-leading-snug);
+}
+
+.wtp-case-pick-hook {
+  font-size: var(--wtp-text-sm);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-case-pick-more {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-bold);
+  color: var(--wtp-lavender-ink);
+}
+
+.wtp-case-list {
+  display: grid;
+  gap: var(--wtp-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wtp-case-option {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: var(--wtp-space-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--wtp-space-2) var(--wtp-space-3);
+  border: 2px solid var(--wtp-cream-line);
+  border-radius: var(--wtp-radius-md);
+  background-color: var(--wtp-cream);
+  color: var(--wtp-plum);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* Locked cases stay readable: the text says how to open them. */
+.wtp-case-option:disabled {
+  border-style: dashed;
+  background-color: transparent;
+  cursor: default;
+}
+
+.wtp-case-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--wtp-lavender-wash);
+  color: var(--wtp-lavender-ink);
+  font-family: var(--wtp-font-display);
+  font-weight: var(--wtp-weight-bold);
+}
+
+.wtp-case-option[data-state='solved'] .wtp-case-mark {
+  background-color: var(--wtp-sage-wash);
+  color: var(--wtp-sage-ink);
+}
+
+.wtp-case-option[data-state='locked'] .wtp-case-mark {
+  background-color: transparent;
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-case-option-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wtp-case-option-title {
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-base);
+  font-weight: var(--wtp-weight-bold);
+  line-height: var(--wtp-leading-snug);
+}
+
+.wtp-case-option-hint {
+  font-size: var(--wtp-text-sm);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-plum-soft);
+}
+
+@media (min-width: 560px) {
+  .wtp-lang-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

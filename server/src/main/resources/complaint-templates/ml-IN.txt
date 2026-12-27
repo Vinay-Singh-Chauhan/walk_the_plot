@@ -1,0 +1,12 @@
+# Fixed complaint in Malayalam, used when the AI text fails our checks. See ComplaintTemplate for the keys.
+# Only these slots are filled: {date} {type} {place} {fix} {noteLine}; {note} only inside note.line.
+# Not yet checked by a native speaker.
+type.POTHOLE = റോഡിൽ ഒരു കുഴി
+type.GARBAGE = മാലിന്യക്കൂമ്പാരം
+type.STREETLIGHT = കേടായ ഒരു തെരുവുവിളക്ക്
+fix.POTHOLE = കുഴി നന്നാക്കണമെന്ന്
+fix.GARBAGE = മാലിന്യം നീക്കം ചെയ്യണമെന്ന്
+fix.STREETLIGHT = തെരുവുവിളക്ക് നന്നാക്കണമെന്ന്
+date.pattern = d MMMM yyyy
+note.line = കുറിപ്പ്: {note}.
+body = ബഹുമാനപ്പെട്ട സർ/മാഡം, {date}-ന് {type} കണ്ടു. സ്ഥലം: {place}. {noteLine} ദയവായി സ്ഥലം പരിശോധിച്ച് {fix} അഭ്യർത്ഥിക്കുന്നു. നന്ദി.

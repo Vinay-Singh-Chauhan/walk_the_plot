@@ -113,10 +113,10 @@ export function ComplaintScreen({
       return languages;
     }
     return [
-      { code: 'hi', label: t('complaint.languageHindi') },
-      { code: 'en', label: t('complaint.languageEnglish') },
+      { code: 'hi', label: 'हिन्दी' },
+      { code: 'en', label: 'English' },
     ];
-  }, [languages, t]);
+  }, [languages]);
 
   const initialLanguage = language ?? complaint?.language ?? languageOptions[0]?.code ?? t.locale;
   const [localLanguage, setLocalLanguage] = useState<ComplaintLanguage>(initialLanguage);

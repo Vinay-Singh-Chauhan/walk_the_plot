@@ -5,7 +5,6 @@ import type {
   LocalePack,
   MessageCatalog,
   MessageKey,
-  PlannedLocale,
   SupportedLocale,
   TranslationParams,
   Translator,
@@ -14,45 +13,32 @@ import type {
 export const DEFAULT_LOCALE: SupportedLocale = 'en';
 export const LOCALE_STORAGE_KEY = 'wtp.locale';
 
-/** All 12 target Indian languages for one-file catalog drop-ins. */
-export const PLANNED_LOCALES: readonly PlannedLocale[] = [
-  'en',
-  'hi',
-  'bn',
-  'ta',
-  'te',
-  'kn',
-  'ml',
-  'mr',
-  'gu',
-  'pa',
-  'or',
-  'as',
-] as const;
+function draft<TCode extends SupportedLocale>(code: TCode, nativeName: string, englishName: string): LocaleMeta<TCode> {
+  const packSlug = `gayab-ghanti-${code}`;
+  return { code, bcp47: `${code}-IN`, nativeName, englishName, beta: true, packSlug, direction: 'ltr' };
+}
 
-/** Metadata blueprint for all 12 planned languages. */
-export const PLANNED_LOCALE_METADATA: { readonly [K in PlannedLocale]: LocaleMeta<K> } = {
+/** English and Hindi come first, then the rest by English name. Texts beyond those two load when chosen. */
+export const LOCALE_METADATA: { readonly [K in SupportedLocale]: LocaleMeta<K> } = {
   en: enLocalePack.meta,
   hi: hiLocalePack.meta,
-  bn: { code: 'bn', bcp47: 'bn-IN', nativeName: 'বাংলা', packSlug: 'gayab-ghanti-bn', direction: 'ltr' },
-  ta: { code: 'ta', bcp47: 'ta-IN', nativeName: 'தமிழ்', packSlug: 'gayab-ghanti-ta', direction: 'ltr' },
-  te: { code: 'te', bcp47: 'te-IN', nativeName: 'తెలుగు', packSlug: 'gayab-ghanti-te', direction: 'ltr' },
-  kn: { code: 'kn', bcp47: 'kn-IN', nativeName: 'ಕನ್ನಡ', packSlug: 'gayab-ghanti-kn', direction: 'ltr' },
-  ml: { code: 'ml', bcp47: 'ml-IN', nativeName: 'മലയാളം', packSlug: 'gayab-ghanti-ml', direction: 'ltr' },
-  mr: { code: 'mr', bcp47: 'mr-IN', nativeName: 'मराठी', packSlug: 'gayab-ghanti-mr', direction: 'ltr' },
-  gu: { code: 'gu', bcp47: 'gu-IN', nativeName: 'ગુજરાતી', packSlug: 'gayab-ghanti-gu', direction: 'ltr' },
-  pa: { code: 'pa', bcp47: 'pa-IN', nativeName: 'ਪੰਜਾਬੀ', packSlug: 'gayab-ghanti-pa', direction: 'ltr' },
-  or: { code: 'or', bcp47: 'or-IN', nativeName: 'ଓଡ଼ିଆ', packSlug: 'gayab-ghanti-or', direction: 'ltr' },
-  as: { code: 'as', bcp47: 'as-IN', nativeName: 'অসমীয়া', packSlug: 'gayab-ghanti-as', direction: 'ltr' },
+  bn: draft('bn', 'বাংলা', 'Bengali'),
+  gu: draft('gu', 'ગુજરાતી', 'Gujarati'),
+  kn: draft('kn', 'ಕನ್ನಡ', 'Kannada'),
+  ml: draft('ml', 'മലയാളം', 'Malayalam'),
+  mr: draft('mr', 'मराठी', 'Marathi'),
+  od: draft('od', 'ଓଡ଼ିଆ', 'Odia'),
+  pa: draft('pa', 'ਪੰਜਾਬੀ', 'Punjabi'),
+  ta: draft('ta', 'தமிழ்', 'Tamil'),
+  te: draft('te', 'తెలుగు', 'Telugu'),
 };
 
-/** Built-in active locale codes shipped in this bundle. */
-export const SUPPORTED_LOCALES: readonly SupportedLocale[] = ['en', 'hi'] as const;
+export const SUPPORTED_LOCALES = Object.keys(LOCALE_METADATA) as readonly SupportedLocale[];
 
-export const LOCALE_METADATA: Readonly<Record<SupportedLocale, LocaleMeta<SupportedLocale>>> = {
-  en: enLocalePack.meta,
-  hi: hiLocalePack.meta,
-};
+/** Browsers call Odia `or`; Sarvam, and so this app, calls it `od`. */
+export function htmlLang(tag: string): string {
+  return tag.replace(/^od\b/, 'or');
+}
 
 export interface InitialLocaleInput {
   readonly query?: string | URLSearchParams | null;
@@ -73,7 +59,7 @@ export interface LocaleRegistry {
 }
 
 function normalizeTag(raw: string): string {
-  return raw.trim().replaceAll('_', '-').toLowerCase();
+  return raw.trim().replaceAll('_', '-').toLowerCase().replace(/^or\b/, 'od');
 }
 
 function extractQueryLocale(query: string | URLSearchParams | null | undefined): string | null {
@@ -276,6 +262,17 @@ export function createLocaleRegistry(
     createTranslator,
     pickInitialLocale,
   };
+}
+
+/** The language the person wants, whether or not its texts are loaded yet. */
+export function wantedLocale(input: InitialLocaleInput = readBrowserCandidates()): SupportedLocale {
+  const candidates = [extractQueryLocale(input.query), input.storage, input.navigator].flat();
+  for (const candidate of candidates) {
+    const code = candidate ? normalizeTag(candidate).split('-')[0] : undefined;
+    const match = SUPPORTED_LOCALES.find((supported) => supported === code);
+    if (match) return match;
+  }
+  return DEFAULT_LOCALE;
 }
 
 export const defaultLocaleRegistry: LocaleRegistry = createLocaleRegistry([enLocalePack, hiLocalePack], DEFAULT_LOCALE);

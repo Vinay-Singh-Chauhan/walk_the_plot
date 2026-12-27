@@ -123,7 +123,7 @@ public class WalkModuleFixture {
     }
 
     public StartWalk.StartedWalk start(boolean demo) {
-        return startWalk.handle(new StartWalk.Command(demo, Optional.empty()));
+        return startWalk.handle(new StartWalk.Command(demo, Optional.empty(), Optional.empty()));
     }
 
     public SubmitVoiceAnswer.Command voice(StartWalk.StartedWalk walk, ClientAnswerId id, BeatId beat) {

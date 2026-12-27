@@ -1,0 +1,5 @@
+{
+  "about": "Order matters: finishing a case opens the next one. Text lives in <language>/<case>.json; en is the master.",
+  "cases": ["gayab-ghanti", "ulti-ghadi", "sookha-fawwara", "laal-chhatri", "aakhri-chiraag"],
+  "demo": "gayab-ghanti"
+}

@@ -4,6 +4,7 @@ import com.walktheplot.shared.domain.BeatId;
 import com.walktheplot.shared.domain.EvaluatorType;
 import com.walktheplot.shared.domain.Language;
 import com.walktheplot.walk.application.port.out.ContentCatalog;
+import com.walktheplot.walk.domain.CaseId;
 import com.walktheplot.walk.domain.StoryPack;
 import java.util.List;
 import java.util.Optional;
@@ -22,6 +23,11 @@ public class FixedCatalog implements ContentCatalog {
     @Override
     public Optional<StoryPack> current(Language language, boolean demo) {
         return packs.stream().filter(p -> p.language().equals(language)).findFirst();
+    }
+
+    @Override
+    public Optional<StoryPack> ofCase(CaseId caseId, Language language, boolean demo) {
+        return current(language, demo).filter(p -> p.packId().startsWith(caseId + "-"));
     }
 
     @Override

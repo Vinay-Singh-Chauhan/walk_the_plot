@@ -328,7 +328,7 @@ Every path starts with `/api/v1`. Private calls send the walk token in `X-Walk-T
 
 | Method and path | Success | Important failures |
 | --- | --- | --- |
-| `POST /walks` | 201: walk ID, token, pack URL | 429 |
+| `POST /walks` | 201: walk ID, token, pack URL | 400, 429 |
 | `POST /walks/{id}/answers` | 200: answer result | 400, 401, 409, 413, 415, 429 |
 | `POST /walks/{id}/answers/tap` | 200: answer result | 400, 401, 409 |
 | `GET /walks/{id}/answers/{answerId}/echo` | 200: audio, or 204: use recorded clue | 401, 404 |
@@ -339,6 +339,8 @@ Every path starts with `/api/v1`. Private calls send the walk token in `X-Walk-T
 | `GET /reports?bbox=` | 200: at most 200 public reports | 400, 429 |
 | `POST /walks/{id}/handoff` (P1) | 201: one-use code, valid 24 hours | 401, 429 |
 | `POST /handoffs/redeem` (P1) | 200: token limited to that walk | 404, 429 |
+
+**Cases and languages.** `POST /walks` takes two optional fields. `language` is a BCP 47 tag; `case` is a case ID such as `ulti-ghadi`. Without them the server plays its default language and the first case, so older app versions keep working. A pack ID is `<case>-<language code>`, for example `ulti-ghadi-ta`. The order of cases, and which one is open, live in the app: finishing a case opens the next one on that device. There is no login, so the server does not check the order; a locked case is a nudge, not a secret.
 
 The echo and handoff paths are technical additions to the product document.
 
@@ -380,6 +382,8 @@ The address above is a placeholder until we have a domain. Never return a stack 
 - Every audio file has a caption, duration and SHA-256 checksum.
 - Every STREET question has clips for all four clue keys.
 - A published version never changes. Fixes create a new version.
+- Voiced languages are the 11 that Bulbul speaks: English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia (`od-IN`, as Sarvam writes it), Punjabi, Tamil and Telugu.
+- Text in a language stays marked Beta in the app until a native speaker has approved its clips.
 
 ## Web and Android app
 

@@ -1,0 +1,23 @@
+{
+  "stop_1": "Kyun ruke? Koi baat nahi, main yahin hoon. Traffic dekh lo.",
+  "stop_2": "Kya tumhe chai ki dukan dikhi? Koi jaldi nahi. Jab taiyar ho jao, tab chalna.",
+  "stop_3": "Ek chhota sa break lena sahi hai. Yeh case kahin nahi bhag raha.",
+  "stop_4": "Tumhare kadam ruk gaye hain. Agar tum paar kar rahe ho, to pehle apna dhyan rakho.",
+  "stop_5": "Main pause par hoon. Gehri saans lo, charo aur dekho, phir hum aage badhenge.",
+  "stop_6": "Detective ki diary abhi bhi khuli hai. Jab chaho agla kadam uthao.",
+  "filler_1": "Hmm, ruko, mujhe file check karne do.",
+  "filler_2": "Sach mein? Ek second, main ise likh leti hoon.",
+  "filler_3": "Maine sun liya. Mujhe kadiyan jodne do.",
+  "filler_4": "Dilchasp. Mujhe ek pal do.",
+  "filler_5": "Theek hai, main apna dimag chalu kar rahi hoon.",
+  "safety_1": "Pehle traffic, phir Tara. Ek earbud lagao, ya volume kam rakho. Screen dekhte hue mat chalna.",
+  "safety_confirm": "Bahut achha. Yeh app emergency ke liye nahi hai. Jaani-pehchani sadak par chalo. Chalo shuru karte hain.",
+  "retry_1": "Shayad koi car bahut shor kar rahi thi. Ek baar aur bolo, main sun rahi hoon.",
+  "retry_2": "Main samajh nahi payi. Bas itna kaho: gaddha, kachra, light, ya saaf.",
+  "needs_tap_1": "Koi baat nahi. Agar awaaz nahi, to ungli se kaam chalao. Neeche koi button chuno.",
+  "tap_pothole": "Gaddha note kar liya. Chalo aage badhte hain.",
+  "tap_garbage": "Kachra note kar liya. Chalo aage badhte hain.",
+  "tap_streetlight": "Tooti light note kar li. Chalo aage badhte hain.",
+  "tap_clear": "Sadak saaf hai. Note kar liya.",
+  "end_early": "Theek hai, aaj hum yahin rukte hain. Maine tumhare notes save kar liye hain. Phir milenge."
+}

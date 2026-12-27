@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { CASE_IDS } from '../cases/index.ts';
+import { unflatten } from './loadLocale.ts';
 import {
-  PLANNED_LOCALES,
-  PLANNED_LOCALE_METADATA,
+  LOCALE_METADATA,
   SUPPORTED_LOCALES,
   createLocaleRegistry,
   createTranslator,
@@ -11,8 +14,11 @@ import {
   getLocaleMeta,
   hiCatalog,
   hiLocalePack,
+  htmlLang,
+  loadLocale,
   pickInitialLocale,
   resolveLocale,
+  wantedLocale,
 } from './index.ts';
 import type { ClueKey, LocalePack, MessageCatalog, Outcome, ProblemType, ReportStatus } from './index.ts';
 
@@ -91,20 +97,50 @@ describe('i18n catalogs', () => {
     expect(hiCatalog.tapAnswer.choices.GARBAGE.label).toBe('Kachra');
     expect(hiCatalog.tapAnswer.choices.STREETLIGHT.label).toBe('Light band');
     expect(hiCatalog.tapAnswer.choices.CLEAR.label).toBe('Raasta saaf');
-    expect(hiCatalog.caseClosed.closingLine).toBe('Cheezein ek din mein nahi toot-ti. Hum dekhna band kar dete hain.');
+    expect(hiCatalog.cases['gayab-ghanti'].closing).toBe(
+      'Cheezein ek din mein nahi toot-ti. Hum dekhna band kar dete hain.',
+    );
   });
 
-  it('defines metadata blueprints for all 12 planned Indian languages', () => {
-    expect(PLANNED_LOCALES).toEqual(['en', 'hi', 'bn', 'ta', 'te', 'kn', 'ml', 'mr', 'gu', 'pa', 'or', 'as']);
-    for (const code of PLANNED_LOCALES) {
-      const meta = PLANNED_LOCALE_METADATA[code];
-      expect(meta.code).toBe(code);
-      expect(meta.bcp47.length).toBeGreaterThanOrEqual(5);
+  it('offers the 11 languages that Tara can speak, with a Beta tag until a native speaker approves', () => {
+    expect(SUPPORTED_LOCALES).toEqual(['en', 'hi', 'bn', 'gu', 'kn', 'ml', 'mr', 'od', 'pa', 'ta', 'te']);
+    for (const code of SUPPORTED_LOCALES) {
+      const meta = LOCALE_METADATA[code];
+      expect(meta.bcp47).toBe(`${code}-IN`);
       expect(meta.nativeName.trim().length).toBeGreaterThan(0);
-      expect(meta.packSlug).toContain(code);
-      expect(meta.direction).toBe('ltr');
+      expect(meta.beta).toBe(code !== 'en' && code !== 'hi');
     }
-    expect(SUPPORTED_LOCALES).toEqual(['en', 'hi']);
+    expect(htmlLang('od-IN')).toBe('or-IN');
+    expect(htmlLang('ta-IN')).toBe('ta-IN');
+  });
+
+  it.each(SUPPORTED_LOCALES.filter((code) => code !== 'en' && code !== 'hi'))(
+    '%s has every text, with the same placeholders, in its own script',
+    (code) => {
+      const flat = JSON.parse(readFileSync(resolve(`src/i18n/locales/${code}.json`), 'utf8')) as Record<string, string>;
+      expect(Object.keys(flat).sort()).toEqual([...enEntries.keys()].sort());
+      for (const [key, text] of Object.entries(flat)) {
+        expect(text.trim(), key).not.toBe('');
+        expect(extractPlaceholders(text), `${code}:${key}`).toEqual(extractPlaceholders(enEntries.get(key) as string));
+      }
+      const catalog = unflatten(flat);
+      const titles = CASE_IDS.map((id) => catalog.cases[id].title);
+      expect(new Set(titles).size).toBe(CASE_IDS.length);
+      expect(titles.join(''), 'no Latin letters in case titles').not.toMatch(/[A-Za-z]/);
+    },
+  );
+
+  it('loads a language only when it is wanted', async () => {
+    expect(getCatalog('ta-IN')).toBe(enCatalog);
+    expect(await loadLocale('ta')).toBe(true);
+    expect(createTranslator('ta-IN').meta).toMatchObject({ code: 'ta', bcp47: 'ta-IN', beta: true });
+    expect(await loadLocale('xx')).toBe(false);
+  });
+
+  it('knows the wanted language before its texts are loaded', () => {
+    expect(wantedLocale({ query: '?lang=te', storage: 'hi', navigator: ['en-IN'] })).toBe('te');
+    expect(wantedLocale({ query: null, storage: null, navigator: ['or-IN', 'en'] })).toBe('od');
+    expect(wantedLocale({ query: null, storage: null, navigator: ['fr-FR'] })).toBe('en');
   });
 });
 
@@ -115,7 +151,7 @@ describe('locale registry and resolution', () => {
     expect(resolveLocale('HI')).toBe('hi');
     expect(resolveLocale('en-IN')).toBe('en');
     expect(resolveLocale('en-US')).toBe('en');
-    expect(resolveLocale('ta-IN')).toBe('en');
+    expect(resolveLocale('ur-IN')).toBe('en');
     expect(resolveLocale('')).toBe('en');
     expect(resolveLocale(undefined)).toBe('en');
     expect(resolveLocale(null)).toBe('en');
@@ -124,9 +160,9 @@ describe('locale registry and resolution', () => {
   it('returns the right catalog and metadata with fallback', () => {
     expect(getCatalog('hi-IN')).toBe(hiCatalog);
     expect(getCatalog('en-IN')).toBe(enCatalog);
-    expect(getCatalog('ta-IN')).toBe(enCatalog);
+    expect(getCatalog('ur-IN')).toBe(enCatalog);
     expect(getLocaleMeta('hi-IN').bcp47).toBe('hi-IN');
-    expect(getLocaleMeta('ta-IN').code).toBe('en');
+    expect(getLocaleMeta('ur-IN').code).toBe('en');
   });
 
   it('interpolates count, meters, date, and type parameters', () => {
@@ -175,7 +211,7 @@ describe('locale registry and resolution', () => {
 
     expect(
       pickInitialLocale({
-        query: '?lang=ta-IN',
+        query: '?lang=ur-IN',
         storage: null,
         navigator: ['fr-FR', 'hi-IN'],
       }),
@@ -185,12 +221,12 @@ describe('locale registry and resolution', () => {
       pickInitialLocale({
         query: null,
         storage: null,
-        navigator: ['ta-IN', 'bn-IN'],
+        navigator: ['ur-IN', 'bn-IN'],
       }),
     ).toBe('en');
 
     expect(pickInitialLocale('hi-IN')).toBe('hi');
-    expect(pickInitialLocale('?lang=ta-IN')).toBe('en');
+    expect(pickInitialLocale('?lang=ur-IN')).toBe('en');
   });
 
   it('accepts adding a new locale pack without changing component code', () => {
@@ -206,7 +242,7 @@ describe('locale registry and resolution', () => {
       },
     };
     const taPack: LocalePack<'ta'> = {
-      meta: PLANNED_LOCALE_METADATA.ta,
+      meta: LOCALE_METADATA.ta,
       catalog: taCatalog,
     };
 

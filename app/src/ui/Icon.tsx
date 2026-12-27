@@ -24,7 +24,8 @@ export type IconName =
   | 'globe'
   | 'qr'
   | 'arrow-left'
-  | 'palette';
+  | 'palette'
+  | 'lock';
 
 export interface IconProps {
   name: IconName;
@@ -151,6 +152,12 @@ const iconPaths: Readonly<Record<IconName, ReactElement>> = {
     </>
   ),
   'arrow-left': <path d="M19 12H5.5M11.5 5.5 5 12l6.5 6.5" />,
+  lock: (
+    <>
+      <rect x="5" y="11" width="14" height="9" rx="2.5" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </>
+  ),
   palette: (
     <>
       <path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.5 0 2-1 1.6-2.1-.5-1.5.3-2.9 2-2.900h2.100a2.8 2.8 0 0 0 2.8-2.800C20.5 7.3 16.7 3.5 12 3.500Z" />

@@ -1,0 +1,374 @@
+{
+  "packId": "aakhri-chiraag-en",
+  "version": 1,
+  "title": "The Last Lantern",
+  "language": "en-IN",
+  "mode": "STREET_STORY",
+  "evaluator": "STREET",
+  "firstBeat": "B1",
+  "beats": [
+    {
+      "id": "B1",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B1.mp3",
+        "caption": "Assistant, sit down for a moment. No, wait, do not sit. Walk. This is Tara, and this is the last page of my diary. Four letters have come to my office. No name, no stamp. Every letter has only one line. Tonight, a lantern will burn in this lane. And every night, a lantern really burns there. A small one, with a yellow flame. Somebody wants to show me something. This time, I am not the detective. I am the one being called.",
+        "durationMs": 32366,
+        "sha256": "c079969dfeb743f948adab1ac744efd2926dcde3be6679b261ede23d02839fe6"
+      },
+      "next": "B2"
+    },
+    {
+      "id": "B2",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B2.mp3",
+        "caption": "I put the four letters on my table. The first one smells of brass polish. The second is written on a school notebook page. The third has a time written on it, correct to the minute. The fourth has a round mark, from a cup of tea. Does something sound familiar? Do not say it yet. A good detective walks first, and speaks later. The first lantern was in a lane just like this one. Look ahead for me.",
+        "durationMs": 25731,
+        "sha256": "c8dd7f49a4330fe287435ba74fe6792ef2dac70640d8709e70fe3a3bfd05a215"
+      },
+      "next": "Q1"
+    },
+    {
+      "id": "Q1",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q1.mp3",
+        "caption": "Why would someone light a lantern here? How is the road ahead?",
+        "durationMs": 4598,
+        "sha256": "0f0a3ee62271122d33762ca61091e99d1c2a537182088ef9be35af4e68ca7aa6"
+      },
+      "next": "B3",
+      "question": "Why would someone light a lantern here? How is the road ahead?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q1_pothole_1.mp3",
+            "caption": "A pothole. So the lantern was a warning. Someone loves these feet more than the road does.",
+            "durationMs": 6348,
+            "sha256": "1be83e2204d9d940c00dbf012ddcb18f2eef1d6090eaab68b09a6e9fe089028b"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q1_garbage_1.mp3",
+            "caption": "Garbage. Somebody wanted light to fall on what we all avoid. A brave idea.",
+            "durationMs": 6687,
+            "sha256": "5d15ba33aa2a8372096a0433e6796dd479f632f6aaed859ecf5834caa6183eab"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q1_streetlight_1.mp3",
+            "caption": "The light is out. So the lantern was filling an empty place. As simple as that.",
+            "durationMs": 5329,
+            "sha256": "e4d98f4b95173470ee63a26774bb70765020e2a3693fd4097653e830609dd299"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q1_clear_1.mp3",
+            "caption": "All clear? Then the lantern is not about trouble. Now that is a real puzzle.",
+            "durationMs": 5721,
+            "sha256": "ee1a984843f27b84ff263838869d946bcd6533a493df5eaa2fcc53b08e2698c7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B3",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B3.mp3",
+        "caption": "Yes. I thought so. I went to all four lanes in the daytime. In the first lane, the road was broken. In the second, garbage had been lying for weeks. In the third, the lamp was dead. And the fourth lane? The fourth was perfectly clean. I stood there, confused. Then a small boy told me. It was bad here too, he said. Then someone reported it, and they came. The lantern was not marking trouble. It was saying thank you.",
+        "durationMs": 27585,
+        "sha256": "44719f3f3300a8ef956bc2fd9880dc60dc8bb4dbcfbc76359cf69fe7d0072e73"
+      },
+      "next": "Q2"
+    },
+    {
+      "id": "Q2",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q2.mp3",
+        "caption": "A lantern is only needed where it is dark. How is the light around you?",
+        "durationMs": 5486,
+        "sha256": "0ffc6c2a62948b87cdaed87d8464d067916586a0dce6eab2172f0779f18cbe95"
+      },
+      "next": "B4",
+      "question": "A lantern is only needed where it is dark. How is the light around you?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q2_pothole_1.mp3",
+            "caption": "A pothole here too. You found it before I did. I am only writing now.",
+            "durationMs": 5224,
+            "sha256": "6b31fd8de75148a10ad595224bb45602442a949391c90ae46240a54af157f07b"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q2_garbage_1.mp3",
+            "caption": "Garbage again. You did not cover your eyes. You told me. That is the difference.",
+            "durationMs": 6844,
+            "sha256": "04e52cd2dcd276991da394817366ab188fbc8bc02c6d76cb34270b3a5aadc4a3"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q2_streetlight_1.mp3",
+            "caption": "It is dark. You know, one voice can light a lamp. Yours just did.",
+            "durationMs": 5224,
+            "sha256": "41e0faa5e964f887454fbc8ea48c1015de705f1ab4838f04309d999d37e72aea"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q2_clear_1.mp3",
+            "caption": "Well lit. Somebody, somewhere, once cared enough to speak. We never learn their names.",
+            "durationMs": 6687,
+            "sha256": "f4d2088d1decafe7fc412caa2dccd55ef5e6a1aebaa90778b717e77ae88b689d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B4",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B4.mp3",
+        "caption": "I will add that. Last night I waited in the lane, behind a neem tree. At nine, I heard footsteps. Not one person. Four. An old man with a torch. A girl with a school bag. A lady with a notebook. And a tired man carrying a kettle. They lit the lantern together. Then they stood around it, quietly. The girl said, do you think she will bring the new one? The new one, assistant. Whom did she mean?",
+        "durationMs": 27585,
+        "sha256": "93eb81e9eb9c485782eb1b52e2bfc5a3dd88d020ed882fd7b133efdabe85e31f"
+      },
+      "next": "Q3"
+    },
+    {
+      "id": "Q3",
+      "type": "QUESTION",
+      "audio": {
+        "file": "audio/Q3.mp3",
+        "caption": "One last time, be my eyes. What do you see around you?",
+        "durationMs": 4676,
+        "sha256": "4d249e88d0fe84bf9cf255d3d2a6df4ef52b1496e487ed189f329e40aef90903"
+      },
+      "next": "B5",
+      "question": "One last time, be my eyes. What do you see around you?",
+      "clues": {
+        "POTHOLE": [
+          {
+            "file": "audio/q3_pothole_1.mp3",
+            "caption": "A pothole. Noted, detective. Did I say detective? We will talk about that soon.",
+            "durationMs": 6687,
+            "sha256": "ef6349b747beb1cf21b2600385c6fedc04c41eb4a555cdfc44098d47b9c5b0a1"
+          }
+        ],
+        "GARBAGE": [
+          {
+            "file": "audio/q3_garbage_1.mp3",
+            "caption": "Garbage. Noted, and it goes in the file. Your eyes are sharper than my glasses.",
+            "durationMs": 6034,
+            "sha256": "5970f6db0009422e982b0829b6ab191906d5203f96a4556d3d369458b785560d"
+          }
+        ],
+        "STREETLIGHT": [
+          {
+            "file": "audio/q3_streetlight_1.mp3",
+            "caption": "A dead lamp. Noted. Every dark corner that you name becomes a little less dark.",
+            "durationMs": 7236,
+            "sha256": "4d96d0e598144305d48d8014c6f82746c563110d415a3ccdba9e0f36b7656029"
+          }
+        ],
+        "CLEAR": [
+          {
+            "file": "audio/q3_clear_1.mp3",
+            "caption": "All clear. Enjoy it for a moment. This is what we were walking for.",
+            "durationMs": 4676,
+            "sha256": "e0efd054c305649c0b392a45847f0058b606f3de3dc8799089c45762a6ff39a4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B5.mp3",
+        "caption": "Beautiful. You do not even wait for me now. You look, and you say it. On the first day, you walked past things. We all did. I came out from behind the tree. Ramu Kaka laughed first. Meenu clapped. Kamala Aunty checked her watch and said, you are four minutes late. Salim Bhai poured me a cup of tea. And on the ground, beside the lantern, lay a fifth letter. It was not for me. It had your name on it.",
+        "durationMs": 27742,
+        "sha256": "9688237e4f4bad5822c214c3c0e82d023d19d5d74c7b18f37b44cc3e7beb3387"
+      },
+      "next": "B6"
+    },
+    {
+      "id": "B6",
+      "type": "NARRATION",
+      "audio": {
+        "file": "audio/B6.mp3",
+        "caption": "Case solved, and this was the biggest one. The four of them had each fixed one thing, alone. The bell. The clock. The water. The drain. Then they found each other. And they understood something. Four people cannot watch a whole city. So they lit lanterns, and they looked for people who see. The letter says this. Dear assistant, you noticed. You said it aloud. You did not look away. From today, you are one of us.",
+        "durationMs": 29806,
+        "sha256": "d495ca30f8bda1cc4001f7027e3dfeb0865e538d3e04a35100ae0174885742e9"
+      },
+      "next": "B7"
+    },
+    {
+      "id": "B7",
+      "type": "ENDING",
+      "audio": {
+        "file": "audio/B7.mp3",
+        "caption": "Stop and listen. A street does not need one great detective. It needs many people who look. That was the last secret in my diary. Your final report is ready as a draft. Check it, and send it if it is right. You can walk any case again, on any street. Every street has its own story. I will be in your ear, whenever you call. Goodbye for now, detective. Yes, you heard me. Not assistant. Detective.",
+        "durationMs": 30537,
+        "sha256": "1ad8a653c320b06f520b78fefbee0c183610fee779168104ecf4859a15601f0b"
+      }
+    }
+  ],
+  "lines": {
+    "stop": [
+      {
+        "file": "audio/stop_1.mp3",
+        "caption": "Why did you stop? No problem, I am right here. Watch the traffic.",
+        "durationMs": 4598,
+        "sha256": "bce6a3c7e56c4e528aee07a669262c9d81d3ac1eb35ec94fa58316cbf9936577"
+      },
+      {
+        "file": "audio/stop_2.mp3",
+        "caption": "Did you spot a tea stall? No hurry. Walk when you are ready.",
+        "durationMs": 4127,
+        "sha256": "02bf616c16f82ca859972cae9f77d7d97f2f133064bf5245ff8f2a2dcbfd7f1a"
+      },
+      {
+        "file": "audio/stop_3.mp3",
+        "caption": "A small break is only fair. This case is not running away.",
+        "durationMs": 4754,
+        "sha256": "f511566d987e29390ba415b1441c8d12c2febbe2999ce3974ccec0abf0c3c553"
+      },
+      {
+        "file": "audio/stop_4.mp3",
+        "caption": "Your steps have stopped. If you are crossing, look after yourself first.",
+        "durationMs": 4441,
+        "sha256": "d38445bd3c1d08c72911d70f0b54b34dc2077b94ce379a8e19b0f2de8c66c591"
+      },
+      {
+        "file": "audio/stop_5.mp3",
+        "caption": "I am on pause. Breathe, look around, then we will go on.",
+        "durationMs": 5564,
+        "sha256": "fe4cb31890c21c4d66aa2172575e38aeee8a833bb55d4a4c580146e9f410d7e2"
+      },
+      {
+        "file": "audio/stop_6.mp3",
+        "caption": "The detective's diary is still open. Take the next step when you like.",
+        "durationMs": 4833,
+        "sha256": "b18423e1372926057336f1c66762c59ef91b80cfc28b70f92cbdeb7448222cc6"
+      }
+    ],
+    "thinking": [
+      {
+        "file": "audio/filler_1.mp3",
+        "caption": "Hmm, wait, let me check the file.",
+        "durationMs": 3553,
+        "sha256": "9ec37b197ef772988257f0733a9e681c19fd8e6fc7d60e7cbbe03e93f4e904a0"
+      },
+      {
+        "file": "audio/filler_2.mp3",
+        "caption": "Really? One second, let me write that down.",
+        "durationMs": 3474,
+        "sha256": "a2e0f3ccc87634a9c03e3f356143e60ef8e48d9c6098da1bddc499111780c4f1"
+      },
+      {
+        "file": "audio/filler_3.mp3",
+        "caption": "I heard you. Let me join the dots.",
+        "durationMs": 2926,
+        "sha256": "0fd62b8872915eb38528fbba71b56aab0d6a30aee58832a67928457d2275c59b"
+      },
+      {
+        "file": "audio/filler_4.mp3",
+        "caption": "Interesting. Give me a moment, assistant.",
+        "durationMs": 2847,
+        "sha256": "0fdfd745ce044eb00da7823be3ba5400ab5549f673c9b6954a0500980fb8e73c"
+      },
+      {
+        "file": "audio/filler_5.mp3",
+        "caption": "All right, I am switching on my brain.",
+        "durationMs": 2847,
+        "sha256": "0e81e8f77bc32d14668ba008ce69fd1ef769533d1e8f34c0749e451c69c3a44a"
+      }
+    ],
+    "safety": [
+      {
+        "file": "audio/safety_1.mp3",
+        "caption": "Traffic first, Tara second. Use one earbud, or keep the volume low. Do not walk while looking at the screen.",
+        "durationMs": 7784,
+        "sha256": "16617ae5c06a21ae083a1b885b73017cc637dc355e117cfd89ebdfa2dc6bab62"
+      },
+      {
+        "file": "audio/safety_confirm.mp3",
+        "caption": "Very good. This app is not for emergencies. Walk on a street you know. Let us begin.",
+        "durationMs": 6034,
+        "sha256": "d2d4fc05b0dc700086c05b278a8dc58ada5c523728b139ce8f19cff9daf9cfda"
+      }
+    ],
+    "retry": [
+      {
+        "file": "audio/retry_1.mp3",
+        "caption": "Maybe a car was too loud. Say it once more, I am listening.",
+        "durationMs": 4833,
+        "sha256": "05ea41dde49c017cf5105ea4f18893d949fa446126623395331a09a3e71d384f"
+      },
+      {
+        "file": "audio/retry_2.mp3",
+        "caption": "I did not catch that. Just say: pothole, garbage, light, or clear.",
+        "durationMs": 5146,
+        "sha256": "8692b6023bf77129d778b5661ef09a1778cab6d351883e6800a2349f8ab0921a"
+      },
+      {
+        "file": "audio/needs_tap_1.mp3",
+        "caption": "Never mind. If not your voice, then your finger. Pick a button below.",
+        "durationMs": 4362,
+        "sha256": "c6118be64126636fedccaba9a383293dac7637a4d3dd79c61a70045190207d15"
+      }
+    ],
+    "tapPrompt": [
+      {
+        "file": "audio/tap_pothole.mp3",
+        "caption": "Pothole noted. Let us move on.",
+        "durationMs": 2586,
+        "sha256": "398570ada50160b65fc4662c6ab66ae78e9f8e22e0cabafc68a573c3c998a79f"
+      },
+      {
+        "file": "audio/tap_garbage.mp3",
+        "caption": "Garbage noted. Let us move on.",
+        "durationMs": 3004,
+        "sha256": "942408279252318829a60fd77df963be0b6587623b5a6b778a32e9133c55416c"
+      },
+      {
+        "file": "audio/tap_streetlight.mp3",
+        "caption": "Broken light noted. Let us move on.",
+        "durationMs": 3082,
+        "sha256": "c158abe65ef99155a6763928b2baff806d8c70a2f54bf9440184b34b67bd928c"
+      },
+      {
+        "file": "audio/tap_clear.mp3",
+        "caption": "The road is clear. Noted.",
+        "durationMs": 2508,
+        "sha256": "d99b979cfeaa8dfe7c3c848c2d4658081eeffba58e5a384328ad00c43974482c"
+      }
+    ]
+  },
+  "sfx": {
+    "chime": {
+      "file": "sfx/chime.wav",
+      "durationMs": 450,
+      "sha256": "9598b08c21258e23ed2e06969f36c23dce456cf909ddabb3bdb712860442dddc"
+    },
+    "bell": {
+      "file": "sfx/bell.wav",
+      "durationMs": 1200,
+      "sha256": "8da8c02893a6b7f0c86320611755c369f2fe9c093610b63f4287dbd1aedbc943"
+    },
+    "footsteps": {
+      "file": "sfx/footsteps.wav",
+      "durationMs": 2000,
+      "sha256": "b0b7d042772f014e9b927fb7a71de28fa311994552439dca350534a7983f2186"
+    }
+  }
+}

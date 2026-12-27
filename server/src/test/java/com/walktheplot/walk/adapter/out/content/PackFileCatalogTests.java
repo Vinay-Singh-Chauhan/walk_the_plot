@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.walktheplot.shared.domain.BeatId;
 import com.walktheplot.shared.domain.EvaluatorType;
 import com.walktheplot.shared.domain.Language;
+import com.walktheplot.walk.domain.CaseId;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -32,7 +33,7 @@ class PackFileCatalogTests {
         assertThat(catalog.current(HINDI, true).orElseThrow().packId()).isEqualTo("gayab-ghanti-demo-hi");
         assertThat(catalog.find("sample-hi", 1)).isPresent();
         assertThat(catalog.find("sample-hi", 2)).isEmpty();
-        assertThat(catalog.current(new Language("ta-IN"), false)).isEmpty();
+        assertThat(catalog.current(new Language("ur-IN"), false)).isEmpty();
         assertThat(catalog.publicUrl(story)).isEqualTo("/packs/gayab-ghanti-hi/v1/pack.json");
     }
 
@@ -55,6 +56,21 @@ class PackFileCatalogTests {
         assertThat(chosen.packId()).isEqualTo("alpha-ta");
         assertThat(chosen.version()).isEqualTo(2);
         assertThat(chosen.questions()).isEmpty();
+    }
+
+    @Test
+    void a_case_is_found_by_its_pack_id_and_a_demo_falls_back_to_the_full_story(@TempDir Path dir) throws IOException {
+        write(dir, "a/v1", pack("bell-ta", 1, "ta-IN"));
+        write(dir, "a/v2", pack("bell-ta", 2, "ta-IN"));
+        write(dir, "b/v1", pack("bell-demo-ta", 1, "ta-IN"));
+        write(dir, "c/v1", pack("clock-ta", 1, "ta-IN"));
+        var catalog = new PackFileCatalog(resolver, dir.toUri().toString(), List.of(), List.of(), TEMPLATE);
+        var tamil = new Language("ta-IN");
+
+        assertThat(catalog.ofCase(new CaseId("bell"), tamil, false).orElseThrow().version()).isEqualTo(2);
+        assertThat(catalog.ofCase(new CaseId("bell"), tamil, true).orElseThrow().packId()).isEqualTo("bell-demo-ta");
+        assertThat(catalog.ofCase(new CaseId("clock"), tamil, true).orElseThrow().packId()).isEqualTo("clock-ta");
+        assertThat(catalog.ofCase(new CaseId("clock"), HINDI, false)).isEmpty();
     }
 
     @Test

@@ -253,10 +253,28 @@ class WalkApiContractTests {
         assertThat(hindi.json().get("language").asText()).isEqualTo("hi-IN");
 
         // The contract lists these 400s, so call() also checks the status against openapi.yaml.
-        for (var bad : List.of(new String[] {"bn-IN", "LANGUAGE_NOT_AVAILABLE"},
+        for (var bad : List.of(new String[] {"ur-IN", "LANGUAGE_NOT_AVAILABLE"},
             new String[] {"hindi", "LANGUAGE_INVALID"})) {
             assertProblem(call("post", "/walks", post("/api/v1/walks").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"language\":\"" + bad[0] + "\"}")), 400, bad[1]);
+        }
+    }
+
+    @Test
+    void a_walk_may_name_its_case_in_any_voiced_language() throws Exception {
+        for (String language : List.of("en", "hi", "bn", "gu", "kn", "ml", "mr", "od", "pa", "ta", "te")) {
+            for (String story : List.of("gayab-ghanti", "ulti-ghadi", "sookha-fawwara", "laal-chhatri",
+                "aakhri-chiraag")) {
+                Reply reply = call("post", "/walks", post("/api/v1/walks").contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"case\":\"" + story + "\",\"language\":\"" + language + "-IN\"}"));
+                assertThat(reply.status()).isEqualTo(201);
+                assertThat(reply.json().get("packId").asText()).isEqualTo(story + "-" + language);
+            }
+        }
+        for (var bad : List.of(new String[] {"no-such-case", "CASE_NOT_AVAILABLE"},
+            new String[] {"../secrets", "CASE_INVALID"})) {
+            assertProblem(call("post", "/walks", post("/api/v1/walks").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"case\":\"" + bad[0] + "\"}")), 400, bad[1]);
         }
     }
 

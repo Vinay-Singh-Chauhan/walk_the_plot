@@ -18,8 +18,8 @@ final class WalkApiModels {
     private WalkApiModels() {
     }
 
-    /** WalkStartRequest. language is optional; the server default applies when it is missing. */
-    record StartWalkRequest(Boolean demo, String language) {
+    /** WalkStartRequest. Everything is optional: the default language and the first case apply. */
+    record StartWalkRequest(Boolean demo, String language, @JsonProperty("case") String caseId) {
     }
 
     /** TapAnswer. Plain strings, checked by hand so every bad value is a 400 with a clear code. */
