@@ -1,5 +1,35 @@
 /* Case closed screen — strictly uses --wtp-* design tokens */
 
+/* While the lamps light up there is no card, so the street also keeps its full height. */
+.wtp-closed--ending .wtp-shell-dock {
+  display: none;
+}
+
+.wtp-shell-dock:has(.wtp-closed-dock) {
+  animation: wtp-closed-in var(--wtp-duration-slow) var(--wtp-ease-out);
+}
+
+@keyframes wtp-closed-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The evening gets lighter with every lamp; "plum-deep" is dark in all four looks. */
+.wtp-closed-night {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--wtp-plum-deep);
+  transition: opacity var(--wtp-duration-slow) var(--wtp-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wtp-shell-dock:has(.wtp-closed-dock) {
+    animation: none;
+  }
+}
+
 .wtp-closed-topbar {
   display: flex;
   align-items: center;

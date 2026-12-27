@@ -1,0 +1,61 @@
+/* Opening scene — strictly uses --wtp-* design tokens */
+
+/* "plum-deep" is the darkest ink in all four looks, so the lane is dark in each of them. */
+.wtp-cold-open-night {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--wtp-plum-deep);
+  opacity: 0.74;
+}
+
+.wtp-cold-open-top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wtp-cold-open-copy {
+  display: grid;
+  align-items: center;
+  min-height: calc(3 * var(--wtp-text-xl) * var(--wtp-leading-snug));
+  text-align: center;
+}
+
+.wtp-cold-open-line {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-xl);
+  font-weight: var(--wtp-weight-bold);
+  line-height: var(--wtp-leading-snug);
+  color: var(--wtp-plum);
+  animation: wtp-cold-open-in var(--wtp-duration-slow) var(--wtp-ease-out) both;
+}
+
+.wtp-cold-open-line q {
+  quotes: none;
+}
+
+.wtp-cold-open-skip {
+  align-self: center;
+  min-height: 56px;
+  padding: 0 var(--wtp-space-6);
+  border: 0;
+  background: none;
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-sm);
+  font-weight: var(--wtp-weight-bold);
+  color: var(--wtp-lavender-ink);
+  cursor: pointer;
+}
+
+@keyframes wtp-cold-open-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wtp-cold-open-line {
+    animation: none;
+  }
+}

@@ -10,6 +10,11 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${port}`,
     trace: 'retain-on-failure',
+    // Everyone here has seen the opening scene; opening.spec.ts starts without this.
+    storageState: {
+      cookies: [],
+      origins: [{ origin: `http://localhost:${port}`, localStorage: [{ name: 'wtp.opening', value: 'seen' }] }],
+    },
   },
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'] } },

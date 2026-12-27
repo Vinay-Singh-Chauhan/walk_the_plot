@@ -153,6 +153,7 @@
 }
 
 .wtp-accuse-why {
+  font-family: var(--wtp-font-body);
   font-size: var(--wtp-text-xs);
   line-height: var(--wtp-leading-snug);
   color: var(--wtp-plum-soft);

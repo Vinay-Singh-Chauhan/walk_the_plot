@@ -154,6 +154,18 @@ describe('Street', () => {
     expect(rafSpy).not.toHaveBeenCalled();
   });
 
+  it('lights only the first lamps when asked to, without the broken-lamp mark', () => {
+    const { container, rerender } = render(<Street walking={false} litLamps={0} />);
+    const lit = () => container.querySelectorAll('[data-lamp-state="glow"]').length;
+    const all = container.querySelectorAll('[data-prop-kind="lamp"]').length;
+    expect(lit()).toBe(0);
+    expect(container.querySelector('.wtp-street-dark-pool')).toBeNull();
+    rerender(<Street walking={false} litLamps={2} />);
+    expect(lit()).toBe(2);
+    rerender(<Street walking={false} />);
+    expect(lit()).toBe(all);
+  });
+
   it('swaps approaching lamp to dark state with coral clue pool and optional pill when darkLamp is true', () => {
     const { container, rerender } = render(
       <Street walking={false} darkLamp clueType="STREETLIGHT" cluePillLabel="Dark lamp ahead" />,

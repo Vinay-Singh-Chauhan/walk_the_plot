@@ -1,7 +1,8 @@
-import type { ReactElement } from 'react';
-import { caseNumber, type CaseId } from '../../cases/index.ts';
+import type { ReactElement, ReactNode } from 'react';
+import { FIRST_CASE, caseNumber, type CaseId } from '../../cases/index.ts';
 import type { Translator } from '../../i18n/index.ts';
 import { BrandBell, Button, Icon, ScreenShell, Street, Toast, useReducedMotion } from '../../ui/index.ts';
+import { LAMP_COUNT, useEnding } from './useEnding.ts';
 import './case-closed.css';
 
 export type CaseClosedQrVariant = 'phone' | 'laptop';
@@ -12,6 +13,11 @@ export interface CaseClosedScreenProps {
   /** Null after the last case. */
   nextCaseId?: CaseId | null;
   onNextCase?: () => void;
+  /** Plays the ending first: the lamps light one by one, with the bell in Case 1, then the card comes in. */
+  ending?: boolean;
+  onEndingShown?: () => void;
+  /** The button that makes the poster. */
+  shareControl?: ReactNode;
   steps: number;
   cluesCount: number;
   draftsCount: number;
@@ -43,6 +49,9 @@ export function CaseClosedScreen({
   caseId,
   nextCaseId = null,
   onNextCase,
+  ending = false,
+  onEndingShown,
+  shareControl,
   steps,
   cluesCount,
   draftsCount,
@@ -62,6 +71,7 @@ export function CaseClosedScreen({
   onRetry,
 }: CaseClosedScreenProps): ReactElement {
   const isReduced = useReducedMotion(reducedMotion);
+  const { playing, litLamps } = useEnding(ending && !isReduced, caseId === FIRST_CASE, onEndingShown);
   const hasActiveTime = typeof activeSeconds === 'number' && Number.isFinite(activeSeconds);
   const hasSecondaryActions = Boolean(onShowQr || onRestart || onOpenMap);
 
@@ -81,13 +91,24 @@ export function CaseClosedScreen({
   return (
     <ScreenShell
       variant="hero"
+      className={playing ? 'wtp-closed--ending' : undefined}
       stage={
-        <Street
-          walking={false}
-          taraMood="pleased"
-          reducedMotion={isReduced}
-          ariaLabel={streetAriaLabel ?? t('caseClosed.travelledStreetLabel')}
-        />
+        <>
+          <Street
+            walking={false}
+            litLamps={litLamps}
+            taraMood="pleased"
+            reducedMotion={isReduced}
+            ariaLabel={streetAriaLabel ?? t('caseClosed.travelledStreetLabel')}
+          />
+          {playing ? (
+            <div
+              className="wtp-closed-night"
+              aria-hidden="true"
+              style={{ opacity: 0.7 * (1 - (litLamps ?? LAMP_COUNT) / LAMP_COUNT) }}
+            />
+          ) : null}
+        </>
       }
       topBar={topBar}
       glassDock
@@ -144,6 +165,8 @@ export function CaseClosedScreen({
         )}
 
         {!loading && draftsCount === 0 ? <p className="wtp-closed-empty-note">{t('review.emptyBody')}</p> : null}
+
+        {!loading ? shareControl : null}
 
         {nextCaseId ? (
           <section className="wtp-closed-next-card" aria-label={t('caseClosed.nextCaseTitle')}>

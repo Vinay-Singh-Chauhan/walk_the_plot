@@ -1,6 +1,7 @@
 // Dev-only preview of every E2-E4 screen state, for screenshots and design review:
 //   pnpm dev, then open /src/screens/preview.html?screen=walk-playing&lang=hi
 // Not part of the production build (only index.html is built).
+import { ColdOpen } from '../cold-open/index.ts';
 import { AccusationScreen, SUSPECTS } from '../accusation/index.ts';
 import { Notebook } from '../notebook/index.ts';
 import { PosterPreview } from '../share/PosterPreview.tsx';
@@ -161,6 +162,8 @@ const SCREENS: Record<string, () => ReactElement> = {
   'accusation-picked': () => (
     <AccusationScreen t={t} accusation={{ suspects: SUSPECTS, choice: 'RAMU' }} onAccuse={noop} onPause={noop} />
   ),
+  'cold-open': () => <ColdOpen t={t} languageControl={<LanguagePicker t={t} onSelect={noop} />} onDone={noop} />,
+  'case-closed-ending': () => <CaseClosedScreen {...closed} ending />,
   'share-poster': () => <PosterPreview />,
   'clue-clear': () => <ClueFoundScreen t={t} clueKey="CLEAR" onContinue={noop} />,
   'case-closed-ready': () => <CaseClosedScreen {...closed} />,

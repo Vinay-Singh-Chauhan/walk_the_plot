@@ -20,6 +20,9 @@ export interface AccusationRunOptions {
 /** Tara's reply never holds the story longer than this, even if its audio hangs. */
 export const REPLY_LIMIT_MS = 12_000;
 
+/** With no pick by then (phone in the pocket, screen off), the story goes on. Tara's question takes up to 14 s of it. */
+export const PICK_LIMIT_MS = 30_000;
+
 type Stage = 'waiting' | 'asking' | 'replying' | 'done';
 
 /**
@@ -53,6 +56,7 @@ export class AccusationRun {
       this.options.play(accusationAudioUrl(this.options.plan, 'ask'), () => undefined);
       this.options.onChange();
     }
+    if (this.stage === 'asking') this.startTimer(this.finish, PICK_LIMIT_MS);
     return true;
   }
 
@@ -61,21 +65,25 @@ export class AccusationRun {
     this.choice = suspect;
     this.stage = 'replying';
     this.options.onChange();
-    let finished = false;
-    const finish = (): void => {
-      if (finished) return;
-      finished = true;
-      if (this.timer !== null) this.options.clearTimer(this.timer);
-      this.timer = null;
-      this.stage = 'done';
-      const release = this.release;
-      this.release = null;
-      this.options.onChange();
-      release?.();
-    };
-    this.timer = this.options.setTimer(finish, REPLY_LIMIT_MS);
-    this.options.play(accusationAudioUrl(this.options.plan, suspect), finish);
+    this.startTimer(this.finish, REPLY_LIMIT_MS);
+    this.options.play(accusationAudioUrl(this.options.plan, suspect), this.finish);
   }
+
+  private startTimer(callback: () => void, ms: number): void {
+    if (this.timer !== null) this.options.clearTimer(this.timer);
+    this.timer = this.options.setTimer(callback, ms);
+  }
+
+  private readonly finish = (): void => {
+    if (this.stage === 'done') return;
+    if (this.timer !== null) this.options.clearTimer(this.timer);
+    this.timer = null;
+    this.stage = 'done';
+    const release = this.release;
+    this.release = null;
+    this.options.onChange();
+    release?.();
+  };
 
   /** The walker's pick, for the ending; null until they make one. */
   get pick(): SuspectId | null {

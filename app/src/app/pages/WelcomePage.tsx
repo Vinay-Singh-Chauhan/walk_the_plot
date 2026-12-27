@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactElement } from 'react';
 import type { CaseId } from '../../cases/index.ts';
+import { ColdOpen, markOpeningSeen, openingSeen } from '../../cold-open/index.ts';
 import type { LocaleMeta, Translator } from '../../i18n/index.ts';
 import { markWalkEnded, type OfflineStore, type SavedWalkProgress } from '../../offline/index.ts';
 import { WelcomeScreen } from '../../screens/welcome/index.ts';
@@ -12,6 +13,7 @@ import type { StartWalk } from '../useStartWalk.ts';
 export interface WelcomePageProps {
   readonly t: Translator;
   readonly store: OfflineStore;
+  readonly storage: Storage | null;
   readonly online: boolean;
   readonly starter: StartWalk;
   readonly onSelectLocale: (locale: LocaleMeta<string>) => void;
@@ -29,6 +31,7 @@ export interface WelcomePageProps {
 export function WelcomePage({
   t,
   store,
+  storage,
   online,
   starter,
   onSelectLocale,
@@ -42,6 +45,7 @@ export function WelcomePage({
   onOpenDownload,
 }: WelcomePageProps): ReactElement {
   const [saved, setSaved] = useState<SavedWalkProgress | null>(null);
+  const [opening, setOpening] = useState(() => solved.length === 0 && !openingSeen(storage));
 
   useEffect(() => {
     let live = true;
@@ -58,6 +62,19 @@ export function WelcomePage({
     setSaved(null);
     starter.start(false, caseId);
   };
+  if (opening && !saved) {
+    return (
+      <ColdOpen
+        t={t}
+        languageControl={<LanguagePicker t={t} onSelect={onSelectLocale} />}
+        onDone={() => {
+          markOpeningSeen(storage);
+          setOpening(false);
+        }}
+      />
+    );
+  }
+
   const localeError = localeFailed ? t('errors.network') : null;
 
   return (

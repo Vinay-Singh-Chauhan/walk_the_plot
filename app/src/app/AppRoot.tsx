@@ -157,6 +157,7 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
           <WelcomePage
             t={t}
             store={store}
+            storage={storage}
             online={online}
             starter={starter}
             onSelectLocale={(next) => void selectLocale(next)}

@@ -1,7 +1,9 @@
 import { useEffect, useState, type ReactElement } from 'react';
+import { AccusationScreen } from '../../accusation/index.ts';
 import type { ApiClient } from '../../api/client.ts';
 import { FIRST_CASE, nextCase } from '../../cases/index.ts';
 import type { Translator } from '../../i18n/index.ts';
+import { SharePosterButton } from '../../share/index.ts';
 import { CaseClosedScreen } from '../../screens/case-closed/index.ts';
 import { ClueFoundScreen } from '../../screens/clue/index.ts';
 import { ListeningScreen } from '../../screens/listening/index.ts';
@@ -27,6 +29,9 @@ export interface WalkPageProps {
   readonly onHome: () => void;
 }
 
+/** Walks whose ending has played, so coming back from the review does not play it again. */
+const endingsShown = new Set<string>();
+
 export function WalkPage(props: WalkPageProps): ReactElement {
   const { t, session, online, onReview, onOpenMap, onRestart, onNextCase } = props;
   const caseId = session.caseId ?? FIRST_CASE;
@@ -34,13 +39,30 @@ export function WalkPage(props: WalkPageProps): ReactElement {
 
   if (!session.ended) return <LiveWalk key={session.walk.walkId} {...props} />;
 
-  const { steps, cluesCount, draftsCount, activeSeconds } = session.ended;
+  const { steps, cluesCount, draftsCount, activeSeconds, quote, suspect } = session.ended;
+  const { walkId, isDemo } = session.walk;
   return (
     <CaseClosedScreen
       t={t}
       caseId={caseId}
+      ending={!endingsShown.has(walkId)}
+      onEndingShown={() => endingsShown.add(walkId)}
+      shareControl={
+        isDemo ? undefined : (
+          <SharePosterButton
+            locale={t.locale}
+            caseId={caseId}
+            caseTitle={t(`cases.${caseId}.title`)}
+            steps={steps}
+            cluesCount={cluesCount}
+            activeSeconds={activeSeconds}
+            quote={quote}
+            suspect={suspect}
+          />
+        )
+      }
       nextCaseId={nextCase(caseId)}
-      onNextCase={session.walk.isDemo ? undefined : onNextCase}
+      onNextCase={isDemo ? undefined : onNextCase}
       steps={steps}
       cluesCount={cluesCount}
       draftsCount={draftsCount}
@@ -82,9 +104,14 @@ function LiveWalk({ t, api, session, access, onEnded, onHome }: WalkPageProps): 
     resumeFromSaved: session.resumed,
     api,
     onEnded,
+    showsAccusation: true,
   });
   const controls = { onPause: actions.pause, onEnd: actions.end };
   const screen = chooseWalkScreen(view);
+
+  if (view.accusation) {
+    return <AccusationScreen t={t} accusation={view.accusation} onAccuse={actions.accuse} onPause={actions.pause} />;
+  }
 
   switch (screen) {
     case 'loading':

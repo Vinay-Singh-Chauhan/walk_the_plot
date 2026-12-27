@@ -102,6 +102,7 @@ async function walkToStart() {
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem('wtp.opening', 'seen');
   walk.view = {
     phase: 'ready',
     status: 'READY',

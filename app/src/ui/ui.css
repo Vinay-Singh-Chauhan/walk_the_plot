@@ -761,6 +761,15 @@
   will-change: transform;
 }
 
+/* A lamp that is not lit yet. The broken one has its own drawing. */
+.wtp-street-item[data-lamp-state='off'] .wtp-street-item-img {
+  filter: saturate(0.3) brightness(0.55);
+}
+
+.wtp-street-item[data-prop-kind='lamp'] .wtp-street-item-img {
+  transition: filter var(--wtp-duration-slow) var(--wtp-ease-out);
+}
+
 .wtp-street--dim .wtp-street-world {
   filter: saturate(0.76) brightness(0.96);
 }

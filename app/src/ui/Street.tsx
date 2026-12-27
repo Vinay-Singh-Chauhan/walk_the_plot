@@ -43,6 +43,8 @@ export interface StreetProps {
   walking: boolean;
   cadenceSpm?: number;
   darkLamp?: boolean;
+  /** How many lamps are lit, from the nearest one. All of them when left out. */
+  litLamps?: number;
   clueType?: ClueIconKey;
   cluePillLabel?: string;
   /** The walker said there is a pothole: it opens on the road, with the thela's wheel track through it. */
@@ -61,9 +63,9 @@ export interface StreetProps {
 const isDarkLamp = (item: StreetItem, darkLamp: boolean): boolean =>
   item.kind === 'lamp' && darkLamp && (item.slotIdx ?? 0) % 2 === 0;
 
-function artUriFor(item: StreetItem, darkLamp: boolean, theme: ThemeId): string {
+function artUriFor(item: StreetItem, dark: boolean, theme: ThemeId): string {
   if (item.kind !== 'lamp') return getArtDataUri(item.art, theme);
-  return getArtDataUri(isDarkLamp(item, darkLamp) ? 'propLampDark' : 'propLampGlow', theme);
+  return getArtDataUri(dark ? 'propLampDark' : 'propLampGlow', theme);
 }
 
 // Farther things sit lower in the stack. Everything approaches at the same speed, so the order
@@ -103,6 +105,7 @@ export function Street({
   walking,
   cadenceSpm = 100,
   darkLamp = false,
+  litLamps = Infinity,
   clueType,
   cluePillLabel,
   pothole = false,
@@ -331,6 +334,7 @@ export function Street({
           <div className="wtp-street-props">
             {STREET_ITEMS.map((item, i) => {
               const dark = isDarkLamp(item, darkLamp);
+              const off = !dark && item.kind === 'lamp' && (item.slotIdx ?? 0) >= litLamps;
               return (
                 <Fragment key={item.id}>
                   {item.cap ? (
@@ -354,11 +358,11 @@ export function Street({
                     data-prop-id={item.id}
                     data-prop-kind={item.kind}
                     data-prop-side={item.side < 0 ? 'left' : item.side > 0 ? 'right' : 'across'}
-                    data-lamp-state={item.kind === 'lamp' ? (dark ? 'dark' : 'glow') : undefined}
+                    data-lamp-state={item.kind === 'lamp' ? (dark ? 'dark' : off ? 'off' : 'glow') : undefined}
                   >
                     {dark ? <span className="wtp-street-dark-pool" /> : null}
                     <img
-                      src={artUriFor(item, darkLamp, theme)}
+                      src={artUriFor(item, dark, theme)}
                       alt=""
                       className={item.flip ? 'wtp-street-item-img wtp-street-item-img--flip' : 'wtp-street-item-img'}
                       draggable={false}

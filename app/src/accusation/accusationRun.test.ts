@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AccusationRun, REPLY_LIMIT_MS } from './accusationRun.ts';
+import { AccusationRun, PICK_LIMIT_MS, REPLY_LIMIT_MS } from './accusationRun.ts';
 import { accusationFor } from './plan.ts';
 
 const plan = accusationFor('gayab-ghanti-hi');
@@ -69,6 +69,20 @@ describe('AccusationRun', () => {
     played.at(-1)?.done();
     expect(first).not.toHaveBeenCalled();
     expect(second).toHaveBeenCalledTimes(1);
+  });
+
+  it('goes on without a pick when nobody taps, as with the phone in a pocket', () => {
+    const { run, played } = setup();
+    const release = vi.fn();
+    run.hold('B5.mp3', release);
+    vi.advanceTimersByTime(PICK_LIMIT_MS - 1);
+    expect(release).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+    expect(release).toHaveBeenCalledTimes(1);
+    expect(run.view()).toBeNull();
+    expect(run.pick).toBeNull();
+    run.accuse('RAJU');
+    expect(played).toHaveLength(1);
   });
 
   it('never holds the story longer than the reply limit, and ignores a second pick', () => {
