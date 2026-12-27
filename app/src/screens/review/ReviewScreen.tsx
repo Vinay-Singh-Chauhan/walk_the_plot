@@ -41,6 +41,8 @@ export interface ReviewScreenProps {
   savingReportId?: string | null;
   offlineNotice?: string;
   defaultCenter?: { readonly lat: number; readonly lng: number };
+  /** Finds the walker for the "Center on me" button. Null when that fails. */
+  onLocate?: () => Promise<{ readonly lat: number; readonly lng: number } | null>;
   toast?: { readonly tone: ToastTone; readonly message: string } | null;
   onDismissToast?: () => void;
   onRetry?: () => void;
@@ -75,6 +77,7 @@ export function ReviewScreen({
   savingReportId = null,
   offlineNotice,
   defaultCenter = DEFAULT_MAP_CENTER,
+  onLocate,
   toast = null,
   onDismissToast,
   onRetry,
@@ -499,6 +502,9 @@ export function ReviewScreen({
                 hint={t('review.movePinHint')}
                 fallbackLabel={t('review.movePinAction')}
                 defaultCenter={defaultCenter}
+                locateLabel={t('map.locateMeAction')}
+                locateFailedLabel={t('errors.locationUnavailable')}
+                onLocate={onLocate}
                 onPick={(nextLat, nextLng) =>
                   setEditing((current) =>
                     current

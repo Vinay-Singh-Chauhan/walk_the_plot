@@ -1,15 +1,9 @@
 import type { BBox } from '../api/client.ts';
-import { DEFAULT_PUBLIC_MAP_CENTER } from '../screens/map/publicReports.ts';
 
 const clamp = (value: number, limit: number) => Math.min(limit, Math.max(-limit, value));
 
-/** Roughly what the map shows when it opens. */
-export const INITIAL_BBOX: BBox = [
-  DEFAULT_PUBLIC_MAP_CENTER.lng - 0.1,
-  DEFAULT_PUBLIC_MAP_CENTER.lat - 0.08,
-  DEFAULT_PUBLIC_MAP_CENTER.lng + 0.1,
-  DEFAULT_PUBLIC_MAP_CENTER.lat + 0.08,
-];
+/** All of India, so the map can open at the newest report wherever that is. */
+export const INITIAL_BBOX: BBox = [68, 6, 98, 38];
 
 /** Parses the map's bbox text. A zoomed-out map reports longitudes past ±180, which the server refuses. */
 export function parseBbox(text: string): BBox | null {

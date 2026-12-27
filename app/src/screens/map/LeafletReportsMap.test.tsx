@@ -19,14 +19,30 @@ const at = (id: string, lat: number): PublicReport => ({
 afterEach(() => vi.restoreAllMocks());
 
 describe('LeafletReportsMap', () => {
-  it('fits the first reports, then leaves the view alone when panning loads others', () => {
-    const fit = vi.spyOn(L.Map.prototype, 'fitBounds').mockReturnThis();
+  it('opens at the newest report, then leaves the view alone when panning loads others', () => {
     const { rerender } = render(<LeafletReportsMap t={t} reports={[]} />);
-    expect(fit).not.toHaveBeenCalled();
-    rerender(<LeafletReportsMap t={t} reports={[at('a', 28.61), at('b', 28.62)]} />);
-    expect(fit).toHaveBeenCalledTimes(1);
+    const setView = vi.spyOn(L.Map.prototype, 'setView').mockReturnThis();
+    rerender(<LeafletReportsMap t={t} reports={[at('a', 18.52), at('b', 28.62)]} />);
+    expect(setView).toHaveBeenCalledExactlyOnceWith([18.52, 77.2], 15, { animate: false });
     rerender(<LeafletReportsMap t={t} reports={[at('c', 28.7), at('d', 28.71)]} />);
-    expect(fit).toHaveBeenCalledTimes(1);
+    expect(setView).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens near the walker rather than at a report far away', () => {
+    const setView = vi.spyOn(L.Map.prototype, 'setView');
+    const pune = { lat: 18.52, lng: 73.86 };
+    const { rerender } = render(<LeafletReportsMap t={t} reports={[at('a', 28.61)]} center={pune} />);
+    expect(setView.mock.lastCall?.[0]).toEqual([18.52, 73.86]);
+    const calls = setView.mock.calls.length;
+    rerender(<LeafletReportsMap t={t} reports={[at('b', 28.7)]} center={pune} />);
+    expect(setView).toHaveBeenCalledTimes(calls);
+  });
+
+  it('credits Leaflet and OpenStreetMap without a flag', () => {
+    const { container } = render(<LeafletReportsMap t={t} reports={[]} />);
+    const credit = container.querySelector('.leaflet-control-attribution');
+    expect(credit).toHaveTextContent(/Leaflet.*OpenStreetMap/);
+    expect(credit?.querySelector('svg')).toBeNull();
   });
 
   it('centres once per selected report', () => {

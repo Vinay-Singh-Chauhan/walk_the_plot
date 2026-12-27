@@ -454,6 +454,7 @@ export const hiCatalog: MessageCatalog = {
     micDenied: 'Mic permission band hai. Tap karke jawab do.',
     motionDenied: 'Motion permission band hai. Walk/Stop switch use karo.',
     locationDenied: 'Location permission band hai. Review mein pin laga dena.',
+    locationUnavailable: 'Aapki location nahi mili. Map ko haath se khiskayein.',
     locationInaccurate: 'Location accuracy ±{meters} m hai. Review mein pin theek kar lena.',
     rateLimited: 'Bahut saari requests ho gayi. {seconds} second ruk kar try karo.',
     storyLanguageUnavailable: 'Yeh kahani abhi {language} mein nahi hai. Aap ise {other} mein sun sakte ho.',

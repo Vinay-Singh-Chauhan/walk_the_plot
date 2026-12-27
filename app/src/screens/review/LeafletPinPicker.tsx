@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactElement } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { Icon, lampStateUris } from '../../ui/index.ts';
+import { Button, Icon, lampStateUris } from '../../ui/index.ts';
+import { creditLeaflet } from '../map/attribution.ts';
 import { DEFAULT_MAP_CENTER, hasValidCoordinates } from './reviewModel.ts';
 
 const OSM_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -15,6 +16,9 @@ export interface LeafletPinPickerProps {
   hint: string;
   fallbackLabel: string;
   defaultCenter?: { readonly lat: number; readonly lng: number };
+  locateLabel?: string;
+  locateFailedLabel?: string;
+  onLocate?: () => Promise<{ readonly lat: number; readonly lng: number } | null>;
 }
 
 function createPinIcon(): L.DivIcon {
@@ -35,12 +39,16 @@ export function LeafletPinPicker({
   hint,
   fallbackLabel,
   defaultCenter = DEFAULT_MAP_CENTER,
+  locateLabel,
+  locateFailedLabel,
+  onLocate,
 }: LeafletPinPickerProps): ReactElement {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markerRef = useRef<L.Marker | null>(null);
   const onPickRef = useRef(onPick);
   const [mapFailed, setMapFailed] = useState(false);
+  const [locateFailed, setLocateFailed] = useState(false);
 
   const hasPin = hasValidCoordinates(lat, lng);
   const initialLat = hasPin ? (lat as number) : defaultCenter.lat;
@@ -69,6 +77,8 @@ export function LeafletPinPicker({
         maxZoom: 19,
         attribution: OSM_ATTRIBUTION,
       }).addTo(map);
+
+      creditLeaflet(map);
 
       const marker = L.marker([initialLat, initialLng], {
         draggable: true,
@@ -126,6 +136,12 @@ export function LeafletPinPicker({
     }
   }, [lat, lng]);
 
+  const locate = async () => {
+    const here = await onLocate?.();
+    setLocateFailed(!here);
+    if (here) onPickRef.current(Number(here.lat.toFixed(6)), Number(here.lng.toFixed(6)));
+  };
+
   return (
     <div className="wtp-pin-picker">
       <div className="wtp-pin-map-frame" role="region" aria-label={ariaLabel}>
@@ -138,7 +154,14 @@ export function LeafletPinPicker({
           <div ref={containerRef} className="wtp-pin-map-canvas" />
         )}
       </div>
-      <p className="wtp-pin-hint">{hint}</p>
+      {onLocate && !mapFailed ? (
+        <Button variant="secondary" fullWidth icon={<Icon name="locate" />} onClick={() => void locate()}>
+          {locateLabel}
+        </Button>
+      ) : null}
+      <p className="wtp-pin-hint" role="status">
+        {locateFailed ? locateFailedLabel : hint}
+      </p>
     </div>
   );
 }

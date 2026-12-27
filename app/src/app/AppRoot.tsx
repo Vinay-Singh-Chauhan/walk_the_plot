@@ -185,6 +185,7 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
           <PermissionsPage
             t={t}
             access={access}
+            storage={storage}
             online={online}
             onAccess={(kind: PermissionKind, state: AccessState) =>
               setAccess((current) => ({ ...current, [kind]: state }))
@@ -231,6 +232,7 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
             api={api}
             store={store}
             session={session}
+            storage={storage}
             online={online}
             onOpenComplaint={(reportId) => router.navigate({ name: 'complaint', reportId })}
             onOpenMap={() => go('map')}
@@ -251,7 +253,7 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
           />
         );
       case 'map':
-        return <MapPage t={t} api={api} online={online} onBack={() => router.back(HOME)} />;
+        return <MapPage t={t} api={api} storage={storage} online={online} onBack={() => router.back(HOME)} />;
       case 'download':
         return <DownloadScreen />;
       case 'debug':

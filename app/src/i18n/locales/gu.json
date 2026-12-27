@@ -374,6 +374,7 @@
   "errors.micDenied": "માઇક્રોફોન એક્સેસ બ્લોક છે. ટેપ કરીને જવાબ આપો.",
   "errors.motionDenied": "હલનચલનની પરવાનગી બંધ છે. ચાલો/રોકો સ્વિચ વાપરો.",
   "errors.locationDenied": "લોકેશન એક્સેસ બ્લોક છે. રિવ્યુમાં પિન મૂકો.",
+  "errors.locationUnavailable": "તમારું લોકેશન મળ્યું નહીં. નકશો હાથથી ખસેડો.",
   "errors.locationInaccurate": "લોકેશન ±{meters} મી સુધી ચોક્કસ છે. રિવ્યૂ વખતે પિન ખસેડો.",
   "errors.rateLimited": "ખૂબ બધી વિનંતીઓ. {seconds} સેકન્ડ રાહ જુઓ અને ફરી પ્રયાસ કરો.",
   "errors.storyLanguageUnavailable": "આ વાર્તા {language} માં હજુ ઉપલબ્ધ નથી. તમે તેને {other} માં પ્લે કરી શકો છો.",

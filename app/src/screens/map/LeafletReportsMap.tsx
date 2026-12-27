@@ -3,10 +3,12 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Translator } from '../../i18n/index.ts';
 import { Icon, lampStateUris } from '../../ui/index.ts';
+import { creditLeaflet } from './attribution.ts';
 import { DEFAULT_PUBLIC_MAP_CENTER, buildBboxString, type PublicReport } from './publicReports.ts';
 
 const OSM_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const OSM_ATTRIBUTION = '&copy; OpenStreetMap contributors';
+const STREET_ZOOM = 15;
 
 export interface LeafletReportsMapProps {
   t: Translator;
@@ -14,6 +16,10 @@ export interface LeafletReportsMapProps {
   selectedReportId?: string | null;
   onSelectReport?: (reportId: string) => void;
   onBoundsChange?: (bbox: string) => void;
+  /** Where the walker is. A new object moves the map there. */
+  center?: { readonly lat: number; readonly lng: number } | null;
+  /** Shows the "Center on me" button. */
+  onLocate?: () => void;
 }
 
 function createLampIcon(status: PublicReport['status'], selected: boolean): L.DivIcon {
@@ -40,6 +46,8 @@ export function LeafletReportsMap({
   selectedReportId = null,
   onSelectReport,
   onBoundsChange,
+  center = null,
+  onLocate,
 }: LeafletReportsMapProps): ReactElement {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -77,6 +85,8 @@ export function LeafletReportsMap({
         maxZoom: 19,
         attribution: OSM_ATTRIBUTION,
       }).addTo(map);
+
+      creditLeaflet(map);
 
       const group = L.layerGroup().addTo(map);
       mapRef.current = map;
@@ -150,17 +160,23 @@ export function LeafletReportsMap({
         return;
       }
       hasFitted.current = true;
-      if (reports.length === 1) {
-        const only = reports[0];
-        map.setView([only.lat, only.lng], 15, { animate: false });
-      } else {
-        const bounds = L.latLngBounds(reports.map((item) => [item.lat, item.lng] as [number, number]));
-        map.fitBounds(bounds, { padding: [36, 36], maxZoom: 16, animate: false });
-      }
+      // The server lists the newest first. Reports can be in different cities, so fitting them all would show no street.
+      map.setView([reports[0].lat, reports[0].lng], STREET_ZOOM, { animate: false });
     } catch {
       queueMicrotask(() => setMapFailed(true));
     }
   }, [reports, selectedReportId, t]);
+
+  // Declared after the effect above, so the walker's own area wins over the newest report.
+  useEffect(() => {
+    if (!center || !mapRef.current) return;
+    hasFitted.current = true;
+    try {
+      mapRef.current.setView([center.lat, center.lng], STREET_ZOOM, { animate: false });
+    } catch {
+      queueMicrotask(() => setMapFailed(true));
+    }
+  }, [center]);
 
   const handleZoomIn = (): void => {
     try {
@@ -201,6 +217,16 @@ export function LeafletReportsMap({
         <>
           <div ref={containerRef} className="wtp-map-canvas" />
           <div className="wtp-map-controls">
+            {onLocate ? (
+              <button
+                type="button"
+                className="wtp-map-ctrl-btn"
+                aria-label={t('map.locateMeAction')}
+                onClick={onLocate}
+              >
+                <Icon name="locate" size={24} />
+              </button>
+            ) : null}
             <button type="button" className="wtp-map-ctrl-btn" aria-label={t('map.zoomIn')} onClick={handleZoomIn}>
               +
             </button>

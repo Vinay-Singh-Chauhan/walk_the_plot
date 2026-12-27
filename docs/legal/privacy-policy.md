@@ -23,6 +23,7 @@ Contact: stubdevs@gmail.com
 | **Location when you answer**, with its accuracy | To place the report. You can move the pin or walk without location | With the report. See the next row |
 | **Reports:** problem type, location, date and any note you add | To show you drafts, write the complaint letter and show confirmed reports on the map | Unconfirmed drafts: about 24 hours. Confirmed reports: until they are removed |
 | **Walk details:** language, case, steps, active time and which clue each answer led to | To run the walk and show your summary | Unfinished walks: about 24 hours. Finished walks: until removed. They hold no name or contact details |
+| **The map area you view** | To load the reports there. If you allowed location, the map opens near you | Not saved in our database. It can appear in server logs |
 | **IP address and basic request details** | To run the website, limit misuse and fix faults | In server logs, for as long as needed for these purposes |
 
 Backups can hold deleted data for up to 7 more days.
@@ -38,7 +39,7 @@ The "Case Closed" poster is made on your device. It can quote your own words and
 Each one is optional, and you can turn it off in your phone's settings.
 
 - **Microphone:** for spoken answers. Without it, you tap.
-- **Location:** for the point where you answer. Without it, you place a pin.
+- **Location:** for the point where you answer, and to open the map near you. Without it, you place a pin and move the map yourself.
 - **Motion sensors:** to tell when you are walking. The sensor readings stay on your device.
 - **Notifications (Android):** to show that a walk is in progress.
 

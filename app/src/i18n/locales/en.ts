@@ -455,6 +455,7 @@ export const enCatalog: MessageCatalog = {
     micDenied: 'Microphone access is blocked. Answer by tapping.',
     motionDenied: 'Motion access is blocked. Use the Walk/Stop switch.',
     locationDenied: 'Location access is blocked. Place the pin in review.',
+    locationUnavailable: 'Could not find your location. Move the map by hand.',
     locationInaccurate: 'Location accuracy is ±{meters} m. Adjust the pin during review.',
     rateLimited: 'Too many requests. Wait {seconds} seconds and try again.',
     storyLanguageUnavailable: 'This story is not available in {language} yet. You can play it in {other}.',

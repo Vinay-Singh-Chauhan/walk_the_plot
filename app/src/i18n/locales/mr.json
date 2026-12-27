@@ -374,6 +374,7 @@
   "errors.micDenied": "मायक्रोफोन अ‍ॅक्सेस ब्लॉक आहे. टॅप करून उत्तर द्या.",
   "errors.motionDenied": "हालचालीची परवानगी बंद आहे. चाला/थांबा स्विच वापरा.",
   "errors.locationDenied": "लोकेशन अ‍ॅक्सेस ब्लॉक आहे. रिव्ह्यूमध्ये पिन ठेवा.",
+  "errors.locationUnavailable": "तुमचं लोकेशन सापडलं नाही. नकाशा हाताने हलवा.",
   "errors.locationInaccurate": "ठिकाणाची अचूकता ±{meters} मी. तपासताना पिन हलवा.",
   "errors.rateLimited": "खूप जास्त रिक्वेस्ट्स. {seconds} सेकंद थांबा आणि पुन्हा प्रयत्न करा.",
   "errors.storyLanguageUnavailable": "ही स्टोरी {language} मध्ये अजून उपलब्ध नाही. तुम्ही ती {other} मध्ये प्ले करू शकता.",

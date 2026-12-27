@@ -4,6 +4,7 @@ import type { Translator } from '../../i18n/index.ts';
 import type { OfflineStore } from '../../offline/index.ts';
 import { ReviewScreen } from '../../screens/review/index.ts';
 import { isConflict, isUnauthorized, toMessage, type AppMessage } from '../errors.ts';
+import { findHere, findHereQuietly, type Place } from '../here.ts';
 import { findCredentials, timeoutSignal, type LiveSession, type WalkCredentials } from '../session.ts';
 
 export interface ReviewPageProps {
@@ -11,6 +12,7 @@ export interface ReviewPageProps {
   readonly api: ApiClient;
   readonly store: OfflineStore;
   readonly session: LiveSession | null;
+  readonly storage: Storage | null;
   readonly online: boolean;
   readonly onOpenComplaint: (reportId: string) => void;
   readonly onOpenMap: () => void;
@@ -27,6 +29,7 @@ export function ReviewPage({
   api,
   store,
   session,
+  storage,
   online,
   onOpenComplaint,
   onOpenMap,
@@ -36,6 +39,18 @@ export function ReviewPage({
   const [error, setError] = useState<AppMessage | null>(null);
   const [confirmed, setConfirmed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [here, setHere] = useState<Place | null>(null);
+
+  // Where the pin map opens for a draft without a place. It never asks for permission by itself.
+  useEffect(() => {
+    let live = true;
+    void findHereQuietly(storage).then((place) => {
+      if (live) setHere(place);
+    });
+    return () => {
+      live = false;
+    };
+  }, [storage]);
 
   const fetchReports = useCallback(
     async (credentials: WalkCredentials) =>
@@ -112,6 +127,8 @@ export function ReviewPage({
       onDismissToast={() => setConfirmed(false)}
       onRetry={retry}
       onPatchReport={patchReport}
+      defaultCenter={here ?? undefined}
+      onLocate={() => findHere(storage)}
       onOpenComplaint={(report) => onOpenComplaint(report.id)}
       onOpenMap={onOpenMap}
       onBack={onBack}

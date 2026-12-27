@@ -374,6 +374,7 @@
   "errors.micDenied": "ਮਾਈਕ੍ਰੋਫੋਨ ਐਕਸੈਸ ਬਲੌਕ ਹੈ। ਟੈਪ ਕਰਕੇ ਜਵਾਬ ਦਿਓ।",
   "errors.motionDenied": "ਹਿਲਜੁਲ ਦੀ ਇਜਾਜ਼ਤ ਬੰਦ ਹੈ। ਤੁਰੋ/ਰੁਕੋ ਸਵਿੱਚ ਵਰਤੋ।",
   "errors.locationDenied": "ਲੋਕੇਸ਼ਨ ਐਕਸੈਸ ਬਲੌਕ ਹੈ। ਰਿਵਿਊ ਵਿੱਚ ਪਿੰਨ ਲਗਾਓ।",
+  "errors.locationUnavailable": "ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਮਿਲੀ। ਨਕਸ਼ੇ ਨੂੰ ਹੱਥ ਨਾਲ ਹਿਲਾਓ।",
   "errors.locationInaccurate": "ਲੋਕੇਸ਼ਨ ਐਕੁਰੇਸੀ ±{meters} ਮੀਟਰ ਹੈ। ਰਿਵਿਊ ਵੇਲੇ ਪਿੰਨ ਐਡਜਸਟ ਕਰੋ।",
   "errors.rateLimited": "ਬਹੁਤ ਸਾਰੀਆਂ ਰਿਕੁਐਸਟਾਂ। {seconds} ਸੈਕਿੰਡ ਉਡੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ.",
   "errors.storyLanguageUnavailable": "ਇਹ ਸਟੋਰੀ {language} ਵਿੱਚ ਅਜੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਤੁਸੀਂ ਇਸਨੂੰ {other} ਵਿੱਚ ਪਲੇ ਕਰ ਸਕਦੇ ਹੋ।",

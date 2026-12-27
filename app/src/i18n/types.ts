@@ -433,6 +433,7 @@ export interface MessageCatalog {
     readonly micDenied: string;
     readonly motionDenied: string;
     readonly locationDenied: string;
+    readonly locationUnavailable: string;
     readonly locationInaccurate: string;
     readonly rateLimited: string;
     readonly storyLanguageUnavailable: string;

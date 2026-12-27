@@ -26,6 +26,8 @@ export interface MapScreenProps {
   onRetry?: () => void;
   onBack?: () => void;
   onBoundsChange?: (bbox: string) => void;
+  center?: { readonly lat: number; readonly lng: number } | null;
+  onLocate?: () => void;
 }
 
 export function MapScreen({
@@ -40,6 +42,8 @@ export function MapScreen({
   onRetry,
   onBack,
   onBoundsChange,
+  center = null,
+  onLocate,
 }: MapScreenProps): ReactElement {
   const [activeFilter, setActiveFilter] = useState<ProblemType | 'ALL'>('ALL');
   const [localSelectedId, setLocalSelectedId] = useState<string | null>(selectedReportId);
@@ -66,6 +70,8 @@ export function MapScreen({
       selectedReportId={effectiveSelectedId}
       onSelectReport={handleSelect}
       onBoundsChange={onBoundsChange}
+      center={center}
+      onLocate={onLocate}
     />
   );
 

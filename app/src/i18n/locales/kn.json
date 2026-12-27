@@ -374,6 +374,7 @@
   "errors.micDenied": "ಮೈಕ್ರೋಫೋನ್ ಆಕ್ಸೆಸ್ ಬ್ಲಾಕ್ ಆಗಿದೆ. ಟ್ಯಾಪ್ ಮಾಡಿ ಉತ್ತರಿಸಿ.",
   "errors.motionDenied": "ಚಲನೆಯ ಅನುಮತಿ ಇಲ್ಲ. ನಡೆ/ನಿಲ್ಲು ಸ್ವಿಚ್ ಬಳಸಿ.",
   "errors.locationDenied": "ಲೊಕೇಶನ್ ಆಕ್ಸೆಸ್ ಬ್ಲಾಕ್ ಆಗಿದೆ. ರಿವ್ಯೂನಲ್ಲಿ ಪಿನ್ ಪ್ಲೇಸ್ ಮಾಡಿ.",
+  "errors.locationUnavailable": "ನಿಮ್ಮ ಲೊಕೇಶನ್ ಸಿಗಲಿಲ್ಲ. ಮ್ಯಾಪ್ ಅನ್ನು ಕೈಯಿಂದ ಸರಿಸಿ.",
   "errors.locationInaccurate": "ಸ್ಥಳದ ನಿಖರತೆ ±{meters} ಮೀ. ಪರಿಶೀಲಿಸುವಾಗ ಪಿನ್ ಸರಿಪಡಿಸಿ.",
   "errors.rateLimited": "ತುಂಬಾ ರಿಕ್ವೆಸ್ಟ್ಸ್ ಬಂದಿದೆ. {seconds} ಸೆಕೆಂಡ್ಸ್ ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "errors.storyLanguageUnavailable": "ಈ ಕಥೆ ಇನ್ನೂ {language} ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ. ನೀವು ಇದನ್ನು {other} ನಲ್ಲಿ ಪ್ಲೇ ಮಾಡಬಹುದು.",

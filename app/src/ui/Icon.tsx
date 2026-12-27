@@ -17,6 +17,7 @@ export type IconName =
   | 'info'
   | 'copy'
   | 'compass'
+  | 'locate'
   | 'chevron-right'
   | 'footsteps'
   | 'lamp'
@@ -104,6 +105,19 @@ const iconPaths: Readonly<Record<IconName, ReactElement>> = {
     <>
       <rect x="9" y="9" width="11" height="11" rx="2.2" />
       <path d="M6 15H5.5A2.5 2.5 0 0 1 3 12.5V5.5A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6" />
+    </>
+  ),
+  locate: (
+    <>
+      <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="2" fill="currentColor" />
+      <path
+        d="M12 2v4M12 18v4M2 12h4M18 12h4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
     </>
   ),
   compass: (

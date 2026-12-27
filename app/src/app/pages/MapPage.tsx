@@ -4,6 +4,7 @@ import type { Translator } from '../../i18n/index.ts';
 import { MapScreen, formatPublicReportDate } from '../../screens/map/index.ts';
 import { Toast, type ToastTone } from '../../ui/index.ts';
 import { INITIAL_BBOX, parseBbox } from '../bbox.ts';
+import { findHere, findHereQuietly, type Place } from '../here.ts';
 import { toMessage, type AppMessage } from '../errors.ts';
 import { timeoutController } from '../session.ts';
 
@@ -12,14 +13,16 @@ export const MAP_DEBOUNCE_MS = 400;
 export interface MapPageProps {
   readonly t: Translator;
   readonly api: ApiClient;
+  readonly storage: Storage | null;
   readonly online: boolean;
   readonly onBack: () => void;
 }
 
-export function MapPage({ t, api, online, onBack }: MapPageProps): ReactElement {
+export function MapPage({ t, api, storage, online, onBack }: MapPageProps): ReactElement {
   const [reports, setReports] = useState<readonly PublicReport[] | null>(null);
   const [error, setError] = useState<AppMessage | null>(null);
   const [notice, setNotice] = useState<{ readonly tone: ToastTone; readonly message: string } | null>(null);
+  const [center, setCenter] = useState<Place | null>(null);
   const bbox = useRef<BBox>(INITIAL_BBOX);
   const request = useRef<AbortController | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -48,6 +51,23 @@ export function MapPage({ t, api, online, onBack }: MapPageProps): ReactElement 
       request.current = null;
     };
   }, [load, online]);
+
+  // Opens near the walker if location was allowed before. It never asks by itself.
+  useEffect(() => {
+    let live = true;
+    void findHereQuietly(storage).then((here) => {
+      if (live && here) setCenter((current) => current ?? here);
+    });
+    return () => {
+      live = false;
+    };
+  }, [storage]);
+
+  const locate = async () => {
+    const here = await findHere(storage);
+    if (here) setCenter(here);
+    else setNotice({ tone: 'warning', message: t('errors.locationUnavailable') });
+  };
 
   const onBoundsChange = useCallback(
     (text: string) => {
@@ -91,6 +111,8 @@ export function MapPage({ t, api, online, onBack }: MapPageProps): ReactElement 
         state={state}
         errorMessage={error ? t(error.key, error.params) : undefined}
         onBoundsChange={onBoundsChange}
+        center={center}
+        onLocate={() => void locate()}
         onShareReport={(report) => void share(report)}
         onRetry={retry}
         onBack={onBack}
