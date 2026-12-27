@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { ClueIconKey, TaraMood } from './art/index.ts';
-import { getArtDataUri } from './artUris.ts';
+import { getArchDataUri, getArtDataUri } from './artUris.ts';
 import { ClueIcon } from './Icon.tsx';
 import { DockHeightContext } from './shellViewport.ts';
 import {
@@ -22,6 +22,7 @@ import {
   RECYCLE_Z_M,
   STREET_ITEMS,
   WHEEL_TRACK_MARK,
+  archHeightFor,
   cameraLift,
   groundTransform,
   placeCap,
@@ -379,7 +380,12 @@ export function Street({
       <div className="wtp-street-vignette" aria-hidden="true" />
       <div className="wtp-street-vignette-bottom" aria-hidden="true" />
       <div className="wtp-street-arch" aria-hidden="true">
-        <img src={getArtDataUri('archFrame', theme)} alt="" className="wtp-street-arch-img" draggable={false} />
+        <img
+          src={getArchDataUri(theme, archHeightFor(view))}
+          alt=""
+          className="wtp-street-arch-img"
+          draggable={false}
+        />
       </div>
       <div className="wtp-street-grain" aria-hidden="true" />
 

@@ -18,6 +18,32 @@ export function getArtDataUri(key: ArtAssetKey, theme: ThemeId = DEFAULT_THEME):
   return uri;
 }
 
+/** The arch with longer pillars, for a stage taller than the drawing. Nothing above the pillars moves. */
+export function tallArch(svg: string, height: number): string {
+  if (height <= 540) return svg;
+  const h = String(height);
+  return svg
+    .replace('viewBox="0 0 800 540" width="800" height="540"', `viewBox="0 0 800 ${h}" width="800" height="${h}"`)
+    .replace('L800 540 L744 540', `L800 ${h} L744 ${h}`)
+    .replace('L56 540 L0 540', `L56 ${h} L0 ${h}`)
+    .replace('M744 520', `M744 ${height - 20}`)
+    .replace('L56 520"', `L56 ${height - 20}"`)
+    .replaceAll('height="334"', `height="${height - 206}"`)
+    .replaceAll('y2="540"', `y2="${h}"`);
+}
+
+/** The arch frame painted for a theme at a height from archHeightFor. */
+export function getArchDataUri(theme: ThemeId, height: number): string {
+  const cacheKey = `${theme}/archFrame/${height}`;
+  const cached = uriCache.get(cacheKey);
+  if (cached) {
+    return cached;
+  }
+  const uri = svgToDataUri(paintArt('archFrame', tallArch(artAssets.archFrame.svg, height), theme));
+  uriCache.set(cacheKey, uri);
+  return uri;
+}
+
 export const artUris: Readonly<Record<ArtAssetKey, string>> = {
   archFrame: getArtDataUri('archFrame'),
   horizonBackdrop: getArtDataUri('horizonBackdrop'),

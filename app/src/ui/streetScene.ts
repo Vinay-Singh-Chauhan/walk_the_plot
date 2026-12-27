@@ -159,6 +159,24 @@ export function viewportFor(width: number, height: number): Viewport {
   };
 }
 
+/** The arch is drawn 800 × 540. Its frame overflows the stage by 8% across and 5% at the top. */
+export const ARCH_ART_WIDTH = 800;
+export const ARCH_ART_HEIGHT = 540;
+/** How much taller than drawn the scallops may get. Much more and the opening looks pinched on a phone. */
+const ARCH_MAX_STRETCH = 1.8;
+
+/**
+ * The height to draw the arch at for this stage, in the art's own units. On a tall phone the
+ * pillars grow longer instead, so the scalloped top keeps its width-to-height and the opening stays wide.
+ */
+export function archHeightFor(view: Viewport): number {
+  if (view.width <= 0 || view.height <= 0) return ARCH_ART_HEIGHT;
+  const boxRatio = (view.height * 1.05) / (view.width * 1.08);
+  const wanted = (ARCH_ART_WIDTH * boxRatio) / ARCH_MAX_STRETCH;
+  // Steps of 40 keep the number of painted variants small.
+  return Math.max(ARCH_ART_HEIGHT, Math.round(wanted / 40) * 40);
+}
+
 /** How far to raise the picture so a tall dock never hides the road and the street life. */
 export function cameraLift(view: Viewport, dockHeight: number): number {
   const visible = view.height - dockHeight;

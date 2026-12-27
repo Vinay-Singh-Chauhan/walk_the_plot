@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { artAssets } from './art/index.ts';
+import { tallArch } from './artUris.ts';
 import {
+  ARCH_ART_HEIGHT,
   POTHOLE_MARK,
   STREET_ITEMS,
   WHEEL_TRACK_MARK,
+  archHeightFor,
   cameraLift,
   groundTransform,
   placeUpright,
@@ -73,5 +77,31 @@ describe('streetScene', () => {
     expect(short).toBeGreaterThan(POTHOLE_MARK.nearM);
     expect(short).toBeLessThan(roadMarkFor(POTHOLE_MARK, viewportFor(1440, 900)).nearM);
     expect(roadMarkFor(POTHOLE_MARK, viewportFor(1440, 900)).nearM).toBeGreaterThan(POTHOLE_MARK.nearM * 1.5);
+  });
+
+  it('draws the arch taller on a tall phone so its top is not pinched, and as drawn on a laptop', () => {
+    const phone = archHeightFor(viewportFor(412, 915));
+    const small = archHeightFor(viewportFor(360, 740));
+    expect(archHeightFor(viewportFor(1280, 800))).toBe(ARCH_ART_HEIGHT);
+    expect(phone).toBeGreaterThan(ARCH_ART_HEIGHT * 1.4);
+    expect(small).toBeGreaterThan(ARCH_ART_HEIGHT * 1.4);
+    // The frame overflows the stage by 8% across and 5% at the top.
+    const stretch = (915 * 1.05) / phone / ((412 * 1.08) / 800);
+    expect(stretch).toBeLessThanOrEqual(1.9);
+    expect(phone % 40).toBe(0);
+  });
+
+  it('lengthens only the pillars of the arch', () => {
+    const svg = artAssets.archFrame.svg;
+    const tall = tallArch(svg, 980);
+    expect(tallArch(svg, ARCH_ART_HEIGHT)).toBe(svg);
+    expect(tall).toContain('viewBox="0 0 800 980"');
+    expect(tall).toContain('L800 980 L744 980');
+    expect(tall).toContain('L56 980 L0 980');
+    expect(tall.match(/height="774"/g)).toHaveLength(2);
+    expect(tall.match(/y2="980"/g)).toHaveLength(4);
+    expect(tall).not.toMatch(/\b5[24]0\b/);
+    // The scalloped top is untouched.
+    expect(tall).toContain('Q400 10 370 34');
   });
 });
