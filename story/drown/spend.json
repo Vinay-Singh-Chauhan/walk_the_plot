@@ -1,15 +1,15 @@
 {
   "note": "Rupees before GST. Written by story/tools/spend.mjs.",
   "capInr": 40,
-  "totalInr": 9.0434,
+  "totalInr": 9.2054,
   "byKind": {
     "chat": {
       "calls": 18,
       "inr": 0.5174
     },
     "text-to-speech": {
-      "calls": 40,
-      "inr": 8.526
+      "calls": 41,
+      "inr": 8.688
     }
   }
 }

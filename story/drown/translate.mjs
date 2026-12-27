@@ -91,6 +91,21 @@ async function translateOne(chat, lang, source) {
   return reviewed;
 }
 
+/** Unicode blocks of each language's script; a letter from another Indian block is a model slip (e.g. Devanagari inside Gujarati). */
+const BLOCKS = { bn: 0x0980, gu: 0x0a80, kn: 0x0c80, ml: 0x0d00, mr: 0x0900, od: 0x0b00, pa: 0x0a00, ta: 0x0b80, te: 0x0c00 };
+
+export function mixedScript(text, lang) {
+  const start = BLOCKS[lang];
+  if (start === undefined) return false;
+  for (const ch of text) {
+    const code = ch.codePointAt(0);
+    const indic = code >= 0x0900 && code < 0x0d80;
+    const danda = code === 0x0964 || code === 0x0965;
+    if (indic && !danda && (code < start || code >= start + 0x80)) return true;
+  }
+  return false;
+}
+
 function check(lang, source, result) {
   const problems = [];
   const { script } = LANGUAGES[lang];
@@ -99,6 +114,7 @@ function check(lang, source, result) {
     if (typeof text !== "string" || !text.trim()) problems.push(`${key}: empty`);
     else if (english.includes("{name}") !== text.includes("{name}")) problems.push(`${key}: {name} placeholder`);
     else if (script && nativeShare(text.replace(/\{name\}|Walk the Plot/g, ""), script) < 0.7) problems.push(`${key}: not in ${script}`);
+    else if (script && mixedScript(text, lang)) problems.push(`${key}: letters from another Indian script`);
   }
   return problems;
 }
@@ -151,5 +167,7 @@ async function main(langs) {
   console.log(`spent so far ₹${ledger.totalInr.toFixed(2)} of ₹40`);
 }
 
-const wanted = process.argv.slice(2);
-await main(wanted.length > 0 ? wanted : Object.keys(LANGUAGES));
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const wanted = process.argv.slice(2);
+  await main(wanted.length > 0 ? wanted : Object.keys(LANGUAGES));
+}
