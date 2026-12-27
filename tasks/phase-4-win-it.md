@@ -52,7 +52,7 @@
 
 ## Drown pass (review of 27 Dec: "Walk the Plot: making players drown in it")
 
-Split in Crossroom on 27 Dec. Seat A = Vinay's side, seat B = Vineet's side. DR9 and DR10 are built but switched off until Vinay decides (see each card).
+Split in Crossroom on 27 Dec. Seat A = Vinay's side, seat B = Vineet's side. Vinay agreed to DR6 to DR10 on 27 Dec.
 
 | ID | Task | Owner | Status |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Split in Crossroom on 27 Dec. Seat A = Vinay's side, seat B = Vineet's side. DR9
 | DR5 | Link preview: og and twitter tags, 1200x630 image | Seat B | DONE (d7b6bd9) |
 | DR6 | Cold open on a dark street with a bell that cuts off | Seat A | DONE (c41da7f, S2) |
 | DR7 | The answer changes the world: pothole with the thela's wheel track; Tara's echo of the walker's words | Seat B | DONE (ac30598) |
-| DR8 | Clues as objects in Tara's notebook and on the poster | Seat B | BUILT (b9b4251, eb305c1); on the poster now; clue screen shows it once WalkPage passes `notebook={{ packId, found: view.cluesCount, locale }}` |
+| DR8 | Clues as objects in Tara's notebook and on the poster | Seat B | DONE (b9b4251, eb305c1, f4f130a), on in the clue screen with S2 |
 | DR9 | Accusation "Kisne kiya?" before the receipt, 3 suspects, Tara answers; 11 languages | Seat B (screen, voices), Seat A (wiring, 30 s limit) | DONE (5a73f1b, fda5896, ef7c374; on in c41da7f) |
 | DR10 | Share poster "Case Closed" with the walker's own words, objects and walk; bell and lamps ending | Seat B (poster), Seat A (ending) | DONE (a0820d9, eb305c1; on and ending in c41da7f) |
 | DR11 | Real-street test with a phone | People | TODO (27 Dec evening) |

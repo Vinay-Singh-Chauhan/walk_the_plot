@@ -154,6 +154,7 @@ function LiveWalk({ t, api, session, access, onEnded, onHome }: WalkPageProps): 
           clueLine={line || undefined}
           findings={findings}
           draftsSavedCount={findings.length}
+          notebook={{ packId: session.walk.packId, found: view.cluesCount, locale: t.locale }}
           sideBySide={
             isDemo
               ? {
