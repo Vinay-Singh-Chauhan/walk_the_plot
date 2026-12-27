@@ -184,7 +184,7 @@ The main screen is a **first-person view of an Indian street**, as if the user i
 - **Indian architecture:** cusped and scalloped arches that frame the view, sandstone pillars, a temple gopuram, and monuments (an India Gate-like arch) in the hazy distance.
 - **Greenery:** vines and leaves hanging into the top corners, potted plants, palms.
 - **People:** warm, friendly and expressive. They are elders, parents and children in sarees, kurtas and everyday clothes, never caricatures.
-- **Voice:** a flowing voice ribbon, lavender blending into orange, and script glyphs (अ, అ, A) in soft circles. These suit the listening state and the 12-language future.
+- **Voice:** a flowing voice ribbon, lavender blending into orange, and script glyphs (अ, అ, A) in soft circles. These suit the listening state and all 11 languages.
 
 | Element | Direction |
 | --- | --- |

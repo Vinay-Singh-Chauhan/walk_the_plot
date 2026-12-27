@@ -9,7 +9,7 @@ A soft, warm, golden-hour Indian street framed by a cusped sandstone arch hung w
 - **Walk:** shops, palms, glowing warm-orange street lamps, an elder, and a parent with child travel outward from the misty vanishing point (`horizon-backdrop.svg` featuring a temple gopuram and India-Gate-like monument arch) past both edges. Velocity scales live with walking cadence.
 - **Stop:** the street stops immediately; Tara speaks calmly once per stop.
 - **Broken streetlight reported:** the approaching lamp switches to `prop-lamp-dark.svg` with a subtle dashed coral clue ring and pool glow underneath on the road, while the clue drops into Tara's Case Notebook card.
-- **Listening:** a flowing lavender-to-orange voice ribbon pulses smoothly with script glyphs (`अ`, `అ`, `A`) in soft circles to celebrate 12+ Indian languages.
+- **Listening:** a flowing lavender-to-orange voice ribbon pulses smoothly with script glyphs (`अ`, `అ`, `A`) in soft circles to celebrate our 11 languages.
 - **No dark night theme (`#14182B` retired), zero heavy per-frame SVG blur filters, zero stock art.**
 
 ## 2. Core watercolour pastel palette and type

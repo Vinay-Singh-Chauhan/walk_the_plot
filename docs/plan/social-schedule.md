@@ -24,7 +24,7 @@ From the [hackathon page](https://www.sarvam.ai/year-end-hackathon) and [FAQ](ht
 | --- | --- | --- | --- |
 | Commits every day (26, 27, 28, 29) | Commit days | Daily (26 Dec ✅ active) | Both |
 | Sarvam products in public code: Saaras, Prism, Sarvam 105B, Bulbul | Per product | ✅ all 4 on `main` (`51b2cd1`, `f1c02d4`, `2f35bc7`, `4f3b7e3`) | P1 |
-| Indian languages | Per language | Hindi voice pack live (`4f3b7e3`); i18n ready for 12 (`a5e24c5`); expand on 27 Dec | P2 |
+| Indian languages | Per language | Hindi voice pack live (`4f3b7e3`); five cases in 11 languages live since 27 Dec (`8ff6a72`) | P2 |
 | Live link (Vercel) | Live link | 26 Dec (in progress; `app/vercel.json` + build green) | P2 |
 | README | README | Now; update daily as screens/tests land | Both |
 | Demo video | Demo video | 28–29 Dec | P2 |
@@ -36,7 +36,7 @@ From the [hackathon page](https://www.sarvam.ai/year-end-hackathon) and [FAQ](ht
 | Day | Send by | Progress to report |
 | --- | --- | --- |
 | 26 Dec | **18:00** (tie-break: earlier is better) | Full-scope EOD push: contracts + `B1–B6` + `C1–C5` (all 4 Sarvam products, ₹150 cap, failure drill) + `A2/A3` + `G1` (50 labelled answers) + `F2` (70/70 Bulbul clips, `ishita_enhi_companion`) + `D1–D6` + pastel first-person street (`K3/E1`) + `E2–E4` integration + Vercel link |
-| 27 Dec | 20:00 | 12 Indian languages live, real street walk results, signed Android APK tested on device |
+| 27 Dec | 20:00 | 11 languages live, real street walk results, signed Android APK tested on device |
 | 28 Dec | 20:00 | Five-person outside test results, bug fixes, polish on Android/iPhone/laptop, map & complaint sharing |
 | 29 Dec | **17:00** (leave time for a fix before close) | Final: 90 s demo video, live link, signed APK, README, test & security evidence |
 
@@ -94,22 +94,22 @@ Media to capture is listed per post. Keep clips under 30 s, vertical 9:16 for X,
 > ✅ 70/70 Hindi voice clips generated (~₹14)
 > ✅ First-person pastel street, voice ribbon & offline resume (`D1–D6`, `E1–E4`)
 > ✅ 50-answer test set + noise mixer (`G1`)
-> Tomorrow: 12 Indian languages & real street walks. 🇮🇳
+> Tomorrow: 11 languages & real street walks. 🇮🇳
 >
 > @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
-### Day 2 — Sat 27 Dec: "12 Indian languages & real street tests"
+### Day 2 — Sat 27 Dec: "11 languages & real street tests"
 
 | # | Time | Theme | Media |
 | --- | --- | --- | --- |
-| 1 | 00:05 | Teaser for 12 languages | Image: `listening-360.png` (lavender→orange voice ribbon with अ, అ, A glyphs) |
+| 1 | 00:05 | Teaser for 11 languages | Image: `listening-360.png` (lavender→orange voice ribbon with अ, అ, A glyphs) |
 | 2 | 10:00 | First real street walk | Vertical street clip: walking, stopping at crossing, Tara pauses |
-| 3 | 14:00 | 12 Indian languages live | Clip switching languages on the Welcome screen (`POST /walks` with `language`) |
+| 3 | 14:00 | 11 languages live | Clip switching languages on the Welcome screen (`POST /walks` with `language`) |
 | 4 | 18:00 | One sentence, two results on the street | Split screen: speak outdoors → dark lamp / clue card + pinned draft |
 | 5 | 22:30 | Android APK + offline resume | Clip: installing APK from `/download`, closing mid-walk, resuming same beat |
 
 **1 · 00:05**
-> One story. Twelve Indian languages. 🗣️
+> One story. Eleven languages. 🗣️
 > Today Walk the Plot expands beyond Hindi — packs per language, one UI, and Saaras + Bulbul + Prism + 105B speaking your language.
 >
 > @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
@@ -124,7 +124,7 @@ Media to capture is listed per post. Keep clips under 30 s, vertical 9:16 for X,
 > @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 
 **3 · 14:00**
-> Walk the Plot now supports <N> Indian languages. 🇮🇳
+> Walk the Plot now speaks 11 languages. 🇮🇳
 > Pick your language on the Welcome screen — same mystery, same Inspector Tara, language-specific voice pack, and Saaras hears your answer in it too.
 >
 > @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
@@ -209,7 +209,7 @@ Media to capture is listed per post. Keep clips under 30 s, vertical 9:16 for X,
 
 **2 · 11:00**
 > How Walk the Plot is built (hexagonal Java 21 / Spring Boot 4 + React 19 / Capacitor 8):
-> 🎙️ Saaras v4 (`codemix`): hears Hinglish and <N-1> more Indian languages
+> 🎙️ Saaras v4 (`codemix`): hears Hinglish and all 11 of our languages
 > ⚖️ Sarvam Prism: decides what the walker reported (`noul` + `choice`)
 > ✍️ Sarvam 105B: echo lines & facts-only complaints, with fallbacks
 > 🔊 Bulbul v4-flash: Tara's voice (`ishita_enhi_companion`)
