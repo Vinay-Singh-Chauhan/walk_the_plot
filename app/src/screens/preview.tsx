@@ -2,6 +2,7 @@
 //   pnpm dev, then open /src/screens/preview.html?screen=walk-playing&lang=hi
 // Not part of the production build (only index.html is built).
 import { AccusationScreen, SUSPECTS } from '../accusation/index.ts';
+import { Notebook } from '../notebook/index.ts';
 import { PosterPreview } from '../share/PosterPreview.tsx';
 import { restoreTheme } from '../ui/index.ts';
 import { StrictMode, type ReactElement } from 'react';
@@ -23,8 +24,9 @@ import { WelcomeScreen } from './welcome/index.ts';
 
 restoreTheme();
 const params = new URLSearchParams(window.location.search);
-await loadLocale(params.get('lang') ?? 'en');
-const t = createTranslator(params.get('lang') ?? 'en');
+const lang = params.get('lang') ?? 'en';
+await loadLocale(lang);
+const t = createTranslator(lang);
 const noop = () => undefined;
 
 const report: Report = {
@@ -130,6 +132,28 @@ const SCREENS: Record<string, () => ReactElement> = {
   ),
   'clue-pothole': () => (
     <ClueFoundScreen t={t} clueKey="POTHOLE" findings={['POTHOLE']} draftsSavedCount={1} onContinue={noop} />
+  ),
+  'clue-notebook': () => (
+    <ClueFoundScreen
+      t={t}
+      clueKey="POTHOLE"
+      findings={['POTHOLE']}
+      draftsSavedCount={1}
+      onContinue={noop}
+      notebook={{
+        packId: `${params.get('case') ?? 'gayab-ghanti'}-${lang}`,
+        found: Number(params.get('found') ?? '2'),
+        locale: lang,
+      }}
+    />
+  ),
+  'notebook-all': () => (
+    <div style={{ display: 'grid', gap: 16, padding: 16, maxWidth: 520 }}>
+      {['gayab-ghanti', 'ulti-ghadi', 'laal-chhatri', 'sookha-fawwara', 'aakhri-chiraag'].map((id) => (
+        <Notebook key={id} packId={`${id}-${lang}`} found={3} locale={lang} />
+      ))}
+      <Notebook packId={`gayab-ghanti-${lang}`} found={0} locale={lang} />
+    </div>
   ),
   'accusation-asking': () => (
     <AccusationScreen t={t} accusation={{ suspects: SUSPECTS, choice: null }} onAccuse={noop} onPause={noop} />

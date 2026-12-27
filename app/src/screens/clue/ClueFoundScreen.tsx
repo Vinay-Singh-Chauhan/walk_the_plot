@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactElement } from 'react';
 import type { ClueKey, MessageKey, ProblemType, Translator } from '../../i18n/index.ts';
+import { Notebook } from '../../notebook/index.ts';
 import { Button, CaseCard, ClueIcon, Icon, ScreenShell, Street, Toast, useReducedMotion } from '../../ui/index.ts';
 import './clue.css';
 
@@ -25,6 +26,8 @@ export interface ClueFoundScreenProps {
   onContinue: () => void;
   onPause?: () => void;
   onEnd?: () => void;
+  /** DR8: Tara's notebook, with the object this answer found dropping in. Leave out to hide it. */
+  notebook?: { readonly packId: string; readonly found: number; readonly locale: string };
 }
 
 const CLUE_LABEL_KEYS: Readonly<Record<ClueKey, MessageKey>> = {
@@ -62,6 +65,7 @@ export function ClueFoundScreen({
   onContinue,
   onPause,
   onEnd,
+  notebook,
 }: ClueFoundScreenProps): ReactElement {
   const isReduced = useReducedMotion(reducedMotion);
   const vibratedRef = useRef(false);
@@ -179,6 +183,16 @@ export function ClueFoundScreen({
           }
         >
           <p className="wtp-clue-line">{clueLine ?? t(CLUE_LINE_KEYS[clueKey])}</p>
+
+          {notebook ? (
+            <Notebook
+              packId={notebook.packId}
+              found={notebook.found}
+              locale={notebook.locale}
+              dropNewest
+              reducedMotion={isReduced}
+            />
+          ) : null}
 
           <div
             className={['wtp-clue-summary-row', isClear ? 'wtp-clue-summary-row--clear' : ''].filter(Boolean).join(' ')}

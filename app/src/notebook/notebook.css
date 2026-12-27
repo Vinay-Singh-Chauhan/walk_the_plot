@@ -1,0 +1,304 @@
+/* DR8: Tara's notebook. A ruled page with a margin line; found objects sit on it, hidden ones are dashed. Tokens only. */
+
+.wtp-nb {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-1);
+}
+
+.wtp-nb-title {
+  margin: 0;
+  color: var(--wtp-text-muted);
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-bold);
+  letter-spacing: 0.02em;
+}
+
+.wtp-nb-page {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--wtp-space-2);
+  margin: 0;
+  padding: var(--wtp-space-3) var(--wtp-space-2) var(--wtp-space-2) var(--wtp-space-4);
+  list-style: none;
+  border: 1.5px solid var(--wtp-cream-line);
+  border-radius: var(--wtp-radius-sm);
+  background-color: var(--wtp-paper);
+  /* Ruled lines and a margin rule, like a school notebook. */
+  background-image:
+    linear-gradient(90deg, transparent 10px, var(--wtp-coral-wash) 10px, var(--wtp-coral-wash) 12px, transparent 12px),
+    repeating-linear-gradient(180deg, transparent 0 21px, var(--wtp-haze-wash) 21px 22px);
+  box-shadow: var(--wtp-shadow-notebook);
+}
+
+.wtp-nb-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--wtp-space-1);
+  min-width: 0;
+  text-align: center;
+}
+
+.wtp-nb-art {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--wtp-radius-sm);
+}
+
+.wtp-nb-slot--found .wtp-nb-art {
+  transform: rotate(-3deg);
+}
+
+.wtp-nb-slot--found:nth-child(2) .wtp-nb-art {
+  transform: rotate(2.5deg);
+}
+
+.wtp-nb-slot--hidden .wtp-nb-art {
+  border: 2px dashed var(--wtp-cream-line);
+}
+
+.wtp-nb-unknown {
+  color: var(--wtp-sandstone-deep);
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-xl);
+  font-weight: var(--wtp-weight-bold);
+}
+
+.wtp-nb-label {
+  color: var(--wtp-text);
+  font-family: var(--wtp-font-body);
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-semibold);
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.wtp-nb-slot--hidden .wtp-nb-label {
+  color: var(--wtp-text-dim);
+  font-weight: var(--wtp-weight-regular);
+}
+
+.wtp-nb-new {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateX(-50%);
+  padding: 1px var(--wtp-space-2);
+  border-radius: var(--wtp-radius-pill);
+  background-color: var(--wtp-orange-wash);
+  color: var(--wtp-orange-ink);
+  font-family: var(--wtp-font-display);
+  font-size: 0.6875rem;
+  font-weight: var(--wtp-weight-bold);
+  white-space: nowrap;
+}
+
+/* The newest object falls onto the page and settles. */
+.wtp-nb-slot--new .wtp-nb-art {
+  animation: wtp-nb-drop 640ms cubic-bezier(0.2, 0.9, 0.3, 1.25) 280ms both;
+}
+
+.wtp-nb-slot--new .wtp-nb-new {
+  animation: wtp-nb-fade 240ms ease-out 900ms both;
+}
+
+@keyframes wtp-nb-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-64px) rotate(-18deg) scale(1.15);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(4px) rotate(2deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes wtp-nb-fade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wtp-nb-slot--new .wtp-nb-art,
+  .wtp-nb-slot--new .wtp-nb-new {
+    animation: none;
+  }
+}
+
+.wtp-nb[data-reduced-motion='true'] .wtp-nb-slot--new .wtp-nb-art,
+.wtp-nb[data-reduced-motion='true'] .wtp-nb-slot--new .wtp-nb-new,
+:root[data-reduced-motion='true'] .wtp-nb-slot--new .wtp-nb-art,
+:root[data-reduced-motion='true'] .wtp-nb-slot--new .wtp-nb-new {
+  animation: none;
+}
+
+/* ---------- The drawings ---------- */
+
+.wtp-nb-glyph {
+  overflow: visible;
+}
+
+.wtp-nb-glyph .nb-line {
+  stroke: var(--wtp-plum);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.wtp-nb-glyph .nb-thin {
+  stroke-width: 1.3;
+  fill: none;
+}
+
+.wtp-nb-glyph .nb-none {
+  fill: none;
+}
+
+.wtp-nb-glyph .nb-sand {
+  fill: var(--wtp-sandstone);
+}
+
+.wtp-nb-glyph .nb-track {
+  fill: none;
+  stroke: var(--wtp-plum-soft);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 3 2.4;
+}
+
+.wtp-nb-glyph .nb-brass {
+  fill: var(--wtp-orange-bright);
+}
+
+.wtp-nb-glyph .nb-shine {
+  fill: none;
+  stroke: var(--wtp-paper);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.wtp-nb-glyph .nb-spark {
+  fill: var(--wtp-orange);
+}
+
+.wtp-nb-glyph .nb-slip {
+  fill: var(--wtp-haze-blue);
+}
+
+.wtp-nb-glyph .nb-stamp {
+  fill: none;
+  stroke: var(--wtp-coral);
+  stroke-width: 1.8;
+}
+
+.wtp-nb-glyph .nb-paper {
+  fill: var(--wtp-cream);
+}
+
+.wtp-nb-glyph .nb-fold {
+  fill: none;
+  stroke: var(--wtp-cream-line);
+  stroke-width: 1.4;
+}
+
+.wtp-nb-glyph .nb-oil {
+  fill: var(--wtp-plum-soft);
+}
+
+.wtp-nb-glyph .nb-umbrella {
+  fill: var(--wtp-coral);
+}
+
+.wtp-nb-glyph .nb-glass {
+  fill: var(--wtp-haze-wash);
+}
+
+.wtp-nb-glyph .nb-tea {
+  fill: var(--wtp-orange);
+  opacity: 0.85;
+}
+
+.wtp-nb-glyph .nb-steam {
+  fill: none;
+  stroke: var(--wtp-plum-muted);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.wtp-nb-glyph .nb-ink {
+  fill: none;
+  stroke: var(--wtp-coral-ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.wtp-nb-glyph .nb-brick {
+  fill: var(--wtp-peach);
+}
+
+.wtp-nb-glyph .nb-cover {
+  fill: var(--wtp-lavender);
+}
+
+.wtp-nb-glyph .nb-ring {
+  fill: none;
+  stroke: var(--wtp-plum);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.wtp-nb-glyph .nb-pen {
+  fill: var(--wtp-orange);
+}
+
+.wtp-nb-glyph .nb-stone {
+  fill: var(--wtp-sandstone-deep);
+}
+
+.wtp-nb-glyph .nb-water {
+  fill: var(--wtp-haze-blue);
+  stroke: var(--wtp-lavender-deep);
+  stroke-width: 1.4;
+}
+
+.wtp-nb-glyph .nb-drop {
+  fill: var(--wtp-lavender);
+}
+
+.wtp-nb-glyph .nb-metal {
+  fill: var(--wtp-plum-soft);
+}
+
+.wtp-nb-glyph .nb-glow {
+  fill: var(--wtp-orange-wash);
+}
+
+.wtp-nb-glyph .nb-flame {
+  fill: var(--wtp-orange);
+}
+
+.wtp-nb-glyph .nb-num {
+  fill: var(--wtp-coral-ink);
+  font-family: var(--wtp-font-display);
+  font-size: 9px;
+  font-weight: 700;
+}

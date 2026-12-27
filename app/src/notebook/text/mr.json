@@ -1,0 +1,22 @@
+{
+  "title": "इन्स्पेक्टर ताराची वही",
+  "stillHidden": "शोधायचे बाकी",
+  "newLabel": "आत्ताच सापडले",
+  "objects": {
+    "wheel-mark": "चाकाची खूण",
+    "brass-flake": "पितळेचा तुकडा",
+    "repair-receipt": "दुरुस्तीची पावती",
+    "shining-key": "चमकणारी चावी",
+    "brass-gear": "पितळेचे चाक",
+    "folded-page": "घडी घातलेले पान",
+    "swerve-marks": "वळणाची खूण",
+    "chai-glass": "चहाचा ग्लास",
+    "paper-tag": "कागदी टॅग",
+    "four-bricks": "चार विटा",
+    "kamala-notebook": "कमला आंटीची वही",
+    "hidden-water": "रस्त्याखालचे पाणी",
+    "lantern": "कंदील",
+    "kettle": "किटली",
+    "fifth-letter": "पाचवे पत्र"
+  }
+}

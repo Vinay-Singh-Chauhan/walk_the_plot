@@ -64,7 +64,7 @@ function storyContext(lang) {
   ].join("\n\n");
 }
 
-function brief(lang) {
+export function brief(lang) {
   const { name, script } = LANGUAGES[lang];
   return [
     `You translate short text for Walk the Plot, an audio detective story played on a walk, from English into ${name}${script ? ` in ${script} script` : ""}.`,

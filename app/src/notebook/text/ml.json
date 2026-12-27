@@ -1,0 +1,22 @@
+{
+  "title": "താരയുടെ നോട്ട്ബുക്ക്",
+  "stillHidden": "കണ്ടെത്താനുള്ളത്",
+  "newLabel": "പുതിയത്",
+  "objects": {
+    "wheel-mark": "ചക്രത്തിന്റെ പാട്",
+    "brass-flake": "പിത്തള ചിപ്പ്",
+    "repair-receipt": "റിപ്പയർ രസീത്",
+    "shining-key": "തിളങ്ങുന്ന താക്കോൽ",
+    "brass-gear": "പിത്തള ഗിയർ",
+    "folded-page": "മടക്കിയ പേജ്",
+    "swerve-marks": "തിരിഞ്ഞ പാടുകൾ",
+    "chai-glass": "ചായക്കപ്പ്",
+    "paper-tag": "കടലാസ് ടാഗ്",
+    "four-bricks": "നാല് ഇഷ്ടികകൾ",
+    "kamala-notebook": "കമല ആന്റിയുടെ നോട്ട്ബുക്ക്",
+    "hidden-water": "റോഡിന് താഴെയുള്ള വെള്ളം",
+    "lantern": "വിളക്ക്",
+    "kettle": "കെറ്റിൽ",
+    "fifth-letter": "അഞ്ചാമത്തെ കത്ത്"
+  }
+}
