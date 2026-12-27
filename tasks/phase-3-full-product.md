@@ -110,3 +110,11 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Steps:** turn three of the U7 mocks into real themes that recolour every screen and the moving street; a theme button on Welcome and Walk; keep the choice on the device; Morning (the current look) stays the default.
 - **Done when:** every screen is readable in every theme (4.5:1), the choice survives a refresh, and the tests pass.
 - **Verify:** `cd app && pnpm lint && pnpm test && pnpm test:e2e`; screenshots in `quality/screenshots/U8/`
+
+### S1 · Five cases in eleven languages, unlocked one by one
+- **Lane:** F + E + B · **Owner:** P1 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-27 11:11 IST
+- **Needs:** F2, D6, U8. **Person input:** given 27 Dec by Vinay: five cases, voice spend up to ₹600 in all, the optional `case` field on `POST /walks` (both people agree), a Beta tag on unchecked languages
+- **Writes in:** `docs/`, `contracts/`, `story/`, `app/`, `server/`, `quality/screenshots/S1/`
+- **Steps:** the doc, then the contract; scripts for Cases 2 to 5; every script and every screen in the 11 languages Bulbul speaks (en, hi, bn, gu, kn, ml, mr, od, pa, ta, te); finishing a case opens the next one, kept on the device; one compact language picker; packs outside Hindi Case 1 load from the server, so the APK stays small.
+- **Done when:** a walker can pick any of the 11 languages, play Case 1, and see Case 2 open; every pack passes the schema; the voice spend is recorded and under ₹600.
+- **Verify:** `cd app && pnpm lint && pnpm test && pnpm test:e2e && pnpm validate:pack`; `cd server && ./mvnw verify`; screenshots in `quality/screenshots/S1/`
