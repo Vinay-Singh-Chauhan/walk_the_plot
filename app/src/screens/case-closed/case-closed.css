@@ -41,18 +41,10 @@
   align-items: center;
   gap: var(--wtp-space-2);
   min-height: 40px;
-  padding: var(--wtp-space-1) var(--wtp-space-3);
-  border-radius: var(--wtp-radius-pill);
-  background-color: var(--wtp-paper);
-  background-color: color-mix(in srgb, var(--wtp-paper) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1.5px solid var(--wtp-sandstone-deep);
   color: var(--wtp-plum);
   font-family: var(--wtp-font-display);
-  font-size: var(--wtp-text-xs);
+  font-size: var(--wtp-text-base);
   font-weight: var(--wtp-weight-bold);
-  box-shadow: var(--wtp-shadow-panel);
 }
 
 .wtp-closed-dock {
@@ -84,7 +76,6 @@
     var(--wtp-peach-wash) 68%,
     transparent 100%
   );
-  box-shadow: var(--wtp-shadow-lamp);
 }
 
 .wtp-closed-eyebrow {
@@ -101,7 +92,7 @@
   margin: 0;
   font-family: var(--wtp-font-display);
   font-size: var(--wtp-text-2xl);
-  font-weight: var(--wtp-weight-extrabold);
+  font-weight: var(--wtp-weight-bold);
   line-height: var(--wtp-leading-tight);
   color: var(--wtp-plum);
 }
@@ -119,7 +110,7 @@
   padding: var(--wtp-space-2) var(--wtp-space-4);
   border-radius: var(--wtp-radius-md);
   background-color: var(--wtp-peach-wash);
-  border: 1.5px solid var(--wtp-peach);
+  border: 1px solid var(--wtp-peach);
   font-family: var(--wtp-font-display);
   font-size: var(--wtp-text-base);
   font-weight: var(--wtp-weight-bold);
@@ -153,7 +144,7 @@
   padding: var(--wtp-space-2) var(--wtp-space-3);
   border-radius: var(--wtp-radius-md);
   background-color: var(--wtp-paper);
-  border: 1.5px solid var(--wtp-cream-line);
+  border: 1px solid var(--wtp-cream-line);
   text-align: center;
 }
 
@@ -161,7 +152,7 @@
   margin: 0;
   font-family: var(--wtp-font-display);
   font-size: var(--wtp-text-xl);
-  font-weight: var(--wtp-weight-extrabold);
+  font-weight: var(--wtp-weight-bold);
   line-height: var(--wtp-leading-tight);
   color: var(--wtp-lavender-ink);
   font-variant-numeric: tabular-nums;
@@ -193,7 +184,7 @@
   padding: var(--wtp-space-3);
   border-radius: var(--wtp-radius-md);
   background-color: var(--wtp-lavender-wash);
-  border: 1.5px solid var(--wtp-lavender);
+  border: 1px solid var(--wtp-lavender);
 }
 
 .wtp-closed-next-eyebrow {
@@ -231,7 +222,7 @@
   padding: var(--wtp-space-3);
   border-radius: var(--wtp-radius-md);
   background-color: var(--wtp-paper);
-  border: 2px dashed var(--wtp-sandstone-deep);
+  border: 1px solid var(--wtp-sandstone-deep);
 }
 
 .wtp-closed-qr-img {
@@ -273,7 +264,7 @@
   padding: var(--wtp-space-3);
   border-radius: var(--wtp-radius-md);
   background-color: var(--wtp-paper);
-  border: 1.5px solid var(--wtp-cream-line);
+  border: 1px solid var(--wtp-cream-line);
 }
 
 .wtp-closed-actions {

@@ -3,7 +3,7 @@ import './tokens/tokens.css';
 import './tokens/themes.css';
 import './ui.css';
 
-export { artUris, clueIconUris, getArtDataUri, lampStateUris } from './artUris.ts';
+export { clueIconUris, getArtDataUri, pinUris } from './artUris.ts';
 export type { ArtAssetKey } from './artUris.ts';
 
 export { Button } from './Button.tsx';
@@ -27,8 +27,8 @@ export type { ToastProps, ToastTone } from './Toast.tsx';
 export { Sheet } from './Sheet.tsx';
 export type { SheetProps } from './Sheet.tsx';
 
-export { BrandBell, ClueIcon, Icon, TaraAvatar } from './Icon.tsx';
-export type { BrandBellProps, ClueIconProps, IconName, IconProps, TaraAvatarProps } from './Icon.tsx';
+export { BrandBell, ClueIcon, Icon } from './Icon.tsx';
+export type { BrandBellProps, ClueIconProps, IconName, IconProps } from './Icon.tsx';
 
 export { Street } from './Street.tsx';
 export type { StreetProps } from './Street.tsx';
@@ -41,4 +41,4 @@ export type { ThemeId, ThemeInfo } from './theme/index.ts';
 
 export { useReducedMotion } from './useReducedMotion.ts';
 
-export type { ClueIconKey, LampState, TaraMood } from './art/index.ts';
+export type { ClueIconKey } from './art/index.ts';

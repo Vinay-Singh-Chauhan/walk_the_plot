@@ -1,6 +1,6 @@
 /* Opening scene — strictly uses --wtp-* design tokens */
 
-/* "plum-deep" is the darkest ink in all four looks, so the lane is dark in each of them. */
+/* "plum-deep" is the darkest ink in every look, so the lane is dark in each of them. */
 .wtp-cold-open-night {
   position: absolute;
   inset: 0;
@@ -12,6 +12,11 @@
 .wtp-cold-open-top {
   display: flex;
   justify-content: flex-end;
+}
+
+/* Morning has dark ink, and this lane is dark. */
+:root:not([data-theme]) .wtp-cold-open-top .wtp-theme-btn {
+  color: var(--wtp-white);
 }
 
 .wtp-cold-open-copy {

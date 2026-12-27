@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactElement } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Translator } from '../../i18n/index.ts';
-import { Icon, lampStateUris } from '../../ui/index.ts';
+import { Icon, pinUris } from '../../ui/index.ts';
 import { creditLeaflet } from './attribution.ts';
 import { DEFAULT_PUBLIC_MAP_CENTER, buildBboxString, type PublicReport } from './publicReports.ts';
 
@@ -23,7 +23,7 @@ export interface LeafletReportsMapProps {
 }
 
 function createLampIcon(status: PublicReport['status'], selected: boolean): L.DivIcon {
-  const uri = status === 'FIXED' ? lampStateUris.dark : lampStateUris.glow;
+  const uri = status === 'FIXED' ? pinUris.fixed : pinUris.open;
   const classes = [
     'wtp-lamp-marker-inner',
     status === 'FIXED' ? 'wtp-lamp-marker-inner--fixed' : 'wtp-lamp-marker-inner--confirmed',

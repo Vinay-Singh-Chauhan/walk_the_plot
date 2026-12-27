@@ -1,7 +1,7 @@
 import { useId, useMemo, useState, type ReactElement } from 'react';
 import type { components } from '../../api/schema.d.ts';
 import type { Translator } from '../../i18n/index.ts';
-import { Button, CaseCard, Icon, ScreenShell, TaraAvatar, Toast, type ToastTone } from '../../ui/index.ts';
+import { Button, CaseCard, Icon, ScreenShell, Toast, type ToastTone } from '../../ui/index.ts';
 import './complaint.css';
 
 export type Complaint = components['schemas']['Complaint'];
@@ -223,7 +223,6 @@ export function ComplaintScreen({
       </div>
 
       <div className="wtp-complaint-hero">
-        <TaraAvatar mood="pleased" size={64} />
         <div className="wtp-complaint-hero-copy">
           <h1 className="wtp-complaint-title">{t('complaint.title')}</h1>
           <p className="wtp-complaint-subtitle">{t('complaint.subtitle')}</p>

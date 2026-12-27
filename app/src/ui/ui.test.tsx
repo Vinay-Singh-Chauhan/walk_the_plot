@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { artAssets } from './art/index.ts';
 import {
-  artUris,
+  getArtDataUri,
   BrandBell,
   Button,
   CaptionBar,
@@ -14,7 +14,6 @@ import {
   LampMeter,
   ScreenShell,
   Sheet,
-  TaraAvatar,
   Toast,
   VoiceRibbon,
 } from './index.ts';
@@ -24,12 +23,10 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('artUris and design system hygiene', () => {
-  it('memoizes data URIs for all 28 assets', () => {
-    const assetKeys = Object.keys(artAssets);
-    expect(assetKeys).toHaveLength(28);
-    for (const key of assetKeys) {
-      expect(artUris[key as keyof typeof artUris]).toMatch(/^data:image\/svg\+xml;charset=utf-8,/);
+describe('art and design system hygiene', () => {
+  it('memoizes a data URI for every picture', () => {
+    for (const key of Object.keys(artAssets) as (keyof typeof artAssets)[]) {
+      expect(getArtDataUri(key)).toMatch(/^data:image\/svg\+xml;charset=utf-8,/);
     }
   });
 
@@ -89,7 +86,7 @@ describe('CaptionBar', () => {
 
   it('uses aria-live="polite" and hides debugLabel unless provided', () => {
     const { container, rerender } = render(
-      <CaptionBar speaker="Tara" text="Look down the lane." subtext="Stay on the footpath." mood="curious" />,
+      <CaptionBar speaker="Tara" text="Look down the lane." subtext="Stay on the footpath." />,
     );
     const live = container.querySelector('[aria-live="polite"]');
     expect(live).toBeInTheDocument();
@@ -249,22 +246,20 @@ describe('Sheet', () => {
   });
 });
 
-describe('Icon, ClueIcon, TaraAvatar, BrandBell', () => {
+describe('Icon, ClueIcon, BrandBell', () => {
   it('renders inline icons and memoized art wrappers cleanly', () => {
     const { container } = render(
       <div>
         <Icon name="compass" label="Compass" />
         <Icon name="footsteps" />
         <ClueIcon type="POTHOLE" alt="Pothole clue" />
-        <TaraAvatar mood="pleased" alt="Tara pleased" />
         <BrandBell alt="Brass bell" />
       </div>,
     );
     expect(screen.getByRole('img', { name: 'Compass' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'Pothole clue' })).toHaveAttribute('src', artUris.cluePothole);
-    expect(screen.getByRole('img', { name: 'Tara pleased' })).toHaveAttribute('src', artUris.taraPleased);
-    expect(screen.getByRole('img', { name: 'Brass bell' })).toHaveAttribute('src', artUris.brassBell);
-    expect(container.querySelectorAll('svg')).toHaveLength(2);
+    expect(screen.getByRole('img', { name: 'Pothole clue' })).toHaveAttribute('src', getArtDataUri('cluePothole'));
+    expect(screen.getByRole('img', { name: 'Brass bell' })).toBeInTheDocument();
+    expect(container.querySelectorAll('svg')).toHaveLength(3);
   });
 });
 

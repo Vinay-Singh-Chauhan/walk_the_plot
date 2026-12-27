@@ -12,18 +12,10 @@
   align-items: center;
   gap: var(--wtp-space-2);
   min-height: 40px;
-  padding: var(--wtp-space-1) var(--wtp-space-3);
-  border-radius: var(--wtp-radius-pill);
-  background-color: var(--wtp-paper);
-  background-color: color-mix(in srgb, var(--wtp-paper) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1.5px solid var(--wtp-sandstone-deep);
   color: var(--wtp-plum);
   font-family: var(--wtp-font-display);
   font-size: var(--wtp-text-xs);
   font-weight: var(--wtp-weight-bold);
-  box-shadow: var(--wtp-shadow-panel);
   min-width: 0;
 }
 
@@ -57,7 +49,7 @@
   margin: 0;
   font-family: var(--wtp-font-display);
   font-size: var(--wtp-text-xl);
-  font-weight: var(--wtp-weight-extrabold);
+  font-weight: var(--wtp-weight-bold);
   line-height: var(--wtp-leading-tight);
   color: var(--wtp-plum);
 }
@@ -85,12 +77,11 @@
   min-height: 112px;
   padding: var(--wtp-space-3);
   border-radius: var(--wtp-radius-lg);
-  border: 2px solid var(--wtp-sandstone-deep);
+  border: 1px solid var(--wtp-sandstone-deep);
   background-color: var(--wtp-paper);
   color: var(--wtp-plum);
   text-align: center;
   cursor: pointer;
-  box-shadow: var(--wtp-shadow-button);
   transition:
     transform var(--wtp-duration-instant) var(--wtp-ease-out),
     background-color var(--wtp-duration-fast) var(--wtp-ease-out),

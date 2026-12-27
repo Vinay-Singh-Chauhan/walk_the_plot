@@ -22,7 +22,7 @@ function setup(overrides: Partial<WalkScreenProps> = {}) {
 const button = (name: string) => screen.getByRole('button', { name });
 
 describe('WalkScreen', () => {
-  it('keeps the screen clear while the story plays: one subtitle line and a small Pause', () => {
+  it('keeps the screen calm while the story plays: the spoken line, where we are, Pause and End', () => {
     const props = setup({
       captionText: 'The bell is missing. Somebody took it at night.',
       captionLine: 1,
@@ -34,13 +34,16 @@ describe('WalkScreen', () => {
       beatTotal: 7,
     });
     expect(screen.getByText('Somebody took it at night.')).toBeInTheDocument();
-    expect(screen.queryByText('The bell is missing.')).toBeNull();
+    // The line before stays in sight, softer and unread, like song lyrics.
+    expect(screen.getByText('The bell is missing.')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByText('4:10')).toBeInTheDocument();
+    expect(screen.getByText(en('walk.beatProgress', { current: 2, total: 7 }))).toBeInTheDocument();
     expect(screen.queryByText(en('walk.stepsValue', { count: 420 }))).toBeNull();
     expect(screen.queryByText(en('walk.cluesFound', { count: 2 }))).toBeNull();
-    expect(screen.queryByText(en('walk.beatProgress', { current: 2, total: 7 }))).toBeNull();
-    expect(screen.queryByRole('button', { name: en('walk.controls.end') })).toBeNull();
     fireEvent.click(button(en('walk.controls.pause')));
     expect(props.onPause).toHaveBeenCalledTimes(1);
+    fireEvent.click(button(en('walk.controls.end')));
+    expect(props.onEnd).toHaveBeenCalledTimes(1);
   });
 
   it('offers End from the pause sheet and whenever the story is not playing', () => {

@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react';
-import type { ClueIconKey, TaraMood } from './art/index.ts';
-import { artUris, clueIconUris, getArtDataUri, taraMoodArt } from './artUris.ts';
-import { useTheme } from './theme/index.ts';
+import type { ClueIconKey } from './art/index.ts';
+import { clueIconUris } from './artUris.ts';
 
 export type IconName =
   | 'pause'
@@ -190,7 +189,7 @@ export function Icon({ name, size = 22, label, className }: IconProps): ReactEle
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2.2}
+      strokeWidth={1.9}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className ? `wtp-icon ${className}` : 'wtp-icon'}
@@ -225,45 +224,31 @@ export function ClueIcon({ type, size = 40, alt = '', className }: ClueIconProps
   );
 }
 
-export interface TaraAvatarProps {
-  mood?: TaraMood;
-  size?: number;
-  alt?: string;
-  className?: string;
-}
-
-export function TaraAvatar({ mood = 'curious', size = 68, alt = '', className }: TaraAvatarProps): ReactElement {
-  const theme = useTheme();
-  const height = Math.round(size * 1.25);
-  return (
-    <img
-      src={getArtDataUri(taraMoodArt[mood], theme)}
-      width={size}
-      height={height}
-      alt={alt}
-      aria-hidden={alt ? undefined : true}
-      className={className ? `wtp-tara-avatar ${className}` : 'wtp-tara-avatar'}
-      draggable={false}
-    />
-  );
-}
-
 export interface BrandBellProps {
   size?: number;
   alt?: string;
   className?: string;
 }
 
+/** The mark of the app: the missing bell, drawn in the colour of the text beside it. */
 export function BrandBell({ size = 28, alt = '', className }: BrandBellProps): ReactElement {
   return (
-    <img
-      src={artUris.brassBell}
+    <svg
       width={size}
       height={size}
-      alt={alt}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      role={alt ? 'img' : undefined}
+      aria-label={alt || undefined}
       aria-hidden={alt ? undefined : true}
       className={className ? `wtp-brand-bell ${className}` : 'wtp-brand-bell'}
-      draggable={false}
-    />
+      focusable="false"
+    >
+      <path d="M12 5.4V3.2M10.3 3.2h3.4M6.2 16.2v-5a5.8 5.8 0 0 1 11.6 0v5l1.9 2H4.3ZM10 20.8h4" />
+    </svg>
   );
 }

@@ -10,28 +10,23 @@ const repo = path.resolve(app, '..');
 const out = path.join(app, 'public/og/walk-the-plot.png'); // then: ffmpeg -i walk-the-plot.png -q:v 3 walk-the-plot.jpg (served file)
 const url = (p) => pathToFileURL(p).href;
 const font = (pkg, file) => url(path.join(app, 'node_modules/@fontsource', pkg, 'files', file));
-const shot = url(path.join(repo, 'quality/screenshots/E1/walk-playing-412.jpg'));
+const shot = url(path.join(repo, 'quality/screenshots/U6/dusk-walk-playing-412.png'));
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face { font-family: 'Baloo 2'; font-weight: 800; src: url(${font('baloo-2', 'baloo-2-latin-800-normal.woff2')}); }
-@font-face { font-family: 'Baloo 2'; font-weight: 700; src: url(${font('baloo-2', 'baloo-2-latin-700-normal.woff2')}); }
-@font-face { font-family: 'Mukta'; font-weight: 500; src: url(${font('mukta', 'mukta-latin-500-normal.woff2')}); }
+@font-face { font-family: 'Anek'; font-weight: 700; src: url(${font('anek-latin', 'anek-latin-latin-700-normal.woff2')}); }
+@font-face { font-family: 'Anek'; font-weight: 400; src: url(${font('anek-latin', 'anek-latin-latin-400-normal.woff2')}); }
 * { margin: 0; box-sizing: border-box; }
-body { width: 1200px; height: 630px; overflow: hidden; font-family: 'Mukta'; color: #2b2138;
-  background: linear-gradient(180deg, #dce4f2 0%, #efe9e8 42%, #fbf5ee 68%, #f7cdb0 100%); position: relative; }
-body::after { content: ''; position: absolute; inset: 0; background: radial-gradient(600px 420px at 20% 50%, rgba(184,164,227,.3), transparent 70%); }
-.phone { position: absolute; z-index: 1; left: 96px; top: 46px; width: 254px; height: 538px; border-radius: 34px; border: 10px solid #2b2138;
-  overflow: hidden; box-shadow: 0 18px 40px rgba(43,33,56,.28); background: #fbf5ee url(${shot}) top center / cover no-repeat; }
-.text { position: absolute; z-index: 1; left: 430px; right: 70px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+body { width: 1200px; height: 630px; overflow: hidden; font-family: 'Anek'; color: #f6efe4; background: #0b1626; position: relative; }
+.phone { position: absolute; left: 80px; top: 0; width: 330px; height: 630px; background: url(${shot}) top center / cover no-repeat; }
+.text { position: absolute; z-index: 1; left: 480px; right: 70px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
 .brand { display: flex; align-items: center; gap: 16px; }
-.brand img { width: 74px; height: 74px; }
-.brand span { font-family: 'Baloo 2'; font-weight: 800; font-size: 86px; line-height: 1; }
-.tag { font-family: 'Baloo 2'; font-weight: 700; font-size: 44px; line-height: 1.12; color: #4e3e8c; }
-.meta { font-size: 27px; line-height: 1.4; color: #594b6a; }
+.brand span { font-weight: 700; font-size: 84px; line-height: 1; letter-spacing: -.02em; }
+.tag { font-weight: 700; font-size: 42px; line-height: 1.15; color: #ffc371; }
+.meta { font-size: 27px; line-height: 1.4; color: #b9c2cb; }
 </style></head><body>
 <div class="phone"></div>
 <div class="text">
-  <div class="brand"><img src="${url(path.join(app, 'src/ui/art/brass-bell.svg'))}" alt=""><span>Walk the Plot</span></div>
+  <div class="brand"><span>Walk the Plot</span></div>
   <div class="tag">Walk to move the story.<br>Talk to fix your street.</div>
   <div class="meta">An audio detective story for your daily walk. Answer Inspector Tara aloud: one sentence moves the case and drafts a street report.</div>
 </div></body></html>`;

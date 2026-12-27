@@ -1,6 +1,4 @@
 import type { ReactElement } from 'react';
-import type { TaraMood } from './art/index.ts';
-import { TaraAvatar } from './Icon.tsx';
 
 export interface CaptionBarProps {
   speaker: string;
@@ -9,7 +7,6 @@ export interface CaptionBarProps {
   lines?: readonly string[];
   activeLine?: number;
   subtext?: string;
-  mood?: TaraMood;
   loading?: boolean;
   debugLabel?: string;
   className?: string;
@@ -21,7 +18,6 @@ export function CaptionBar({
   lines = [],
   activeLine = 0,
   subtext,
-  mood = 'curious',
   loading = false,
   debugLabel,
   className,
@@ -31,11 +27,10 @@ export function CaptionBar({
 
   return (
     <div className={classes} aria-live="polite" aria-busy={loading || undefined}>
-      <div className="wtp-caption-avatar">
-        <TaraAvatar mood={mood} size={62} />
-      </div>
       <div className="wtp-caption-body">
-        <p className="wtp-caption-speaker">{speaker}</p>
+        <p className={lines.length > 1 ? 'wtp-caption-speaker wtp-caption-speaker--quiet' : 'wtp-caption-speaker'}>
+          {speaker}
+        </p>
         {loading ? (
           <div className="wtp-caption-skeleton" aria-hidden="true">
             <span className="wtp-skeleton-line" />

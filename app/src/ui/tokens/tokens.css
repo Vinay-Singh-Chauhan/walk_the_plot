@@ -1,74 +1,69 @@
 /**
- * Walk the Plot design tokens — First-person watercolour pastel street
+ * Walk the Plot design tokens — the lane in early light (Morning). themes.css has the other looks
  *
  * Source of truth for colour, type, spacing, radii, shadows, z-index,
  * grain, vignette, motion, and touch target size across web and Android.
  *
- * Font loading note: install @fontsource/baloo-2 and @fontsource/mukta
- * once app/package.json lands, then import the Devanagari + Latin subsets
- * at app entry (app/src/main.tsx).
+ * The token names keep the words of the first palette: "plum" is the ink, "lavender" the accent,
+ * "cream" and "paper" the ground and the panels.
  */
 
 :root {
-  /* Core BRD watercolour pastel palette */
-  --wtp-cream: #fbf5ee;
-  --wtp-lavender: #b8a4e3;
-  --wtp-lavender-deep: #7c6bc4;
-  --wtp-peach: #f7cdb0;
-  --wtp-orange: #f2994a;
-  --wtp-sandstone: #e8d2b5;
-  --wtp-sage: #7fa36b;
-  --wtp-haze-blue: #dce4f2;
-  --wtp-plum: #3b2f4a;
-  --wtp-coral: #ff6b4a;
+  /* Ground, accents and ink */
+  --wtp-cream: #fbf7f0;
+  --wtp-lavender: #8fb0b8;
+  --wtp-lavender-deep: #1f4e5a;
+  --wtp-peach: #e9c9a4;
+  --wtp-orange: #c98a35;
+  --wtp-sandstone: #e9dfcf;
+  --wtp-sage: #6f9a80;
+  --wtp-haze-blue: #d5e2e6;
+  --wtp-plum: #22303a;
+  --wtp-coral: #d4583c;
 
   /* Warm paper surfaces & sandstone lines */
-  --wtp-paper: #fffdf9;
-  --wtp-cream-warm: #f3e7d8;
-  --wtp-cream-deep: #ead9c5;
-  --wtp-cream-line: #dec8ae;
-  --wtp-sandstone-deep: #c9ad88;
-  --wtp-sandstone-shadow: #ad8f6b;
+  --wtp-paper: #ffffff;
+  --wtp-cream-warm: #f2ebdf;
+  --wtp-cream-deep: #e6dccb;
+  --wtp-cream-line: #e0d6c6;
+  --wtp-sandstone-deep: #b9ab95;
+  --wtp-sandstone-shadow: #8f8371;
 
   /* Plum ink ramp (all pass >= 4.5:1 on cream ground) */
-  --wtp-plum-deep: #2b2138;
-  --wtp-plum-soft: #594b6a;
-  --wtp-plum-muted: #685b77;
+  --wtp-plum-deep: #131d24;
+  --wtp-plum-soft: #4d5a61;
+  --wtp-plum-muted: #5b666c;
 
   /* Accessible button & text tints (>= 4.5:1 verified) */
-  --wtp-lavender-btn: #5b4b9e;
-  --wtp-lavender-ink: #4e3e8c;
-  --wtp-lavender-wash: #ebe4f7;
-  --wtp-lavender-glow: rgba(124, 107, 196, 0.24);
+  --wtp-lavender-btn: #1f4e5a;
+  --wtp-lavender-ink: #1f4e5a;
+  --wtp-lavender-wash: #e3eef0;
+  --wtp-lavender-glow: rgba(31, 78, 90, 0.18);
 
-  --wtp-peach-wash: #fce8da;
-  --wtp-peach-glow: rgba(247, 205, 176, 0.42);
+  --wtp-peach-wash: #f8ecdc;
+  --wtp-peach-glow: rgba(233, 201, 164, 0.4);
 
-  --wtp-orange-bright: #ffb066;
-  --wtp-orange-ink: #a64d0a;
-  --wtp-orange-wash: #fde7cf;
-  --wtp-orange-halo: rgba(242, 153, 74, 0.34);
-  --wtp-orange-halo-soft: rgba(242, 153, 74, 0.16);
+  --wtp-orange-bright: #e6a650;
+  --wtp-orange-ink: #8a4b08;
+  --wtp-orange-wash: #faeedb;
+  --wtp-orange-halo: rgba(201, 138, 53, 0.3);
+  --wtp-orange-halo-soft: rgba(201, 138, 53, 0.14);
 
-  --wtp-sage-ink: #3e5c2e;
-  --wtp-sage-wash: #e6efe0;
-  --wtp-sage-halo: rgba(127, 163, 107, 0.24);
+  --wtp-sage-ink: #2f5d45;
+  --wtp-sage-wash: #e4f0e7;
+  --wtp-sage-halo: rgba(111, 154, 128, 0.24);
 
-  --wtp-coral-ink: #b53017;
-  --wtp-coral-wash: #ffe4dd;
-  --wtp-coral-halo: rgba(255, 107, 74, 0.26);
+  --wtp-coral-ink: #a63a22;
+  --wtp-coral-wash: #fbe6df;
+  --wtp-coral-halo: rgba(212, 88, 60, 0.22);
 
-  --wtp-haze-wash: #edf1f8;
+  --wtp-haze-wash: #edf3f4;
   --wtp-white: #ffffff;
 
-  /* Watercolour atmosphere, grain & vignette */
-  --wtp-sky-gradient: linear-gradient(180deg, #dce4f2 0%, #efe9e8 42%, #fbf5ee 68%, #f7cdb0 100%);
-  --wtp-header-gradient: var(--wtp-sky-gradient);
-  --wtp-voice-ribbon-gradient: linear-gradient(90deg, #7c6bc4 0%, #b8a4e3 34%, #f7cdb0 68%, #f2994a 100%);
-  --wtp-vignette-cream: radial-gradient(ellipse 86% 82% at 50% 46%, rgba(251, 245, 238, 0) 62%, rgba(251, 245, 238, 0.42) 88%, rgba(251, 245, 238, 0.8) 100%);
-  --wtp-vignette-bottom: linear-gradient(180deg, rgba(251, 245, 238, 0) 0%, rgba(251, 245, 238, 0.65) 68%, #fbf5ee 100%);
-  --wtp-grain-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='wtp-g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23wtp-g)' opacity='0.055'/%3E%3C/svg%3E");
-  --wtp-grain-opacity: 0.55;
+  /* Sky */
+  --wtp-sky-gradient: linear-gradient(180deg, #a9c6d3 0%, #cbdcdc 40%, #eee3cd 72%, #ffe3b5 100%);
+  --wtp-header-gradient: linear-gradient(180deg, var(--wtp-cream-warm) 0%, var(--wtp-cream) 100%);
+  --wtp-voice-ribbon-gradient: linear-gradient(90deg, #1f4e5a 0%, #c98a35 100%);
 
   /* Semantic aliases */
   --wtp-bg: var(--wtp-cream);
@@ -89,15 +84,14 @@
   --wtp-alert-ink: var(--wtp-coral-ink);
   --wtp-focus-ring: var(--wtp-lavender-btn);
   --wtp-on-accent: var(--wtp-white);
-  --wtp-danger-btn: var(--wtp-coral-ink);
-  --wtp-danger-btn-hover: var(--wtp-plum-deep);
-  --wtp-on-danger: var(--wtp-white);
+  --wtp-danger-btn: #fbe6df;
+  --wtp-danger-btn-hover: #f8dbd1;
+  --wtp-on-danger: var(--wtp-coral-ink);
 
   /* Typography */
-  --wtp-font-scripts:
-    'Baloo Da 2', 'Baloo Bhai 2', 'Baloo Tamma 2', 'Baloo Chettan 2', 'Baloo Bhaina 2', 'Baloo Paaji 2', 'Baloo Thambi 2', 'Baloo Tammudu 2';
-  --wtp-font-display: 'Baloo 2', var(--wtp-font-scripts), 'Noto Sans Devanagari', 'Kohinoor Devanagari', ui-rounded, system-ui, sans-serif;
-  --wtp-font-body: 'Mukta', var(--wtp-font-scripts), 'Noto Sans Devanagari', 'Kohinoor Devanagari', system-ui, -apple-system, sans-serif;
+  --wtp-font-scripts: 'Anek Bangla', 'Anek Gujarati', 'Anek Gurmukhi', 'Anek Kannada', 'Anek Malayalam', 'Anek Odia', 'Anek Tamil', 'Anek Telugu';
+  --wtp-font-display: 'Anek Latin', 'Anek Devanagari', var(--wtp-font-scripts), 'Noto Sans Devanagari', system-ui, sans-serif;
+  --wtp-font-body: var(--wtp-font-display);
 
   /* Type scale (mobile-first, generous line-height for Devanagari matras) */
   --wtp-text-xs: 0.8125rem;   /* 13px */
@@ -130,28 +124,22 @@
   --wtp-space-10: 2.5rem;  /* 40px */
   --wtp-space-12: 3rem;    /* 48px */
 
-  /* Radii (soft organic hierarchy: notebook paper vs scalloped pills) */
-  --wtp-radius-xs: 8px;
-  --wtp-radius-sm: 12px;
-  --wtp-radius-md: 16px;
-  --wtp-radius-lg: 22px;
-  --wtp-radius-xl: 28px;
+  /* Radii  */
+  --wtp-radius-xs: 6px;
+  --wtp-radius-sm: 10px;
+  --wtp-radius-md: 14px;
+  --wtp-radius-lg: 16px;
+  --wtp-radius-xl: 20px;
   --wtp-radius-pill: 9999px;
 
-  /* Soft warm watercolour shadows (plum-tinted, never harsh black) */
-  --wtp-shadow-panel: 0 10px 28px rgba(59, 47, 74, 0.1);
-  --wtp-shadow-notebook: 0 12px 28px rgba(59, 47, 74, 0.12), 0 3px 0 rgba(201, 173, 136, 0.65);
-  --wtp-shadow-button: 0 3px 0 rgba(59, 47, 74, 0.16);
-  --wtp-shadow-lamp: 0 0 28px rgba(242, 153, 74, 0.42);
-  --wtp-shadow-coral: 0 0 24px rgba(255, 107, 74, 0.32);
+  /* Panels are told apart by tone and lines, not by shadows */
+  --wtp-shadow-panel: none;
+  --wtp-shadow-notebook: 0 16px 40px rgba(19, 29, 36, 0.16);
+  --wtp-shadow-button: none;
+  --wtp-shadow-lamp: none;
+  --wtp-shadow-coral: none;
 
   /* Z-index layers (first-person vanishing-point street) */
-  --wtp-z-horizon: 10;
-  --wtp-z-road: 15;
-  --wtp-z-props: 20;
-  --wtp-z-vignette: 28;
-  --wtp-z-arch: 32;
-  --wtp-z-grain: 36;
   --wtp-z-hud: 50;
   --wtp-z-sheet: 60;
   --wtp-z-overlay: 70;
@@ -166,12 +154,6 @@
   --wtp-duration-pulse: 1800ms;
   --wtp-duration-ribbon: 2400ms;
 
-  /* First-person street cadence calibration */
-  --wtp-street-cadence-default: 104;
-  --wtp-street-cadence-min: 0;
-  --wtp-street-cadence-max: 140;
-  --wtp-street-cycle-ms: 6800ms;
-  --wtp-street-step-bob-ms: 640ms;
 
   --wtp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --wtp-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
@@ -204,8 +186,6 @@
     --wtp-duration-pulse: 0.01ms;
     --wtp-duration-ribbon: 0.01ms;
     --wtp-duration-crossfade: 240ms;
-    --wtp-street-cycle-ms: 0ms;
-    --wtp-street-step-bob-ms: 0ms;
   }
 }
 
@@ -217,6 +197,4 @@
   --wtp-duration-pulse: 0.01ms;
   --wtp-duration-ribbon: 0.01ms;
   --wtp-duration-crossfade: 240ms;
-  --wtp-street-cycle-ms: 0ms;
-  --wtp-street-step-bob-ms: 0ms;
 }

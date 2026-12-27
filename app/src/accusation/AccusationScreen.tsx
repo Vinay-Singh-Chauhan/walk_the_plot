@@ -36,7 +36,7 @@ export function AccusationScreen({
   return (
     <ScreenShell
       variant="hero"
-      stage={<Street walking={false} taraMood="thinking" dim reducedMotion={isReduced} ariaLabel={words.title} />}
+      stage={<Street walking={false} dim reducedMotion={isReduced} ariaLabel={words.title} />}
       topBar={
         <div className="wtp-accuse-topbar">
           <div className="wtp-accuse-eyebrow" role="status">

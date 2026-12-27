@@ -65,11 +65,8 @@ export function WelcomeScreen({
   const topBar = (
     <div className="wtp-welcome-topbar">
       <div className="wtp-welcome-brand">
-        <BrandBell size={28} />
-        <div className="wtp-welcome-brand-text">
-          <p className="wtp-welcome-brand-name">{t('common.appName')}</p>
-          <p className="wtp-welcome-brand-eyebrow">{t('welcome.eyebrow')}</p>
-        </div>
+        <BrandBell size={24} />
+        <p className="wtp-welcome-brand-name">{t('common.appName')}</p>
       </div>
       {languageControl || themeControl ? (
         <div className="wtp-welcome-controls">
@@ -100,14 +97,7 @@ export function WelcomeScreen({
     <ScreenShell
       variant="hero"
       className={classes}
-      stage={
-        <Street
-          walking={false}
-          taraMood="curious"
-          reducedMotion={reducedMotion}
-          ariaLabel={t('common.brandSubtitle')}
-        />
-      }
+      stage={<Street walking={false} reducedMotion={reducedMotion} ariaLabel={t('common.brandSubtitle')} />}
       topBar={topBar}
       footer={footer}
       glassDock

@@ -13,7 +13,6 @@ import {
   Toast,
   type ClueIconKey,
   type StatusTone,
-  type TaraMood,
 } from '../../ui/index.ts';
 import './walk.css';
 
@@ -30,11 +29,9 @@ export interface WalkScreenProps {
   readonly speaker?: string;
   readonly captionSubtext?: string;
   readonly captionLoading?: boolean;
-  readonly taraMood?: TaraMood;
   readonly walking?: boolean;
   readonly cadenceSpm?: number;
   readonly steps?: number;
-  /** Not shown while walking any more (DR3): the case-closed screen carries the walk's numbers. */
   readonly activeTimeFormatted?: string;
   readonly beatCurrent?: number;
   readonly beatTotal?: number;
@@ -69,19 +66,6 @@ export interface WalkScreenProps {
   /** Debug label (e.g. timing readout) stays hidden unless explicitly passed. */
   readonly debugLabel?: string;
   readonly className?: string;
-}
-
-function defaultMoodForStatus(status: WalkScreenStatus): TaraMood {
-  switch (status) {
-    case 'LISTENING':
-      return 'listening';
-    case 'THINKING':
-      return 'thinking';
-    case 'ENDING':
-      return 'pleased';
-    default:
-      return 'curious';
-  }
 }
 
 function statusMeta(
@@ -123,10 +107,10 @@ export function WalkScreen({
   speaker,
   captionSubtext,
   captionLoading = false,
-  taraMood,
   walking,
   cadenceSpm = 104,
   steps,
+  activeTimeFormatted,
   beatCurrent,
   beatTotal,
   darkLamp = false,
@@ -163,13 +147,11 @@ export function WalkScreen({
   const isStandingAllowed =
     status === 'ASKING' || status === 'LISTENING' || status === 'THINKING' || status === 'TAP_ANSWER';
   const isWalking = walking ?? status === 'PLAYING';
-  const resolvedMood = taraMood ?? defaultMoodForStatus(status);
   const badge = statusMeta(t, status, offline);
-  // While the story plays, eyes belong on the road: the street, one subtitle line and a small Pause.
-  // End stays one tap away in the pause sheet. The walk's numbers wait for the ending.
+  // While the story plays, eyes belong on the road: the street, the line being spoken and one big Pause.
   const calm = status === 'PLAYING' && !offline && !error;
   const captionLines = splitCaption(captionText);
-  const currentLine = captionLines[Math.min(captionLine, Math.max(0, captionLines.length - 1))] ?? captionText;
+  const hasBeats = typeof beatCurrent === 'number' && typeof beatTotal === 'number' && beatTotal > 0;
 
   const handleEndClick = () => {
     if (confirmEnd) {
@@ -213,6 +195,13 @@ export function WalkScreen({
     </div>
   );
 
+  const calmHud = (
+    <div className="wtp-walk-calm-hud">
+      <p className="wtp-walk-calm-title">{caseTitle ?? t('walk.title')}</p>
+      {hasBeats ? <p>{t('walk.beatProgress', { current: beatCurrent, total: beatTotal })}</p> : null}
+    </div>
+  );
+
   const hasExtraControls = Boolean(onToggleMute || onReplay);
 
   const footer = (
@@ -245,10 +234,9 @@ export function WalkScreen({
           darkLamp={darkLamp}
           clueType={clueType}
           cluePillLabel={cluePillLabel}
-          taraMood={resolvedMood}
           reducedMotion={reducedMotion}
           dim={isPaused}
-          topHud={calm ? undefined : topHud}
+          topHud={calm ? calmHud : topHud}
           debugLabel={debugLabel}
           ariaLabel={t('walk.subtitle')}
         />
@@ -299,11 +287,10 @@ export function WalkScreen({
 
       <CaptionBar
         speaker={speaker ?? t('walk.taraLabel')}
-        text={calm ? currentLine : captionText}
-        lines={calm ? [currentLine] : captionLines}
-        activeLine={calm ? 0 : captionLine}
+        text={captionText}
+        lines={captionLines}
+        activeLine={captionLine}
         subtext={captionSubtext}
-        mood={resolvedMood}
         loading={captionLoading}
         debugLabel={debugLabel}
       />
@@ -336,11 +323,27 @@ export function WalkScreen({
       ) : null}
 
       {calm ? (
-        <div className="wtp-walk-calm-controls">
-          <Button variant="secondary" className="wtp-walk-calm-pause" icon={<Icon name="pause" />} onClick={onPause}>
-            {t('walk.controls.pause')}
-          </Button>
-        </div>
+        <>
+          {hasBeats ? (
+            <div className="wtp-walk-progress" aria-hidden="true">
+              <span style={{ width: `${(100 * beatCurrent) / beatTotal}%` }} />
+            </div>
+          ) : null}
+          <div className="wtp-walk-calm-controls">
+            <span className="wtp-walk-calm-time">{activeTimeFormatted}</span>
+            <button
+              type="button"
+              className="wtp-walk-calm-pause"
+              aria-label={t('walk.controls.pause')}
+              onClick={onPause}
+            >
+              <Icon name="pause" size={30} />
+            </button>
+            <button type="button" className="wtp-walk-calm-end" onClick={handleEndClick}>
+              {t('walk.controls.end')}
+            </button>
+          </div>
+        </>
       ) : (
         <div className={['wtp-walk-controls', hasExtraControls ? 'wtp-walk-controls--with-extra' : ''].join(' ')}>
           {onReplay ? (

@@ -1,22 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { artAssets } from './art/index.ts';
-import { tallArch } from './artUris.ts';
 import {
-  ARCH_ART_HEIGHT,
-  POTHOLE_MARK,
-  STREET_ITEMS,
-  WHEEL_TRACK_MARK,
-  archHeightFor,
+  FAR_Z,
+  HOUSE_LENGTH,
+  NEAR_Z,
   cameraLift,
-  groundTransform,
-  placeUpright,
-  roadMarkFor,
-  roadMarkTransform,
+  cartAt,
+  fixedRandom,
+  housesAt,
+  lampsAt,
+  potholeZ,
+  roadY,
   speedFor,
   viewportFor,
 } from './streetScene.ts';
 
-const numbers = (transform: string) => [...transform.matchAll(/-?\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+const PHONE = viewportFor(360, 740);
 
 describe('streetScene', () => {
   it.each([
@@ -30,78 +28,64 @@ describe('streetScene', () => {
   });
 
   it('raises the picture only when a tall dock would hide the road', () => {
-    const view = viewportFor(360, 740);
-    expect(cameraLift(view, 0)).toBe(0);
-    expect(cameraLift(view, 240)).toBe(0);
-    const lifted = view.horizonY - cameraLift(view, 453);
-    expect(740 - 453 - lifted).toBeGreaterThan(110);
+    expect(cameraLift(PHONE, 0)).toBe(0);
+    expect(cameraLift(PHONE, 240)).toBe(0);
+    const lifted = PHONE.horizonY - cameraLift(PHONE, 453);
+    expect(740 - 453 - lifted).toBeGreaterThan(100);
   });
 
-  it('grows items and slides them outwards until they leave the screen', () => {
-    const view = viewportFor(360, 740);
-    const walker = STREET_ITEMS.filter((item) => item.id === 'walker-r-0')[0];
-    const far = numbers(placeUpright(walker, 20, view).transform);
-    const near = numbers(placeUpright(walker, 6, view).transform);
-    // [x, y, scale, ...]: a flat translate, so a standing street needs no layer per item.
-    expect(placeUpright(walker, 6, view).transform).toMatch(/^translate\(/);
-    expect(near[0]).toBeGreaterThan(far[0]);
-    expect(near[1]).toBeGreaterThan(far[1]);
-    expect(near[2]).toBeGreaterThan(far[2]);
-    expect(placeUpright(walker, 1, view).visible).toBe(false);
+  it.each([0, 0.4, 7.77, 1234.5])('fills the lane from the walker to the horizon after %d', (travelled) => {
+    const houses = housesAt(travelled);
+    expect(houses[0].far).toBeGreaterThanOrEqual(FAR_Z);
+    expect(houses.at(-1)?.near).toBe(NEAR_Z);
+    for (let i = 1; i < houses.length; i += 1) expect(houses[i].far).toBeCloseTo(houses[i - 1].near);
+    expect(lampsAt(travelled, Infinity, false).length).toBeGreaterThanOrEqual(8);
   });
 
-  it('repeats the paving without a seam and scales speed with cadence', () => {
-    const view = viewportFor(360, 740);
-    expect(groundTransform(2.4 * 5, view)).toBe(groundTransform(0, view));
+  it('brings the same house closer as the walker moves', () => {
+    const nearest = (travelled: number) => housesAt(travelled).find(({ index }) => index === 5);
+    expect((nearest(0)?.far ?? 0) - (nearest(1)?.far ?? 0)).toBeCloseTo(1);
+    expect(housesAt(HOUSE_LENGTH)[0].index).toBe(housesAt(0)[0].index + 1);
+    expect(fixedRandom(5, 3)).toBe(fixedRandom(5, 3));
+    expect(fixedRandom(5, 3)).not.toBe(fixedRandom(6, 3));
+  });
+
+  it('puts lamps by turns on both sides, the farthest first', () => {
+    const lamps = lampsAt(0, Infinity, false);
+    expect(new Set(lamps.map(({ side }) => side))).toEqual(new Set([-1, 1]));
+    expect(lamps.map(({ z }) => z)).toEqual([...lamps.map(({ z }) => z)].sort((a, b) => b - a));
+  });
+
+  it('lights lamps from the nearest one, and marks the broken one', () => {
+    const states = (lit: number, dark: boolean) =>
+      lampsAt(0, lit, dark)
+        .map(({ state }) => state)
+        .reverse();
+    expect(states(0, false).every((state) => state === 'off')).toBe(true);
+    expect(states(2, false).slice(0, 3)).toEqual(['glow', 'glow', 'off']);
+    expect(states(Infinity, true).slice(0, 2)).toEqual(['dark', 'glow']);
+  });
+
+  it('brings the handcart round again', () => {
+    expect(cartAt(0)).not.toBeNull();
+    const seen = Array.from({ length: 200 }, (_, i) => cartAt(i * 0.2));
+    expect(seen).toContain(null);
+    for (const z of seen) if (z !== null) expect(z).toBeGreaterThan(NEAR_Z);
+  });
+
+  it.each([
+    [360, 740, 420],
+    [412, 915, 390],
+    [1440, 900, 420],
+  ])('opens the pothole on road that is still in view at %ix%i', (width, height, dock) => {
+    const view = viewportFor(width, height);
+    const y = roadY(potholeZ(view, dock), view) - cameraLift(view, dock);
+    expect(y).toBeLessThan(height - dock);
+    expect(y).toBeGreaterThan(view.horizonY - cameraLift(view, dock));
+  });
+
+  it('scales speed with cadence', () => {
     expect(speedFor(120)).toBeCloseTo(speedFor(60) * 2);
     expect(speedFor(0)).toBe(0);
-  });
-
-  it('lays the pothole flat on the road ahead, with the wheel track running through it', () => {
-    const view = viewportFor(412, 915);
-    const [, , , y, z] = numbers(roadMarkTransform(POTHOLE_MARK, view));
-    const [, , , groundY] = numbers(groundTransform(0, view));
-    expect(y).toBe(groundY);
-    expect(z).toBeCloseTo(view.focal - (POTHOLE_MARK.nearM + POTHOLE_MARK.lengthM) * view.unit, 1);
-    expect(roadMarkTransform(POTHOLE_MARK, view)).toMatch(/rotateX\(90deg\)$/);
-    expect(WHEEL_TRACK_MARK.nearM).toBeLessThan(POTHOLE_MARK.nearM);
-    expect(WHEEL_TRACK_MARK.nearM + WHEEL_TRACK_MARK.lengthM).toBeGreaterThan(
-      POTHOLE_MARK.nearM + POTHOLE_MARK.lengthM,
-    );
-    expect(Math.abs(WHEEL_TRACK_MARK.centerXM - POTHOLE_MARK.centerXM)).toBeLessThan(POTHOLE_MARK.widthM / 2);
-  });
-
-  it('moves the road marks farther ahead on wide screens, where the notebook covers the near road', () => {
-    expect(roadMarkFor(POTHOLE_MARK, viewportFor(412, 915))).toBe(POTHOLE_MARK);
-    const short = roadMarkFor(POTHOLE_MARK, viewportFor(360, 640)).nearM;
-    expect(short).toBeGreaterThan(POTHOLE_MARK.nearM);
-    expect(short).toBeLessThan(roadMarkFor(POTHOLE_MARK, viewportFor(1440, 900)).nearM);
-    expect(roadMarkFor(POTHOLE_MARK, viewportFor(1440, 900)).nearM).toBeGreaterThan(POTHOLE_MARK.nearM * 1.5);
-  });
-
-  it('draws the arch taller on a tall phone so its top is not pinched, and as drawn on a laptop', () => {
-    const phone = archHeightFor(viewportFor(412, 915));
-    const small = archHeightFor(viewportFor(360, 740));
-    expect(archHeightFor(viewportFor(1280, 800))).toBe(ARCH_ART_HEIGHT);
-    expect(phone).toBeGreaterThan(ARCH_ART_HEIGHT * 1.4);
-    expect(small).toBeGreaterThan(ARCH_ART_HEIGHT * 1.4);
-    // The frame overflows the stage by 8% across and 5% at the top.
-    const stretch = (915 * 1.05) / phone / ((412 * 1.08) / 800);
-    expect(stretch).toBeLessThanOrEqual(1.9);
-    expect(phone % 40).toBe(0);
-  });
-
-  it('lengthens only the pillars of the arch', () => {
-    const svg = artAssets.archFrame.svg;
-    const tall = tallArch(svg, 980);
-    expect(tallArch(svg, ARCH_ART_HEIGHT)).toBe(svg);
-    expect(tall).toContain('viewBox="0 0 800 980"');
-    expect(tall).toContain('L800 980 L744 980');
-    expect(tall).toContain('L56 980 L0 980');
-    expect(tall.match(/height="774"/g)).toHaveLength(2);
-    expect(tall.match(/y2="980"/g)).toHaveLength(4);
-    expect(tall).not.toMatch(/\b5[24]0\b/);
-    // The scalloped top is untouched.
-    expect(tall).toContain('Q400 10 370 34');
   });
 });

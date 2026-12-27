@@ -97,7 +97,6 @@ export function CaseClosedScreen({
           <Street
             walking={false}
             litLamps={litLamps}
-            taraMood="pleased"
             reducedMotion={isReduced}
             ariaLabel={streetAriaLabel ?? t('caseClosed.travelledStreetLabel')}
           />

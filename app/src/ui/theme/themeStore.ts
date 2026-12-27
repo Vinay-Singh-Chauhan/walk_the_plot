@@ -9,7 +9,7 @@ let current: ThemeId = DEFAULT_THEME;
 function paintPage(theme: ThemeId): void {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
-  if (theme === DEFAULT_THEME) delete root.dataset.theme;
+  if (theme === 'morning') delete root.dataset.theme;
   else root.dataset.theme = theme;
   const chrome = THEMES.find((info) => info.id === theme)?.chrome;
   if (chrome) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', chrome);

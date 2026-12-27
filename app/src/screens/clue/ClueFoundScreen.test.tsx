@@ -34,15 +34,13 @@ describe('ClueFoundScreen', () => {
     expect(onContinue).toHaveBeenCalledTimes(1);
   });
 
-  it('opens a pothole on the road, with the wheel track through it, when the walker names one', () => {
+  it('opens a pothole on the road when the walker names one', () => {
     const { unmount } = render(<ClueFoundScreen t={en} clueKey="POTHOLE" onContinue={vi.fn()} />);
     expect(document.querySelector('.wtp-street')).toHaveAttribute('data-pothole', 'true');
-    expect(document.querySelector('[data-road-mark="pothole"]')).toBeInTheDocument();
-    expect(document.querySelector('[data-road-mark="wheel-track"]')).toBeInTheDocument();
     unmount();
 
     render(<ClueFoundScreen t={en} clueKey="STREETLIGHT" onContinue={vi.fn()} />);
-    expect(document.querySelector('[data-road-mark]')).toBeNull();
+    expect(document.querySelector('.wtp-street')).not.toHaveAttribute('data-pothole');
   });
 
   it('skips vibration when reduced motion is enabled', () => {

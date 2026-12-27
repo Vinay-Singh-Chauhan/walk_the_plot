@@ -40,7 +40,7 @@
   margin: 0;
   font-family: var(--wtp-font-display);
   font-size: var(--wtp-text-2xl);
-  font-weight: var(--wtp-weight-extrabold);
+  font-weight: var(--wtp-weight-bold);
   line-height: var(--wtp-leading-tight);
   color: var(--wtp-plum);
 }
@@ -109,7 +109,7 @@
   padding: var(--wtp-space-2) var(--wtp-space-3);
   border-radius: var(--wtp-radius-sm);
   background-color: var(--wtp-orange-wash);
-  border: 1.5px solid var(--wtp-orange);
+  border: 1px solid var(--wtp-orange);
   color: var(--wtp-orange-ink);
   font-size: var(--wtp-text-sm);
   line-height: var(--wtp-leading-snug);
@@ -131,7 +131,7 @@
   padding: var(--wtp-space-2) var(--wtp-space-3);
   border-radius: var(--wtp-radius-sm);
   background-color: var(--wtp-cream);
-  border: 1px dashed var(--wtp-sandstone-deep);
+  border: 1px solid var(--wtp-sandstone-deep);
   font-size: var(--wtp-text-sm);
   line-height: var(--wtp-leading-body);
   color: var(--wtp-plum);
@@ -178,7 +178,7 @@
   height: 148px;
   border-radius: var(--wtp-radius-lg);
   background-color: var(--wtp-paper);
-  border: 1.5px solid var(--wtp-cream-line);
+  border: 1px solid var(--wtp-cream-line);
   padding: var(--wtp-space-4);
   display: flex;
   flex-direction: column;
@@ -250,7 +250,7 @@
   min-height: 88px;
   padding: var(--wtp-space-2);
   border-radius: var(--wtp-radius-md);
-  border: 2px solid var(--wtp-cream-line);
+  border: 1px solid var(--wtp-cream-line);
   background-color: var(--wtp-cream);
   color: var(--wtp-plum);
   font-family: var(--wtp-font-display);
@@ -272,7 +272,6 @@
   background-color: var(--wtp-lavender-wash);
   border-color: var(--wtp-lavender-btn);
   color: var(--wtp-lavender-ink);
-  box-shadow: var(--wtp-shadow-button);
 }
 
 .wtp-type-check {
@@ -287,7 +286,7 @@
   min-height: 88px;
   padding: var(--wtp-space-3);
   border-radius: var(--wtp-radius-md);
-  border: 2px solid var(--wtp-cream-line);
+  border: 1px solid var(--wtp-cream-line);
   background-color: var(--wtp-cream);
   color: var(--wtp-plum);
   font-family: var(--wtp-font-body);
@@ -319,7 +318,7 @@
   min-height: var(--wtp-touch-min);
   padding: 0 var(--wtp-space-3);
   border-radius: var(--wtp-radius-md);
-  border: 2px solid var(--wtp-cream-line);
+  border: 1px solid var(--wtp-cream-line);
   background-color: var(--wtp-cream);
   color: var(--wtp-plum);
   font-family: var(--wtp-font-body);
@@ -345,7 +344,7 @@
   height: 200px;
   border-radius: var(--wtp-radius-md);
   overflow: hidden;
-  border: 2px solid var(--wtp-sandstone-deep);
+  border: 1px solid var(--wtp-sandstone-deep);
   background-color: var(--wtp-haze-wash);
 }
 

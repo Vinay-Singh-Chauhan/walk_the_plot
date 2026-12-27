@@ -7,7 +7,6 @@ import {
   Icon,
   ScreenShell,
   Sheet,
-  TaraAvatar,
   Toast,
   type StatusTone,
   type ToastTone,
@@ -213,7 +212,6 @@ export function ReviewScreen({
       </div>
 
       <div className="wtp-review-hero">
-        <TaraAvatar mood={counts.drafts > 0 ? 'curious' : 'pleased'} size={64} />
         <div className="wtp-review-hero-copy">
           <h1 className="wtp-review-title">{t('review.title')}</h1>
           <p className="wtp-review-subtitle">{t('review.subtitle')}</p>

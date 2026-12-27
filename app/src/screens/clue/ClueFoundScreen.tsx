@@ -147,7 +147,6 @@ export function ClueFoundScreen({
           clueType={clueKey}
           cluePillLabel={hasStreetlight ? t('clues.label.STREETLIGHT') : undefined}
           pothole={hasPothole}
-          taraMood="pleased"
           reducedMotion={isReduced}
           ariaLabel={streetAriaLabel ?? t('walk.title')}
         />

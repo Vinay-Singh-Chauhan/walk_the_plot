@@ -1,12 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { artAssets } from '../art/index.ts';
-import { getArtDataUri, type ArtAssetKey } from '../artUris.ts';
-import { paintArt } from './paintArt.ts';
 import { THEMES, THEME_STORAGE_KEY, getTheme, restoreTheme, setTheme, type ThemeId } from './index.ts';
 
-const EXTRA: readonly ThemeId[] = ['dusk', 'predawn', 'comic'];
 const root = document.documentElement;
 
 beforeEach(() => {
@@ -16,23 +12,28 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe('the chosen look', () => {
-  it('starts as Morning, with no theme mark on the page', () => {
-    expect(getTheme()).toBe('morning');
+  it('starts as Dusk', () => {
+    expect(getTheme()).toBe('dusk');
+    expect(root.dataset.theme).toBe('dusk');
+  });
+
+  it('takes the mark off the page for Morning, which is what tokens.css holds', () => {
+    setTheme('morning');
     expect(root.dataset.theme).toBeUndefined();
   });
 
   it('is kept for the next visit', () => {
-    setTheme('dusk');
-    expect(root.dataset.theme).toBe('dusk');
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dusk');
+    setTheme('predawn');
+    expect(root.dataset.theme).toBe('predawn');
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('predawn');
     restoreTheme();
-    expect(getTheme()).toBe('dusk');
+    expect(getTheme()).toBe('predawn');
   });
 
-  it('falls back to Morning when the saved value is unknown', () => {
+  it('falls back to Dusk when the saved value is unknown', () => {
     localStorage.setItem(THEME_STORAGE_KEY, 'neon');
     restoreTheme();
-    expect(getTheme()).toBe('morning');
+    expect(getTheme()).toBe('dusk');
   });
 
   it('still changes when the browser blocks storage', () => {
@@ -41,29 +42,6 @@ describe('the chosen look', () => {
     });
     setTheme('comic');
     expect(root.dataset.theme).toBe('comic');
-  });
-});
-
-describe('painted art', () => {
-  const keys = Object.keys(artAssets) as ArtAssetKey[];
-
-  it.each(EXTRA)('keeps every picture valid in %s', (theme) => {
-    for (const key of keys) {
-      const svg = paintArt(key, artAssets[key].svg, theme);
-      const parsed = new DOMParser().parseFromString(svg, 'image/svg+xml');
-      expect(parsed.querySelector('parsererror'), key).toBeNull();
-      expect(svg, key).not.toMatch(/NaN|undefined/);
-    }
-  });
-
-  it('leaves Morning and the clue signs as they were drawn', () => {
-    for (const key of keys) expect(paintArt(key, artAssets[key].svg, 'morning')).toBe(artAssets[key].svg);
-    for (const theme of EXTRA) expect(getArtDataUri('cluePothole', theme)).toBe(getArtDataUri('cluePothole'));
-  });
-
-  it.each(EXTRA)('repaints the street in %s', (theme) => {
-    for (const key of ['horizonBackdrop', 'groundPaving', 'facadeChai', 'propLampGlow'] as const)
-      expect(getArtDataUri(key, theme), key).not.toBe(getArtDataUri(key));
   });
 });
 

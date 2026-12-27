@@ -1,16 +1,6 @@
 import type { ReactElement } from 'react';
 import type { MessageKey, Translator } from '../../i18n/index.ts';
-import {
-  Button,
-  CaptionBar,
-  Icon,
-  ScreenShell,
-  Street,
-  TaraAvatar,
-  Toast,
-  VoiceRibbon,
-  useReducedMotion,
-} from '../../ui/index.ts';
+import { Button, CaptionBar, Icon, ScreenShell, Street, Toast, VoiceRibbon, useReducedMotion } from '../../ui/index.ts';
 import './listening.css';
 
 export type ListeningMode = 'listening' | 'thinking';
@@ -161,15 +151,7 @@ export function ListeningScreen({
   return (
     <ScreenShell
       variant="hero"
-      stage={
-        <Street
-          walking={false}
-          taraMood={isThinking ? 'thinking' : 'listening'}
-          dim
-          reducedMotion={isReduced}
-          ariaLabel={streetAriaLabel ?? t('walk.title')}
-        />
-      }
+      stage={<Street walking={false} dim reducedMotion={isReduced} ariaLabel={streetAriaLabel ?? t('walk.title')} />}
       topBar={topBar}
       glassDock
     >
@@ -190,13 +172,9 @@ export function ListeningScreen({
 
         {isThinking ? (
           <>
-            <CaptionBar speaker={t('walk.taraLabel')} mood="thinking" text={fillerText} />
+            <CaptionBar speaker={t('walk.taraLabel')} text={fillerText} />
 
             <section className="wtp-thinking-card" aria-live="polite" aria-busy={!paused && !showFallbackOnly}>
-              <div className="wtp-thinking-avatar-wrap">
-                <TaraAvatar mood="thinking" size={64} />
-              </div>
-
               <div className="wtp-thinking-dots" aria-hidden="true">
                 <span className="wtp-thinking-dot" />
                 <span className="wtp-thinking-dot" />
@@ -228,7 +206,6 @@ export function ListeningScreen({
           <>
             <CaptionBar
               speaker={t('walk.taraLabel')}
-              mood="listening"
               text={captionText ?? (sample ? t('listening.sampleStatus') : t('listening.noSpeechYet'))}
               subtext={!showFallbackOnly ? undefined : t('tapAnswer.skipVoiceHint')}
             />

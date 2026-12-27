@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import QRCode from 'qrcode';
-import { lampStates, svgToDataUri, taraMoods } from '../../ui/art';
+import { svgToDataUri } from '../../ui/art';
 import { colors } from '../../ui/tokens';
 import '../../ui/tokens/tokens.css';
 import './download.css';
@@ -23,9 +23,6 @@ export interface DownloadScreenProps {
   /** Where "Play in the browser" goes. */
   readonly webAppHref?: string;
 }
-
-const taraSrc = svgToDataUri(taraMoods.curious.svg);
-const lampDarkSrc = svgToDataUri(lampStates.dark.svg);
 
 function useApkStatus(apkUrl: string, fetchImpl: DownloadScreenProps['fetchImpl']) {
   const [status, setStatus] = useState<ApkStatus>({ kind: 'checking' });
@@ -93,7 +90,6 @@ export function DownloadScreen({ apkUrl, platform, fetchImpl, webAppHref = '/' }
   return (
     <main className="dl" aria-busy={status.kind === 'checking'}>
       <section className="dl__intro" aria-labelledby="dl-title">
-        <img className="dl__tara" src={taraSrc} alt="" width={120} height={120} />
         <h1 id="dl-title" className="dl__title">
           Walk the Plot on your Android phone
         </h1>
@@ -190,7 +186,6 @@ export function DownloadScreen({ apkUrl, platform, fetchImpl, webAppHref = '/' }
           </figure>
         ) : (
           <div className="dl__ticket dl__ticket--empty">
-            <img src={lampDarkSrc} alt="" width={64} height={140} className="dl__lamp" />
             <p className="dl__ticket-caption">
               {status.kind === 'checking'
                 ? 'Looking for the app file…'

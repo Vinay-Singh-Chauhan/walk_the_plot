@@ -1,49 +1,38 @@
-@import '@fontsource/baloo-2/devanagari-600.css';
-@import '@fontsource/baloo-2/devanagari-700.css';
-@import '@fontsource/baloo-2/devanagari-800.css';
-@import '@fontsource/baloo-2/latin-600.css';
-@import '@fontsource/baloo-2/latin-700.css';
-@import '@fontsource/baloo-2/latin-800.css';
+/* Anek draws every script of the app in one family. Browsers fetch a file only when its script is on screen. */
+@import '@fontsource/anek-latin/latin-400.css';
+@import '@fontsource/anek-latin/latin-600.css';
+@import '@fontsource/anek-latin/latin-700.css';
+@import '@fontsource/anek-devanagari/devanagari-400.css';
+@import '@fontsource/anek-devanagari/devanagari-600.css';
+@import '@fontsource/anek-devanagari/devanagari-700.css';
+@import '@fontsource/anek-bangla/bengali-400.css';
+@import '@fontsource/anek-bangla/bengali-600.css';
+@import '@fontsource/anek-bangla/bengali-700.css';
+@import '@fontsource/anek-gujarati/gujarati-400.css';
+@import '@fontsource/anek-gujarati/gujarati-600.css';
+@import '@fontsource/anek-gujarati/gujarati-700.css';
+@import '@fontsource/anek-gurmukhi/gurmukhi-400.css';
+@import '@fontsource/anek-gurmukhi/gurmukhi-600.css';
+@import '@fontsource/anek-gurmukhi/gurmukhi-700.css';
+@import '@fontsource/anek-kannada/kannada-400.css';
+@import '@fontsource/anek-kannada/kannada-600.css';
+@import '@fontsource/anek-kannada/kannada-700.css';
+@import '@fontsource/anek-malayalam/malayalam-400.css';
+@import '@fontsource/anek-malayalam/malayalam-600.css';
+@import '@fontsource/anek-malayalam/malayalam-700.css';
+@import '@fontsource/anek-odia/oriya-400.css';
+@import '@fontsource/anek-odia/oriya-600.css';
+@import '@fontsource/anek-odia/oriya-700.css';
+@import '@fontsource/anek-tamil/tamil-400.css';
+@import '@fontsource/anek-tamil/tamil-600.css';
+@import '@fontsource/anek-tamil/tamil-700.css';
+@import '@fontsource/anek-telugu/telugu-400.css';
+@import '@fontsource/anek-telugu/telugu-600.css';
+@import '@fontsource/anek-telugu/telugu-700.css';
 
-@import '@fontsource/mukta/devanagari-400.css';
-@import '@fontsource/mukta/devanagari-500.css';
-@import '@fontsource/mukta/devanagari-600.css';
-@import '@fontsource/mukta/devanagari-700.css';
-@import '@fontsource/mukta/latin-400.css';
-@import '@fontsource/mukta/latin-500.css';
-@import '@fontsource/mukta/latin-600.css';
-@import '@fontsource/mukta/latin-700.css';
-
-/* Theme lettering. A font file is only fetched when its theme is shown. */
-@import '@fontsource/yeseva-one/latin-400.css';
+/* Lettering of the comic look. */
 @import '@fontsource/bangers/latin-400.css';
 @import '@fontsource/kalam/devanagari-400.css';
 @import '@fontsource/kalam/devanagari-700.css';
 @import '@fontsource/kalam/latin-400.css';
 @import '@fontsource/kalam/latin-700.css';
-
-/* Baloo in the other Indian scripts. Browsers fetch a file only when its script is on screen. */
-@import '@fontsource/baloo-da-2/bengali-400.css';
-@import '@fontsource/baloo-da-2/bengali-600.css';
-@import '@fontsource/baloo-da-2/bengali-700.css';
-@import '@fontsource/baloo-bhai-2/gujarati-400.css';
-@import '@fontsource/baloo-bhai-2/gujarati-600.css';
-@import '@fontsource/baloo-bhai-2/gujarati-700.css';
-@import '@fontsource/baloo-tamma-2/kannada-400.css';
-@import '@fontsource/baloo-tamma-2/kannada-600.css';
-@import '@fontsource/baloo-tamma-2/kannada-700.css';
-@import '@fontsource/baloo-chettan-2/malayalam-400.css';
-@import '@fontsource/baloo-chettan-2/malayalam-600.css';
-@import '@fontsource/baloo-chettan-2/malayalam-700.css';
-@import '@fontsource/baloo-bhaina-2/oriya-400.css';
-@import '@fontsource/baloo-bhaina-2/oriya-600.css';
-@import '@fontsource/baloo-bhaina-2/oriya-700.css';
-@import '@fontsource/baloo-paaji-2/gurmukhi-400.css';
-@import '@fontsource/baloo-paaji-2/gurmukhi-600.css';
-@import '@fontsource/baloo-paaji-2/gurmukhi-700.css';
-@import '@fontsource/baloo-thambi-2/tamil-400.css';
-@import '@fontsource/baloo-thambi-2/tamil-600.css';
-@import '@fontsource/baloo-thambi-2/tamil-700.css';
-@import '@fontsource/baloo-tammudu-2/telugu-400.css';
-@import '@fontsource/baloo-tammudu-2/telugu-600.css';
-@import '@fontsource/baloo-tammudu-2/telugu-700.css';

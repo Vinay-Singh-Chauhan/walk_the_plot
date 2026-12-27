@@ -1,4 +1,4 @@
-/* DR8: Tara's notebook. A ruled page with a margin line; found objects sit on it, hidden ones are dashed. Tokens only. */
+/* DR8: Tara's notebook. Found objects in a row; hidden ones are outlined. Tokens only. */
 
 .wtp-nb {
   display: flex;
@@ -20,16 +20,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--wtp-space-2);
   margin: 0;
-  padding: var(--wtp-space-3) var(--wtp-space-2) var(--wtp-space-2) var(--wtp-space-4);
+  padding: var(--wtp-space-4) 0 var(--wtp-space-3);
   list-style: none;
-  border: 1.5px solid var(--wtp-cream-line);
-  border-radius: var(--wtp-radius-sm);
-  background-color: var(--wtp-paper);
-  /* Ruled lines and a margin rule, like a school notebook. */
-  background-image:
-    linear-gradient(90deg, transparent 10px, var(--wtp-coral-wash) 10px, var(--wtp-coral-wash) 12px, transparent 12px),
-    repeating-linear-gradient(180deg, transparent 0 21px, var(--wtp-haze-wash) 21px 22px);
-  box-shadow: var(--wtp-shadow-notebook);
+  border-block: 1px solid var(--wtp-cream-line);
 }
 
 .wtp-nb-slot {
@@ -48,18 +41,12 @@
   width: 56px;
   height: 56px;
   border-radius: var(--wtp-radius-sm);
-}
-
-.wtp-nb-slot--found .wtp-nb-art {
-  transform: rotate(-3deg);
-}
-
-.wtp-nb-slot--found:nth-child(2) .wtp-nb-art {
-  transform: rotate(2.5deg);
+  background-color: var(--wtp-cream-warm);
 }
 
 .wtp-nb-slot--hidden .wtp-nb-art {
-  border: 2px dashed var(--wtp-cream-line);
+  border: 1px solid var(--wtp-cream-line);
+  background-color: transparent;
 }
 
 .wtp-nb-unknown {
@@ -122,7 +109,7 @@
   }
   100% {
     opacity: 1;
-    transform: translateY(0) rotate(-3deg) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 

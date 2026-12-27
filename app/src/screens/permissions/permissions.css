@@ -12,14 +12,6 @@
   display: inline-flex;
   align-items: center;
   gap: var(--wtp-space-2);
-  padding: var(--wtp-space-2) var(--wtp-space-3);
-  border-radius: var(--wtp-radius-pill);
-  background-color: var(--wtp-paper);
-  background-color: color-mix(in srgb, var(--wtp-paper) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1.5px solid var(--wtp-cream-line);
-  box-shadow: var(--wtp-shadow-panel);
   font-family: var(--wtp-font-display);
   font-size: var(--wtp-text-xs);
   font-weight: var(--wtp-weight-bold);
@@ -52,7 +44,7 @@
   margin: 0;
   font-family: var(--wtp-font-display);
   font-size: var(--wtp-text-xl);
-  font-weight: var(--wtp-weight-extrabold);
+  font-weight: var(--wtp-weight-bold);
   line-height: var(--wtp-leading-tight);
   color: var(--wtp-plum);
 }
@@ -80,8 +72,7 @@
   padding: var(--wtp-space-3);
   border-radius: var(--wtp-radius-md);
   background-color: var(--wtp-paper);
-  border: 1.5px solid var(--wtp-cream-line);
-  box-shadow: var(--wtp-shadow-panel);
+  border: 1px solid var(--wtp-cream-line);
 }
 
 .wtp-perm-item--granted {
@@ -151,7 +142,7 @@
   padding: var(--wtp-space-2) var(--wtp-space-3);
   border-radius: var(--wtp-radius-sm);
   background-color: var(--wtp-paper);
-  border: 1px dashed var(--wtp-coral);
+  border: 1px solid var(--wtp-coral);
   font-size: var(--wtp-text-sm);
   font-weight: var(--wtp-weight-medium);
   line-height: var(--wtp-leading-snug);
@@ -224,7 +215,7 @@
   padding: var(--wtp-space-2) var(--wtp-space-3);
   border-radius: var(--wtp-radius-md);
   background-color: var(--wtp-orange-wash);
-  border: 1.5px solid var(--wtp-orange);
+  border: 1px solid var(--wtp-orange);
   cursor: pointer;
   user-select: none;
 }
@@ -265,4 +256,9 @@
   .wtp-perm-item {
     padding: var(--wtp-space-2) var(--wtp-space-3);
   }
+}
+
+/* The button under it already says that this one was not asked yet. */
+.wtp-perm-item--pending .wtp-pill {
+  display: none;
 }

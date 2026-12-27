@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactElement } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { Button, Icon, lampStateUris } from '../../ui/index.ts';
+import { Button, Icon, pinUris } from '../../ui/index.ts';
 import { creditLeaflet } from '../map/attribution.ts';
 import { DEFAULT_MAP_CENTER, hasValidCoordinates } from './reviewModel.ts';
 
@@ -22,7 +22,7 @@ export interface LeafletPinPickerProps {
 }
 
 function createPinIcon(): L.DivIcon {
-  const img = `<img src="${lampStateUris.glow}" alt="" class="wtp-pin-marker-img" draggable="false" />`;
+  const img = `<img src="${pinUris.open}" alt="" class="wtp-pin-marker-img" draggable="false" />`;
   return L.divIcon({
     className: 'wtp-pin-marker',
     html: `<div class="wtp-pin-marker-wrap">${img}</div>`,

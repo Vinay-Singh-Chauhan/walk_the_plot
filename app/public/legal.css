@@ -1,11 +1,11 @@
 /* Plain pages outside the app bundle, so the morning palette from src/ui/tokens/tokens.css is repeated here. */
 :root {
-  --cream: #fbf5ee;
-  --paper: #fffdf9;
-  --line: #dec8ae;
-  --plum: #3b2f4a;
-  --plum-soft: #594b6a;
-  --lavender-ink: #4e3e8c;
+  --cream: #fbf7f0;
+  --paper: #ffffff;
+  --line: #e0d6c6;
+  --plum: #22303a;
+  --plum-soft: #4d5a61;
+  --lavender-ink: #1f4e5a;
 }
 
 * {
@@ -17,8 +17,7 @@ body {
   background: var(--cream);
   color: var(--plum);
   font:
-    1.0625rem/1.6 Mukta,
-    system-ui,
+    1.0625rem/1.6 system-ui,
     -apple-system,
     sans-serif;
   overflow-wrap: break-word;

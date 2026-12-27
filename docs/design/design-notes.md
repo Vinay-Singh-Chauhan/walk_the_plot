@@ -1,5 +1,7 @@
 # Walk the Plot: first-person watercolour street design notes (K3)
 
+> **Replaced on 27 December 2026.** The owner found the painted street and its cartoon people too childish. The app now shows one lane in two main looks, Dusk (the default) and Morning, with Pre-dawn and Indian comic as further choices. There are no people, arch, vines or portraits; words sit on a fade and not in boxes; type is Anek. The current rules are in [`app/src/ui/tokens/README.md`](../../app/src/ui/tokens/README.md). The screen states and actions below still hold.
+
 Deliverables for requirements **U1** and **U2**, updated to the product owner's visual direction in commit `1d318d1` (`docs/brd/product-requirements.md`). Open [`walk-screen.html`](walk-screen.html) directly in a browser (zero CDN requests, works offline via `file://`) to preview every state, test cadence speed, toggle broken dark lamps, and test reduced motion.
 
 ## 1. Visual idea: you are walking down the street

@@ -172,31 +172,34 @@ importers:
       '@capacitor/core':
         specifier: ^8.7.2
         version: 8.7.2
-      '@fontsource/baloo-2':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/baloo-bhai-2':
+      '@fontsource/anek-bangla':
         specifier: ^6.0.0
         version: 6.0.0
-      '@fontsource/baloo-bhaina-2':
+      '@fontsource/anek-devanagari':
         specifier: ^6.0.0
         version: 6.0.0
-      '@fontsource/baloo-chettan-2':
+      '@fontsource/anek-gujarati':
         specifier: ^6.0.0
         version: 6.0.0
-      '@fontsource/baloo-da-2':
+      '@fontsource/anek-gurmukhi':
         specifier: ^6.0.0
         version: 6.0.0
-      '@fontsource/baloo-paaji-2':
+      '@fontsource/anek-kannada':
         specifier: ^6.0.0
         version: 6.0.0
-      '@fontsource/baloo-tamma-2':
+      '@fontsource/anek-latin':
         specifier: ^6.0.0
         version: 6.0.0
-      '@fontsource/baloo-tammudu-2':
+      '@fontsource/anek-malayalam':
         specifier: ^6.0.0
         version: 6.0.0
-      '@fontsource/baloo-thambi-2':
+      '@fontsource/anek-odia':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/anek-tamil':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/anek-telugu':
         specifier: ^6.0.0
         version: 6.0.0
       '@fontsource/bangers':
@@ -205,12 +208,6 @@ importers:
       '@fontsource/kalam':
         specifier: ^6.0.0
         version: 6.0.0
-      '@fontsource/mukta':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/yeseva-one':
-        specifier: ^5.3.1
-        version: 5.3.1
       idb:
         specifier: ^8.0.4
         version: 8.0.4
@@ -501,44 +498,41 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource/baloo-2@5.3.1':
-    resolution: {integrity: sha512-2rhPp7Ael9UFdXDTN5jTXfc4EiLUSzR6XsTBlE4o5n500mzcgb+BOVN9O7w7cx4I9mPg3+K3eVYbCEJJoQZRLA==}
+  '@fontsource/anek-bangla@6.0.0':
+    resolution: {integrity: sha512-U+tH0XXcmxFrNZa2Eyu3iDOY+fibVbrjZD7QW1xLB+Yk/68qMuhmxjJ4gaf8rs9rcCmFde3rO0p6/iO4mfF4NA==}
 
-  '@fontsource/baloo-bhai-2@6.0.0':
-    resolution: {integrity: sha512-vrCtraRcicsM2waIl8DSgRnYgRML1ZpirHzXST7D9FFJAsuPEgZsra5HF211I8xrcxizJw2QZICY3KIa+5KI0Q==}
+  '@fontsource/anek-devanagari@6.0.0':
+    resolution: {integrity: sha512-k0Mf5SLm3KFRzpeVlIS2NLfnNkO0Vq55Z324ClqxqqRYWIuv2iYegqtkQvleluxjkvSf/Vx3DYN/DAz9HuTJOg==}
 
-  '@fontsource/baloo-bhaina-2@6.0.0':
-    resolution: {integrity: sha512-yL/yJ/dyh7C1gYkLY3jjPPDkYv4sylO+WqHSo9St6PixwNEc3qYRnPuMXTMoVoQUqxzQjzQwju+6oqJBLraO+Q==}
+  '@fontsource/anek-gujarati@6.0.0':
+    resolution: {integrity: sha512-TFxvxP5edsuAXtMiEGhzK8uSWOpSZJ0zDHxH0Pp3X5DkcbVbsMHsfadvD75AmeMZCPGgty/Oi/QMTgheavj9ww==}
 
-  '@fontsource/baloo-chettan-2@6.0.0':
-    resolution: {integrity: sha512-cRQzVg80c3uT2BxyIducmbZOqT7NcZPygpI4SyaUfHuQFyhLKvYAMk+xFeX7mF/01+1J3GMDAzROzYe+Sk1dEw==}
+  '@fontsource/anek-gurmukhi@6.0.0':
+    resolution: {integrity: sha512-YMpRUjqVNyHYDNO1v+M28ntSOxXYqoHSoDyuf0NLsOcrCFISCLWodkjSlQfl1+Fc60IZncJIjaWulR6p64J3TQ==}
 
-  '@fontsource/baloo-da-2@6.0.0':
-    resolution: {integrity: sha512-Fg+Oxq75pcZOx01BRS5CiV7OijrabPiSE32vbDV9bJgTVKVP9uakOWVoWkXci/4LrJgBMfSbLxHCGCjvcmA96w==}
+  '@fontsource/anek-kannada@6.0.0':
+    resolution: {integrity: sha512-ouH/vvDe/j+fHZmYQ/7AsbRcndrJactN4PTBQxNMAJNwLNGhwS3Cu3yU2kjt3j1Od5H52jHBJ4qLYPGlww/8gA==}
 
-  '@fontsource/baloo-paaji-2@6.0.0':
-    resolution: {integrity: sha512-pKQUOFmBBdIZi/IVfSo6ssKvnPjj6nuTV8wpB9umhqf5CZZpSkLD1KDGJatuy4nhlG5oz4NeFdzmU1/4MMb1WQ==}
+  '@fontsource/anek-latin@6.0.0':
+    resolution: {integrity: sha512-b0MEr/6ATeICOEucfKaQeUyODq5+rLMxsuyJvS3N/cfDtCyd9KsiG28pfyxJpn5rFgTpJ3S0ZZMDQ62FxZ7hMw==}
 
-  '@fontsource/baloo-tamma-2@6.0.0':
-    resolution: {integrity: sha512-Hh/LZNvUHmR3kqlDltJCBcKGTEspfFkBq4Enn/h8Zo5HywFAUqfnhpXFN559hSzzqd9cye7cKCfep+aficB64w==}
+  '@fontsource/anek-malayalam@6.0.0':
+    resolution: {integrity: sha512-IYOHZPEUects72ZNuwXnEc8ZsD5kq/N9y/et+UoRWGrv4H4/uMq9rauKjdPKM+5N6m/flsDA0IAyG33TD9Le6g==}
 
-  '@fontsource/baloo-tammudu-2@6.0.0':
-    resolution: {integrity: sha512-LCYy5kcWHrML/P8KdPvInDuXyzJMLzok7s3ARktGQ091bjJKcyK9WsJyTK/sMxc7JEyDi7wQv5+vosjtZZe/Ew==}
+  '@fontsource/anek-odia@6.0.0':
+    resolution: {integrity: sha512-244H/EmjK+EWXgSK0U4Kvq4plLciC8BCgD9BJ+7mTz9Ghc0CEgsZbOQshxfKsI+GlHrHQvpXaOQdmzq2xoJL5g==}
 
-  '@fontsource/baloo-thambi-2@6.0.0':
-    resolution: {integrity: sha512-3TlpKO/9MjE2q/azjomADuRDjqByAMCXH1ox95ZA1R0q5TSYvMsGL8ZGPO7rN+yl4Q9NhzT0PtnX8+z5fM0bJw==}
+  '@fontsource/anek-tamil@6.0.0':
+    resolution: {integrity: sha512-sao/HlXDqbsmC3SbVRMI+0YEuyLVVGBUGicaSK2GcleOoLnVuOexMvINrtUi8B9icVLXta0IRchqNwbNrdnu0g==}
+
+  '@fontsource/anek-telugu@6.0.0':
+    resolution: {integrity: sha512-BOTBg5z2U6LfJI2WJ/BWhtHHdQprUTnUALK7xd9qqcykAxYorTfkBLbDYMEFpR6TCOOA6MqMR/dba7QfwPVI3A==}
 
   '@fontsource/bangers@6.0.0':
     resolution: {integrity: sha512-FT12pfxZU8C5iozm1qV185nTWjH67jqfChPcXu8YtE4+NgfgZOuUcis+AkAI8RNrLQYEe4R6cRSQ1JVSJ7GWyw==}
 
   '@fontsource/kalam@6.0.0':
     resolution: {integrity: sha512-qV6+Zc2RP8VnBJzlouNwpksFGiatWH66DVt7Vi0jdHjKPt+xi0UfgBGI02e6TkQ9CeWJ/UIrTkQxpbOzc8TI/Q==}
-
-  '@fontsource/mukta@5.3.1':
-    resolution: {integrity: sha512-sBs+y62PNRLg0fZ0EhwN+nWf4y1RBZae/yCRcfkDPH9j/uOFGzwW96Co8NMuy6ySn6s+9fWjTlCkg0o5ouMyNw==}
-
-  '@fontsource/yeseva-one@5.3.1':
-    resolution: {integrity: sha512-5jJKI3DefoqN04lPa2GrsdmqORHp2Q/CGyBk06zdThdqOIURTzFvVNn311WJX9BFFrI0NVEvSyYYfxhG7y3EVQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2471,31 +2465,29 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fontsource/baloo-2@5.3.1': {}
+  '@fontsource/anek-bangla@6.0.0': {}
 
-  '@fontsource/baloo-bhai-2@6.0.0': {}
+  '@fontsource/anek-devanagari@6.0.0': {}
 
-  '@fontsource/baloo-bhaina-2@6.0.0': {}
+  '@fontsource/anek-gujarati@6.0.0': {}
 
-  '@fontsource/baloo-chettan-2@6.0.0': {}
+  '@fontsource/anek-gurmukhi@6.0.0': {}
 
-  '@fontsource/baloo-da-2@6.0.0': {}
+  '@fontsource/anek-kannada@6.0.0': {}
 
-  '@fontsource/baloo-paaji-2@6.0.0': {}
+  '@fontsource/anek-latin@6.0.0': {}
 
-  '@fontsource/baloo-tamma-2@6.0.0': {}
+  '@fontsource/anek-malayalam@6.0.0': {}
 
-  '@fontsource/baloo-tammudu-2@6.0.0': {}
+  '@fontsource/anek-odia@6.0.0': {}
 
-  '@fontsource/baloo-thambi-2@6.0.0': {}
+  '@fontsource/anek-tamil@6.0.0': {}
+
+  '@fontsource/anek-telugu@6.0.0': {}
 
   '@fontsource/bangers@6.0.0': {}
 
   '@fontsource/kalam@6.0.0': {}
-
-  '@fontsource/mukta@5.3.1': {}
-
-  '@fontsource/yeseva-one@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

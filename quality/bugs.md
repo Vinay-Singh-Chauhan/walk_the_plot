@@ -4,3 +4,5 @@
 | --- | --- | --- | --- | --- |
 | 1 | The map always opened on New Delhi, and so did the pin picker for a draft without a place. A walker elsewhere never saw their own reports | 27 Dec, on a phone with APK 1.0 | P1 | Fixed: both open near a walker who allowed location, and have a "Center on me" button. Without location, the map opens at the newest report. In APK 1.1; not yet tried on a phone |
 | 2 | The map's corner showed a Ukrainian flag, from Leaflet's default label | same | P1 | Fixed: Leaflet and OpenStreetMap are credited in text only |
+| 3 | The complaint letter gave the place only as coordinates | 27 Dec, by the owner | P1 | Fixed: the letter ends with a Google Maps link to the same rounded place, in all 11 languages |
+| 4 | The street drawing and boxed screens looked childish | 27 Dec, by the owner | P1 | Fixed (U6): new lane, type and layout, with Dusk as the default look. Smoothness not yet tried on a phone |

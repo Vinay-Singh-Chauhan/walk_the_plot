@@ -11,13 +11,13 @@ Built for the [Sarvam Year-End Hackathon 2026](https://www.sarvam.ai/year-end-ha
 **Live:** <https://walktheplot.stubdevs.in> · **Desk demo:** <https://walktheplot.stubdevs.in/demo> · **Android app:** [signed APK, 24 MB](https://walktheplot.stubdevs.in/download)
 
 <p>
-  <img src="quality/screenshots/DR3/walk-calm-360.jpg" width="200" alt="Walking screen: a painted street with one line from Inspector Tara and a Pause button">
-  <img src="quality/screenshots/S2/clue-notebook-360.png" width="200" alt="Clue screen: a pothole on the street, and Tara's notebook with a wheel mark found and two clues still to find">
-  <img src="quality/screenshots/S2/suspects-360.png" width="200" alt="Who did it? A choice of three suspects before the last clue">
-  <img src="quality/screenshots/S1/cases-360.png" width="200" alt="List of five cases, with the first open and four locked">
+  <img src="quality/screenshots/U6/dusk-walk-playing-360.png" width="200" alt="Walking screen: a lane at dusk, the line Inspector Tara is speaking, and a Pause button">
+  <img src="quality/screenshots/U6/dusk-clue-pothole-360.png" width="200" alt="Clue screen: a pothole opens on the lane, and the report is saved as a draft">
+  <img src="quality/screenshots/U6/dusk-accusation-asking-360.png" width="200" alt="Who did it? A choice of three suspects before the last clue">
+  <img src="quality/screenshots/U6/morning-welcome-ready-360.png" width="200" alt="Welcome screen in the Morning look">
 </p>
 
-More: [walk on a laptop](quality/screenshots/DR3/walk-calm-laptop.jpg) · [clue on a laptop](quality/screenshots/S2/clue-notebook-1440.png) · [share poster](quality/screenshots/S2/poster-pick.png)
+More: [walk on a laptop](quality/screenshots/U6/dusk-walk-playing-1440.png) · [clue on a laptop](quality/screenshots/U6/dusk-clue-pothole-1440.png) · [share poster](quality/screenshots/S2/poster-pick.png)
 
 ### Demo video (88 seconds)
 
@@ -177,7 +177,7 @@ Results from 27 December 2026, unless a row says otherwise.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| App unit tests | `cd app && pnpm test` | 490 Vitest and 42 node:test tests pass |
+| App unit tests | `cd app && pnpm test` | 491 Vitest and 42 node:test tests pass |
 | App in a browser, sample data | `cd app && pnpm test:e2e` | 66 of 66 pass in Chromium |
 | Server unit, database, API and architecture tests | `cd server && ./mvnw -B verify` | 582 run: 574 pass, 8 live Sarvam tests skipped |
 | API and pack contracts | `cd contracts && pnpm test` | 15 of 15 pass |

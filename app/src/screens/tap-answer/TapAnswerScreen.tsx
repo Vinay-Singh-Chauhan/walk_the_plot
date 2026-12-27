@@ -113,15 +113,7 @@ export function TapAnswerScreen({
   return (
     <ScreenShell
       variant="hero"
-      stage={
-        <Street
-          walking={false}
-          taraMood="listening"
-          dim
-          reducedMotion={isReduced}
-          ariaLabel={streetAriaLabel ?? t('walk.title')}
-        />
-      }
+      stage={<Street walking={false} dim reducedMotion={isReduced} ariaLabel={streetAriaLabel ?? t('walk.title')} />}
       topBar={topBar}
       glassDock
     >

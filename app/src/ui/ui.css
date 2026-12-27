@@ -1,4 +1,4 @@
-/* Walk the Plot — Pastel watercolour first-person street UI system */
+/* Walk the Plot — shared parts of every screen */
 /* Uses strictly --wtp-* custom properties from tokens/tokens.css */
 
 .wtp-root,
@@ -57,10 +57,10 @@
   min-width: var(--wtp-touch-min);
   padding: 0 var(--wtp-space-5);
   border-radius: var(--wtp-radius-md);
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   font-family: var(--wtp-font-display);
-  font-size: var(--wtp-text-base);
-  font-weight: var(--wtp-weight-bold);
+  font-size: var(--wtp-text-lg);
+  font-weight: var(--wtp-weight-semibold);
   line-height: var(--wtp-leading-tight);
   text-decoration: none;
   cursor: pointer;
@@ -89,9 +89,9 @@
 }
 
 .wtp-btn--secondary {
-  background-color: var(--wtp-paper);
+  background-color: color-mix(in srgb, var(--wtp-paper) 72%, transparent);
   color: var(--wtp-plum);
-  border-color: var(--wtp-sandstone-deep);
+  border-color: var(--wtp-cream-line);
 }
 
 .wtp-btn--secondary:hover:not(:disabled) {
@@ -145,46 +145,34 @@
 
 /* ---------- CaptionBar ---------- */
 .wtp-caption {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--wtp-space-3);
-  padding: var(--wtp-space-3) var(--wtp-space-4);
-  border-radius: var(--wtp-radius-lg);
-  background-color: var(--wtp-paper);
-  background-color: color-mix(in srgb, var(--wtp-paper) 91%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1.5px solid var(--wtp-cream-line);
-  box-shadow: var(--wtp-shadow-panel);
   transition: opacity var(--wtp-duration-crossfade) var(--wtp-ease-out);
-}
-
-.wtp-caption-avatar {
-  flex-shrink: 0;
-  margin-top: calc(var(--wtp-space-1) * -1);
-  margin-bottom: calc(var(--wtp-space-1) * -1);
-}
-
-.wtp-caption-body {
-  flex: 1 1 auto;
-  min-width: 0;
 }
 
 .wtp-caption-speaker {
   font-family: var(--wtp-font-display);
   font-size: var(--wtp-text-sm);
-  font-weight: var(--wtp-weight-bold);
+  font-weight: var(--wtp-weight-semibold);
   line-height: var(--wtp-leading-tight);
-  color: var(--wtp-lavender-ink);
+  color: var(--wtp-plum-muted);
   margin: 0 0 var(--wtp-space-1);
+}
+
+/* Read out, but not shown over every line */
+.wtp-caption-speaker--quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .wtp-caption-text {
   margin: 0;
   font-family: var(--wtp-font-body);
-  font-size: var(--wtp-text-base);
-  font-weight: var(--wtp-weight-medium);
-  line-height: var(--wtp-leading-caption);
+  font-size: var(--wtp-text-xl);
+  font-weight: var(--wtp-weight-semibold);
+  line-height: var(--wtp-leading-snug);
   color: var(--wtp-plum);
   overflow-wrap: break-word;
 }
@@ -192,14 +180,16 @@
 /* Every row keeps its place, so the panel does not jump as the lines move on. */
 .wtp-caption-lines {
   display: grid;
-  gap: var(--wtp-space-1);
+  gap: var(--wtp-space-2);
 }
 
 .wtp-caption-now {
   display: flex;
   align-items: center;
-  min-height: calc(2em * var(--wtp-leading-caption));
-  font-weight: var(--wtp-weight-bold);
+  min-height: calc(2em * var(--wtp-leading-tight));
+  font-size: clamp(1.375rem, 6.6vw, 1.75rem);
+  line-height: var(--wtp-leading-tight);
+  text-wrap: balance;
   animation: wtp-caption-rise var(--wtp-duration-crossfade) var(--wtp-ease-out);
 }
 
@@ -207,7 +197,7 @@
   margin: 0;
   min-height: calc(1em * var(--wtp-leading-snug));
   overflow: hidden;
-  font-size: var(--wtp-text-sm);
+  font-size: var(--wtp-text-base);
   line-height: var(--wtp-leading-snug);
   color: var(--wtp-plum-muted);
   text-overflow: ellipsis;
@@ -281,17 +271,6 @@
   flex-direction: column;
   align-items: center;
   gap: var(--wtp-space-2);
-  padding: var(--wtp-space-3) var(--wtp-space-4) var(--wtp-space-4);
-  border-radius: var(--wtp-radius-lg);
-  background-color: var(--wtp-paper);
-  background-image: linear-gradient(
-    180deg,
-    var(--wtp-lavender-wash) 0%,
-    var(--wtp-paper) 54%,
-    var(--wtp-peach-wash) 100%
-  );
-  border: 1.5px solid var(--wtp-lavender);
-  box-shadow: var(--wtp-shadow-panel);
   text-align: center;
 }
 
@@ -407,32 +386,20 @@
   padding: var(--wtp-space-4);
   border-radius: var(--wtp-radius-lg);
   background-color: var(--wtp-paper);
-  background-color: color-mix(in srgb, var(--wtp-paper) 94%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 2px solid var(--wtp-sandstone-deep);
-  box-shadow: var(--wtp-shadow-notebook);
+  border: 1px solid var(--wtp-cream-line);
 }
 
 .wtp-case-card-tab {
-  position: absolute;
-  top: -12px;
-  left: var(--wtp-space-4);
-  display: inline-flex;
-  align-items: center;
-  padding: 2px var(--wtp-space-3);
-  border-radius: var(--wtp-radius-pill);
-  background-color: var(--wtp-sandstone);
-  border: 1.5px solid var(--wtp-sandstone-deep);
-  color: var(--wtp-plum);
-  font-family: var(--wtp-font-display);
-  font-size: var(--wtp-text-xs);
-  font-weight: var(--wtp-weight-bold);
+  align-self: flex-start;
+  color: var(--wtp-plum-muted);
+  font-size: var(--wtp-text-sm);
+  font-weight: var(--wtp-weight-semibold);
   line-height: var(--wtp-leading-tight);
 }
 
 .wtp-case-card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--wtp-space-3);
 }
@@ -442,7 +409,7 @@
 }
 
 .wtp-case-card-copy {
-  flex: 1 1 auto;
+  flex: 1 1 11rem;
   min-width: 0;
 }
 
@@ -480,10 +447,10 @@
   gap: 6px;
   padding: 4px var(--wtp-space-3);
   border-radius: var(--wtp-radius-pill);
-  border: 1.5px solid var(--wtp-cream-line);
+  border: 1px solid transparent;
   font-family: var(--wtp-font-display);
   font-size: var(--wtp-text-xs);
-  font-weight: var(--wtp-weight-bold);
+  font-weight: var(--wtp-weight-semibold);
   line-height: var(--wtp-leading-tight);
   white-space: nowrap;
   flex-shrink: 0;
@@ -492,31 +459,26 @@
 .wtp-pill--lavender {
   background-color: var(--wtp-lavender-wash);
   color: var(--wtp-lavender-ink);
-  border-color: var(--wtp-lavender);
 }
 
 .wtp-pill--sage {
   background-color: var(--wtp-sage-wash);
   color: var(--wtp-sage-ink);
-  border-color: var(--wtp-sage);
 }
 
 .wtp-pill--orange {
   background-color: var(--wtp-orange-wash);
   color: var(--wtp-orange-ink);
-  border-color: var(--wtp-orange);
 }
 
 .wtp-pill--coral {
   background-color: var(--wtp-coral-wash);
   color: var(--wtp-coral-ink);
-  border-color: var(--wtp-coral);
 }
 
 .wtp-pill--muted {
   background-color: var(--wtp-cream-warm);
   color: var(--wtp-plum-soft);
-  border-color: var(--wtp-sandstone-deep);
 }
 
 /* ---------- Toast ---------- */
@@ -535,22 +497,22 @@
 
 .wtp-toast--info {
   background-color: var(--wtp-lavender-wash);
-  border-color: var(--wtp-lavender);
+  border-color: transparent;
 }
 
 .wtp-toast--success {
   background-color: var(--wtp-sage-wash);
-  border-color: var(--wtp-sage);
+  border-color: transparent;
 }
 
 .wtp-toast--warning {
   background-color: var(--wtp-orange-wash);
-  border-color: var(--wtp-orange);
+  border-color: transparent;
 }
 
 .wtp-toast--error {
   background-color: var(--wtp-coral-wash);
-  border-color: var(--wtp-coral);
+  border-color: transparent;
   box-shadow: var(--wtp-shadow-coral);
 }
 
@@ -646,7 +608,7 @@
   padding: var(--wtp-space-3) var(--wtp-space-4) max(var(--wtp-space-5), var(--wtp-safe-bottom));
   border-radius: var(--wtp-radius-xl) var(--wtp-radius-xl) 0 0;
   background-color: var(--wtp-paper);
-  border: 2px solid var(--wtp-cream-line);
+  border: 1px solid var(--wtp-cream-line);
   border-bottom: none;
   box-shadow: var(--wtp-shadow-notebook);
   overflow-y: auto;
@@ -697,8 +659,8 @@
   min-width: var(--wtp-touch-min);
   min-height: var(--wtp-touch-min);
   border-radius: var(--wtp-radius-pill);
-  border: 1.5px solid var(--wtp-cream-line);
-  background-color: var(--wtp-cream);
+  border: 0;
+  background-color: transparent;
   color: var(--wtp-plum);
   cursor: pointer;
   flex-shrink: 0;
@@ -728,7 +690,7 @@
 
   .wtp-sheet {
     border-radius: var(--wtp-radius-xl);
-    border-bottom: 2px solid var(--wtp-cream-line);
+    border-bottom: 1px solid var(--wtp-cream-line);
     padding: var(--wtp-space-6);
   }
 
@@ -737,14 +699,14 @@
   }
 }
 
-/* ---------- First-Person 2.5D Street Stage ---------- */
+/* ---------- The lane ---------- */
 .wtp-street {
   position: relative;
   width: 100%;
   height: 100%;
   min-height: 300px;
   overflow: hidden;
-  background-image: var(--wtp-sky-gradient);
+  background-color: var(--wtp-cream);
   isolation: isolate;
 }
 
@@ -755,356 +717,37 @@
   transition: transform var(--wtp-duration-slow) var(--wtp-ease-out);
 }
 
-.wtp-street-world {
+.wtp-street-picture {
   position: absolute;
   inset: 0;
 }
 
-/* A lamp that is not lit yet. The broken one has its own drawing. */
-.wtp-street-item[data-lamp-state='off'] .wtp-street-item-img {
-  filter: saturate(0.3) brightness(0.55);
-}
-
-.wtp-street-item[data-prop-kind='lamp'] .wtp-street-item-img {
-  transition: filter var(--wtp-duration-slow) var(--wtp-ease-out);
-}
-
-.wtp-street--dim .wtp-street-world {
-  filter: saturate(0.76) brightness(0.96);
-}
-
-.wtp-street-horizon-img {
-  position: absolute;
-  left: -2%;
-  top: -8px;
-  width: 104%;
-  height: calc(var(--wtp-street-horizon) + 12px);
-  object-fit: cover;
-  object-position: 50% 100%;
-  display: block;
-  pointer-events: none;
-}
-
-/* Birds cross only now and then: each spends most of its cycle out of the picture */
-.wtp-street-birds {
+.wtp-street-canvas {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-}
-
-.wtp-street-bird {
-  position: absolute;
-  left: -40px;
-  width: 26px;
-  height: 13px;
-  color: var(--wtp-plum-soft);
-  opacity: 0.6;
-  animation: wtp-bird-glide 24s linear infinite;
-}
-
-.wtp-street-bird--a {
-  top: calc(var(--wtp-street-horizon) * 0.46);
-  animation-delay: -4s;
-}
-
-.wtp-street-bird--b {
-  top: calc(var(--wtp-street-horizon) * 0.52);
-  width: 20px;
-  height: 10px;
-  animation-delay: -3.4s;
-}
-
-.wtp-street-bird--c {
-  top: calc(var(--wtp-street-horizon) * 0.4);
-  width: 18px;
-  height: 9px;
-  animation-delay: -15s;
-}
-
-/* A paused animation still takes a layer of its own, so a standing street draws its birds where they were paused. */
-.wtp-street--still .wtp-street-bird {
-  animation: none;
-}
-
-.wtp-street--still .wtp-street-bird--a {
-  transform: translate(calc((50vw + 40px) * 0.667), -10.7px);
-}
-
-.wtp-street--still .wtp-street-bird--b {
-  transform: translate(calc((50vw + 40px) * 0.567), -9.1px);
-}
-
-.wtp-street--still .wtp-street-bird--c {
-  visibility: hidden;
-}
-
-@keyframes wtp-bird-glide {
-  from {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(calc(50vw + 40px), -16px);
-  }
-  50% {
-    transform: translate(calc(100vw + 80px), 6px);
-  }
-  to {
-    transform: translate(calc(100vw + 80px), 6px);
-  }
-}
-
-/* Earth fills everything below the horizon; the paved lane lies on top of it */
-.wtp-street-earth {
-  position: absolute;
-  left: -2%;
-  right: -2%;
-  top: var(--wtp-street-horizon);
-  bottom: -60%;
-  background-image: linear-gradient(
-    180deg,
-    var(--wtp-peach-wash) 0%,
-    var(--wtp-cream-deep) 14%,
-    var(--wtp-sandstone) 60%,
-    var(--wtp-sandstone) 100%
-  );
-}
-
-.wtp-street-ground {
-  position: absolute;
-  left: 50%;
-  top: var(--wtp-street-horizon);
-  transform-origin: 0 0;
-}
-
-/* Road marks the walker's answer leaves: a pothole, and the thela's wheel track through it. */
-.wtp-street-mark {
-  position: absolute;
-  left: 50%;
-  top: var(--wtp-street-horizon);
-  transform-origin: 0 0;
-  pointer-events: none;
-}
-
-.wtp-street-mark-svg {
-  display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
 
-.wtp-street-track-line {
-  fill: none;
-  stroke: var(--wtp-sandstone-shadow);
-  stroke-width: 11;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0.62;
-  animation: wtp-track-draw 1.1s 0.75s cubic-bezier(0.3, 0.1, 0.2, 1) forwards;
+.wtp-street--dim .wtp-street-picture {
+  filter: saturate(0.7) brightness(0.86);
 }
 
-.wtp-street-mark--pothole .wtp-street-mark-svg {
-  transform-origin: 50% 50%;
-  animation: wtp-pothole-open 0.6s 0.15s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-}
-
-.wtp-street-pothole-rim {
-  fill: var(--wtp-sandstone-deep);
-  opacity: 0.85;
-}
-
-.wtp-street-pothole-hole {
-  fill: var(--wtp-plum-deep);
-  opacity: 0.88;
-}
-
-.wtp-street-pothole-wall {
-  fill: var(--wtp-sandstone-shadow);
-  opacity: 0.9;
-}
-
-.wtp-street-pothole-crack {
-  fill: none;
-  stroke: var(--wtp-sandstone-shadow);
-  stroke-width: 3;
-  stroke-linecap: round;
-  opacity: 0.7;
-}
-
-@keyframes wtp-pothole-open {
-  from {
-    opacity: 0;
-    scale: 0.4;
-  }
-  to {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
-@keyframes wtp-track-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.wtp-street[data-reduced-motion='true'] .wtp-street-mark--pothole .wtp-street-mark-svg,
-.wtp-street[data-reduced-motion='true'] .wtp-street-track-line {
-  animation: none;
-  stroke-dashoffset: 0;
-}
-
-.wtp-street-haze {
+/* Keeps the words at the top readable over rooftops */
+.wtp-street-scrim {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(var(--wtp-street-horizon) - 5%);
-  height: 13%;
-  background-image: linear-gradient(
-    180deg,
-    transparent 0%,
-    var(--wtp-peach-wash) 40%,
-    var(--wtp-peach-glow) 62%,
-    transparent 100%
-  );
-}
-
-.wtp-street-props {
-  position: absolute;
-  left: 50%;
-  top: var(--wtp-street-horizon);
-  width: 0;
-  height: 0;
-  isolation: isolate;
-  pointer-events: none;
-}
-
-.wtp-street-item {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform-origin: 0 0;
-}
-
-/*
- * Own layers only while the street moves. A standing street with forty layers needs more tile
- * memory than an Android WebView gives a page, and it then shows a half-drawn frame until a tap.
- */
-.wtp-street--walking .wtp-street-world,
-.wtp-street--walking .wtp-street-ground,
-.wtp-street--walking .wtp-street-bird {
-  will-change: transform;
-}
-
-.wtp-street--walking .wtp-street-item {
-  will-change: transform, opacity;
-}
-
-.wtp-street-item-img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  user-select: none;
-}
-
-.wtp-street-item-img--flip {
-  transform: scaleX(-1);
-}
-
-/* The end wall of a building, in the same wash as its front */
-.wtp-street-cap {
-  border-top: calc(var(--wtp-street-unit) * 0.24) solid var(--wtp-sandstone-deep);
-  border-bottom: calc(var(--wtp-street-unit) * 0.32) solid var(--wtp-sandstone-shadow);
-  box-sizing: border-box;
-}
-
-.wtp-street-cap--peach {
-  background-image: linear-gradient(180deg, var(--wtp-peach) 0%, var(--wtp-sandstone) 100%);
-}
-
-.wtp-street-cap--lavender {
-  background-image: linear-gradient(180deg, var(--wtp-lavender) 0%, var(--wtp-sandstone) 100%);
-}
-
-.wtp-street-cap--haze {
-  background-image: linear-gradient(180deg, var(--wtp-haze-blue) 0%, var(--wtp-sandstone) 100%);
-}
-
-/* One still wash of evening light softens the paint; it never moves, so it costs nothing per frame */
-.wtp-street-light {
-  position: absolute;
-  inset: 0;
-  z-index: calc(var(--wtp-z-vignette) - 1);
-  background-image:
-    radial-gradient(ellipse 70% 46% at 50% 36%, var(--wtp-peach-glow) 0%, transparent 100%),
-    linear-gradient(180deg, var(--wtp-cream) 0%, var(--wtp-cream) 100%);
-  opacity: 0.2;
-  pointer-events: none;
-}
-
-.wtp-street-dark-pool {
-  position: absolute;
-  left: 50%;
-  bottom: -3%;
-  width: 130%;
-  height: 16%;
-  transform: translate3d(-50%, 0, 0);
-  border-radius: 50%;
-  border: 2.5px dashed var(--wtp-coral);
-  background-image: radial-gradient(ellipse at center, var(--wtp-coral-halo) 0%, transparent 72%);
-  pointer-events: none;
-}
-
-.wtp-street-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: var(--wtp-z-vignette);
-  background-image: var(--wtp-vignette-cream);
-  pointer-events: none;
-}
-
-.wtp-street-vignette-bottom {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 12%;
-  z-index: calc(var(--wtp-z-vignette) + 1);
-  background-image: var(--wtp-vignette-bottom);
-  pointer-events: none;
-}
-
-.wtp-street-arch {
-  position: absolute;
-  inset: -5% -4% 0;
-  z-index: var(--wtp-z-arch);
-  pointer-events: none;
-}
-
-.wtp-street-arch-img {
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  display: block;
-}
-
-.wtp-street-grain {
-  position: absolute;
-  inset: 0;
-  z-index: var(--wtp-z-grain);
-  background-image: var(--wtp-grain-texture);
-  opacity: var(--wtp-grain-opacity);
+  inset: 0 0 auto;
+  height: 140px;
+  background-image: linear-gradient(180deg, var(--wtp-cream) 0%, transparent 100%);
+  opacity: 0.78;
   pointer-events: none;
 }
 
 .wtp-street-hud {
   position: absolute;
-  top: max(var(--wtp-space-3), var(--wtp-safe-top));
-  left: var(--wtp-space-4);
-  right: var(--wtp-space-4);
+  top: max(var(--wtp-space-2), var(--wtp-safe-top));
+  left: var(--wtp-space-5);
+  right: var(--wtp-space-5);
   z-index: var(--wtp-z-hud);
   display: flex;
   align-items: center;
@@ -1115,12 +758,6 @@
 
 .wtp-street-hud > * {
   pointer-events: auto;
-}
-
-/* A backdrop blur over the moving street would be recomputed on every frame */
-.wtp-street .wtp-street-hud * {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 .wtp-street-clue-pill {
@@ -1200,10 +837,10 @@
 
 .wtp-shell--hero .wtp-shell-topbar {
   position: absolute;
-  top: max(var(--wtp-space-3), var(--wtp-safe-top));
-  left: var(--wtp-space-4);
-  right: var(--wtp-space-4);
-  z-index: var(--wtp-z-hud);
+  top: max(var(--wtp-space-2), var(--wtp-safe-top));
+  left: var(--wtp-space-5);
+  right: var(--wtp-space-5);
+  z-index: calc(var(--wtp-z-hud) + 1);
   pointer-events: none;
 }
 
@@ -1221,9 +858,23 @@
   flex-direction: column;
   gap: var(--wtp-space-2);
   width: 100%;
-  max-width: var(--wtp-content-max);
-  margin: 0 auto;
-  padding: var(--wtp-space-3) var(--wtp-space-4) max(var(--wtp-space-4), var(--wtp-safe-bottom));
+  padding: var(--wtp-space-3) max(var(--wtp-space-6), 50% - 280px) max(var(--wtp-space-5), var(--wtp-safe-bottom));
+  pointer-events: none;
+}
+
+/* The road fades into the page, so the words need no box around them */
+.wtp-shell--hero .wtp-shell-dock::before {
+  content: '';
+  position: absolute;
+  inset: -140px 0 0;
+  z-index: -1;
+  background-image: linear-gradient(
+    180deg,
+    transparent 0,
+    color-mix(in srgb, var(--wtp-cream) 55%, transparent) 80px,
+    color-mix(in srgb, var(--wtp-cream) 90%, transparent) 145px,
+    var(--wtp-cream) 220px
+  );
   pointer-events: none;
 }
 
@@ -1231,29 +882,30 @@
   pointer-events: auto;
 }
 
+/* Actions over the sky are words, not boxes */
+:is(.wtp-shell--hero .wtp-shell-topbar, .wtp-street-hud) .wtp-btn {
+  min-width: var(--wtp-touch-min);
+  padding-inline: var(--wtp-space-2);
+  border-color: transparent;
+  background-color: transparent;
+}
+
 .wtp-shell-glass {
   display: flex;
   flex-direction: column;
-  gap: var(--wtp-space-2);
-  padding: var(--wtp-space-3);
-  border-radius: var(--wtp-radius-xl);
-  background-color: var(--wtp-cream);
-  background-color: color-mix(in srgb, var(--wtp-cream) 95%, transparent);
-  border: 1.5px solid var(--wtp-cream-line);
-  box-shadow: var(--wtp-shadow-panel);
+  gap: var(--wtp-space-3);
+}
+
+.wtp-shell--hero .wtp-case-card {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
 }
 
 .wtp-shell-footer {
   display: flex;
   flex-direction: column;
   gap: var(--wtp-space-2);
-}
-
-@media (min-width: 960px) {
-  .wtp-shell--hero .wtp-shell-dock {
-    max-width: 600px;
-    padding-bottom: max(var(--wtp-space-6), var(--wtp-safe-bottom));
-  }
 }
 
 /* Split variant: stacked phone -> sticky left stage + right column */
@@ -1271,7 +923,6 @@
   gap: var(--wtp-space-3);
   padding: var(--wtp-space-4) var(--wtp-space-4) max(var(--wtp-space-6), var(--wtp-safe-bottom));
   background-color: var(--wtp-cream);
-  background-image: var(--wtp-grain-texture);
 }
 
 @media (min-width: 960px) {
@@ -1294,21 +945,9 @@
   }
 }
 
-/* Extra-compact 360px phone polish */
 @media (max-width: 390px) {
   .wtp-shell--hero .wtp-shell-dock {
-    padding: var(--wtp-space-2) var(--wtp-space-3) max(var(--wtp-space-3), var(--wtp-safe-bottom));
-    gap: var(--wtp-space-2);
-  }
-
-  .wtp-caption {
-    padding: var(--wtp-space-2) var(--wtp-space-3);
-    gap: var(--wtp-space-2);
-  }
-
-  .wtp-caption-text {
-    font-size: var(--wtp-text-base);
-    line-height: var(--wtp-leading-snug);
+    padding-inline: var(--wtp-space-5);
   }
 }
 
@@ -1316,8 +955,7 @@
 @media (prefers-reduced-motion: reduce) {
   .wtp-btn-spinner,
   .wtp-skeleton-line,
-  .wtp-caption-now,
-  .wtp-street-bird {
+  .wtp-caption-now {
     animation: none !important;
   }
 
@@ -1330,8 +968,7 @@
 
 :root[data-reduced-motion='true'] .wtp-btn-spinner,
 :root[data-reduced-motion='true'] .wtp-skeleton-line,
-:root[data-reduced-motion='true'] .wtp-caption-now,
-:root[data-reduced-motion='true'] .wtp-street-bird {
+:root[data-reduced-motion='true'] .wtp-caption-now {
   animation: none !important;
 }
 

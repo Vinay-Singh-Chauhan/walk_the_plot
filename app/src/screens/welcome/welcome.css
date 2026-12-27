@@ -1,11 +1,11 @@
-/* Welcome screen — Arch opens onto the first-person watercolour street */
+/* Welcome screen */
 /* Uses strictly --wtp-* design tokens from app/src/ui/tokens/tokens.css */
 
 .wtp-welcome-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--wtp-space-2);
+  gap: 0 var(--wtp-space-2);
   flex-wrap: wrap;
 }
 
@@ -14,56 +14,26 @@
   align-items: center;
   gap: var(--wtp-space-2);
   min-height: 44px;
-  padding: var(--wtp-space-1) var(--wtp-space-3) var(--wtp-space-1) var(--wtp-space-2);
-  border-radius: var(--wtp-radius-pill);
-  background-color: var(--wtp-paper);
-  background-color: color-mix(in srgb, var(--wtp-paper) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1.5px solid var(--wtp-cream-line);
-  box-shadow: var(--wtp-shadow-panel);
   flex-shrink: 0;
-}
-
-.wtp-welcome-brand-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
 }
 
 .wtp-welcome-brand-name {
   margin: 0;
   font-family: var(--wtp-font-display);
   font-size: var(--wtp-text-base);
-  font-weight: var(--wtp-weight-extrabold);
+  font-weight: var(--wtp-weight-bold);
   line-height: 1.05;
   color: var(--wtp-plum);
-  white-space: nowrap;
-}
-
-.wtp-welcome-brand-eyebrow {
-  margin: 0;
-  font-size: var(--wtp-text-xs);
-  font-weight: var(--wtp-weight-semibold);
-  line-height: 1.15;
-  color: var(--wtp-lavender-ink);
   white-space: nowrap;
 }
 
 .wtp-welcome-controls {
   display: flex;
   align-items: center;
-  gap: var(--wtp-space-2);
-}
-
-/* Bottom floating translucent cream dock */
-.wtp-welcome-dock .wtp-shell-dock {
-  max-height: calc(100dvh - 88px);
+  gap: var(--wtp-space-1);
 }
 
 .wtp-welcome-dock .wtp-shell-glass {
-  gap: var(--wtp-space-3);
-  padding: var(--wtp-space-4);
   overflow-y: auto;
   max-height: calc(100dvh - 104px);
 }
@@ -77,20 +47,21 @@
 .wtp-welcome-title {
   margin: 0;
   font-family: var(--wtp-font-display);
-  font-size: clamp(var(--wtp-text-xl), 6vw, var(--wtp-text-2xl));
-  font-weight: var(--wtp-weight-extrabold);
-  line-height: var(--wtp-leading-tight);
+  font-size: clamp(var(--wtp-text-3xl), 11vw, 2.75rem);
+  font-weight: var(--wtp-weight-bold);
+  line-height: 1.04;
   color: var(--wtp-plum);
   text-wrap: balance;
+  letter-spacing: -0.02em;
 }
 
 .wtp-welcome-subtitle {
   margin: 0;
   font-family: var(--wtp-font-display);
   font-size: var(--wtp-text-lg);
-  font-weight: var(--wtp-weight-bold);
+  font-weight: var(--wtp-weight-regular);
   line-height: var(--wtp-leading-snug);
-  color: var(--wtp-lavender-ink);
+  color: var(--wtp-plum-soft);
 }
 
 .wtp-welcome-promise {
@@ -132,8 +103,6 @@
   justify-content: space-between;
   gap: var(--wtp-space-2);
   flex-wrap: wrap;
-  padding-top: var(--wtp-space-1);
-  border-top: 1px solid var(--wtp-cream-line);
 }
 
 .wtp-welcome-safety {
@@ -193,13 +162,8 @@
   }
 }
 
-@media (max-width: 390px) {
-  .wtp-welcome-dock .wtp-shell-glass {
-    padding: var(--wtp-space-3);
-    gap: var(--wtp-space-2);
-  }
-
-  .wtp-welcome-promise {
-    font-size: var(--wtp-text-xs);
-  }
+/* The desk demo is the second choice, so it is words only. */
+.wtp-welcome-actions .wtp-btn--secondary {
+  border-color: transparent;
+  background-color: transparent;
 }

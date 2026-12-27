@@ -36,8 +36,8 @@ function palette(doc: Document) {
     lavender: read('--wtp-lavender-ink', '#4e3e8c'),
     coral: read('--wtp-coral-ink', '#b53017'),
     sand: read('--wtp-sandstone-deep', '#c9a57c'),
-    display: read('--wtp-font-display', "'Baloo 2', 'Noto Sans Devanagari', sans-serif"),
-    body: read('--wtp-font-body', "'Mukta', 'Noto Sans Devanagari', sans-serif"),
+    display: read('--wtp-font-display', "'Anek Latin', 'Noto Sans Devanagari', sans-serif"),
+    body: read('--wtp-font-body', "'Anek Latin', 'Noto Sans Devanagari', sans-serif"),
   };
 }
 
@@ -94,19 +94,12 @@ export async function drawPoster(
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, POSTER_WIDTH, POSTER_HEIGHT);
 
-  // A paper card with a stitched border, like a page from Tara's notebook.
+  // One card on the page.
   const card = { x: 64, y: 64, w: POSTER_WIDTH - 128, h: POSTER_HEIGHT - 128 };
   ctx.fillStyle = c.paper;
   ctx.beginPath();
   ctx.roundRect(card.x, card.y, card.w, card.h, 44);
   ctx.fill();
-  ctx.setLineDash([14, 12]);
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = c.sand;
-  ctx.beginPath();
-  ctx.roundRect(card.x + 22, card.y + 22, card.w - 44, card.h - 44, 30);
-  ctx.stroke();
-  ctx.setLineDash([]);
 
   const left = card.x + 84;
   const width = card.w - 168;

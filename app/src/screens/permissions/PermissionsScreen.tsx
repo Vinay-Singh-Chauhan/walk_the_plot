@@ -1,16 +1,6 @@
 import { useId, useState, type ReactElement } from 'react';
 import type { Translator } from '../../i18n/index.ts';
-import {
-  Button,
-  CaseCard,
-  Icon,
-  ScreenShell,
-  Street,
-  TaraAvatar,
-  Toast,
-  type IconName,
-  type StatusTone,
-} from '../../ui/index.ts';
+import { Button, CaseCard, Icon, ScreenShell, Street, Toast, type IconName, type StatusTone } from '../../ui/index.ts';
 import './permissions.css';
 
 export type PermissionKind = 'motion' | 'microphone' | 'location';
@@ -133,15 +123,7 @@ export function PermissionsScreen({
     <ScreenShell
       variant="hero"
       className={classes}
-      stage={
-        <Street
-          walking={false}
-          dim
-          taraMood={allGranted ? 'pleased' : 'curious'}
-          reducedMotion={reducedMotion}
-          ariaLabel={t('common.brandSubtitle')}
-        />
-      }
+      stage={<Street walking={false} dim reducedMotion={reducedMotion} ariaLabel={t('common.brandSubtitle')} />}
       topBar={topBar}
       glassDock
     >
@@ -159,9 +141,6 @@ export function PermissionsScreen({
       {step === 'permissions' ? (
         <>
           <div className="wtp-perm-intro">
-            <div className="wtp-perm-intro-avatar">
-              <TaraAvatar mood={allGranted ? 'pleased' : 'curious'} size={58} />
-            </div>
             <div className="wtp-perm-intro-copy">
               <h1 className="wtp-perm-title">{t('permissions.title')}</h1>
               <p className="wtp-perm-subtitle">{t('permissions.subtitle')}</p>
@@ -244,7 +223,6 @@ export function PermissionsScreen({
             subtitle={t('safety.stopReminder')}
           >
             <div className="wtp-safety-intro">
-              <TaraAvatar mood="curious" size={56} />
               <ul className="wtp-safety-checklist">
                 <li className="wtp-safety-check-item">
                   <span className="wtp-safety-check-icon" aria-hidden="true">
