@@ -27,6 +27,10 @@ export interface WalkEndInfo {
   readonly activeSeconds: number;
   readonly cluesCount: number;
   readonly draftsCount: number;
+  /** The walker's own first heard words, for the share poster. Kept in memory only, never saved. */
+  readonly quote?: string | null;
+  /** Who the walker accused, if the case asked. */
+  readonly suspect?: SuspectId | null;
 }
 
 export interface UseWalkOptions {

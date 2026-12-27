@@ -53,6 +53,7 @@ const TAP_FIX_WAIT_MS = 3000;
 /** Lets review open with every draft on the server, without holding the ending back. */
 const ENDING_SYNC_LIMIT_MS = 2000;
 const TICK_MS = 250;
+const QUOTE_MAX = 120;
 
 const NO_FINDINGS: readonly ProblemType[] = [];
 const IDLE_STATUSES: ReadonlySet<WalkStatus> = new Set(['READY', 'PAUSED', 'STOPPED', 'ENDING']);
@@ -776,11 +777,28 @@ export class WalkController implements WalkActions {
     this.stopTicker();
     this.motionSwitch?.dispose();
     const body = this.finishBody();
-    const info: WalkEndInfo = { reason, ...body, cluesCount: this.cluesCount(), draftsCount: this.draftsCount() };
+    const info: WalkEndInfo = {
+      reason,
+      ...body,
+      cluesCount: this.cluesCount(),
+      draftsCount: this.draftsCount(),
+      quote: this.firstQuote(),
+      suspect: this.accusation?.pick ?? null,
+    };
     this.refresh();
     void settleWithin(this.sync.finish(body), ENDING_SYNC_LIMIT_MS).then(() => {
       if (!this.disposed) this.options.onEnded(info);
     });
+  }
+
+  /** The first thing the walker said that was heard, in story order. */
+  private firstQuote(): string | null {
+    const order = this.story?.order ?? [];
+    for (const beatId of order) {
+      const text = this.notes.get(beatId)?.transcript?.trim();
+      if (text) return text.length > QUOTE_MAX ? `${text.slice(0, QUOTE_MAX - 1).trimEnd()}…` : text;
+    }
+    return null;
   }
 
   // ---------- View ----------

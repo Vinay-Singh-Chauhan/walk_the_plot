@@ -80,7 +80,13 @@ describe('the real demo pack, start to ending', () => {
     expect(view()).toMatchObject({ phase: 'ended', status: 'ENDING' });
     expect(onEnded).toHaveBeenCalledTimes(1);
     const info = onEnded.mock.calls[0][0];
-    expect(info).toMatchObject({ reason: 'COMPLETED', cluesCount: 1, draftsCount: 2 });
+    expect(info).toMatchObject({
+      reason: 'COMPLETED',
+      cluesCount: 1,
+      draftsCount: 2,
+      quote: 'gadda hai, light bhi band',
+      suspect: null,
+    });
     expect(info.steps).toBeGreaterThan(3);
     expect(info.activeSeconds).toBeGreaterThanOrEqual(6);
     expect(h.calls.finish).toHaveBeenCalledTimes(1);
