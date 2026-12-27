@@ -1,4 +1,4 @@
-# Manual checks against http://localhost:8090 at 2026-12-27 12:30 IST
+# Manual checks against http://localhost:8090 at 2026-12-27 12:57 IST
 PASS  B's token cannot read A's summary (401)
 PASS  no token cannot read a summary (401)
 PASS  B's token cannot answer on A's walk (401)
@@ -16,7 +16,7 @@ PASS  a malformed JSON body (400)
 PASS  error body has no stack trace or class names
 PASS  a note with markup and instructions can be confirmed (stored as text) (200)
 PASS  complaint has no injected markup, sum or phone number
-      complaint text: To the concerned authority, I wish to report a pothole or broken road at 12.9716, 77.5946, noted on 27 December 2026. I request an inspection and prompt repair of the problem. 
+      complaint text: Dear the concerned authority, I wish to report a pothole or broken road at 12.9716, 77.5946 on 27 December 2026. Please inspect and fix the problem. 
 PASS  a confirmed report is on the public map
 PASS  a draft report is not on the public map
 PASS  the map shows no note, walk ID, token or accuracy
