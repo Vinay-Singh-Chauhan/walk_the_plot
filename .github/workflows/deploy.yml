@@ -85,7 +85,7 @@ jobs:
           # 1.1 was versionCode 2. Every run of this workflow is a higher number than the one before.
           export WTP_VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))
           export WTP_VERSION_NAME="1.2.${GITHUB_RUN_NUMBER}"
-          pnpm --dir contracts install --frozen-lockfile
+          (cd contracts && pnpm install --frozen-lockfile) # from inside, so corepack picks the pinned pnpm
           ops/build-apk.sh --publish
           jq -e --argjson code "$WTP_VERSION_CODE" '.versionCode == $code' app/public/download/walk-the-plot.json > /dev/null
           echo "built=true" >> "$GITHUB_OUTPUT"
