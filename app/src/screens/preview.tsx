@@ -100,6 +100,9 @@ const SCREENS: Record<string, () => ReactElement> = {
   'clue-streetlight': () => (
     <ClueFoundScreen t={t} clueKey="STREETLIGHT" findings={['STREETLIGHT']} draftsSavedCount={1} onContinue={noop} />
   ),
+  'clue-pothole': () => (
+    <ClueFoundScreen t={t} clueKey="POTHOLE" findings={['POTHOLE']} draftsSavedCount={1} onContinue={noop} />
+  ),
   'clue-clear': () => <ClueFoundScreen t={t} clueKey="CLEAR" onContinue={noop} />,
   'case-closed-ready': () => <CaseClosedScreen {...closed} />,
   'case-closed-offline': () => <CaseClosedScreen {...closed} isOffline />,

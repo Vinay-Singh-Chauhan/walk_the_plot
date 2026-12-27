@@ -88,6 +88,10 @@ export function ClueFoundScreen({
     problemFindings.includes('STREETLIGHT') ||
     Boolean(sideBySide?.reportTypes.includes('STREETLIGHT'));
 
+  const hasPothole =
+    clueKey === 'POTHOLE' ||
+    problemFindings.includes('POTHOLE') ||
+    Boolean(sideBySide?.reportTypes.includes('POTHOLE'));
   const statusTone = isClear ? 'sage' : hasStreetlight ? 'coral' : 'orange';
   const statusLabel = isClear ? t('clues.outcomeLabel.CLEAR') : t('clueFound.eyebrow');
 
@@ -135,6 +139,7 @@ export function ClueFoundScreen({
           darkLamp={hasStreetlight}
           clueType={clueKey}
           cluePillLabel={hasStreetlight ? t('clues.label.STREETLIGHT') : undefined}
+          pothole={hasPothole}
           taraMood="pleased"
           reducedMotion={isReduced}
           ariaLabel={streetAriaLabel ?? t('walk.title')}

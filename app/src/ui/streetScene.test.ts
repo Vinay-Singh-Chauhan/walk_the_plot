@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { STREET_ITEMS, cameraLift, groundTransform, placeUpright, speedFor, viewportFor } from './streetScene.ts';
+import {
+  POTHOLE_MARK,
+  STREET_ITEMS,
+  WHEEL_TRACK_MARK,
+  cameraLift,
+  groundTransform,
+  placeUpright,
+  roadMarkFor,
+  roadMarkTransform,
+  speedFor,
+  viewportFor,
+} from './streetScene.ts';
 
 const numbers = (transform: string) => [...transform.matchAll(/-?\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
 
@@ -39,5 +50,24 @@ describe('streetScene', () => {
     expect(groundTransform(2.4 * 5, view)).toBe(groundTransform(0, view));
     expect(speedFor(120)).toBeCloseTo(speedFor(60) * 2);
     expect(speedFor(0)).toBe(0);
+  });
+
+  it('lays the pothole flat on the road ahead, with the wheel track running through it', () => {
+    const view = viewportFor(412, 915);
+    const [, , , y, z] = numbers(roadMarkTransform(POTHOLE_MARK, view));
+    const [, , , groundY] = numbers(groundTransform(0, view));
+    expect(y).toBe(groundY);
+    expect(z).toBeCloseTo(view.focal - (POTHOLE_MARK.nearM + POTHOLE_MARK.lengthM) * view.unit, 1);
+    expect(roadMarkTransform(POTHOLE_MARK, view)).toMatch(/rotateX\(90deg\)$/);
+    expect(WHEEL_TRACK_MARK.nearM).toBeLessThan(POTHOLE_MARK.nearM);
+    expect(WHEEL_TRACK_MARK.nearM + WHEEL_TRACK_MARK.lengthM).toBeGreaterThan(
+      POTHOLE_MARK.nearM + POTHOLE_MARK.lengthM,
+    );
+    expect(Math.abs(WHEEL_TRACK_MARK.centerXM - POTHOLE_MARK.centerXM)).toBeLessThan(POTHOLE_MARK.widthM / 2);
+  });
+
+  it('moves the road marks farther ahead on wide screens, where the notebook covers the near road', () => {
+    expect(roadMarkFor(POTHOLE_MARK, viewportFor(412, 915))).toBe(POTHOLE_MARK);
+    expect(roadMarkFor(POTHOLE_MARK, viewportFor(1440, 900)).nearM).toBeGreaterThan(POTHOLE_MARK.nearM * 1.5);
   });
 });

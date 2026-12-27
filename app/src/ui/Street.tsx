@@ -18,16 +18,21 @@ import {
   GROUND_TILE_M,
   GROUND_WIDTH_M,
   LOOP_M,
+  POTHOLE_MARK,
   RECYCLE_Z_M,
   STREET_ITEMS,
+  WHEEL_TRACK_MARK,
   cameraLift,
   groundTransform,
   placeCap,
   placeUpright,
   placeWall,
+  roadMarkFor,
+  roadMarkTransform,
   speedFor,
   viewportFor,
   type Placement,
+  type RoadMark,
   type StreetItem,
   type Viewport,
 } from './streetScene.ts';
@@ -40,6 +45,8 @@ export interface StreetProps {
   darkLamp?: boolean;
   clueType?: ClueIconKey;
   cluePillLabel?: string;
+  /** The walker said there is a pothole: it opens on the road, with the thela's wheel track through it. */
+  pothole?: boolean;
   taraMood?: TaraMood;
   reducedMotion?: boolean;
   dim?: boolean;
@@ -68,6 +75,12 @@ const INITIAL_LAYERS: readonly number[] = STREET_ITEMS.map(
 
 const lengthInUnits = (metres: number): string => `calc(var(--wtp-street-unit) * ${metres})`;
 
+const markStyle = (mark: RoadMark, view: Viewport): CSSProperties => ({
+  width: lengthInUnits(mark.widthM),
+  height: lengthInUnits(mark.lengthM),
+  transform: roadMarkTransform(roadMarkFor(mark, view), view),
+});
+
 function applyPlacement(el: HTMLElement | null, placement: Placement): void {
   if (!el) return;
   const visibility = placement.visible ? 'visible' : 'hidden';
@@ -92,6 +105,7 @@ export function Street({
   darkLamp = false,
   clueType,
   cluePillLabel,
+  pothole = false,
   taraMood,
   reducedMotion,
   dim = false,
@@ -239,6 +253,7 @@ export function Street({
       data-reduced-motion={isReduced ? 'true' : 'false'}
       data-cadence={String(effectiveCadence)}
       data-clue-type={clueType}
+      data-pothole={pothole ? 'true' : undefined}
       data-tara-mood={taraMood}
     >
       <div
@@ -273,6 +288,44 @@ export function Street({
               backgroundSize: `100% ${lengthInUnits(GROUND_TILE_M)}`,
             }}
           />
+          {pothole ? (
+            <>
+              <div
+                className="wtp-street-mark wtp-street-mark--track"
+                data-road-mark="wheel-track"
+                style={markStyle(WHEEL_TRACK_MARK, view)}
+              >
+                <svg viewBox="0 0 100 1000" preserveAspectRatio="none" className="wtp-street-mark-svg">
+                  <path className="wtp-street-track-line" d="M18 0 C 22 300, 14 620, 20 1000" pathLength={1} />
+                  <path className="wtp-street-track-line" d="M82 0 C 86 300, 78 620, 84 1000" pathLength={1} />
+                </svg>
+              </div>
+              <div
+                className="wtp-street-mark wtp-street-mark--pothole"
+                data-road-mark="pothole"
+                style={markStyle(POTHOLE_MARK, view)}
+              >
+                <svg viewBox="0 0 170 220" preserveAspectRatio="none" className="wtp-street-mark-svg">
+                  <path
+                    className="wtp-street-pothole-rim"
+                    d="M30 60 C 52 18, 128 14, 150 58 C 172 104, 160 170, 118 196 C 80 218, 26 200, 14 150 C 4 112, 12 88, 30 60 Z"
+                  />
+                  <path
+                    className="wtp-street-pothole-hole"
+                    d="M44 72 C 62 40, 118 36, 136 70 C 152 104, 144 158, 112 178 C 82 196, 42 182, 32 146 C 24 116, 30 92, 44 72 Z"
+                  />
+                  <path
+                    className="wtp-street-pothole-wall"
+                    d="M44 72 C 62 40, 118 36, 136 70 C 140 78, 142 86, 142 92 C 124 66, 62 62, 38 96 C 38 88, 40 80, 44 72 Z"
+                  />
+                  <path
+                    className="wtp-street-pothole-crack"
+                    d="M150 58 L 166 40 M14 150 L 2 170 M118 196 L 128 216 M30 60 L 18 36"
+                  />
+                </svg>
+              </div>
+            </>
+          ) : null}
           <div className="wtp-street-haze" />
 
           <div className="wtp-street-props">

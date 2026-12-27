@@ -233,3 +233,30 @@ export function groundTransform(travelled: number, view: Viewport): string {
   const farZ = GROUND_FAR_M - (travelled % GROUND_TILE_M);
   return `perspective(${focal.toFixed(1)}px) translate3d(${((-GROUND_WIDTH_M / 2) * unit).toFixed(1)}px, ${(CAMERA_HEIGHT_M * unit).toFixed(1)}px, ${(focal - farZ * unit).toFixed(2)}px) rotateX(90deg)`;
 }
+
+/** A flat mark on the road (a pothole, a wheel track): its near edge `nearM` ahead, centred `centerXM` from the middle. */
+export interface RoadMark {
+  readonly nearM: number;
+  readonly lengthM: number;
+  readonly centerXM: number;
+  readonly widthM: number;
+}
+
+/** Like the ground, but fixed in place: a mark stays where the walker's answer put it. */
+export function roadMarkTransform(mark: RoadMark, view: Viewport): string {
+  const { unit, focal } = view;
+  const farZ = mark.nearM + mark.lengthM;
+  return `perspective(${focal.toFixed(1)}px) translate3d(${((mark.centerXM - mark.widthM / 2) * unit).toFixed(1)}px, ${(CAMERA_HEIGHT_M * unit).toFixed(1)}px, ${(focal - farZ * unit).toFixed(2)}px) rotateX(90deg)`;
+}
+
+/** The pothole the walker named, a few steps ahead and right of the middle, and the thela's track through it. */
+export const POTHOLE_MARK: RoadMark = { nearM: 4.2, lengthM: 2.2, centerXM: 0.55, widthM: 1.7 };
+export const WHEEL_TRACK_MARK: RoadMark = { nearM: 2.6, lengthM: 15, centerXM: 0.55, widthM: 1.3 };
+
+/**
+ * On a wide screen the notebook card covers more of the near road, so the marks move farther ahead
+ * to stay in view above it.
+ */
+export function roadMarkFor(mark: RoadMark, view: Viewport): RoadMark {
+  return view.width > view.height ? { ...mark, nearM: mark.nearM * 1.6 } : mark;
+}

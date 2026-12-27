@@ -22,6 +22,9 @@ export interface StoryAudioOptions {
   readonly isOnline: () => boolean;
   /** A story clip could not play (true), or that problem is over (false). */
   readonly onBlocked: (blocked: boolean) => void;
+  /** Tara's echo of the walker's words, if it has arrived, to play right after a clue. */
+  readonly takeEcho?: () => string | null;
+  readonly releaseEcho?: (url: string) => void;
 }
 
 /**
@@ -39,6 +42,9 @@ export class StoryAudio implements AudioPort {
   private readonly storyClipMs: ReadonlyMap<string, number>;
   private readonly captionMs: ReadonlyMap<string, number>;
   private readonly isOnline: () => boolean;
+  private readonly clueUrls: ReadonlySet<string>;
+  private readonly takeEcho: () => string | null;
+  private readonly releaseEcho: (url: string) => void;
   private captionTimer: ReturnType<typeof setTimeout> | null = null;
   private active: ActiveClip | null = null;
   private chimeAbort: AbortController | null = null;
@@ -48,6 +54,17 @@ export class StoryAudio implements AudioPort {
     this.chime = options.chime;
     this.onBlocked = options.onBlocked;
     this.isOnline = options.isOnline;
+    this.takeEcho = options.takeEcho ?? (() => null);
+    this.releaseEcho = options.releaseEcho ?? (() => undefined);
+    this.clueUrls = new Set(
+      options.pack.beats.flatMap((beat) =>
+        beat.type === 'QUESTION'
+          ? Object.values(beat.clues ?? {})
+              .flat()
+              .map((clip) => clip.url)
+          : [],
+      ),
+    );
     const storyClips = options.pack.beats.flatMap((beat) => [
       beat.audio,
       ...(beat.type === 'QUESTION' ? Object.values(beat.clues ?? {}).flat() : []),
@@ -159,11 +176,23 @@ export class StoryAudio implements AudioPort {
       .play(clip.url, {
         resumeFrom: clip.options.resumeFrom,
         onEnded: () => {
-          this.complete(clip);
+          if (this.active !== clip) return;
+          const echo = this.clueUrls.has(clip.url) ? this.takeEcho() : null;
+          if (echo) this.playEcho(clip, echo);
+          else this.complete(clip);
         },
         onError: fail,
       })
       .catch(fail);
+  }
+
+  /** The echo is a bonus: if it fails, the story simply goes on. */
+  private playEcho(clip: ActiveClip, url: string): void {
+    const done = (): void => {
+      this.releaseEcho(url);
+      this.complete(clip);
+    };
+    this.player.play(url, { onEnded: done, onError: done }).catch(done);
   }
 
   private complete(clip: ActiveClip): void {

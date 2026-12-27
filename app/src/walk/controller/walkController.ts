@@ -30,6 +30,7 @@ import {
 import { AnswerLocator } from './answerLocator.ts';
 import { AnswerRecorder } from './answerRecorder.ts';
 import { AnswerSync } from './answerSync.ts';
+import { EchoLines } from './echoLines.ts';
 import type { SwitchMotion, WalkAudio, WalkPorts, WalkRecorder } from './ports.ts';
 import { StoryAudio } from './storyAudio.ts';
 import { storyOrder, toStoryPack } from './storyPack.ts';
@@ -145,6 +146,7 @@ export class WalkController implements WalkActions {
   private readonly teardown = new AbortController();
   private readonly listeners = new Set<() => void>();
   private readonly notes = new Map<string, AnswerNote>();
+  private readonly echo: EchoLines;
   private readonly tapDrafts = new Set<string>();
 
   private access: WalkAccess;
@@ -174,6 +176,12 @@ export class WalkController implements WalkActions {
     this.walkAudio = ports.createAudio();
     this.wakeLock = ports.createWakeLock();
     this.locator = options.session.isDemo ? null : new AnswerLocator(ports.readFix);
+    this.echo = new EchoLines({
+      fetchEcho: (answerId, signal) =>
+        typeof ports.api.getEchoAudio === 'function'
+          ? ports.api.getEchoAudio(options.session.walkId, options.session.token, answerId, { signal })
+          : Promise.resolve(null),
+    });
     this.sync = new AnswerSync({
       api: ports.api,
       store: ports.store,
@@ -263,6 +271,7 @@ export class WalkController implements WalkActions {
     this.micRecorder?.dispose?.();
     this.motionSwitch?.dispose();
     this.walkAudio.dispose();
+    this.echo.dispose();
   }
 
   // ---------- Actions ----------
@@ -454,6 +463,10 @@ export class WalkController implements WalkActions {
         this.error = blocked ? 'PLAYBACK' : null;
         this.refresh();
       },
+      takeEcho: () => this.echo.take(this.story?.player.getState().currentBeatId ?? ''),
+      releaseEcho: (url) => {
+        this.echo.release(url);
+      },
     });
     const recorder = new AnswerRecorder({
       getRecorder: () => this.getRecorder(),
@@ -548,6 +561,7 @@ export class WalkController implements WalkActions {
             findings: result.findings.map((finding) => finding.type),
             transcript: result.transcript,
           });
+          if (result.echoAudioUrl) this.echo.request(input.beatId, result.answerId);
         }
         return result;
       },
