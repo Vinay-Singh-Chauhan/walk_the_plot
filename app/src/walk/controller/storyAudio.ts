@@ -25,6 +25,8 @@ export interface StoryAudioOptions {
   /** Tara's echo of the walker's words, if it has arrived, to play right after a clue. */
   readonly takeEcho?: () => string | null;
   readonly releaseEcho?: (url: string) => void;
+  /** A story clip that must wait (the accusation); `release` plays it later. True means wait. */
+  readonly hold?: (url: string, release: () => void) => boolean;
 }
 
 /**
@@ -45,6 +47,7 @@ export class StoryAudio implements AudioPort {
   private readonly clueUrls: ReadonlySet<string>;
   private readonly takeEcho: () => string | null;
   private readonly releaseEcho: (url: string) => void;
+  private readonly hold: (url: string, release: () => void) => boolean;
   private captionTimer: ReturnType<typeof setTimeout> | null = null;
   private active: ActiveClip | null = null;
   private chimeAbort: AbortController | null = null;
@@ -56,6 +59,7 @@ export class StoryAudio implements AudioPort {
     this.isOnline = options.isOnline;
     this.takeEcho = options.takeEcho ?? (() => null);
     this.releaseEcho = options.releaseEcho ?? (() => undefined);
+    this.hold = options.hold ?? (() => false);
     this.clueUrls = new Set(
       options.pack.beats.flatMap((beat) =>
         beat.type === 'QUESTION'
@@ -86,7 +90,10 @@ export class StoryAudio implements AudioPort {
       this.playChimeClip(clip);
       return;
     }
-    this.playClip(clip);
+    const held = this.hold(url, () => {
+      if (this.active === clip) this.playClip(clip);
+    });
+    if (!held) this.playClip(clip);
   }
 
   /** The cue before the microphone opens; resolves when it has ended, played or not. */

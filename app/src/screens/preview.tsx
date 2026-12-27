@@ -1,6 +1,7 @@
 // Dev-only preview of every E2-E4 screen state, for screenshots and design review:
 //   pnpm dev, then open /src/screens/preview.html?screen=walk-playing&lang=hi
 // Not part of the production build (only index.html is built).
+import { AccusationScreen, SUSPECTS } from '../accusation/index.ts';
 import { restoreTheme } from '../ui/index.ts';
 import { StrictMode, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -102,6 +103,12 @@ const SCREENS: Record<string, () => ReactElement> = {
   ),
   'clue-pothole': () => (
     <ClueFoundScreen t={t} clueKey="POTHOLE" findings={['POTHOLE']} draftsSavedCount={1} onContinue={noop} />
+  ),
+  'accusation-asking': () => (
+    <AccusationScreen t={t} accusation={{ suspects: SUSPECTS, choice: null }} onAccuse={noop} onPause={noop} />
+  ),
+  'accusation-picked': () => (
+    <AccusationScreen t={t} accusation={{ suspects: SUSPECTS, choice: 'RAMU' }} onAccuse={noop} onPause={noop} />
   ),
   'clue-clear': () => <ClueFoundScreen t={t} clueKey="CLEAR" onContinue={noop} />,
   'case-closed-ready': () => <CaseClosedScreen {...closed} />,

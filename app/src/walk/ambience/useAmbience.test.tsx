@@ -26,6 +26,7 @@ const actions = {
   finishSpeaking: vi.fn(),
   useTapInstead: vi.fn(),
   continueAfterClue: vi.fn(),
+  accuse: vi.fn(),
   retry: vi.fn(),
 } satisfies WalkActions;
 

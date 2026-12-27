@@ -1,0 +1,16 @@
+{
+  "about": "Tara's accusation lines before the receipt (B5) in Gayab Ghanti. One folder per pack voice; the app serves them from app/public/drown/<voice>/accuse-<line>.mp3.",
+  "voices": {
+    "hi": {
+      "languageCode": "hi-IN",
+      "speaker": "ishita_enhi_companion",
+      "pace": 1.0,
+      "lines": {
+        "ask": "Ek second, assistant. Receipt dekhne se pehle, tumhara shak sunna hai. Kisne kiya? Raju bhaiya, Bhatia ji, ya Ramu Kaka? Screen par ek naam chuno.",
+        "raju": "Raju bhaiya? Unke thele mein toh sirf akhbaar nikle. Likh liya. Ab saboot dekhte hain.",
+        "bhatia": "Bhatia ji? Naraaz hona chori nahi hota. Likh liya. Ab saboot dekhte hain.",
+        "ramu": "Ramu Kaka? Tez nazar hai tumhari. Rumal, torch, khali stool. Par ruko, kahani abhi baaki hai."
+      }
+    }
+  }
+}

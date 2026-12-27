@@ -1,3 +1,4 @@
+import type { SuspectId } from '../../accusation/index.ts';
 import type { ClueKey } from '../state/index.ts';
 import type { WalkPorts } from './ports.ts';
 import type { WalkAccess, WalkActions, WalkEndInfo, WalkView } from './types.ts';
@@ -29,6 +30,7 @@ export class WalkHost {
       finishSpeaking: () => this.controller?.finishSpeaking(),
       useTapInstead: () => this.controller?.useTapInstead(),
       continueAfterClue: () => this.controller?.continueAfterClue(),
+      accuse: (suspect: SuspectId) => this.controller?.accuse(suspect),
       retry: () => this.controller?.retry(),
     };
   }

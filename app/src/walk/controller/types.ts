@@ -1,3 +1,4 @@
+import type { AccusationView, SuspectId } from '../../accusation/index.ts';
 import type { ApiClient } from '../../api/client.ts';
 import type { ClueKey, OpenReviewReason, ProblemType, TapReason, WalkStatus } from '../state/index.ts';
 
@@ -66,6 +67,8 @@ export interface WalkView {
   /** Set while a clue clip plays. */
   readonly clue: WalkClue | null;
   readonly tapReason: TapReason | null;
+  /** "Kisne kiya?": the walker names a suspect before the receipt. Null outside that moment. */
+  readonly accusation: AccusationView | null;
   /** Show the Walk/Stop switch. */
   readonly manualSwitch: boolean;
   readonly online: boolean;
@@ -86,5 +89,6 @@ export interface WalkActions {
   finishSpeaking(): void;
   useTapInstead(): void;
   continueAfterClue(): void;
+  accuse(suspect: SuspectId): void;
   retry(): void;
 }

@@ -1,3 +1,10 @@
+import {
+  AccusationRun,
+  accusationAudioUrl,
+  accusationFor,
+  type AccusationView,
+  type SuspectId,
+} from '../../accusation/index.ts';
 import type { ContentPack } from '../../api/contentPack.ts';
 import { DEFAULT_DEMO_STREET } from '../../demo/index.ts';
 import {
@@ -73,6 +80,7 @@ export const INITIAL_VIEW: WalkView = {
   draftsCount: 0,
   clue: null,
   tapReason: null,
+  accusation: null,
   manualSwitch: false,
   online: true,
   queuedCount: 0,
@@ -124,9 +132,20 @@ function sameClue(a: WalkClue | null, b: WalkClue | null): boolean {
   return a.key === b.key && a.line === b.line && a.findings === b.findings && a.transcript === b.transcript;
 }
 
+function sameAccusation(a: AccusationView | null, b: AccusationView | null): boolean {
+  if (a === null || b === null) return a === b;
+  return a.choice === b.choice && a.suspects === b.suspects;
+}
+
 function sameView(a: WalkView, b: WalkView): boolean {
   const keys = Object.keys(a) as (keyof WalkView)[];
-  return keys.every((key) => (key === 'clue' ? sameClue(a.clue, b.clue) : Object.is(a[key], b[key])));
+  return keys.every((key) =>
+    key === 'clue'
+      ? sameClue(a.clue, b.clue)
+      : key === 'accusation'
+        ? sameAccusation(a.accusation, b.accusation)
+        : Object.is(a[key], b[key]),
+  );
 }
 
 function isAbort(error: unknown): boolean {
@@ -147,6 +166,8 @@ export class WalkController implements WalkActions {
   private readonly listeners = new Set<() => void>();
   private readonly notes = new Map<string, AnswerNote>();
   private readonly echo: EchoLines;
+  private accusation: AccusationRun | null = null;
+  private accusationBefore: string | null = null;
   private readonly tapDrafts = new Set<string>();
 
   private access: WalkAccess;
@@ -272,6 +293,7 @@ export class WalkController implements WalkActions {
     this.motionSwitch?.dispose();
     this.walkAudio.dispose();
     this.echo.dispose();
+    this.accusation?.dispose();
   }
 
   // ---------- Actions ----------
@@ -340,6 +362,18 @@ export class WalkController implements WalkActions {
 
   useTapInstead = (): void => {
     if (this.story) this.openTaps(this.story);
+  };
+
+  accuse = (suspect: SuspectId): void => {
+    const player = this.story?.player;
+    const run = this.accusation;
+    if (!player || !run?.view() || run.view()?.choice) return;
+    run.accuse(suspect);
+    // Standing still to choose is natural: Tara answers, and the story goes on from here.
+    if (player.getState().status === 'STOPPED') {
+      this.motionSwitch?.setWalking(true);
+      player.dispatch({ type: 'STEPS_WALKING' });
+    }
   };
 
   continueAfterClue = (): void => {
@@ -454,7 +488,9 @@ export class WalkController implements WalkActions {
   private buildStory(pack: ResolvedContentPack): Story {
     const { ports } = this;
     const { walkId } = this.options.session;
+    this.accusation = this.createAccusation(pack);
     const audio = new StoryAudio({
+      hold: (url, release) => this.accusation?.hold(url, release) ?? false,
       player: this.walkAudio.player,
       chime: this.walkAudio.chime,
       pack,
@@ -660,6 +696,27 @@ export class WalkController implements WalkActions {
     }
   }
 
+  private createAccusation(pack: ResolvedContentPack): AccusationRun | null {
+    const plan = accusationFor(pack.packId);
+    const before = plan ? pack.beatsById[plan.beforeBeat] : undefined;
+    if (!plan || !before) return null;
+    this.accusationBefore = plan.beforeBeat;
+    const { player } = this.walkAudio;
+    void player.preload(accusationAudioUrl(plan, 'ask')).catch(() => undefined);
+    return new AccusationRun({
+      plan,
+      beforeUrl: before.audio.url,
+      play: (url, done) => {
+        player.play(url, { onEnded: done, onError: done }).catch(done);
+      },
+      onChange: this.refresh,
+    });
+  }
+
+  private accusationBeat(): string | null {
+    return this.accusation ? this.accusationBefore : null;
+  }
+
   private readonly onSnapshot = ({ state }: PlayerSnapshot): void => {
     const from = this.lastStatus;
     this.lastStatus = state.status;
@@ -777,6 +834,12 @@ export class WalkController implements WalkActions {
             }
           : null,
       tapReason: state.status === 'TAP_ANSWER' ? state.tapReason : null,
+      accusation:
+        (state.status === 'PLAYING' || state.status === 'STOPPED') &&
+        state.currentBeatId === this.accusationBeat() &&
+        this.accusation
+          ? this.accusation.view()
+          : null,
       wakeLockActive: this.wakeLock.isActive(),
       screenOffWorks: this.wakeLock.worksScreenOff(),
     };

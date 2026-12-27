@@ -647,3 +647,58 @@ describe('the caption line', () => {
     expect(view().captionLine).toBe(0);
   });
 });
+
+/** The demo story under the full case's name, with its reveal as B5, so the accusation comes before it. */
+function accusationPack(): ContentPack {
+  const pack = structuredClone(DEMO_PACK);
+  pack.packId = 'gayab-ghanti-hi';
+  for (const beat of pack.beats) {
+    if (beat.id === 'demo_reveal') beat.id = 'B5';
+    if (beat.type !== 'ENDING' && beat.next === 'demo_reveal') beat.next = 'B5';
+  }
+  return pack;
+}
+
+describe('the accusation before the receipt', () => {
+  it('holds B5 until the walker names a suspect and Tara answers, then plays it', async () => {
+    const h = createHarness(accusationPack());
+    const { walk, view } = createWalk(h, { session: { isDemo: true, packId: 'gayab-ghanti-hi' }, access: DENIED });
+    await walk.load();
+    walk.start();
+    await settle();
+    await reachListening(h);
+    await settle(2000);
+    expect(view().clue?.key).toBe('POTHOLE');
+    await finishClip(h);
+
+    expect(view().accusation).toEqual({ suspects: ['RAJU', 'BHATIA', 'RAMU'], choice: null });
+    expect(h.audio.currentUrl).toBe('/drown/hi/accuse-ask.mp3');
+    await finishClip(h);
+    expect(view().accusation?.choice).toBeNull();
+
+    walk.accuse('RAMU');
+    await settle();
+    expect(view().accusation?.choice).toBe('RAMU');
+    expect(h.audio.currentUrl).toBe('/drown/hi/accuse-ramu.mp3');
+    await finishClip(h);
+
+    expect(view().accusation).toBeNull();
+    // The reveal beat, renamed B5 here, keeps its own audio file.
+    expect(clipName(h)).toBe('demo_reveal.mp3');
+    walk.dispose();
+  });
+
+  it('never asks in the short desk demo', async () => {
+    const h = createHarness();
+    const { walk, view } = createWalk(h, { session: { isDemo: true }, access: DENIED });
+    await walk.load();
+    walk.start();
+    await settle();
+    await reachListening(h);
+    await settle(2000);
+    await finishClip(h);
+    expect(view().accusation).toBeNull();
+    expect(clipName(h)).toBe('demo_reveal.mp3');
+    walk.dispose();
+  });
+});
