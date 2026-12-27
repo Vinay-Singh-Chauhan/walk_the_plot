@@ -7,9 +7,10 @@ name: Deploy
 #
 # The Android app is built, signed and checked on every push that reaches this workflow, deploy or not,
 # and published to the rolling GitHub release "android-latest". Each web image carries that build at
-# /download/walk-the-plot.apk. Repository secrets for signing (the same keystore as android-1.0 and 1.1,
-# so phones update in place): ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
-# ANDROID_KEY_PASSWORD. Without them the job only warns, and the web image keeps the last published APK.
+# /download/walk-the-plot.apk. It is published only once CI has passed for the same commit. Signing uses
+# production environment secrets (the same keystore as android-1.0 and 1.1, so phones update in place):
+# ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD. Without them
+# the job only warns, and the web image keeps the last published APK.
 #
 # production environment secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY, VPS_PORT, GIT_TOKEN_DEPLOY
 #   (a token that can read this repo's GHCR packages), SARVAM_API_KEY, DB_PASSWORD, DOMAIN
@@ -40,8 +41,10 @@ jobs:
   apk:
     name: Build the Android app
     runs-on: ubuntu-latest
+    environment: production # holds the signing key; only main may use it
     permissions:
       contents: write # the rolling android-latest release
+      actions: read # the result of the CI run
     outputs:
       built: ${{ steps.apk.outputs.built }}
     steps:
@@ -86,6 +89,24 @@ jobs:
           ops/build-apk.sh --publish
           jq -e --argjson code "$WTP_VERSION_CODE" '.versionCode == $code' app/public/download/walk-the-plot.json > /dev/null
           echo "built=true" >> "$GITHUB_OUTPUT"
+
+      # Anyone can download the published APK, so a commit with failing tests never becomes one.
+      - name: Wait for the tests of this commit
+        if: steps.apk.outputs.built == 'true'
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          while true; do
+            result="$(gh run list --workflow ci.yml --branch main --commit "$GITHUB_SHA" --limit 1 --json status,conclusion \
+              --jq '.[0] | if . == null then "missing" elif .status == "completed" then .conclusion else "running" end')"
+            case "$result" in
+              success) exit 0 ;;
+              missing | running) sleep 15 ;;
+              *) echo "::error::CI ended with $result, so this APK is not published"; exit 1 ;;
+            esac
+          done
 
       - name: Publish to the android-latest release
         if: steps.apk.outputs.built == 'true'
