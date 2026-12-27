@@ -61,11 +61,11 @@ Split in Crossroom on 27 Dec. Seat A = Vinay's side, seat B = Vineet's side. DR9
 | DR3 | Clear walking screen: street, one subtitle line, small Pause; numbers at the ending | Seat B | DONE (c84eb56) |
 | DR4 | Sound world: traffic, murmur, footsteps on cadence, scooter, chai glasses, cooker; ducks under Tara, silent while listening, one bell after a stop | Seat B | DONE (26565ab) |
 | DR5 | Link preview: og and twitter tags, 1200x630 image | Seat B | DONE (d7b6bd9) |
-| DR6 | Cold open on a dark street with a bell that cuts off | Seat A | Waiting on Vinay |
+| DR6 | Cold open on a dark street with a bell that cuts off | Seat A | DONE (c41da7f, S2) |
 | DR7 | The answer changes the world: pothole with the thela's wheel track; Tara's echo of the walker's words | Seat B | DONE (ac30598) |
-| DR8 | Clues as objects in Tara's notebook | Seat B | BUILT (b9b4251); shows when WalkPage passes `notebook={{ packId, found: view.cluesCount, locale }}` to ClueFoundScreen |
-| DR9 | Accusation "Kisne kiya?" before the receipt, 3 suspects, Tara answers; 11 languages | Seat B | BUILT (5a73f1b, 4251828, fda5896); off until WalkPage passes `showsAccusation` and renders `AccusationScreen` |
-| DR10 | Share poster "Case Closed" with the walker's own words | Seat B | BUILT (a0820d9, fda5896); off until case closed renders `SharePosterButton`. Bell ending: Seat A |
+| DR8 | Clues as objects in Tara's notebook and on the poster | Seat B | BUILT (b9b4251, eb305c1); on the poster now; clue screen shows it once WalkPage passes `notebook={{ packId, found: view.cluesCount, locale }}` |
+| DR9 | Accusation "Kisne kiya?" before the receipt, 3 suspects, Tara answers; 11 languages | Seat B (screen, voices), Seat A (wiring, 30 s limit) | DONE (5a73f1b, fda5896, ef7c374; on in c41da7f) |
+| DR10 | Share poster "Case Closed" with the walker's own words, objects and walk; bell and lamps ending | Seat B (poster), Seat A (ending) | DONE (a0820d9, eb305c1; on and ending in c41da7f) |
 | DR11 | Real-street test with a phone | People | TODO (27 Dec evening) |
 | DR12 | Re-run the release gate (local and live) and re-record the video | Seat B | Local DONE (39/39 manual, ZAP 0 fail, load 0% failed: `quality/security/release-gate.md`); live and video after Vinay's deploy |
 | DR13 | Painted art for all four looks, or none | People | Optional |
