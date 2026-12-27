@@ -118,3 +118,11 @@ All cards run **in parallel** once their Needs are `DONE`. B6 is P1: start it on
 - **Steps:** the doc, then the contract; scripts for Cases 2 to 5; every script and every screen in the 11 languages Bulbul speaks (en, hi, bn, gu, kn, ml, mr, od, pa, ta, te); finishing a case opens the next one, kept on the device; one compact language picker; packs outside Hindi Case 1 load from the server, so the APK stays small.
 - **Done when:** a walker can pick any of the 11 languages, play Case 1, and see Case 2 open; every pack passes the schema; the voice spend is recorded and under ₹600.
 - **Verify:** `cd app && pnpm lint && pnpm test && pnpm test:e2e && pnpm validate:pack`; `cd server && ./mvnw verify`; screenshots in `quality/screenshots/S1/`
+
+### S2 · Opening scene, suspect question, poster and bell ending
+- **Lane:** F · **Owner:** P1 · **Status:** CLAIMED by Vinay/seat-a on linux at 2026-12-27 12:33 IST
+- **Needs:** S1, DR9, DR10. **Person input:** given 27 Dec by Vinay: work with the other machine on the new features
+- **Writes in:** `app/`, `story/`, `tasks/`, `quality/screenshots/S2/`
+- **Steps:** switch on the suspect question in Case 1, and let the story go on by itself when nobody taps (phone in the pocket); add the poster to the closing screen; a short dark opening for first-time visitors, with one bell ring that cuts off; lamps that light one by one at the end, with the bell in Case 1.
+- **Done when:** a first visit opens on the scene and one tap leads to Welcome; Case 1 finishes with and without a tap on a suspect; the poster is made from the closing screen; reduced motion shows everything at once.
+- **Verify:** `cd app && pnpm lint && pnpm test && pnpm test:e2e`; screenshots in `quality/screenshots/S2/`
