@@ -137,7 +137,7 @@ commit. The `build` job puts the newest of those in the web image (it checks the
 serves the APK of the latest push at `/download/walk-the-plot.apk`. A failed Android build does not stop
 the web deploy; the site then keeps the last published APK.
 
-An APK is published only after CI has passed for the same commit. The job needs four secrets in the
+Nothing is published or deployed before CI has passed for the same commit. The job needs four secrets in the
 `production` environment, which only `main` may use. Use the keystore that signed `android-1.0` and `android-1.1`, or
 phones that have them cannot update:
 

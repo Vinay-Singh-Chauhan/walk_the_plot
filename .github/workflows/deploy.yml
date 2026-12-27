@@ -1,13 +1,13 @@
 name: Deploy
 
 # Builds the server and web images, pushes them to GHCR, then updates the VPS (same flow as mdify).
-# Until the "production" environment and its secrets exist, this runs only when started by hand
-# (Actions -> Deploy -> Run workflow). Set the repository variable DEPLOY_ENABLED=true to deploy on
-# every push to main as well. One-time VPS steps: ops/README.md.
+# Nothing starts before CI has passed for the same commit. While the repository variable DEPLOY_ENABLED is
+# true, every push to main that touches the paths below goes live; any other value means only by hand
+# (Actions -> Deploy -> Run workflow). One-time VPS steps: ops/README.md.
 #
 # The Android app is built, signed and checked on every push that reaches this workflow, deploy or not,
 # and published to the rolling GitHub release "android-latest". Each web image carries that build at
-# /download/walk-the-plot.apk. It is published only once CI has passed for the same commit. Signing uses
+# /download/walk-the-plot.apk. Signing uses
 # production environment secrets (the same keystore as android-1.0 and 1.1, so phones update in place):
 # ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD. Without them
 # the job only warns, and the web image keeps the last published APK.
@@ -38,13 +38,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Everything after this goes to the public, so a commit whose tests fail stops here.
+  tests:
+    name: Wait for the tests of this commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+    steps:
+      - name: Wait for CI
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          while true; do
+            result="$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --limit 1 --json status,conclusion \
+              --jq '.[0] | if . == null then "missing" elif .status == "completed" then .conclusion else "running" end')"
+            case "$result" in
+              success) exit 0 ;;
+              missing | running) sleep 15 ;;
+              *) echo "::error::CI ended with $result, so nothing is published or deployed"; exit 1 ;;
+            esac
+          done
+
   apk:
     name: Build the Android app
+    needs: tests
     runs-on: ubuntu-latest
     environment: production # holds the signing key; only main may use it
     permissions:
       contents: write # the rolling android-latest release
-      actions: read # the result of the CI run
     outputs:
       built: ${{ steps.apk.outputs.built }}
     steps:
@@ -90,24 +114,6 @@ jobs:
           jq -e --argjson code "$WTP_VERSION_CODE" '.versionCode == $code' app/public/download/walk-the-plot.json > /dev/null
           echo "built=true" >> "$GITHUB_OUTPUT"
 
-      # Anyone can download the published APK, so a commit with failing tests never becomes one.
-      - name: Wait for the tests of this commit
-        if: steps.apk.outputs.built == 'true'
-        timeout-minutes: 20
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          while true; do
-            result="$(gh run list --workflow ci.yml --branch main --commit "$GITHUB_SHA" --limit 1 --json status,conclusion \
-              --jq '.[0] | if . == null then "missing" elif .status == "completed" then .conclusion else "running" end')"
-            case "$result" in
-              success) exit 0 ;;
-              missing | running) sleep 15 ;;
-              *) echo "::error::CI ended with $result, so this APK is not published"; exit 1 ;;
-            esac
-          done
-
       - name: Publish to the android-latest release
         if: steps.apk.outputs.built == 'true'
         env:
@@ -130,9 +136,9 @@ jobs:
 
   build:
     name: Build and push images
-    needs: apk
+    needs: [tests, apk]
     # Runs even when the Android build failed: the site then keeps the last published APK.
-    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || vars.DEPLOY_ENABLED == 'true') }}
+    if: ${{ !cancelled() && needs.tests.result == 'success' && (github.event_name == 'workflow_dispatch' || vars.DEPLOY_ENABLED == 'true') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

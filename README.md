@@ -204,7 +204,7 @@ cd app && pnpm build && npx cap sync android
 cd android && ./gradlew assembleDebug
 ```
 
-Server setup, backup, rollback and release APK steps are in [`ops/README.md`](ops/README.md). The [Deploy workflow](.github/workflows/deploy.yml) builds both images, pushes them to GHCR and starts them on the server; the live site is deployed with it. It runs when started by hand, or on every push to `main` once the `DEPLOY_ENABLED` repository variable is `true`.
+Server setup, backup, rollback and release APK steps are in [`ops/README.md`](ops/README.md). The [Deploy workflow](.github/workflows/deploy.yml) builds both images, pushes them to GHCR and starts them on the server; the live site is deployed with it. It runs on every push to `main` that touches the app, server or deploy files, once CI has passed for that commit. Setting the `DEPLOY_ENABLED` repository variable to `false` makes it manual again.
 
 ## Privacy and safety
 
