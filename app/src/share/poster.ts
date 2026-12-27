@@ -50,6 +50,26 @@ function loadImage(src: string, doc: Document): Promise<HTMLImageElement | null>
   });
 }
 
+export interface WalkStat {
+  readonly kind: 'steps' | 'clues' | 'minutes';
+  readonly value: string;
+  readonly label: string;
+}
+
+/** The walk's numbers for the poster, leaving out any that would read 0. */
+export function walkStats(
+  input: Pick<PosterInput, 'steps' | 'cluesCount' | 'activeSeconds' | 'locale' | 'words'>,
+): WalkStat[] {
+  const all: Array<[WalkStat['kind'], number, string]> = [
+    ['steps', input.steps, input.words.steps],
+    ['clues', input.cluesCount, input.words.clues],
+    ['minutes', input.activeSeconds / 60, input.words.minutes],
+  ];
+  return all
+    .filter(([, amount]) => Math.round(amount) > 0)
+    .map(([kind, amount, label]) => ({ kind, value: formatCount(amount, input.locale), label }));
+}
+
 /** Draws the "Case closed" poster: the walker's own words, their suspect, the twist and their walk. */
 export async function drawPoster(
   canvas: HTMLCanvasElement,
@@ -176,12 +196,8 @@ export async function drawPoster(
     ctx.fillText(twist, left, y);
   }
 
-  // The walk itself.
-  const stats = [
-    [formatCount(input.steps, input.locale), words.steps],
-    [formatCount(input.cluesCount, input.locale), words.clues],
-    [formatCount(input.activeSeconds / 60, input.locale), words.minutes],
-  ] as const;
+  // The walk itself: only the numbers it has (no "0 steps" without a motion sensor).
+  const stats = walkStats(input);
   ctx.strokeStyle = c.sand;
   ctx.lineWidth = 3;
   ctx.beginPath();
@@ -195,9 +211,9 @@ export async function drawPoster(
     }),
   );
   const drawnObjects = objectImages.filter((image): image is HTMLImageElement => image !== null);
-  stats.forEach(([value, label], i) => {
+  stats.forEach(({ kind, value, label }, i) => {
     const x = left + (width / 3) * i;
-    if (i === 1 && drawnObjects.length > 0) {
+    if (kind === 'clues' && drawnObjects.length > 0) {
       drawnObjects.forEach((image, k) => ctx.drawImage(image, x - 4 + k * 76, statY - 62, 70, 70));
     } else {
       ctx.fillStyle = c.plum;

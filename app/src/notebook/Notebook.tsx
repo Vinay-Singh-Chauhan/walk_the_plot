@@ -13,6 +13,8 @@ export interface NotebookProps {
   /** The newest object drops onto the page, unless motion is reduced. */
   readonly dropNewest?: boolean;
   readonly reducedMotion?: boolean;
+  /** Leave out the visible heading where the surrounding card already names the notebook. */
+  readonly hideTitle?: boolean;
   readonly className?: string;
 }
 
@@ -26,6 +28,7 @@ export function Notebook({
   locale,
   dropNewest = false,
   reducedMotion = false,
+  hideTitle = false,
   className,
 }: NotebookProps): ReactElement | null {
   const objects = notebookFor(packId);
@@ -39,7 +42,7 @@ export function Notebook({
       aria-label={words.title}
       data-reduced-motion={reducedMotion ? 'true' : 'false'}
     >
-      <p className="wtp-nb-title">{words.title}</p>
+      {hideTitle ? null : <p className="wtp-nb-title">{words.title}</p>}
       <ol className="wtp-nb-page">
         {objects.map((id, index) => {
           const has = index < count;

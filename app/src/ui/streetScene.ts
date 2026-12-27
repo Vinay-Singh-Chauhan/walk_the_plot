@@ -254,9 +254,12 @@ export const POTHOLE_MARK: RoadMark = { nearM: 4.2, lengthM: 2.2, centerXM: 0.55
 export const WHEEL_TRACK_MARK: RoadMark = { nearM: 2.6, lengthM: 15, centerXM: 0.55, widthM: 1.3 };
 
 /**
- * On a wide screen the notebook card covers more of the near road, so the marks move farther ahead
- * to stay in view above it.
+ * On a wide screen, or a short phone, the notebook card covers more of the near road, so the marks
+ * move farther ahead to stay in view above it.
  */
 export function roadMarkFor(mark: RoadMark, view: Viewport): RoadMark {
-  return view.width > view.height ? { ...mark, nearM: mark.nearM * 1.6 } : mark;
+  if (view.width > view.height) return { ...mark, nearM: mark.nearM * 1.6 };
+  // A short phone (16:9 or squatter) has less road above the card, so the mark moves a little ahead.
+  if (view.height / view.width < 1.95) return { ...mark, nearM: mark.nearM * 1.3 };
+  return mark;
 }

@@ -68,6 +68,9 @@ describe('streetScene', () => {
 
   it('moves the road marks farther ahead on wide screens, where the notebook covers the near road', () => {
     expect(roadMarkFor(POTHOLE_MARK, viewportFor(412, 915))).toBe(POTHOLE_MARK);
+    const short = roadMarkFor(POTHOLE_MARK, viewportFor(360, 640)).nearM;
+    expect(short).toBeGreaterThan(POTHOLE_MARK.nearM);
+    expect(short).toBeLessThan(roadMarkFor(POTHOLE_MARK, viewportFor(1440, 900)).nearM);
     expect(roadMarkFor(POTHOLE_MARK, viewportFor(1440, 900)).nearM).toBeGreaterThan(POTHOLE_MARK.nearM * 1.5);
   });
 });

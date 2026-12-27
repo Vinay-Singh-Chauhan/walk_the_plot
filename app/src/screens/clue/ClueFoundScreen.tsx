@@ -96,6 +96,9 @@ export function ClueFoundScreen({
     clueKey === 'POTHOLE' ||
     problemFindings.includes('POTHOLE') ||
     Boolean(sideBySide?.reportTypes.includes('POTHOLE'));
+  // With the notebook the card would cover the road, so it drops what it repeats: the top bar's
+  // "Clue added", the title's own chip, the notebook's heading (the tab names it) and the hint.
+  const compact = Boolean(notebook);
   const statusTone = isClear ? 'sage' : hasStreetlight ? 'coral' : 'orange';
   const statusLabel = isClear ? t('clues.outcomeLabel.CLEAR') : t('clueFound.eyebrow');
 
@@ -164,7 +167,7 @@ export function ClueFoundScreen({
           clueType={clueKey}
           title={t(CLUE_LABEL_KEYS[clueKey])}
           subtitle={t('clueFound.addedToNotebook')}
-          statusLabel={statusLabel}
+          statusLabel={compact ? undefined : statusLabel}
           statusTone={statusTone}
           actions={
             <div className="wtp-clue-actions">
@@ -178,7 +181,7 @@ export function ClueFoundScreen({
               >
                 {t('clueFound.continueAction')}
               </Button>
-              <p className="wtp-clue-next-hint">{t('clueFound.nextBeatHint')}</p>
+              {compact ? null : <p className="wtp-clue-next-hint">{t('clueFound.nextBeatHint')}</p>}
             </div>
           }
         >
@@ -190,6 +193,7 @@ export function ClueFoundScreen({
               found={notebook.found}
               locale={notebook.locale}
               dropNewest
+              hideTitle
               reducedMotion={isReduced}
             />
           ) : null}
@@ -210,7 +214,7 @@ export function ClueFoundScreen({
             </span>
           </div>
 
-          {problemFindings.length > 0 ? (
+          {problemFindings.length > (compact ? 1 : 0) ? (
             <>
               <ul className="wtp-clue-findings" aria-label={t('clueFound.problemLabel')}>
                 {problemFindings.map((type, idx) => (

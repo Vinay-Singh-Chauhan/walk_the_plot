@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fitQuote, fitSize, formatCount, wrapLines } from './layout.ts';
-import type { PosterInput } from './poster.ts';
+import { walkStats, type PosterInput } from './poster.ts';
 import { SharePosterButton } from './SharePosterButton.tsx';
 import { sharePoster } from './sharePoster.ts';
 import { SHARE_LOCALES, shareStrings } from './strings.ts';
@@ -11,6 +11,23 @@ const png = new Blob([new Uint8Array([137, 80, 78, 71])], { type: 'image/png' })
 
 afterEach(() => {
   vi.restoreAllMocks();
+});
+
+describe('walk numbers on the poster', () => {
+  const words = shareStrings('en');
+
+  it('shows steps, clues and minutes when the walk has them', () => {
+    expect(walkStats({ steps: 1840, cluesCount: 3, activeSeconds: 960, locale: 'en', words })).toEqual([
+      { kind: 'steps', value: '1,840', label: 'steps' },
+      { kind: 'clues', value: '3', label: 'clues' },
+      { kind: 'minutes', value: '16', label: 'min' },
+    ]);
+  });
+
+  it('leaves out a number that would read 0, such as steps with no motion sensor', () => {
+    const stats = walkStats({ steps: 0, cluesCount: 1, activeSeconds: 20, locale: 'en', words });
+    expect(stats.map((stat) => stat.kind)).toEqual(['clues']);
+  });
 });
 
 describe('poster fitting', () => {

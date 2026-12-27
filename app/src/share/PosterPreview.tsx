@@ -7,7 +7,9 @@ import { shareStrings } from './strings.ts';
 /** Screen preview only: the poster drawn on the page, with the button below it. */
 export function PosterPreview(): ReactElement {
   const ref = useRef<HTMLCanvasElement | null>(null);
-  const locale = new URLSearchParams(window.location.search).get('lang') ?? 'en';
+  const search = new URLSearchParams(window.location.search);
+  const locale = search.get('lang') ?? 'en';
+  const steps = Number(search.get('steps') ?? '1840');
   const quote =
     locale === 'hi'
       ? 'यहाँ बड़ा गड्ढा है और street light भी बंद है।'
@@ -21,13 +23,13 @@ export function PosterPreview(): ReactElement {
         twist: shareStrings(locale).twist,
         quote,
         suspectName: accusationStrings(locale).suspects.RAMU.name,
-        steps: 1840,
+        steps,
         cluesCount: 3,
         objects: ['wheel-mark', 'brass-flake', 'repair-receipt'],
         activeSeconds: 960,
       });
     }
-  }, [locale, quote]);
+  }, [locale, quote, steps]);
   return (
     <div style={{ display: 'grid', gap: 16, padding: 16, maxWidth: 420 }}>
       <canvas ref={ref} data-poster style={{ width: '100%', height: 'auto' }} />
