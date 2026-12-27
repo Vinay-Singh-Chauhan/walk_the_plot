@@ -697,7 +697,7 @@ export class WalkController implements WalkActions {
   }
 
   private createAccusation(pack: ResolvedContentPack): AccusationRun | null {
-    const plan = accusationFor(pack.packId);
+    const plan = this.options.showsAccusation ? accusationFor(pack.packId) : null;
     const before = plan ? pack.beatsById[plan.beforeBeat] : undefined;
     if (!plan || !before) return null;
     this.accusationBefore = plan.beforeBeat;

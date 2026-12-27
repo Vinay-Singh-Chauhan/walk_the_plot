@@ -36,6 +36,11 @@ export interface UseWalkOptions {
   /** Defaults to the shared client. */
   readonly api?: ApiClient;
   readonly onEnded: (info: WalkEndInfo) => void;
+  /**
+   * The page shows the accusation screen (view.accusation). Off by default: without that screen the
+   * story must never wait for a pick.
+   */
+  readonly showsAccusation?: boolean;
 }
 
 export interface WalkClue {

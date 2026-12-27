@@ -662,7 +662,11 @@ function accusationPack(): ContentPack {
 describe('the accusation before the receipt', () => {
   it('holds B5 until the walker names a suspect and Tara answers, then plays it', async () => {
     const h = createHarness(accusationPack());
-    const { walk, view } = createWalk(h, { session: { isDemo: true, packId: 'gayab-ghanti-hi' }, access: DENIED });
+    const { walk, view } = createWalk(h, {
+      session: { isDemo: true, packId: 'gayab-ghanti-hi' },
+      access: DENIED,
+      showsAccusation: true,
+    });
     await walk.load();
     walk.start();
     await settle();
@@ -684,6 +688,20 @@ describe('the accusation before the receipt', () => {
 
     expect(view().accusation).toBeNull();
     // The reveal beat, renamed B5 here, keeps its own audio file.
+    expect(clipName(h)).toBe('demo_reveal.mp3');
+    walk.dispose();
+  });
+
+  it('never holds the story when the page cannot show the question', async () => {
+    const h = createHarness(accusationPack());
+    const { walk, view } = createWalk(h, { session: { isDemo: true, packId: 'gayab-ghanti-hi' }, access: DENIED });
+    await walk.load();
+    walk.start();
+    await settle();
+    await reachListening(h);
+    await settle(2000);
+    await finishClip(h);
+    expect(view().accusation).toBeNull();
     expect(clipName(h)).toBe('demo_reveal.mp3');
     walk.dispose();
   });

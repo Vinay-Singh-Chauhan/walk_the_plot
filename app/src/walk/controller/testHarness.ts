@@ -156,7 +156,12 @@ export async function finishClip(harness: Harness): Promise<void> {
 
 export function createWalk(
   harness: Harness,
-  over: { session?: Partial<WalkSession>; access?: WalkAccess; resumeFromSaved?: boolean } = {},
+  over: {
+    session?: Partial<WalkSession>;
+    access?: WalkAccess;
+    resumeFromSaved?: boolean;
+    showsAccusation?: boolean;
+  } = {},
 ) {
   const onEnded = vi.fn<(info: WalkEndInfo) => void>();
   const walk = new WalkController(
@@ -164,6 +169,7 @@ export function createWalk(
       session: { ...SESSION, ...over.session },
       access: over.access ?? GRANTED,
       resumeFromSaved: over.resumeFromSaved,
+      showsAccusation: over.showsAccusation,
       onEnded,
     },
     harness.ports,
