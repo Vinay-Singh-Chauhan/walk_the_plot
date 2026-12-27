@@ -1,0 +1,27 @@
+{
+  "eyebrow": "Before the last clue",
+  "title": "Who did it?",
+  "subtitle": "Name your suspect. Tara wants your hunch before the evidence.",
+  "groupLabel": "Suspects",
+  "stamp": "Your pick",
+  "suspects": {
+    "RAJU": {
+      "name": "Raju bhaiya",
+      "why": "Pushes his thela past the gate every evening"
+    },
+    "BHATIA": {
+      "name": "Bhatia ji",
+      "why": "Complained the bell ruined his sleep"
+    },
+    "RAMU": {
+      "name": "Ramu Kaka",
+      "why": "Watchman for twenty years. His stool is empty today"
+    }
+  },
+  "replies": {
+    "RAJU": "Raju bhaiya? His thela held only newspapers. Noted. Let us see what the evidence says.",
+    "BHATIA": "Bhatia ji? Being annoyed is not the same as stealing. Noted. Let us see the evidence.",
+    "RAMU": "Ramu Kaka? Sharp eyes. The handkerchief, the torch, the empty stool. But wait, the story is not over."
+  },
+  "ask": "One second, assistant. Before we look at the receipt, I want your hunch. Who did it? Raju bhaiya, Bhatia ji, or Ramu Kaka? Pick a name on the screen."
+}

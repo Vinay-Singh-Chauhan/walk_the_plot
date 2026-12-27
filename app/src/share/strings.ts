@@ -1,15 +1,14 @@
-export interface ShareStrings {
-  readonly brand: string;
+/** The poster's words in one language. Drafted by story/drown/translate.mjs; Beta until a native speaker approves. */
+interface ShareText {
   readonly closed: string;
-  readonly caseTitle: string;
   readonly quoteLabel: string;
   readonly noQuote: string;
-  readonly suspected: (name: string) => string;
+  /** Contains {name}. */
+  readonly suspected: string;
   readonly twist: string;
   readonly steps: string;
   readonly clues: string;
   readonly minutes: string;
-  readonly site: string;
   readonly shareAction: string;
   readonly working: string;
   readonly shared: string;
@@ -19,50 +18,32 @@ export interface ShareStrings {
   readonly shareText: string;
 }
 
-const site = 'walktheplot.stubdevs.in';
-
-const en: ShareStrings = {
-  brand: 'Walk the Plot',
-  closed: 'Case closed',
-  caseTitle: 'The Missing Bell',
-  quoteLabel: 'My clue for Inspector Tara',
-  noQuote: 'I walked the whole case and found every clue.',
-  suspected: (name) => `I suspected ${name}.`,
-  twist: 'Nobody stole the bell.',
-  steps: 'steps',
-  clues: 'clues',
-  minutes: 'min',
-  site,
-  shareAction: 'Share my case poster',
-  working: 'Making your poster…',
-  shared: 'Poster shared',
-  saved: 'Poster saved to your device',
-  failed: 'Could not make the poster. Try again.',
-  shareTitle: 'Walk the Plot: case closed',
-  shareText: `I solved a street mystery on my walk. Your turn: https://${site}`,
-};
-
-const hi: ShareStrings = {
-  ...en,
-  closed: 'Case closed',
-  caseTitle: 'Gayab Ghanti',
-  quoteLabel: 'Inspector Tara ko mera saboot',
-  noQuote: 'Poora case chal kar suljhaya, har saboot dhoondha.',
-  suspected: (name) => `Mera shak tha ${name} par.`,
-  twist: 'Ghanti kisi ne nahi churayi thi.',
-  steps: 'kadam',
-  clues: 'saboot',
-  minutes: 'min',
-  shareAction: 'Apna case poster share karo',
-  working: 'Poster ban raha hai…',
-  shared: 'Poster share ho gaya',
-  saved: 'Poster phone mein save ho gaya',
-  failed: 'Poster nahi ban paya. Phir se try karo.',
-  shareText: `Maine walk karte karte ek gali ka case suljhaya. Ab tumhari baari: https://${site}`,
-};
-
-const BY_LOCALE: Readonly<Record<string, ShareStrings>> = { en, hi };
-
-export function shareStrings(locale: string): ShareStrings {
-  return BY_LOCALE[locale.split('-')[0] ?? ''] ?? en;
+export interface ShareStrings extends Omit<ShareText, 'suspected' | 'shareText'> {
+  readonly brand: string;
+  readonly site: string;
+  readonly suspected: (name: string) => string;
+  /** The message that goes with the poster, ending with the site's link. */
+  readonly shareText: string;
 }
+
+const SITE = 'walktheplot.stubdevs.in';
+const TEXTS = import.meta.glob<ShareText>('./text/*.json', { eager: true, import: 'default' });
+const BY_LOCALE: Readonly<Record<string, ShareText>> = Object.fromEntries(
+  Object.entries(TEXTS).map(([file, text]) => [file.replace(/^.*\/(\w+)\.json$/, '$1'), text]),
+);
+
+/** The poster's words in the walker's language; English where a language has none yet. */
+export function shareStrings(locale: string): ShareStrings {
+  const text = BY_LOCALE[locale.split('-')[0] ?? ''] ?? BY_LOCALE.en;
+  if (!text) throw new Error('Missing English poster text');
+  return {
+    ...text,
+    brand: 'Walk the Plot',
+    site: SITE,
+    suspected: (name) => text.suspected.replace('{name}', name),
+    shareText: `${text.shareText} https://${SITE}`,
+  };
+}
+
+/** Every language that has poster text. */
+export const SHARE_LOCALES: readonly string[] = Object.keys(BY_LOCALE).sort();

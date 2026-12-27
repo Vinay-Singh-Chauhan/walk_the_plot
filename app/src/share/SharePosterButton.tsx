@@ -8,6 +8,9 @@ import './share.css';
 
 export interface SharePosterButtonProps {
   readonly locale: string;
+  /** The case's id, such as gayab-ghanti, and its title in the walker's language. */
+  readonly caseId: string;
+  readonly caseTitle: string;
   readonly steps: number;
   readonly cluesCount: number;
   readonly activeSeconds: number;
@@ -23,6 +26,8 @@ type State = 'idle' | 'working' | ShareOutcome | 'failed';
 /** "Share my case poster": the walker's own quote and walk on a Case Closed card, made on the device. */
 export function SharePosterButton({
   locale,
+  caseId,
+  caseTitle,
   steps,
   cluesCount,
   activeSeconds,
@@ -40,6 +45,8 @@ export function SharePosterButton({
       const blob = await render({
         locale,
         words,
+        caseTitle,
+        twist: caseId === 'gayab-ghanti' ? words.twist : null,
         quote,
         suspectName: suspect ? accusationStrings(locale).suspects[suspect].name : null,
         steps,

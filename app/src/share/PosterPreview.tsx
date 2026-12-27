@@ -16,6 +16,8 @@ export function PosterPreview(): ReactElement {
       void drawPoster(ref.current, {
         locale,
         words: shareStrings(locale),
+        caseTitle: locale === 'hi' ? 'Gayab Ghanti' : 'The Missing Bell',
+        twist: shareStrings(locale).twist,
         quote,
         suspectName: 'Ramu Kaka',
         steps: 1840,
@@ -27,7 +29,16 @@ export function PosterPreview(): ReactElement {
   return (
     <div style={{ display: 'grid', gap: 16, padding: 16, maxWidth: 420 }}>
       <canvas ref={ref} data-poster style={{ width: '100%', height: 'auto' }} />
-      <SharePosterButton locale={locale} steps={1840} cluesCount={3} activeSeconds={960} quote={quote} suspect="RAMU" />
+      <SharePosterButton
+        locale={locale}
+        caseId="gayab-ghanti"
+        caseTitle="The Missing Bell"
+        steps={1840}
+        cluesCount={3}
+        activeSeconds={960}
+        quote={quote}
+        suspect="RAMU"
+      />
     </div>
   );
 }

@@ -5,6 +5,10 @@ import type { ShareStrings } from './strings.ts';
 export interface PosterInput {
   readonly locale: string;
   readonly words: ShareStrings;
+  /** The case's own title, in the walker's language. */
+  readonly caseTitle: string;
+  /** The case's twist, for Gayab Ghanti "Nobody stole the bell"; none for other cases. */
+  readonly twist: string | null;
   readonly quote: string | null;
   /** The accused suspect's display name, if the walker made a pick. */
   readonly suspectName: string | null;
@@ -57,7 +61,7 @@ export async function drawPoster(
   const { words } = input;
   // Canvas text only uses faces that are already loaded, so ask for each one first.
   const faces = [`700 40px ${c.display}`, `800 86px ${c.display}`, `500 40px ${c.body}`, `600 34px ${c.body}`];
-  const sample = `${words.caseTitle} ${input.quote ?? ''}`;
+  const sample = `${input.caseTitle} ${input.quote ?? ''}`;
   await Promise.all(faces.map((face) => doc.fonts?.load(face, sample).catch(() => undefined)));
 
   const sky = ctx.createLinearGradient(0, 0, 0, POSTER_HEIGHT);
@@ -94,7 +98,7 @@ export async function drawPoster(
 
   ctx.fillStyle = c.plum;
   ctx.font = `800 86px ${c.display}`;
-  ctx.fillText(words.caseTitle, left, 306);
+  ctx.fillText(input.caseTitle, left, 306);
 
   // The rubber stamp.
   ctx.save();
@@ -134,9 +138,11 @@ export async function drawPoster(
     ctx.fillText(words.suspected(input.suspectName), left, y);
     y += 56;
   }
-  ctx.fillStyle = c.coral;
-  ctx.font = `700 44px ${c.display}`;
-  ctx.fillText(words.twist, left, y);
+  if (input.twist) {
+    ctx.fillStyle = c.coral;
+    ctx.font = `700 44px ${c.display}`;
+    ctx.fillText(input.twist, left, y);
+  }
 
   // The walk itself.
   const stats = [

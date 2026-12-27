@@ -1,0 +1,27 @@
+{
+  "eyebrow": "Aakhiri saboot se pehle",
+  "title": "Kisne kiya?",
+  "subtitle": "Apna shak chuno. Tara saboot se pehle tumhari raaye sunna chahti hai.",
+  "groupLabel": "Shak ke ghere mein",
+  "stamp": "Tumhara shak",
+  "suspects": {
+    "RAJU": {
+      "name": "Raju bhaiya",
+      "why": "Har shaam thela lekar gate se guzarte hain"
+    },
+    "BHATIA": {
+      "name": "Bhatia ji",
+      "why": "Ghanti se unki neend kharab hoti thi"
+    },
+    "RAMU": {
+      "name": "Ramu Kaka",
+      "why": "Bees saal se watchman. Aaj unka stool khali hai"
+    }
+  },
+  "replies": {
+    "RAJU": "Raju bhaiya? Unke thele mein toh sirf akhbaar nikle. Likh liya. Ab saboot dekhte hain.",
+    "BHATIA": "Bhatia ji? Naraaz hona chori nahi hota. Likh liya. Ab saboot dekhte hain.",
+    "RAMU": "Ramu Kaka? Tez nazar hai tumhari. Rumal, torch, khali stool. Par ruko, kahani abhi baaki hai."
+  },
+  "ask": "Ek second, assistant. Receipt dekhne se pehle, tumhara shak sunna hai. Kisne kiya? Raju bhaiya, Bhatia ji, ya Ramu Kaka? Screen par ek naam chuno."
+}

@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { copyFile, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { openLedger } from '../tools/spend.mjs';
 import { loadEnvVars, synthesizeLine } from '../tools/tts.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -12,6 +13,8 @@ const publicDir = path.resolve(here, '../../app/public/drown');
 const { voices } = JSON.parse(await readFile(path.join(here, 'accusation.lines.json'), 'utf8'));
 const wanted = process.argv.slice(2);
 const { SARVAM_API_KEY, SARVAM_BASE_URL } = await loadEnvVars();
+// Bulbul v4-flash: ₹2 per 1,000 characters (docs.sarvam.ai pricing). Shared cap with translate.mjs.
+const ledger = openLedger(path.join(here, 'spend.json'), 40);
 
 let chars = 0;
 for (const [voice, spec] of Object.entries(voices)) {
@@ -22,6 +25,7 @@ for (const [voice, spec] of Object.entries(voices)) {
   for (const [line, text] of Object.entries(spec.lines)) {
     const file = `accuse-${line}.mp3`;
     if (!existsSync(path.join(outDir, file))) {
+      ledger.spend('text-to-speech', (text.length / 1000) * 2);
       await synthesizeLine({
         beatId: `accuse-${line}`,
         text,
@@ -39,4 +43,4 @@ for (const [voice, spec] of Object.entries(voices)) {
     await copyFile(path.join(outDir, file), path.join(publicDir, voice, file));
   }
 }
-console.log(`${chars} characters voiced, about ₹${((chars / 1000) * 2).toFixed(2)}`);
+console.log(`${chars} characters voiced, about ₹${((chars / 1000) * 2).toFixed(2)}; ledger total ₹${ledger.totalInr.toFixed(2)} of ₹40`);

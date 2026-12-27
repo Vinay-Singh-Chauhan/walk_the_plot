@@ -1,0 +1,17 @@
+{
+  "closed": "Case closed",
+  "quoteLabel": "Inspector Tara ko mera saboot",
+  "noQuote": "Poora case chal kar suljhaya, har saboot dhoondha.",
+  "suspected": "Mera shak tha {name} par.",
+  "twist": "Ghanti kisi ne nahi churayi thi.",
+  "steps": "kadam",
+  "clues": "saboot",
+  "minutes": "min",
+  "shareAction": "Apna case poster share karo",
+  "working": "Poster ban raha hai…",
+  "shared": "Poster share ho gaya",
+  "saved": "Poster phone mein save ho gaya",
+  "failed": "Poster nahi ban paya. Phir se try karo.",
+  "shareTitle": "Walk the Plot: case closed",
+  "shareText": "Maine walk karte karte ek gali ka case suljhaya. Ab tumhari baari:"
+}

@@ -4,7 +4,7 @@ import { formatCount, wrapLines } from './layout.ts';
 import type { PosterInput } from './poster.ts';
 import { SharePosterButton } from './SharePosterButton.tsx';
 import { sharePoster } from './sharePoster.ts';
-import { shareStrings } from './strings.ts';
+import { SHARE_LOCALES, shareStrings } from './strings.ts';
 
 const measure = (line: string) => line.length * 10;
 const png = new Blob([new Uint8Array([137, 80, 78, 71])], { type: 'image/png' });
@@ -61,6 +61,8 @@ describe('SharePosterButton', () => {
     render(
       <SharePosterButton
         locale="hi"
+        caseId="gayab-ghanti"
+        caseTitle="Gayab Ghanti"
         steps={1840}
         cluesCount={3}
         activeSeconds={900}
@@ -74,7 +76,14 @@ describe('SharePosterButton', () => {
     fireEvent.click(screen.getByRole('button', { name: words.shareAction }));
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(words.shared));
     expect(renderPoster).toHaveBeenCalledWith(
-      expect.objectContaining({ quote: 'यहाँ बड़ा गड्ढा है', suspectName: 'Ramu Kaka', steps: 1840, cluesCount: 3 }),
+      expect.objectContaining({
+        caseTitle: 'Gayab Ghanti',
+        twist: words.twist,
+        quote: 'यहाँ बड़ा गड्ढा है',
+        suspectName: 'Ramu Kaka',
+        steps: 1840,
+        cluesCount: 3,
+      }),
     );
   });
 
@@ -82,6 +91,8 @@ describe('SharePosterButton', () => {
     render(
       <SharePosterButton
         locale="en"
+        caseId="ulti-ghadi"
+        caseTitle="The Backward Clock"
         steps={0}
         cluesCount={0}
         activeSeconds={0}
@@ -90,5 +101,17 @@ describe('SharePosterButton', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: shareStrings('en').shareAction }));
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(shareStrings('en').failed));
+  });
+});
+
+describe('poster text', () => {
+  it.each(SHARE_LOCALES)('%s keeps the {name} slot and the site link', (code) => {
+    const words = shareStrings(code);
+    expect(words.suspected('XYZ')).toContain('XYZ');
+    expect(words.shareText).toMatch(/https:\/\/walktheplot\.stubdevs\.in$/);
+  });
+
+  it('covers all 11 languages', () => {
+    expect(SHARE_LOCALES).toHaveLength(11);
   });
 });

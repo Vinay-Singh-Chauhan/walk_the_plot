@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createTranslator } from '../i18n/index.ts';
 import { AccusationScreen } from './AccusationScreen.tsx';
 import { SUSPECTS } from './plan.ts';
-import { accusationStrings } from './strings.ts';
+import { ACCUSATION_LOCALES, accusationStrings } from './strings.ts';
 
 describe('AccusationScreen', () => {
   const en = createTranslator('en');
@@ -30,21 +30,32 @@ describe('AccusationScreen', () => {
 
   it('speaks Hinglish to a Hindi interface and falls back to English elsewhere', () => {
     expect(accusationStrings('hi').title).toBe('Kisne kiya?');
-    expect(accusationStrings('ta-IN')).toBe(words);
+    expect(accusationStrings('ta-IN').title).toBe('யார் செய்தது?');
+    expect(accusationStrings('fr')).toBe(words);
   });
 });
 
 describe('spoken lines', () => {
-  it('captions exactly what Tara says in the Hindi pack, and every line has its audio', () => {
-    const root = resolve(__dirname, '../../..');
-    const spoken = JSON.parse(readFileSync(resolve(root, 'story/drown/accusation.lines.json'), 'utf8')) as {
-      voices: Record<string, { lines: Record<string, string> }>;
-    };
-    const hi = spoken.voices.hi?.lines ?? {};
-    const words = accusationStrings('hi');
-    for (const suspect of SUSPECTS) expect(hi[suspect.toLowerCase()]).toBe(words.replies[suspect]);
-    for (const line of Object.keys(hi)) {
-      expect(existsSync(resolve(root, `app/public/drown/hi/accuse-${line}.mp3`))).toBe(true);
+  const root = resolve(__dirname, '../../..');
+  const spoken = JSON.parse(readFileSync(resolve(root, 'story/drown/accusation.lines.json'), 'utf8')) as {
+    voices: Record<string, { lines: Record<string, string> }>;
+  };
+
+  it('has text and Tara’s voice in all 11 languages', () => {
+    expect(ACCUSATION_LOCALES).toEqual(['bn', 'en', 'gu', 'hi', 'kn', 'ml', 'mr', 'od', 'pa', 'ta', 'te']);
+    expect(Object.keys(spoken.voices).sort()).toEqual([...ACCUSATION_LOCALES]);
+  });
+
+  it.each(Object.keys(spoken.voices))('%s: captions exactly what Tara says, and every line has its audio', (code) => {
+    const lines = spoken.voices[code]?.lines ?? {};
+    const words = accusationStrings(code);
+    expect(lines.ask).toBe(words.ask);
+    for (const suspect of SUSPECTS) {
+      expect(lines[suspect.toLowerCase()]).toBe(words.replies[suspect]);
+      expect(words.replies[suspect]).toContain(words.suspects[suspect].name.split(' ')[0]);
+    }
+    for (const line of Object.keys(lines)) {
+      expect(existsSync(resolve(root, `app/public/drown/${code}/accuse-${line}.mp3`)), line).toBe(true);
     }
   });
 });
