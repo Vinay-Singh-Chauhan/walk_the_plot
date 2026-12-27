@@ -166,6 +166,8 @@
   "listening.tapToFinish": "କହିବା ଶେଷ ହେଲା",
   "listening.cancelToTap": "ଏହା ବଦଳରେ ଗୋଟିଏ ଉତ୍ତର ଟ୍ୟାପ୍ କରନ୍ତୁ",
   "listening.micActive": "ମାଇକ୍ରୋଫୋନ୍ ସକ୍ରିୟ",
+  "listening.sampleStatus": "ନମୁନା ଉତ୍ତର ଚାଲୁଛି",
+  "listening.sampleHint": "ଜଣେ ରେକର୍ଡ କରାଯାଇଥିବା ପଦଯାତ୍ରୀ ଉତ୍ତର ଦେଉଛନ୍ତି, ଆପଣଙ୍କ ମାଇକ୍ରୋଫୋନ୍ ନୁହେଁ। ପ୍ରକୃତ ଚାଲିବାରେ ଆପଣ ନିଜେ କହି ଉତ୍ତର ଦେବେ।",
   "listening.noSpeechYet": "ଶୁଣୁଛି... ଶବ୍ଦ ପରେ କୁହନ୍ତୁ।",
   "listening.retryTitle": "ଆଉ ଥରେ ଚେଷ୍ଟା କରନ୍ତୁ",
   "listening.retryHint": "ଏହା ସ୍ପଷ୍ଟ ଭାବରେ ଶୁଣିପାରିଲି ନାହିଁ। ଆଉ ଥରେ କୁହନ୍ତୁ କିମ୍ବା ତଳେ ଟ୍ୟାପ୍ କରନ୍ତୁ।",

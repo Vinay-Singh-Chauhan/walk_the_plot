@@ -210,6 +210,8 @@ export const hiCatalog: MessageCatalog = {
     tapToFinish: 'Bol diya',
     cancelToTap: 'Tap karke jawab do',
     micActive: 'Mic on hai',
+    sampleStatus: 'Sample jawab chal raha hai',
+    sampleHint: 'Ek recorded walker jawab de raha hai, tumhara mic nahi. Asli walk par tum khud bolkar jawab doge.',
     noSpeechYet: 'Sun rahi hoon... chime ke baad bolo.',
     retryTitle: 'Ek baar aur',
     retryHint: 'Theek se samajh nahi aaya. Ek baar aur bolo ya neeche tap karo.',

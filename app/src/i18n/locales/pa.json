@@ -166,6 +166,8 @@
   "listening.tapToFinish": "ਗੱਲ ਪੂਰੀ ਹੋ ਗਈ",
   "listening.cancelToTap": "ਇਸਦੀ ਬਜਾਏ ਜਵਾਬ 'ਤੇ ਟੈਪ ਕਰੋ",
   "listening.micActive": "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਸਰਗਰਮ ਹੈ",
+  "listening.sampleStatus": "ਨਮੂਨਾ ਜਵਾਬ ਚੱਲ ਰਿਹਾ ਹੈ",
+  "listening.sampleHint": "ਇੱਕ ਰਿਕਾਰਡ ਕੀਤਾ ਤੁਰਨ ਵਾਲਾ ਜਵਾਬ ਦੇ ਰਿਹਾ ਹੈ, ਤੁਹਾਡਾ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨਹੀਂ। ਅਸਲ ਸੈਰ ਵਿੱਚ ਤੁਸੀਂ ਆਪ ਬੋਲ ਕੇ ਜਵਾਬ ਦਿਓਗੇ।",
   "listening.noSpeechYet": "ਸੁਣ ਰਹੀ ਹਾਂ... ਆਵਾਜ਼ ਆਉਣ ਤੋਂ ਬਾਅਦ ਬੋਲੋ।",
   "listening.retryTitle": "ਇੱਕ ਹੋਰ ਕੋਸ਼ਿਸ਼",
   "listening.retryHint": "ਇਹ ਸਾਫ਼ ਨਹੀਂ ਸੁਣਿਆ। ਇੱਕ ਵਾਰ ਹੋਰ ਬੋਲੋ ਜਾਂ ਹੇਠਾਂ ਟੈਪ ਕਰੋ।",

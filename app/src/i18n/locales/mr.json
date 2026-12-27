@@ -166,6 +166,8 @@
   "listening.tapToFinish": "बोलून झालं",
   "listening.cancelToTap": "त्याऐवजी उत्तर टॅप करा",
   "listening.micActive": "मायक्रोफोन ॲक्टिव्ह",
+  "listening.sampleStatus": "नमुना उत्तर चालू आहे",
+  "listening.sampleHint": "एक रेकॉर्ड केलेला चालणारा उत्तर देत आहे, तुमचा मायक्रोफोन नाही. खऱ्या चालीत तुम्ही स्वतः बोलून उत्तर द्याल.",
   "listening.noSpeechYet": "ऐकत आहे... चाइम नंतर बोला.",
   "listening.retryTitle": "आणखी एक प्रयत्न",
   "listening.retryHint": "ते नीट ऐकू आलं नाही. पुन्हा एकदा सांगा किंवा खाली टॅप करा.",

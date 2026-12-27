@@ -166,6 +166,8 @@
   "listening.tapToFinish": "কথা বলা শেষ",
   "listening.cancelToTap": "তার বদলে একটা উত্তর ট্যাপ করুন",
   "listening.micActive": "মাইক্রোফোন চালু আছে",
+  "listening.sampleStatus": "নমুনা উত্তর চলছে",
+  "listening.sampleHint": "একজন রেকর্ড করা পথচারী উত্তর দিচ্ছেন, আপনার মাইক্রোফোন নয়। আসল হাঁটায় আপনি নিজেই বলে উত্তর দেবেন।",
   "listening.noSpeechYet": "শুনছি... শব্দের পর বলুন।",
   "listening.retryTitle": "আরও একটা চেষ্টা",
   "listening.retryHint": "কথাটা পরিষ্কার শোনা যায়নি। আরেকবার বলুন বা নিচে ট্যাপ করুন।",

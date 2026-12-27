@@ -101,6 +101,7 @@ function LiveWalk({ t, api, session, access, onEnded, onHome }: WalkPageProps): 
           secondsRemaining={view.secondsRemaining ?? undefined}
           captionText={view.caption || undefined}
           isOffline={!view.online}
+          sample={isDemo && screen === 'listening'}
           onDone={actions.finishSpeaking}
           onUseTap={actions.useTapInstead}
           {...controls}

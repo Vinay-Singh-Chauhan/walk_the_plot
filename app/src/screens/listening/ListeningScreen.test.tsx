@@ -54,6 +54,21 @@ describe('ListeningScreen', () => {
     expect(onEnd).toHaveBeenCalledTimes(1);
   });
 
+  it('says honestly when the desk demo plays a recorded sample instead of the microphone', () => {
+    const onUseTap = vi.fn();
+    render(
+      <ListeningScreen mode="listening" t={en} sample secondsRemaining={9} onDone={vi.fn()} onUseTap={onUseTap} />,
+    );
+    expect(screen.getByRole('status')).toHaveTextContent(en('listening.sampleStatus'));
+    expect(screen.getByText(en('listening.sampleHint'))).toBeInTheDocument();
+    expect(screen.queryByText(en('listening.micActive'))).toBeNull();
+    expect(screen.queryByText(en('listening.noSpeechYet'))).toBeNull();
+    expect(screen.queryByText(en('walk.statusListening'))).toBeNull();
+    expect(screen.queryByRole('button', { name: en('listening.tapToFinish') })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: en('listening.cancelToTap') }));
+    expect(onUseTap).toHaveBeenCalledTimes(1);
+  });
+
   it('keeps VoiceRibbon actively pulsing even at level 0', () => {
     render(<ListeningScreen mode="listening" t={en} voiceLevel={0} onDone={vi.fn()} onUseTap={vi.fn()} />);
 

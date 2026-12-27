@@ -166,6 +166,8 @@
   "listening.tapToFinish": "બોલવાનું પૂરું થયું",
   "listening.cancelToTap": "તેના બદલે જવાબ પર ટેપ કરો",
   "listening.micActive": "માઇક્રોફોન એક્ટિવ છે",
+  "listening.sampleStatus": "નમૂનાનો જવાબ ચાલી રહ્યો છે",
+  "listening.sampleHint": "રેકોર્ડ કરેલો એક ચાલનાર જવાબ આપી રહ્યો છે, તમારો માઇક્રોફોન નહીં. સાચી ચાલમાં તમે જાતે બોલીને જવાબ આપશો.",
   "listening.noSpeechYet": "સાંભળી રહી છું... અવાજ આવ્યા પછી બોલો.",
   "listening.retryTitle": "ફરી એક પ્રયાસ",
   "listening.retryHint": "તે સ્પષ્ટ રીતે સંભળાયું નહીં. ફરી એકવાર કહો અથવા નીચે ટેપ કરો.",

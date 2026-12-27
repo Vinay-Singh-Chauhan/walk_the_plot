@@ -211,6 +211,8 @@ export const enCatalog: MessageCatalog = {
     tapToFinish: 'Done speaking',
     cancelToTap: 'Tap an answer instead',
     micActive: 'Microphone active',
+    sampleStatus: 'Sample answer playing',
+    sampleHint: 'A recorded walker is answering, not your microphone. On a real walk, you answer aloud.',
     noSpeechYet: 'Listening... speak after the chime.',
     retryTitle: 'One more try',
     retryHint: 'Could not catch that clearly. Say it once more or tap below.',

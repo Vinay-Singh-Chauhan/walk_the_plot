@@ -34,6 +34,8 @@ export interface ListeningScreenProps {
   paused?: boolean;
   reducedMotion?: boolean;
   streetAriaLabel?: string;
+  /** Desk demo: a recorded sample answers, not the microphone. The screen says so. */
+  sample?: boolean;
   onDone?: () => void;
   onUseTap: () => void;
   onRetry?: () => void;
@@ -72,6 +74,7 @@ export function ListeningScreen({
   paused = false,
   reducedMotion,
   streetAriaLabel,
+  sample = false,
   onDone,
   onUseTap,
   onRetry,
@@ -88,7 +91,9 @@ export function ListeningScreen({
     ? t('walk.statusPaused')
     : isThinking
       ? t('walk.statusThinking')
-      : t('walk.statusListening');
+      : sample
+        ? t('listening.sampleStatus')
+        : t('walk.statusListening');
 
   const timerText =
     typeof secondsRemaining === 'number' && Number.isFinite(secondsRemaining)
@@ -224,7 +229,7 @@ export function ListeningScreen({
             <CaptionBar
               speaker={t('walk.taraLabel')}
               mood="listening"
-              text={captionText ?? t('listening.noSpeechYet')}
+              text={captionText ?? (sample ? t('listening.sampleStatus') : t('listening.noSpeechYet'))}
               subtext={!showFallbackOnly ? undefined : t('tapAnswer.skipVoiceHint')}
             />
 
@@ -233,24 +238,24 @@ export function ListeningScreen({
               listening={ribbonActive}
               glyphs={glyphs}
               reducedMotion={isReduced}
-              label={t('listening.speakNow')}
-              sublabel={showFallbackOnly ? undefined : t('listening.hint')}
+              label={sample ? t('listening.sampleStatus') : t('listening.speakNow')}
+              sublabel={showFallbackOnly ? undefined : sample ? t('listening.sampleHint') : t('listening.hint')}
               ariaLabel={t('listening.scriptGlyphsLabel')}
               action={
                 timerText && !showFallbackOnly ? (
                   <div className="wtp-listening-meta">
                     <span className="wtp-listening-timer" aria-live="off">
-                      <Icon name="mic" size={14} />
+                      <Icon name={sample ? 'volume' : 'mic'} size={14} />
                       <span>{timerText}</span>
                     </span>
-                    <span className="wtp-listening-hint">{t('listening.micActive')}</span>
+                    {sample ? null : <span className="wtp-listening-hint">{t('listening.micActive')}</span>}
                   </div>
                 ) : undefined
               }
             />
 
             <div className="wtp-listening-actions">
-              {!showFallbackOnly && onDone ? (
+              {!showFallbackOnly && !sample && onDone ? (
                 <Button
                   variant="primary"
                   fullWidth

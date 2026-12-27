@@ -119,6 +119,9 @@ const SCREENS: Record<string, () => ReactElement> = {
   'walk-desk': () => <WalkScreen {...walk} status="PLAYING" deskMode onToggleWalking={noop} />,
   'walk-offline': () => <WalkScreen {...walk} status="PLAYING" offline queuedCount={2} />,
   'listening-ready': () => <ListeningScreen {...answer} mode="listening" voiceLevel={0.6} secondsRemaining={9} />,
+  'listening-sample': () => (
+    <ListeningScreen {...answer} mode="listening" sample voiceLevel={0.6} secondsRemaining={9} />
+  ),
   'listening-thinking': () => <ListeningScreen {...answer} mode="thinking" />,
   'tap-answer-ready': () => <TapAnswerScreen t={t} onSelect={noop} onPause={noop} onEnd={noop} />,
   'tap-answer-denied': () => <TapAnswerScreen t={t} reason="MIC_DENIED" onSelect={noop} />,

@@ -210,6 +210,8 @@ export interface MessageCatalog {
     readonly tapToFinish: string;
     readonly cancelToTap: string;
     readonly micActive: string;
+    readonly sampleStatus: string;
+    readonly sampleHint: string;
     readonly noSpeechYet: string;
     readonly retryTitle: string;
     readonly retryHint: string;
