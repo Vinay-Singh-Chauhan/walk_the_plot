@@ -67,6 +67,17 @@ jobs:
           cache-from: type=gha,scope=server
           cache-to: type=gha,mode=max,scope=server
 
+      # The signed APK is built by hand (ops/build-apk.sh) and kept on a GitHub release, so every web image
+      # carries the same file for /download. To change it: ops/README.md, "Publish the APK".
+      - name: Add the released APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APK_RELEASE: android-1.0
+        run: |
+          gh release download "$APK_RELEASE" --pattern 'walk-the-plot.*' --dir app/public/download
+          cd app/public/download
+          echo "$(jq -er .sha256 walk-the-plot.json)  walk-the-plot.apk" | sha256sum --check --strict
+
       # Same origin as the API (host nginx proxies /api), real API, no mocks. No secret goes in here.
       - name: Web image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0

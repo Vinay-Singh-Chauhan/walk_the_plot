@@ -128,8 +128,18 @@ VITE_API_BASE=https://$DOMAIN ops/build-apk.sh --publish
 verifies the signature with `apksigner`, and refuses the APK if it is debuggable, allows cleartext,
 allows backup, lacks the network security config, or contains an `.env` file or anything that looks
 like a Sarvam key. `--publish` copies it to `app/public/download/walk-the-plot.apk` plus
-`walk-the-plot.json` (version, size, SHA-256; both gitignored) for the `/download` page. To serve it
-from the VPS without rebuilding the web image:
+`walk-the-plot.json` (version, size, SHA-256; both gitignored) for the `/download` page.
+
+The Deploy workflow takes both files from the GitHub release named in its `APK_RELEASE` setting, checks the
+SHA-256, and puts them in the web image. To publish a new build, raise `versionCode`, build with
+`--publish`, then make a release, change `APK_RELEASE` in `.github/workflows/deploy.yml`, and deploy:
+
+```bash
+gh release create android-<version> app/public/download/walk-the-plot.apk app/public/download/walk-the-plot.json \
+  --target <commit the APK was built from> --title "Android app <version>" --latest=false
+```
+
+To serve one from the VPS without rebuilding the web image:
 
 ```bash
 ssh $VPS 'sudo mkdir -p /var/www/walk-the-plot/download'

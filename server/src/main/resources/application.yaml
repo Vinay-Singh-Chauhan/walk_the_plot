@@ -5,6 +5,10 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/walktheplot}
     username: ${DB_USER:walktheplot}
     password: ${DB_PASSWORD:}
+    hikari:
+      data-source-properties:
+        # Postgres puts the rejected row in its error detail, and a row can hold a transcript. Keep it out of logs.
+        logServerErrorDetail: false
   flyway:
     locations: classpath:db/migration
   servlet:
