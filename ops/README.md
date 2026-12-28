@@ -26,7 +26,7 @@ the same host; nothing below touches its config or its port 8000).
    mkdir -p ~/walk-the-plot/backups ~/walk-the-plot/lib && chmod 700 ~/walk-the-plot/backups
    ```
 3. **Scripts:** nothing to do. Every deploy copies `compose.prod.yaml`, `backup.sh`, `restore.sh`,
-   `rollback.sh` and `lib/compose-env.sh` into `~/walk-the-plot`.
+   `rollback.sh`, `testers.sh` and `lib/compose-env.sh` into `~/walk-the-plot`.
 4. **Host nginx** (fill in the two placeholders):
    ```bash
    export DOMAIN=walk.example.org WEB_PORT=8090
@@ -53,7 +53,12 @@ the same host; nothing below touches its config or its port 8000).
    crontab -e
    15 2 * * * $HOME/walk-the-plot/backup.sh >> $HOME/walk-the-plot/backups/backup.log 2>&1
    ```
-8. **First restore drill:** `~/walk-the-plot/backup.sh` then
+8. **Daily tester list by email** (09:00 in India, only when the list changed): turn on 2-Step
+   Verification for stubdevs@gmail.com, create an app password at
+   <https://myaccount.google.com/apppasswords>, and save it as the `production` secret
+   `TESTER_MAIL_PASSWORD`. The next deploy adds the cron job; deleting the secret removes it at the
+   deploy after. Test it with `./testers.sh email --force`; results are in `testers.log`.
+9. **First restore drill:** `~/walk-the-plot/backup.sh` then
    `~/walk-the-plot/restore.sh --check ~/walk-the-plot/backups/<newest>.dump`. Record it in
    `quality/reports/backup-restore.md`.
 
@@ -66,7 +71,8 @@ the same host; nothing below touches its config or its port 8000).
 | Health | `curl -s http://127.0.0.1:$WEB_PORT/api/v1/health` |
 | Back up now | `./backup.sh` (always before a release) |
 | List people who signed up to test | `./testers.sh > testers.csv`, then Play Console → Closed testing → Testers → Upload CSV. Delete the file afterwards |
-| Delete a tester who asks | `./testers.sh remove <email>`, and remove them in Play Console too |
+| Email the tester list now | `./testers.sh email --force` (it also goes out daily when it changes) |
+| Delete a tester who asks | `./testers.sh remove <email>`, and remove them in Play Console and in old tester emails too |
 | Practise a restore | `./restore.sh --check backups/<file>.dump` (live database untouched) |
 | Real restore | `./restore.sh backups/<file>.dump` (asks you to type `RESTORE`; stops the server meanwhile) |
 | Roll back | `./rollback.sh <40-char sha>`; undo with `./rollback.sh latest` |

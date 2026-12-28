@@ -234,6 +234,7 @@ jobs:
           GIT_TOKEN_DEPLOY: ${{ secrets.GIT_TOKEN_DEPLOY }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          TESTER_MAIL_PASSWORD: ${{ secrets.TESTER_MAIL_PASSWORD }}
           DOMAIN: ${{ secrets.DOMAIN }}
           WEB_PORT: ${{ vars.WEB_PORT || '8090' }}
           VERCEL_ORIGIN: ${{ vars.VERCEL_ORIGIN }}
@@ -248,7 +249,7 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT }}
           command_timeout: 15m
-          envs: GHCR_OWNER,GHCR_USER,IMAGE_TAG,GIT_TOKEN_DEPLOY,SARVAM_API_KEY,DB_PASSWORD,DOMAIN,WEB_PORT,VERCEL_ORIGIN,RATE_LIMIT_START_WALK,SARVAM_DAILY_CAP_INR,FEATURE_ECHO,FEATURE_HANDOFF,FEATURE_MAP_PUBLISH
+          envs: GHCR_OWNER,GHCR_USER,IMAGE_TAG,GIT_TOKEN_DEPLOY,SARVAM_API_KEY,DB_PASSWORD,TESTER_MAIL_PASSWORD,DOMAIN,WEB_PORT,VERCEL_ORIGIN,RATE_LIMIT_START_WALK,SARVAM_DAILY_CAP_INR,FEATURE_ECHO,FEATURE_HANDOFF,FEATURE_MAP_PUBLISH
           script: |
             set -euo pipefail
             cd ~/walk-the-plot
@@ -257,8 +258,8 @@ jobs:
 
             # GitHub is the source of truth: .env.prod is rewritten on every deploy. Secrets are written
             # in single quotes, which Compose reads literally (no $ expansion); nothing here echoes them.
-            for name in SARVAM_API_KEY DB_PASSWORD; do
-              case "${!name}" in *"'"*) echo "$name must not contain a single quote" >&2; exit 1 ;; esac
+            for name in SARVAM_API_KEY DB_PASSWORD TESTER_MAIL_PASSWORD; do
+              case "${!name:-}" in *"'"*) echo "$name must not contain a single quote" >&2; exit 1 ;; esac
             done
             umask 077
             {
@@ -270,6 +271,7 @@ jobs:
               printf 'TARA_SPEAKER=ishita_enhi_companion\n'
               printf 'DB_NAME=walktheplot\nDB_USER=walktheplot\n'
               printf "DB_PASSWORD='%s'\n" "$DB_PASSWORD"
+              printf "TESTER_MAIL_PASSWORD='%s'\n" "${TESTER_MAIL_PASSWORD:-}"
               printf 'DOMAIN=%s\n' "$DOMAIN"
               printf 'WEB_PORT=%s\n' "$WEB_PORT"
               printf 'PUBLIC_ORIGIN=https://%s\n' "$DOMAIN"
@@ -297,6 +299,7 @@ jobs:
             for i in $(seq 1 18); do
               if curl -fsS "http://127.0.0.1:${WEB_PORT}/api/v1/health" 2>/dev/null | grep -q '"status":"healthy"'; then
                 echo "Healthy: release ${IMAGE_TAG}"
+                ./testers.sh schedule || echo "::warning::The daily tester mail was not scheduled"
                 exit 0
               fi
               sleep 15
