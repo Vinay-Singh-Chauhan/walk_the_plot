@@ -5,7 +5,7 @@
 #   ./testers.sh > testers.csv         # a file for Play Console → Closed testing → Testers → Upload CSV
 #   ./testers.sh email                 # mail the list as a CSV to the team, only if it changed since last time
 #   ./testers.sh email --force         # mail it even if nothing changed, to check that mail works
-#   ./testers.sh schedule              # every deploy runs this: installs the daily job (09:00 in India)
+#   ./testers.sh schedule              # every deploy runs this: installs the job that mails every 2 hours
 #   ./testers.sh remove a@example.com  # someone asked to be deleted (also remove them in Play Console)
 #
 # Mail goes from the team's Gmail account to itself. It needs that account's app password as
@@ -85,12 +85,10 @@ case "${1:-list}" in
     kept="$(grep -vF "$CRON_MARK" <<<"$current" || true)"
     wanted="$kept"
     if [[ -n "$(mail_password)" ]]; then
-      # Cron runs on the server's clock.
-      at="$(date -d 'TZ="Asia/Kolkata" 09:00' +'%-M %-H')"
-      wanted="${kept:+$kept$'\n'}$at * * * \"$OPS_DIR/testers.sh\" email >>\"$OPS_DIR/testers.log\" 2>&1 $CRON_MARK"
-      state="daily mail is on"
+      wanted="${kept:+$kept$'\n'}0 */2 * * * \"$OPS_DIR/testers.sh\" email >>\"$OPS_DIR/testers.log\" 2>&1 $CRON_MARK"
+      state="mail every 2 hours is on"
     else
-      state="daily mail is off: no TESTER_MAIL_PASSWORD"
+      state="mail is off: no TESTER_MAIL_PASSWORD"
     fi
     [[ "$wanted" == "$current" ]] || printf '%s\n' "$wanted" | crontab -
     log "testers: $state"

@@ -299,7 +299,7 @@ jobs:
             for i in $(seq 1 18); do
               if curl -fsS "http://127.0.0.1:${WEB_PORT}/api/v1/health" 2>/dev/null | grep -q '"status":"healthy"'; then
                 echo "Healthy: release ${IMAGE_TAG}"
-                ./testers.sh schedule || echo "::warning::The daily tester mail was not scheduled"
+                ./testers.sh schedule || echo "::warning::The tester mail was not scheduled"
                 exit 0
               fi
               sleep 15
