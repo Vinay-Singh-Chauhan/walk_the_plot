@@ -24,6 +24,8 @@ tags:
     description: Street reports, complaints and the public map
   - name: handoffs
     description: Private one-use link from one device to another (P1)
+  - name: testers
+    description: Sign-up for the closed test on Google Play
   - name: system
     description: Health
 security:
@@ -295,6 +297,27 @@ paths:
                 $ref: '#/components/schemas/HandoffRedeemed'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /testers:
+    post:
+      tags: [testers]
+      operationId: signUpTester
+      summary: Ask to join the closed test on Google Play
+      description: Repeating it changes nothing. The reply never says whether the email was already there.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TesterSignup'
+      responses:
+        '204':
+          description: Email saved for the tester list
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '429':
           $ref: '#/components/responses/TooManyRequests'
 
@@ -831,3 +854,16 @@ components:
           type: string
           minLength: 32
           description: Token limited to that walk.
+
+    # ---------- Closed test ----------
+    TesterSignup:
+      type: object
+      additionalProperties: false
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 6
+          maxLength: 254
+          description: The Google account email used in the Play Store. Never log it.

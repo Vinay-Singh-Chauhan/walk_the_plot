@@ -18,6 +18,7 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'intro'
+    'testers'
     'ticket'
     'steps';
   gap: var(--wtp-space-8);
@@ -82,6 +83,7 @@
   font-family: var(--wtp-font-display);
   font-weight: var(--wtp-weight-bold);
   font-size: var(--wtp-text-lg);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -124,6 +126,72 @@
 .dl__note {
   color: var(--wtp-text);
   font-size: var(--wtp-text-base);
+}
+
+/* Sign-up for the closed test on Google Play. */
+.dl__testers {
+  grid-area: testers;
+  box-sizing: border-box;
+  max-width: var(--wtp-measure-max);
+  padding: var(--wtp-space-5);
+  border: 1px solid var(--wtp-border);
+  border-radius: var(--wtp-radius-md);
+  background: var(--wtp-surface);
+}
+
+.dl__testers h2 {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-weight: var(--wtp-weight-bold);
+  font-size: var(--wtp-text-xl);
+  line-height: var(--wtp-leading-snug);
+}
+
+.dl__testers p {
+  margin: var(--wtp-space-2) 0 0;
+  color: var(--wtp-text-muted);
+}
+
+.dl__testers a:not(.dl__cta) {
+  color: var(--wtp-text);
+  text-underline-offset: 3px;
+}
+
+.dl__testers label {
+  display: block;
+  margin-top: var(--wtp-space-4);
+  font-weight: var(--wtp-weight-semibold);
+}
+
+.dl__testers input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--wtp-touch-min);
+  margin-top: var(--wtp-space-2);
+  padding: var(--wtp-space-3) var(--wtp-space-4);
+  border: 1px solid var(--wtp-text-muted);
+  border-radius: var(--wtp-radius-sm);
+  background: var(--wtp-bg);
+  color: var(--wtp-text);
+  font: inherit;
+}
+
+.dl__testers :is(input, a):focus-visible {
+  outline: var(--wtp-focus-width) solid var(--wtp-focus-ring);
+  outline-offset: var(--wtp-focus-offset);
+}
+
+.dl__testers .dl__cta {
+  margin-top: var(--wtp-space-4);
+}
+
+.dl__testers .dl__testers-small {
+  font-size: var(--wtp-text-sm);
+}
+
+.dl__testers .dl__testers-error {
+  color: var(--wtp-text);
+  font-weight: var(--wtp-weight-semibold);
 }
 
 /* The ticket: a paper clue hanging in the lamp's glow. */
@@ -311,6 +379,7 @@
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     grid-template-areas:
       'intro ticket'
+      'testers ticket'
       'steps ticket';
     column-gap: var(--wtp-space-12);
     padding-top: calc(var(--wtp-space-12) + var(--wtp-safe-top));

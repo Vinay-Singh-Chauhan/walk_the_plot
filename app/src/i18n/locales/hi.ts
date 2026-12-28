@@ -444,6 +444,23 @@ export const hiCatalog: MessageCatalog = {
     backAction: 'Start par wapas',
     unavailable: 'Android build abhi upload nahi hua. Tab tak web link use karo.',
   },
+  testers: {
+    heading: 'Google Play par app test karo',
+    body: 'App abhi closed testing mein hai. Apna email do, hum tumhe tester list mein jod denge.',
+    emailLabel: 'Google account ka email',
+    emailHint: 'Wahi email do jisse Play Store mein sign in ho.',
+    note: 'Ise sirf is test mein jodne ke liye use karenge.',
+    privacyLink: 'Privacy policy',
+    submit: 'Test ke liye sign up karo',
+    sending: 'Sign up ho raha hai…',
+    invalid: 'Poora email likho, jaise name@gmail.com.',
+    tooMany: 'Is network se bahut zyada sign up ho gaye. Ek ghante baad try karo.',
+    failed: 'Sign up nahi ho paya. Network check karke phir try karo.',
+    doneTitle: 'Shukriya, sign up ho gaya',
+    doneBody:
+      'Hum testers ko khud jodte hain, isliye ek din lag sakta hai. Uske baad usi Google account se yeh page kholo aur test join karo.',
+    doneLink: 'Google Play ka test page kholo',
+  },
   errors: {
     generic: 'Kuch gadbad ho gayi. Ek baar phir try karo.',
     network: 'Server se connect nahi ho paya. Network check karo.',

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import QRCode from 'qrcode';
 import { svgToDataUri } from '../../ui/art';
 import { colors } from '../../ui/tokens';
@@ -22,6 +22,8 @@ export interface DownloadScreenProps {
   readonly fetchImpl?: (input: string, init?: RequestInit) => Promise<Response>;
   /** Where "Play in the browser" goes. */
   readonly webAppHref?: string;
+  /** The sign-up form for the closed test on Google Play. */
+  readonly testerSignup?: ReactNode;
 }
 
 function useApkStatus(apkUrl: string, fetchImpl: DownloadScreenProps['fetchImpl']) {
@@ -76,7 +78,7 @@ function useQrDataUri(value: string, enabled: boolean): string | undefined {
   return enabled ? uri : undefined;
 }
 
-export function DownloadScreen({ apkUrl, platform, fetchImpl, webAppHref = '/' }: DownloadScreenProps) {
+export function DownloadScreen({ apkUrl, platform, fetchImpl, webAppHref = '/', testerSignup }: DownloadScreenProps) {
   const url = useMemo(
     () => apkUrl ?? resolveApkUrl(import.meta.env.VITE_APK_URL as string | undefined, window.location.origin),
     [apkUrl],
@@ -194,6 +196,8 @@ export function DownloadScreen({ apkUrl, platform, fetchImpl, webAppHref = '/' }
           </div>
         )}
       </aside>
+
+      {testerSignup}
 
       <section className="dl__steps" aria-labelledby="dl-steps-title">
         <h2 id="dl-steps-title" className="dl__steps-title">

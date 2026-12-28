@@ -93,6 +93,14 @@ class RateLimitFloodTests {
 	}
 
 	@Test
+	void testerSignupFloodGets429AfterTwenty() {
+		for (int i = 0; i < 20; i++) {
+			assertAllowed(post("/api/v1/testers", "198.51.100.45"));
+		}
+		assertTooManyRequests(post("/api/v1/testers", "198.51.100.45"));
+	}
+
+	@Test
 	void healthIsNeverLimited() {
 		for (int i = 0; i < 200; i++) {
 			assertThat(get("/api/v1/health", "198.51.100.50")).hasStatusOk();

@@ -177,7 +177,7 @@ Results from 27 December 2026, unless a row says otherwise.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| App unit tests | `cd app && pnpm test` | 491 Vitest and 42 node:test tests pass |
+| App unit tests | `cd app && pnpm test` | 500 Vitest and 42 node:test tests pass |
 | App in a browser, sample data | `cd app && pnpm test:e2e` | 66 of 66 pass in Chromium |
 | Server unit, database, API and architecture tests | `cd server && ./mvnw -B verify` | 582 run: 574 pass, 8 live Sarvam tests skipped |
 | API and pack contracts | `cd contracts && pnpm test` | 15 of 15 pass |

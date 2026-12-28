@@ -126,6 +126,7 @@ wtp:
     voice-answer: { capacity: "${RATE_LIMIT_VOICE_ANSWER:30}", period: 1m }
     map: { capacity: 60, period: 1m }
     handoff-redeem: { capacity: 10, period: 1h }
+    tester-signup: { capacity: 20, period: 1h }
   cors:
     # Comma lists. https://localhost (the Android app) is always added in code.
     public-origins: ${PUBLIC_ORIGIN:}

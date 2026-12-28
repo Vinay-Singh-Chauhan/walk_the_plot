@@ -220,7 +220,7 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT }}
-          source: "ops/compose.prod.yaml,ops/backup.sh,ops/restore.sh,ops/rollback.sh,ops/lib/compose-env.sh"
+          source: "ops/compose.prod.yaml,ops/backup.sh,ops/restore.sh,ops/rollback.sh,ops/testers.sh,ops/lib/compose-env.sh"
           target: "~/walk-the-plot"
           strip_components: 1
           overwrite: true

@@ -39,7 +39,7 @@ describe('openapi.yaml and examples', () => {
     }
   });
 
-  test('every private path requires X-Walk-Token; map list, health, start and redeem are public', () => {
+  test('every private path requires X-Walk-Token; map list, health, start, redeem and tester sign-up are public', () => {
     const doc = loadOpenApi();
     assert.deepEqual(doc.components.securitySchemes.walkToken, {
       type: 'apiKey',
@@ -47,7 +47,7 @@ describe('openapi.yaml and examples', () => {
       name: 'X-Walk-Token',
       description: doc.components.securitySchemes.walkToken.description,
     });
-    const publicOps = new Set(['get /health', 'post /walks', 'get /reports', 'post /handoffs/redeem']);
+    const publicOps = new Set(['get /health', 'post /walks', 'get /reports', 'post /handoffs/redeem', 'post /testers']);
     for (const [path, item] of Object.entries(doc.paths)) {
       for (const method of ['get', 'post', 'patch']) {
         if (!item[method]) continue;

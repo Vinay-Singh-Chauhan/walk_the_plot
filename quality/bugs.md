@@ -6,3 +6,4 @@
 | 2 | The map's corner showed a Ukrainian flag, from Leaflet's default label | same | P1 | Fixed: Leaflet and OpenStreetMap are credited in text only |
 | 3 | The complaint letter gave the place only as coordinates | 27 Dec, by the owner | P1 | Fixed: the letter ends with a Google Maps link to the same rounded place, in all 11 languages |
 | 4 | The street drawing and boxed screens looked childish | 27 Dec, by the owner | P1 | Fixed (U6): new lane, type and layout, with Dusk as the default look. Smoothness not yet tried on a phone |
+| 5 | People could not ask to join the closed test on Google Play | 28 Dec, by the owner | P1 | Added: a sign-up form on the download page, in all 11 languages. Emails are read with `ops/testers.sh` and deleted after 90 days |

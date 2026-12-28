@@ -254,6 +254,7 @@ walk-the-plot/
       adapter/      out/sarvam: speech, decision, language, support
     report/         domain, application, adapter
     handoff/        domain, application, adapter
+    tester/         domain, application, adapter: sign-ups for the closed test
     bootstrap/      Spring wiring and configuration
   app/src/
     walk/           pure TypeScript rules and state machine
@@ -339,10 +340,11 @@ Every path starts with `/api/v1`. Private calls send the walk token in `X-Walk-T
 | `GET /reports?bbox=` | 200: at most 200 public reports | 400, 429 |
 | `POST /walks/{id}/handoff` (P1) | 201: one-use code, valid 24 hours | 401, 429 |
 | `POST /handoffs/redeem` (P1) | 200: token limited to that walk | 404, 429 |
+| `POST /testers` | 204: email saved for the closed test on Google Play, same reply if repeated | 400, 429 |
 
 **Cases and languages.** `POST /walks` takes two optional fields. `language` is a BCP 47 tag; `case` is a case ID such as `ulti-ghadi`. Without them the server plays its default language and the first case, so older app versions keep working. A pack ID is `<case>-<language code>`, for example `ulti-ghadi-ta`. The order of cases, and which one is open, live in the app: finishing a case opens the next one on that device. There is no login, so the server does not check the order; a locked case is a nudge, not a secret.
 
-The echo and handoff paths are technical additions to the product document.
+The echo, handoff and tester paths are technical additions to the product document.
 
 ### Voice answer request
 
@@ -583,6 +585,7 @@ CREATE INDEX public_report_area
 ```
 
 - **Accepted answers:** PROBLEM, CLEAR and STOP. UNCLEAR and NEEDS\_TAP leave the question open for another answer.
+- **Tester emails:** kept only for the Google Play tester list and deleted after 90 days. No API returns them; read them on the server with `ops/testers.sh`.
 - **Transcripts:** delete them after 7 days. The report keeps only its type and the user’s approved note.
 - **Deleted reports:** erase location and note at once.
 - **Unfinished walks:** delete them after 24 hours, with drafts the user never confirmed.
@@ -667,6 +670,7 @@ The largest risks are exposed location data, a leaked Sarvam key and someone spe
 | Voice answers | 8 per walk and 30 a minute per IP address |
 | Public map | 60 requests a minute per IP address |
 | Redeem a handoff code | 10 attempts an hour per IP address |
+| Sign up as a tester | 20 an hour per IP address |
 
 Many users can share one mobile network address, so watch blocked requests and raise limits if real users are affected. The walk-start and voice-answer limits are set by `RATE_LIMIT_START_WALK` and `RATE_LIMIT_VOICE_ANSWER` without a rebuild.
 

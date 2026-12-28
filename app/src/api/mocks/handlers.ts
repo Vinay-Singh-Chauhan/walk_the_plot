@@ -270,6 +270,12 @@ export const handlers = [
     return HttpResponse.json(ex.handoffRedeemed);
   }),
 
+  http.post(`${API}/testers`, async ({ request }) => {
+    const body = (await request.json().catch(() => null)) as S['TesterSignup'] | null;
+    if (!body?.email.includes('@')) return problem(400, 'INVALID_EMAIL', 'Enter a valid email address');
+    return new HttpResponse(null, { status: 204 });
+  }),
+
   http.get(`${API}/reports`, ({ request }) => {
     const bbox = new URL(request.url).searchParams.get('bbox') ?? '';
     const parts = bbox.split(',').map(Number);

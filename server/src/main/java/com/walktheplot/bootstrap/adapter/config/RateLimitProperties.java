@@ -16,10 +16,12 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param voiceAnswer {@code POST /api/v1/walks/{id}/answers}: 30 a minute
  * @param map {@code GET /api/v1/reports}: 60 a minute
  * @param handoffRedeem {@code POST /api/v1/handoffs/redeem}: 10 an hour
+ * @param testerSignup {@code POST /api/v1/testers}: 20 an hour
  */
 @ConfigurationProperties("wtp.rate-limit")
 public record RateLimitProperties(Boolean enabled, List<String> trustedProxies, Integer maxTrackedClients,
-		Limit startWalk, Limit voiceAnswer, Limit map, Limit handoffRedeem) {
+		Limit startWalk, Limit voiceAnswer, Limit map, Limit handoffRedeem,
+		Limit testerSignup) {
 
 	public RateLimitProperties {
 		enabled = (enabled == null) ? Boolean.TRUE : enabled;
@@ -29,6 +31,7 @@ public record RateLimitProperties(Boolean enabled, List<String> trustedProxies, 
 		voiceAnswer = Limit.orDefault(voiceAnswer, 30, Duration.ofMinutes(1));
 		map = Limit.orDefault(map, 60, Duration.ofMinutes(1));
 		handoffRedeem = Limit.orDefault(handoffRedeem, 10, Duration.ofHours(1));
+		testerSignup = Limit.orDefault(testerSignup, 20, Duration.ofHours(1));
 	}
 
 	/** {@code capacity} requests per {@code period}, refilled smoothly. */

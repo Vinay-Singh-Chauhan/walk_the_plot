@@ -72,7 +72,7 @@ export interface ApiClientOptions {
   fetchImpl?: typeof fetch;
 }
 
-type Expect = 'json' | 'blob-or-empty';
+type Expect = 'json' | 'blob-or-empty' | 'empty';
 
 interface RequestSpec {
   method: 'GET' | 'POST' | 'PATCH';
@@ -142,6 +142,7 @@ export function createApiClient(options: ApiClientOptions = {}) {
     if (spec.expect === 'blob-or-empty') {
       return (res.status === 204 ? null : await res.blob()) as T;
     }
+    if (spec.expect === 'empty') return undefined as T;
     return (await res.json()) as T;
   }
 
@@ -197,6 +198,10 @@ export function createApiClient(options: ApiClientOptions = {}) {
 
     redeemHandoff: (code: string, opts: CallOptions = {}) =>
       call<HandoffRedeemed>({ method: 'POST', path: '/handoffs/redeem', json: { code }, ...opts }),
+
+    /** Closed test on Google Play. Never says whether the email was already on the list. */
+    signUpTester: (email: string, opts: CallOptions = {}) =>
+      call<undefined>({ method: 'POST', path: '/testers', json: { email }, expect: 'empty', ...opts }),
   };
 }
 

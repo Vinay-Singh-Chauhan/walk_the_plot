@@ -51,13 +51,14 @@ class LogRedactionTests {
 		log.info("calling sarvam with api-subscription-key: {} and X-Walk-Token={}", KEY, TOKEN);
 		log.info("answer transcript=\"{}\" at lat=12.971598, lng=77.594566", TRANSCRIPT);
 		log.info("point {}", "12.971598, 77.594566");
+		log.info("Detail: Key (email)=({}) already exists.", "asha.rao@example.com");
 		log.atInfo().addKeyValue("transcript", TRANSCRIPT).addKeyValue("lng", 77.594566).addKeyValue("token", TOKEN)
 			.addKeyValue("beatId", "Q1").log("answer understood");
 		log.warn("Sarvam call failed", new IllegalStateException("401 for Authorization: Bearer " + TOKEN));
 
 		String out = output.getOut();
 		assertThat(out).contains("answer understood", "\"beatId\":\"Q1\"", "req_feedface12345678", "[REDACTED]")
-			.doesNotContain(KEY, TOKEN, TRANSCRIPT, "12.971598", "77.594566", "77.59");
+			.doesNotContain(KEY, TOKEN, TRANSCRIPT, "12.971598", "77.594566", "77.59", "asha.rao");
 		// One JSON object per line.
 		out.lines().filter(line -> line.contains("answer understood")).forEach(line -> assertThat(line).startsWith("{"));
 	}

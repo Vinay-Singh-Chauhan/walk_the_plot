@@ -65,6 +65,8 @@ the same host; nothing below touches its config or its port 8000).
 | Logs (JSON, one line each) | `docker compose -f compose.prod.yaml --env-file .env.prod logs -f --tail 200 server` |
 | Health | `curl -s http://127.0.0.1:$WEB_PORT/api/v1/health` |
 | Back up now | `./backup.sh` (always before a release) |
+| List people who signed up to test | `./testers.sh > testers.csv`, then Play Console → Closed testing → Testers → Upload CSV. Delete the file afterwards |
+| Delete a tester who asks | `./testers.sh remove <email>`, and remove them in Play Console too |
 | Practise a restore | `./restore.sh --check backups/<file>.dump` (live database untouched) |
 | Real restore | `./restore.sh backups/<file>.dump` (asks you to type `RESTORE`; stops the server meanwhile) |
 | Roll back | `./rollback.sh <40-char sha>`; undo with `./rollback.sh latest` |

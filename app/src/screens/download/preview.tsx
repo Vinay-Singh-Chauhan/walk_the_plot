@@ -3,17 +3,16 @@
 // Not part of the production build (only index.html is built).
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/baloo-2/latin-600.css';
-import '@fontsource/baloo-2/latin-700.css';
-import '@fontsource/baloo-2/latin-800.css';
-import '@fontsource/mukta/latin-400.css';
-import '@fontsource/mukta/latin-500.css';
-import '@fontsource/mukta/latin-600.css';
+import '../../ui/fonts.css';
+import { createTranslator, loadLocale } from '../../i18n';
 import { DownloadScreen } from './DownloadScreen';
 import type { Platform } from './downloadModel';
+import { TesterSignup } from './TesterSignup';
 
 const params = new URLSearchParams(window.location.search);
 const state = params.get('state') ?? 'ready';
+const lang = params.get('lang') ?? 'en';
+await loadLocale(lang);
 const platform = (params.get('platform') ?? 'android') as Platform;
 
 const meta = {
@@ -46,6 +45,7 @@ if (root) {
         apkUrl="https://walk.example.org/download/walk-the-plot.apk"
         platform={platform}
         fetchImpl={fakeFetch}
+        testerSignup={<TesterSignup t={createTranslator(lang)} signUp={async () => undefined} />}
       />
     </StrictMode>,
   );

@@ -179,6 +179,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/testers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask to join the closed test on Google Play
+         * @description Repeating it changes nothing. The reply never says whether the email was already there.
+         */
+        post: operations["signUpTester"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/reports": {
         parameters: {
             query?: never;
@@ -409,6 +429,13 @@ export interface components {
             walkId: string;
             /** @description Token limited to that walk. */
             token: string;
+        };
+        TesterSignup: {
+            /**
+             * Format: email
+             * @description The Google account email used in the Play Store. Never log it.
+             */
+            email: string;
         };
     };
     responses: {
@@ -786,6 +813,30 @@ export interface operations {
                 };
             };
             404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    signUpTester: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TesterSignup"];
+            };
+        };
+        responses: {
+            /** @description Email saved for the tester list */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
             429: components["responses"]["TooManyRequests"];
         };
     };

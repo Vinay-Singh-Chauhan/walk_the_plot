@@ -445,6 +445,23 @@ export const enCatalog: MessageCatalog = {
     backAction: 'Back to start',
     unavailable: 'Android build is not published yet. Use the web link for now.',
   },
+  testers: {
+    heading: 'Test the app on Google Play',
+    body: 'The app is in closed testing. Leave your email and we will add you to the tester list.',
+    emailLabel: 'Google account email',
+    emailHint: 'Use the one you sign in to the Play Store with.',
+    note: 'We use it only to add you to this test.',
+    privacyLink: 'Privacy policy',
+    submit: 'Sign up to test',
+    sending: 'Signing you up…',
+    invalid: 'Enter a full email address, like name@gmail.com.',
+    tooMany: 'Too many sign-ups from this network. Try again in an hour.',
+    failed: 'Could not sign you up. Check your connection and try again.',
+    doneTitle: 'Thanks, you are signed up',
+    doneBody:
+      'We add testers by hand, so it can take a day. After that, open this page with the same Google account and join the test.',
+    doneLink: 'Open the Google Play test page',
+  },
   errors: {
     generic: 'Something went wrong. Please try again.',
     network: 'Cannot reach the server. Check your connection.',
