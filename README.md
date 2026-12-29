@@ -25,7 +25,7 @@ More: [walk on a laptop](quality/screenshots/U6/dusk-walk-playing-1440.png) · [
 
 [Watch the video on Google Drive](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view) · [captions](story/video/walk-the-plot-desk-demo.srt) · [how it was made](story/video/build/README.md)
 
-A screen recording of the live desk demo, with Tara's real audio and an English narrator made with Bulbul. At a desk the Walk switch stands in for your feet and a recorded sample sentence stands in for a voice; the video says so on screen. The sentence goes through live Saaras and Prism. It was recorded on 26 December, before the notebook, the suspects and the other languages were added. The street version in the [shot list](story/video/shot-list.md) has not been filmed yet.
+A screen recording of the live desk demo, with Tara's real audio and an English narrator made with Bulbul. At a desk the Walk switch stands in for your feet and a recorded sample sentence stands in for a voice; the video says so on screen. The sentence goes through live Saaras and Prism. It was recorded on 26 December, before the notebook, the suspects and the other languages were added, and it shows the old design. The street version in the [shot list](story/video/shot-list.md) has not been filmed yet.
 
 ## Try it
 
@@ -34,16 +34,17 @@ A screen recording of the live desk demo, with Tara's real audio and an English 
 | Public link | <https://walktheplot.stubdevs.in>. On a phone, choose **Start walking** |
 | Desk demo | <https://walktheplot.stubdevs.in/demo>. No permissions or sign-up, about a minute. It plays in the chosen language |
 | Android app | [Signed APK](https://walktheplot.stubdevs.in/download), always the build the site runs. Allow your browser to install unknown apps when Android asks. Not yet tested on a street walk |
+| Google Play closed test | Leave the email of your Google account on the [download page](https://walktheplot.stubdevs.in/download). We add testers by hand, so the Play link there works only once you are on the list |
 | Demo video | [88-second desk demo](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view) (see [above](#demo-video-88-seconds)) |
 | On your machine, no Sarvam key | [Run it locally](#run-it-locally), then open <http://localhost:8090> |
 
 At a desk, choose **Try at your desk**. A Walk/Stop switch stands in for your feet, a sample street stands in for your location, and there is one question. It needs no permissions and no sign-up.
 
-## Status on 27 December 2026
+## Status on 29 December 2026
 
 **Works, checked**
 
-- **Live site.** The opening, the notebook and the whole desk demo run in English in a phone-sized browser with no errors. On 26 December the Hindi desk demo ran there with live Sarvam: Saaras heard the sample sentence as "यहाँ बड़ा गड्ढा है और street light भी बंद है।", and Prism turned it into a pothole clue and two report drafts.
+- **Live site.** On 27 December the opening, the notebook and the whole desk demo ran in English in a phone-sized browser with no errors. On 26 December the Hindi desk demo ran there with live Sarvam: Saaras heard the sample sentence as "यहाँ बड़ा गड्ढा है और street light भी बंद है।", and Prism turned it into a pothole clue and two report drafts.
 - **Five cases, each in 11 languages.** All 55 combinations start on a local server. A scripted browser finished Case 1, and that opened Case 2.
 - **Without permissions or a Sarvam key.** On the local stack a scripted browser finished the full walk by tapping, reviewed a report, placed the pin, confirmed it, opened the complaint and saw the report on the public map.
 - **Tests and security.** The automated tests pass ([results](#test-results)), and the [release gate](quality/security/release-gate.md) has no open Critical or High findings on the local stack.
@@ -173,13 +174,13 @@ cd app && pnpm dev                            # http://localhost:5173
 
 ## Test results
 
-Results from 27 December 2026, unless a row says otherwise.
+The test, build and lint rows were run again on 29 December 2026 at `0c5b95a`. The accuracy, security, load and leaked-key rows are from 26 and 27 December.
 
 | Check | Command | Result |
 | --- | --- | --- |
 | App unit tests | `cd app && pnpm test` | 500 Vitest and 42 node:test tests pass |
-| App in a browser, sample data | `cd app && pnpm test:e2e` | 66 of 66 pass in Chromium |
-| Server unit, database, API and architecture tests | `cd server && ./mvnw -B verify` | 582 run: 574 pass, 8 live Sarvam tests skipped |
+| App in a browser, sample data | `cd app && pnpm test:e2e` | 70 of 70 pass in Chromium |
+| Server unit, database, API and architecture tests | `cd server && ./mvnw -B verify` | 612 run: 604 pass, 8 live Sarvam tests skipped |
 | API and pack contracts | `cd contracts && pnpm test` | 15 of 15 pass |
 | Story tools | `node --test story/tools/*.test.mjs` | 25 of 25 pass |
 | Story pack | `cd app && pnpm validate:pack ../story/packs/gayab-ghanti-hi/v1/pack.json` | Valid |
@@ -197,14 +198,14 @@ Other evidence: [failure drill](quality/drills/2026-12-26.md) (server side only)
 
 ## Android and deployment
 
-The site's [download page](https://walktheplot.stubdevs.in/download) serves the signed app with its version and SHA-256. The Deploy workflow builds, signs and checks a new APK on every push to `main` (version `1.2.<run>`), publishes it to the [android-latest release](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-latest), and every deploy puts it on the site. Until the signing secrets are in GitHub, the site serves the hand-built [Android 1.1](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-1.1), built from `7547865`. We have no recorded install on a phone yet. To build a debug APK you also need the Android SDK. These commands were **not run** for this README:
+The site's [download page](https://walktheplot.stubdevs.in/download) serves the signed app with its version and SHA-256. The Deploy workflow builds, signs and checks a new APK (version `1.2.<run>`) on every push to `main` that touches the app, server, story packs or deploy files, once CI has passed. It publishes the APK to the [android-latest release](https://github.com/Vinay-Singh-Chauhan/walk_the_plot/releases/tag/android-latest) and puts it on the site. The app is also in closed testing on Google Play, which we update by hand. Version 1.0 was opened on a phone, which is how we found the map bugs in the [bug list](quality/bugs.md); no full phone test is recorded yet. To build a debug APK you also need the Android SDK. These commands were **not run** for this README:
 
 ```bash
 cd app && pnpm build && npx cap sync android
 cd android && ./gradlew assembleDebug
 ```
 
-Server setup, backup, rollback and release APK steps are in [`ops/README.md`](ops/README.md). The [Deploy workflow](.github/workflows/deploy.yml) builds both images, pushes them to GHCR and starts them on the server; the live site is deployed with it. It runs on every push to `main` that touches the app, server or deploy files, once CI has passed for that commit. Setting the `DEPLOY_ENABLED` repository variable to `false` makes it manual again.
+Server setup, backup, rollback and release APK steps are in [`ops/README.md`](ops/README.md). The [Deploy workflow](.github/workflows/deploy.yml) builds both images, pushes them to GHCR and starts them on the server; the live site is deployed with it. Setting the `DEPLOY_ENABLED` repository variable to `false` makes it manual again.
 
 ## Privacy and safety
 
@@ -222,6 +223,7 @@ For walkers: [privacy policy](docs/legal/privacy-policy.md) · [terms of use](do
 - **Transcripts:** erased from the database by an hourly job once they are 7 days old. Where nightly backups are on, a backup can hold a transcript for up to 7 more days.
 - **Location:** only the point where you answered, never your route. In review you can move the pin, or delete the report and its location.
 - **Reports:** private until you confirm them. Unconfirmed drafts are deleted after 24 hours. The public map shows the type, date, status and a point rounded to about 11 metres, with no names.
+- **Tester emails:** saved only if you sign up for the Google Play test, and deleted from the database after 90 days. A copy goes to the team mailbox and the Google Play tester list, and stays there until the test ends or you ask us to remove it.
 - **Logs:** our app writes no recordings, transcripts, locations or keys to its logs. Like any website, the web server's log can record your IP address and the pages you ask for.
 - **Demo reports:** never appear on the public map.
 
@@ -230,6 +232,7 @@ For walkers: [privacy policy](docs/legal/privacy-policy.md) · [terms of use](do
 - Sarvam receives the recording (Saaras), the transcript (Prism, and 105B for the echo line), and the confirmed complaint facts: type, rounded location, date and your note (105B).
 - **How long Sarvam keeps data is a workspace setting.** Its [data retention page](https://docs.sarvam.ai/api/platform/data-retention), read on 26 December 2026, says data is "retained indefinitely" until the workspace owner sets a period. It also says Model APIs support zero retention.
 - **TODO (person):** the workspace owner must choose "No retention" for Model APIs, then record the setting and date here. Until then, assume Sarvam keeps the recordings. The change does not affect data already stored.
+- Google receives your email if you sign up for the closed test.
 - Map images load from OpenStreetMap, which can see which area you view.
 
 **On the street:** watch the traffic, not the screen. Use one earbud or low volume, and walk a familiar route in daylight. This app is not for emergencies. One report means "reported by a walker", not "verified".
