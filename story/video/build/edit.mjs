@@ -14,9 +14,10 @@ const IMAGE = 'mwader/static-ffmpeg:7.1';
 const rel = (p) => path.relative(repo, p);
 
 const edit = JSON.parse(await readFile(path.join(here, 'edit.json'), 'utf8'));
-const tl = JSON.parse(await readFile(path.join(OUT, 'capture/timeline.json'), 'utf8'));
 const L = JSON.parse(await readFile(path.join(OUT, 'cards/layout.json'), 'utf8'));
-const sec = (ms) => (ms - tl.t0) / 1000;
+const WORK = path.join(OUT, 'work');
+await rm(WORK, { recursive: true, force: true });
+await mkdir(WORK, { recursive: true });
 
 function docker(tool, args) {
   const uid = `${process.getuid()}:${process.getgid()}`;
@@ -31,22 +32,27 @@ const probe = (file) => {
   return Number(String(out).trim());
 };
 
-// 1. The capture as a constant-rate video whose time 0 is the capture's t0. Chrome sends frames only
+// 1. Each take as a constant-rate video whose time 0 is the take's t0. Chrome sends frames only
 // when the screen changes, so each output frame links the latest capture frame at or before its time.
 // (The concat reader rounds image durations to 1/25 s, which made a 60 fps capture drift.)
-const endAt = sec(tl.marks.at(-1).t) + 1;
-const cfr = path.join(OUT, 'capture/cfr');
-await rm(cfr, { recursive: true, force: true });
-await mkdir(cfr);
-let j = 0;
-for (let k = 0; k * (1 / FPS) < endAt; k++) {
-  const time = k / FPS;
-  while (j + 1 < tl.frames.length && sec(tl.frames[j + 1].t) <= time) j++;
-  await link(path.join(OUT, 'capture/frames', tl.frames[j].file), path.join(cfr, `${String(k).padStart(5, '0')}.jpg`));
+const takes = {};
+for (const name of new Set(edit.segments.map((s) => s.take))) {
+  const dir = path.join(OUT, name);
+  const tl = JSON.parse(await readFile(path.join(dir, 'timeline.json'), 'utf8'));
+  const sec = (ms) => (ms - tl.t0) / 1000;
+  const cfr = path.join(WORK, `cfr-${name}`);
+  await mkdir(cfr);
+  const endAt = sec(tl.marks.at(-1).t) + 1;
+  let j = 0;
+  for (let k = 0; k * (1 / FPS) < endAt; k++) {
+    while (j + 1 < tl.frames.length && sec(tl.frames[j + 1].t) <= k / FPS) j++;
+    await link(path.join(dir, 'frames', tl.frames[j].file), path.join(cfr, `${String(k).padStart(5, '0')}.jpg`));
+  }
+  const screen = path.join(WORK, `screen-${name}.mp4`);
+  docker('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', rel(path.join(cfr, '%05d.jpg')),
+    '-vf', `scale=${L.screen.w}:${L.screen.h}:flags=lanczos,setsar=1,format=yuv420p`, '-color_range', 'tv', '-c:v', 'libx264', '-crf', '12', '-preset', 'medium', rel(screen)]);
+  takes[name] = { dir, tl, sec, screen };
 }
-const screen = path.join(OUT, 'capture/screen.mp4');
-docker('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', rel(path.join(cfr, '%05d.jpg')),
-  '-vf', `scale=${L.screen.w}:${L.screen.h}:flags=lanczos,setsar=1,format=yuv420p`, '-color_range', 'tv', '-c:v', 'libx264', '-crf', '12', '-preset', 'medium', rel(screen)]);
 
 // 2. Output timeline.
 let t = 0;
@@ -62,30 +68,31 @@ const at = (ref) => {
   if (!seg[id]) throw new Error(`unknown segment in "${ref}"`);
   return seg[id].start + Number(plus ?? 0);
 };
-const fromCapture = (c) => {
-  for (const s of Object.values(seg)) if (s.capture && c >= s.capture[0] && c < s.capture[1]) return s.start + (c - s.capture[0]);
-  return null;
-};
 
-// 3. Sounds: Tara's clips from the capture, the narrator, and effects.
+// 3. Sounds: Tara's clips from the takes, the narrator, and extra clips. A take's clip is cut where its
+// segment ends, unless the next segment carries straight on from the same moment.
 const sounds = [];
-const plays = tl.log.filter((e) => e.type === 'play');
-for (const p of plays) {
-  const start = fromCapture(sec(p.t));
-  if (start === null) continue;
-  const file = path.join(OUT, 'capture/sounds', tl.sources[p.src]);
-  const next = tl.log.find((e) => e.t > p.t && e.el === p.el && (e.type === 'pause' || e.type === 'play' || e.type === 'ended'));
-  const full = probe(file);
-  const length = Math.min(full, next ? (next.t - p.t) / 1000 : full);
-  sounds.push({ file, start, length, volume: 1, label: `tara:${tl.sources[p.src]}` });
+const segments = Object.values(seg);
+for (const [i, s] of segments.entries()) {
+  if (!s.capture) continue;
+  const { tl, sec, dir } = takes[s.take];
+  let last = i;
+  while (segments[last + 1]?.capture && segments[last + 1].take === s.take && !segments[last].holdAfter && segments[last + 1].capture[0] === segments[last].capture[1]) last++;
+  const stop = segments[last].capture[1];
+  for (const p of tl.log.filter((e) => e.type === 'play' && sec(e.t) >= s.capture[0] && sec(e.t) < s.capture[1])) {
+    const file = path.join(dir, 'sounds', tl.sources[p.src]);
+    const next = tl.log.find((e) => e.t > p.t && e.el === p.el && (e.type === 'pause' || e.type === 'play' || e.type === 'ended'));
+    const length = Math.min(probe(file), next ? (next.t - p.t) / 1000 : Infinity, stop - sec(p.t));
+    sounds.push({ file, start: s.start + sec(p.t) - s.capture[0], length, volume: 1, label: `${s.take}:${tl.sources[p.src]}` });
+  }
 }
 for (const n of edit.narration) {
   const file = path.join(OUT, 'narration', `${n.id}.mp3`);
   sounds.push({ file, start: at(n.at), length: probe(file), volume: 1.05, label: n.id, text: n.text });
 }
-for (const s of edit.sfx ?? []) {
+for (const s of edit.clips ?? []) {
   const file = path.join(repo, s.file);
-  sounds.push({ file, start: at(s.at), length: probe(file), volume: s.volume ?? 1, label: path.basename(s.file) });
+  sounds.push({ file, start: at(s.at), length: s.seconds ?? probe(file), volume: s.volume ?? 1, label: rel(file).split('/').slice(-4).join('/'), text: s.caption });
 }
 sounds.sort((a, b) => a.start - b.start);
 for (let i = 1; i < sounds.length; i++) {
@@ -100,28 +107,29 @@ const parts = [];
 // Every part gets the same pixel format and square pixels: a change mid-stream makes ffmpeg rebuild
 // the graph and drop single-image overlays.
 const encode = ['-vf', 'setsar=1,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', String(FPS), '-c:v', 'libx264', '-crf', '12', '-preset', 'fast'];
-const stillPart = (name, captureAt, seconds) => {
-  const png = path.join(OUT, `capture/${name}.png`);
-  const part = path.join(OUT, `capture/${name}.mp4`);
+const stillPart = (name, screen, captureAt, seconds) => {
+  const png = path.join(WORK, `${name}.png`);
+  const part = path.join(WORK, `${name}.mp4`);
   docker('ffmpeg', ['-v', 'error', '-y', '-ss', captureAt.toFixed(3), '-i', rel(screen), '-frames:v', '1', rel(png)]);
   docker('ffmpeg', ['-v', 'error', '-y', '-loop', '1', '-framerate', String(FPS), '-i', rel(png), '-t', seconds.toFixed(3), ...encode, rel(part)]);
   parts.push(`file ${name}.mp4`);
 };
 for (const [i, s] of edit.segments.entries()) {
   const g = seg[s.id];
+  const { screen } = takes[s.take];
   if (s.card) {
-    stillPart(`part-${i}`, s.still, g.length);
+    stillPart(`part-${i}`, screen, s.still, g.length);
     continue;
   }
-  const part = path.join(OUT, `capture/part-${i}.mp4`);
+  const part = path.join(WORK, `part-${i}.mp4`);
   const clip = s.capture[1] - s.capture[0];
   docker('ffmpeg', ['-v', 'error', '-y', '-ss', s.capture[0].toFixed(3), '-i', rel(screen), '-t', clip.toFixed(3), ...encode, rel(part)]);
   parts.push(`file part-${i}.mp4`);
-  if (s.holdAfter) stillPart(`part-${i}-hold`, s.capture[1] - 1 / FPS, s.holdAfter);
+  if (s.holdAfter) stillPart(`part-${i}-hold`, screen, s.capture[1] - 1 / FPS, s.holdAfter);
 }
-await writeFile(path.join(OUT, 'capture/parts.ffconcat'), `ffconcat version 1.0\n${parts.join('\n')}\n`);
-const track = path.join(OUT, 'capture/screen-edit.mp4');
-docker('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', rel(path.join(OUT, 'capture/parts.ffconcat')), '-c', 'copy', rel(track)]);
+await writeFile(path.join(WORK, 'parts.ffconcat'), `ffconcat version 1.0\n${parts.join('\n')}\n`);
+const track = path.join(WORK, 'screen-edit.mp4');
+docker('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', rel(path.join(WORK, 'parts.ffconcat')), '-c', 'copy', rel(track)]);
 
 // 5. The sound mix, in its own pass.
 const mix = path.join(OUT, 'mix.wav');
@@ -154,7 +162,7 @@ const FADE = 0.3;
 const chunkList = [];
 for (const [i, c] of chunks.entries()) {
   const d = c.to - c.from;
-  const out = path.join(OUT, `capture/chunk-${i}.mp4`);
+  const out = path.join(WORK, `chunk-${i}.mp4`);
   // Single images repeated by the loop filter: looped image inputs deadlock overlay in ffmpeg 7.1.
   const ins = ['-reinit_filter', '0', '-ss', c.from.toFixed(3), '-t', d.toFixed(3), '-i', rel(track), '-i', rel(path.join(cards, 'matte.png'))];
   const g = [`[0:v]fps=${FPS},setpts=PTS-STARTPTS,pad=${L.width}:${L.height}:${L.screen.x}:${L.screen.y}[screen]`, `[1:v]loop=loop=-1:size=1,setpts=N/${FPS}/TB,trim=duration=${d.toFixed(3)}[matte]`, `[screen][matte]overlay=0:0:eof_action=repeat[v1]`];
@@ -172,10 +180,10 @@ for (const [i, c] of chunks.entries()) {
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-r', String(FPS), '-pix_fmt', 'yuv420p', rel(out)]);
   chunkList.push(`file chunk-${i}.mp4`);
 }
-await writeFile(path.join(OUT, 'capture/chunks.ffconcat'), `ffconcat version 1.0\n${chunkList.join('\n')}\n`);
+await writeFile(path.join(WORK, 'chunks.ffconcat'), `ffconcat version 1.0\n${chunkList.join('\n')}\n`);
 
 const video = path.join(OUT, 'walk-the-plot-demo.mp4');
-docker('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', rel(path.join(OUT, 'capture/chunks.ffconcat')), '-i', rel(mix),
+docker('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', rel(path.join(WORK, 'chunks.ffconcat')), '-i', rel(mix),
   '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', total.toFixed(3), rel(video)]);
 
 // 7. Captions file for upload: the narrator, and Tara's lines in English.
@@ -186,7 +194,7 @@ const stamp = (x) => {
 };
 const cues = [
   ...sounds.filter((s) => s.text).map((s) => ({ from: s.start, to: s.start + s.length, text: s.text })),
-  ...edit.panels.filter((p) => p.tara).map((p) => ({ from: at(p.at), to: at(p.until), text: `TARA: ${p.tara.replace(/[“”]/g, '')}` })),
+  ...edit.panels.filter((p) => p.tara || p.caption).map((p) => ({ from: at(p.at), to: at(p.until), text: p.caption ?? `TARA: ${p.tara}` })),
 ].sort((a, b) => a.from - b.from);
 await writeFile(video.replace(/\.mp4$/, '.srt'), cues.map((c, i) => `${i + 1}\n${stamp(c.from)} --> ${stamp(c.to)}\n${c.text}\n`).join('\n'));
 

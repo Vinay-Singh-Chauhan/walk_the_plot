@@ -21,39 +21,40 @@ const font = (pkg, file) => pathToFileURL(path.join(repo, 'app/node_modules/@fon
 const art = (name) => pathToFileURL(path.join(repo, 'app/src/ui/art', name)).href;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
 
+const FACES = { latin: 'latin', devanagari: 'devanagari', bangla: 'bengali', gujarati: 'gujarati', gurmukhi: 'gurmukhi', kannada: 'kannada', malayalam: 'malayalam', odia: 'oriya', tamil: 'tamil', telugu: 'telugu' };
+const fontFiles = Object.entries(FACES).flatMap(([name, subset]) =>
+  [400, 700].map((weight) => `@font-face { font-family: 'Anek ${name}'; font-weight: ${weight}; src: url(${font(`anek-${name}`, `anek-${name}-${subset}-${weight}-normal.woff2`)}); }`));
+const family = Object.keys(FACES).map((name) => `'Anek ${name}'`).join(', ');
+
+// The backdrop is a frame of the app's own lane, blurred and darkened.
+const live = JSON.parse(await readFile(path.join(here, 'out/live/timeline.json'), 'utf8'));
+const lane = live.frames.findLast((f) => f.t - live.t0 <= 19_000).file;
+const laneUrl = pathToFileURL(path.join(here, 'out/live/frames', lane)).href;
+
 const css = `
-@font-face { font-family: 'Baloo 2'; font-weight: 700; src: url(${font('baloo-2', 'baloo-2-latin-700-normal.woff2')}); }
-@font-face { font-family: 'Baloo 2'; font-weight: 800; src: url(${font('baloo-2', 'baloo-2-latin-800-normal.woff2')}); }
-@font-face { font-family: 'Mukta'; font-weight: 400; src: url(${font('mukta', 'mukta-latin-400-normal.woff2')}); }
-@font-face { font-family: 'Mukta'; font-weight: 500; src: url(${font('mukta', 'mukta-latin-500-normal.woff2')}); }
-@font-face { font-family: 'Mukta'; font-weight: 400; src: url(${font('mukta', 'mukta-devanagari-400-normal.woff2')}); unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
-@font-face { font-family: 'Mukta'; font-weight: 500; src: url(${font('mukta', 'mukta-devanagari-500-normal.woff2')}); unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+${fontFiles.join('\n')}
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 1920px; height: 1080px; background: transparent; overflow: hidden; }
-body { font-family: 'Mukta', sans-serif; color: #3b2f4a; }
-.bg { position: absolute; inset: 0; background: linear-gradient(180deg, #dce4f2 0%, #efe9e8 42%, #fbf5ee 68%, #f7cdb0 100%); }
-.bg::after { content: ''; position: absolute; inset: 0; background:
-  radial-gradient(900px 600px at 18% 45%, rgba(184,164,227,.28), transparent 70%),
-  radial-gradient(700px 500px at 92% 100%, rgba(247,205,176,.55), transparent 70%); }
-.panel { position: absolute; left: 790px; right: 120px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
-.kicker { font-family: 'Baloo 2'; font-weight: 700; font-size: 28px; letter-spacing: .08em; text-transform: uppercase; color: #4e3e8c; display: flex; align-items: center; gap: 14px; }
-.kicker::before { content: ''; width: 44px; height: 6px; border-radius: 3px; background: #e8873a; }
-.title { font-family: 'Baloo 2'; font-weight: 800; font-size: 66px; line-height: 1.08; color: #2b2138; }
-.body { font-size: 36px; line-height: 1.4; color: #594b6a; max-width: 960px; }
-.tara { display: flex; gap: 26px; align-items: flex-start; background: #fffdf9; border: 3px solid #dec8ae; border-radius: 30px; padding: 26px 32px; box-shadow: 0 10px 0 #ead9c5; max-width: 980px; }
-.tara img { width: 96px; height: 96px; flex: none; }
-.tara .who { font-family: 'Baloo 2'; font-weight: 700; font-size: 26px; color: #4e3e8c; }
-.tara .says { font-size: 34px; line-height: 1.38; color: #3b2f4a; }
-.tara .note { font-size: 22px; color: #685b77; margin-top: 6px; }
-.card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-left: 790px; padding-right: 120px; gap: 26px; }
-.brand { display: flex; align-items: center; gap: 22px; }
-.brand img { width: 92px; height: 92px; }
-.brand span { font-family: 'Baloo 2'; font-weight: 800; font-size: 112px; line-height: 1; color: #2b2138; letter-spacing: -.01em; }
-.tag { font-family: 'Baloo 2'; font-weight: 700; font-size: 54px; line-height: 1.15; color: #4e3e8c; }
-.meta { font-size: 32px; color: #594b6a; line-height: 1.5; }
-.url { font-family: 'Baloo 2'; font-weight: 800; font-size: 50px; color: #a64d0a; }
-.chips { display: flex; flex-wrap: wrap; gap: 14px; }
-.chip { font-family: 'Baloo 2'; font-weight: 700; font-size: 28px; padding: 8px 22px; border-radius: 999px; background: #ebe4f7; color: #4e3e8c; border: 2px solid #b8a4e3; }
+body { font-family: ${family}, sans-serif; color: #f6efe4; }
+.bg { position: absolute; inset: 0; background: #0b1626; overflow: hidden; }
+.bg::before { content: ''; position: absolute; inset: -80px; background: url(${laneUrl}) 50% 24% / cover; filter: blur(26px) brightness(.62) saturate(1.05); }
+.bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,22,38,.35) 0%, rgba(11,22,38,.8) 42%, rgba(11,22,38,.9) 100%); }
+.panel, .card { position: absolute; left: 800px; right: 120px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+.kicker { font-weight: 700; font-size: 32px; color: #ffc371; }
+.title { font-weight: 700; font-size: 76px; line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
+.body { font-size: 38px; line-height: 1.42; color: #c9d0d7; max-width: 960px; text-wrap: pretty; }
+.tara { border-left: 6px solid #ffc371; padding: 4px 0 4px 30px; max-width: 980px; }
+.tara .who { font-weight: 700; font-size: 28px; color: #ffc371; }
+.tara .says { font-size: 40px; line-height: 1.38; margin-top: 6px; }
+.tag { font-size: 30px; color: #b9c2cb; }
+.steps { display: flex; gap: 28px; }
+.step { display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: 36px; }
+.step img { width: 76px; height: 76px; }
+.languages { display: flex; flex-wrap: wrap; gap: 14px 40px; font-size: 44px; line-height: 1.3; max-width: 1000px; }
+.brand { font-weight: 700; font-size: 124px; line-height: 1; letter-spacing: -.025em; }
+.line { font-size: 54px; line-height: 1.22; color: #ffc371; font-weight: 700; }
+.meta { font-size: 34px; color: #c9d0d7; line-height: 1.5; }
+.url { font-weight: 700; font-size: 56px; }
 `;
 
 const page = async (browser, name, html, { opaque = false } = {}) => {
@@ -77,8 +78,8 @@ await page(
   browser,
   'bezel',
   `<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
-     <defs><filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#2b2138" flood-opacity=".28"/></filter></defs>
-     <path filter="url(#s)" fill-rule="evenodd" fill="#2b2138" d="
+     <defs><filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#030810" flood-opacity=".6"/></filter></defs>
+     <path filter="url(#s)" fill-rule="evenodd" fill="#060d18" stroke="#4b6078" stroke-width="2" d="
        M ${S.x - B + R} ${S.y - B} H ${S.x + S.w + B - R} A ${R} ${R} 0 0 1 ${S.x + S.w + B} ${S.y - B + R}
        V ${S.y + S.h + B - R} A ${R} ${R} 0 0 1 ${S.x + S.w + B - R} ${S.y + S.h + B}
        H ${S.x - B + R} A ${R} ${R} 0 0 1 ${S.x - B} ${S.y + S.h + B - R} V ${S.y - B + R} A ${R} ${R} 0 0 1 ${S.x - B + R} ${S.y - B} Z
@@ -101,9 +102,9 @@ await page(
   browser,
   'title',
   `<div class="card">
-     <div class="brand"><img src="${art('brass-bell.svg')}" alt=""><span>Walk the Plot</span></div>
-     <div class="tag">Walk to move the story.<br>Talk to fix your street.</div>
-     <div class="meta">An audio detective story for your daily walk, in Hindi and Hinglish.<br>Case 1: The Missing Bell</div>
+     <div class="brand">Walk the Plot</div>
+     <div class="line">Walk to move the story.<br>Talk to fix your street.</div>
+     <div class="meta">An audio detective story for your daily walk</div>
    </div>`,
 );
 
@@ -111,24 +112,26 @@ await page(
   browser,
   'end',
   `<div class="card">
-     <div class="brand"><img src="${art('brass-bell.svg')}" alt=""><span>Walk the Plot</span></div>
-     <div class="tag">Walk to move the story.<br>Talk to fix your street.</div>
+     <div class="brand">Walk the Plot</div>
+     <div class="line">Walk to move the story.<br>Talk to fix your street.</div>
      <div class="url">walktheplot.stubdevs.in</div>
-     <div class="chips"><span class="chip">Saaras v4</span><span class="chip">Prism</span><span class="chip">Sarvam 105B</span><span class="chip">Bulbul v4</span></div>
-     <div class="meta">Web and Android · Team stubdevs · Sarvam Year-End Hackathon 2026</div>
+     <div class="meta">Built on Sarvam: Saaras v4, Prism, Sarvam 105B and Bulbul v4<br>Team stubdevs · Sarvam Year-End Hackathon 2026</div>
    </div>`,
 );
 
+const LANGUAGES = ['English', 'हिन्दी', 'தமிழ்', 'বাংলা', 'తెలుగు', 'मराठी', 'ગુજરાતી', 'ಕನ್ನಡ', 'മലയാളം', 'ਪੰਜਾਬੀ', 'ଓଡ଼ିଆ'];
+const CLUES = { Pothole: 'clue-pothole.svg', 'Broken streetlight': 'clue-streetlight.svg' };
 for (const [i, panel] of edit.panels.entries()) {
-  const tara = panel.tara
-    ? `<div class="tara"><img src="${art('tara-curious.svg')}" alt=""><div><div class="who">Inspector Tara</div><div class="says">${esc(panel.tara)}</div><div class="note">English translation · she speaks Hinglish</div></div></div>`
-    : '';
-  const body = panel.body ? `<div class="body">${esc(panel.body)}</div>` : '';
-  await page(
-    browser,
-    `panel-${i}`,
-    `<div class="panel"><div class="kicker">${esc(panel.kicker)}</div><div class="title">${esc(panel.title)}</div>${body}${tara}</div>`,
-  );
+  const parts = [
+    `<div class="kicker">${esc(panel.kicker)}</div>`,
+    `<div class="title">${esc(panel.title)}</div>`,
+    panel.languages ? `<div class="languages">${LANGUAGES.map((l) => `<span>${l}</span>`).join('')}</div>` : '',
+    panel.steps ? `<div class="steps">${panel.steps.map((s) => `<div class="step"><img src="${art(CLUES[s])}" alt="">${esc(s)}</div>`).join('')}</div>` : '',
+    panel.tara ? `<div class="tara"><div class="who">Inspector Tara</div><div class="says">${esc(panel.tara)}</div></div>` : '',
+    panel.body ? `<div class="body">${esc(panel.body)}</div>` : '',
+    panel.tag ? `<div class="tag">${esc(panel.tag)}</div>` : '',
+  ];
+  await page(browser, `panel-${i}`, `<div class="panel">${parts.join('')}</div>`);
 }
 await browser.close();
 await writeFile(path.join(OUT, 'layout.json'), JSON.stringify(LAYOUT));

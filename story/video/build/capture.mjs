@@ -1,142 +1,158 @@
-// Records the live desk demo for the video: JPEG frames from Chrome's screencast, plus a log of every
-// sound the page plays, so Tara's real clips can be laid back in sync.
-//   node story/video/build/capture.mjs [BASE]   → story/video/build/out/capture/
-import { createRequire } from 'node:module';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+// Records the takes for the video (see README.md).
+//   node story/video/build/capture.mjs live      the desk demo on the live site: live Saaras and Prism
+//   node story/video/build/capture.mjs case|report|looks|languages   the app on sample data, from `pnpm preview`
+import { chromium, recordTake } from './record.mjs';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const repo = path.resolve(here, '../../..');
-const { chromium } = createRequire(path.join(repo, 'app/package.json'))('@playwright/test');
+const LIVE = process.env.LIVE_BASE ?? 'https://walktheplot.stubdevs.in';
+const SAMPLE = process.env.SAMPLE_BASE ?? 'http://localhost:4173';
+const seen = { 'wtp.opening': 'seen' };
+const noMotion = (context) => context.addInitScript({ content: 'delete window.DeviceMotionEvent;' });
+const button = (page, name, exact = true) => page.getByRole('button', { name, exact });
+const LANGUAGES = ['en', 'hi', 'ta', 'bn', 'te', 'mr', 'gu', 'kn', 'ml', 'pa', 'od'];
 
-const BASE = process.argv[2] ?? 'https://walktheplot.stubdevs.in';
-const OUT = path.join(here, 'out/capture');
-const VIEWPORT = { width: 430, height: 932 };
-const SCALE = 2.5; // frames at 1075 x 2330
+const takes = {
+  /** Never use sample data here: the point is that this answer really goes through Sarvam. */
+  live: (browser) =>
+    recordTake(browser, 'live', { base: LIVE, setup: noMotion }, async ({ page, mark, begin }) => {
+      await page.goto(`${LIVE}/?lang=en`);
+      await button(page, 'Take the case').waitFor();
+      await begin();
+      await page.waitForTimeout(9000);
+      mark('take-case');
+      await button(page, 'Take the case').click();
+      await button(page, 'Try at your desk').waitFor({ timeout: 20_000 });
+      mark('welcome');
+      await page.waitForTimeout(4000);
+      mark('desk');
+      await button(page, 'Try at your desk').click();
+      await button(page, 'Start walking').waitFor();
+      await page.waitForTimeout(1500);
+      mark('start');
+      await button(page, 'Start walking').click();
+      await page.waitForTimeout(1200);
+      mark('walk');
+      await button(page, 'Walk').click();
+      await page.getByRole('region', { name: 'One sentence, two results' }).waitFor({ timeout: 90_000 });
+      mark('comparison');
+      await page.getByRole('heading', { name: 'The Missing Bell' }).waitFor({ timeout: 120_000 });
+      mark('solved');
+      await page.waitForTimeout(6000);
+      mark('to-review');
+      await button(page, 'Review report drafts').click();
+      await page.getByRole('heading', { name: 'Review your drafts' }).waitFor();
+      mark('review');
+      await page.waitForTimeout(4000);
+    }),
 
-await rm(OUT, { recursive: true, force: true });
-await mkdir(path.join(OUT, 'frames'), { recursive: true });
-await mkdir(path.join(OUT, 'sounds'), { recursive: true });
+  /** The full Case 1. The sample API starts a short silent pack, so its reply is changed to name the real one. */
+  case: (browser) =>
+    recordTake(browser, 'case', { base: SAMPLE, storage: seen, setup: async (context) => {
+      await noMotion(context);
+      await context.addInitScript(() => {
+        const real = window.fetch;
+        window.fetch = async (input, init) => {
+          const res = await real(input, init);
+          if (init?.method !== 'POST' || !/\/walks$/.test(input instanceof Request ? input.url : String(input))) return res;
+          const walk = { ...(await res.json()), packId: 'gayab-ghanti-en', packVersion: 1, packUrl: '/packs/gayab-ghanti-en/v1/pack.json', language: 'en-IN' };
+          return new Response(JSON.stringify(walk), { status: res.status, headers: { 'Content-Type': 'application/json' } });
+        };
+      });
+    } }, async ({ page, mark, begin }) => {
+      await page.goto(`${SAMPLE}/?lang=en`);
+      await button(page, 'Start walking').click();
+      for (const name of ['Allow motion', 'Allow microphone', 'Allow location']) await button(page, name).click();
+      await button(page, 'Continue without access').click();
+      await page.getByRole('checkbox').check();
+      await button(page, 'Start the case').click();
+      await button(page, 'Start walking').click();
+      await button(page, 'Walk').click();
+      const suspects = page.locator('[data-suspect]');
+      for (const answer of ['POTHOLE', 'GARBAGE', 'STREETLIGHT']) {
+        const choice = page.locator(`[data-clue-choice="${answer}"]`);
+        await choice.waitFor({ timeout: 120_000 });
+        if (answer === 'STREETLIGHT') {
+          await begin();
+          await page.waitForTimeout(1500);
+        }
+        mark(`answer-${answer}`);
+        await choice.click();
+        await choice.waitFor({ state: 'hidden' });
+      }
+      await suspects.first().waitFor({ timeout: 120_000 });
+      mark('accusation');
+      await page.waitForTimeout(6500);
+      mark('accuse');
+      await suspects.nth(1).click();
+      await page.waitForTimeout(8000);
+    }),
 
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: SCALE });
-await context.addInitScript(() => {
-  const blobs = new Map();
-  const log = [];
-  const ids = new WeakMap();
-  let nextId = 1;
-  const id = (el) => (ids.has(el) ? ids.get(el) : (ids.set(el, nextId++), ids.get(el)));
-  window.__sounds = { log, blobs };
-  const make = URL.createObjectURL.bind(URL);
-  URL.createObjectURL = (obj) => {
-    const url = make(obj);
-    if (obj instanceof Blob) blobs.set(url, obj);
-    return url;
-  };
-  const play = HTMLMediaElement.prototype.play;
-  HTMLMediaElement.prototype.play = function (...args) {
-    const src = this.src || this.currentSrc; // currentSrc still names the previous clip until loading starts
-    if (src && !src.startsWith('data:')) log.push({ t: Date.now(), type: 'play', el: id(this), src, at: this.currentTime });
-    return play.apply(this, args);
-  };
-  const pause = HTMLMediaElement.prototype.pause;
-  HTMLMediaElement.prototype.pause = function (...args) {
-    log.push({ t: Date.now(), type: 'pause', el: id(this) });
-    return pause.apply(this, args);
-  };
-  document.addEventListener('ended', (e) => log.push({ t: Date.now(), type: 'ended', el: id(e.target) }), true);
-  const start = OscillatorNode.prototype.start;
-  OscillatorNode.prototype.start = function (...args) {
-    log.push({ t: Date.now(), type: 'chime' });
-    return start.apply(this, args);
-  };
-});
+  report: (browser) =>
+    recordTake(browser, 'report', { base: SAMPLE, storage: seen, setup: noMotion }, async ({ page, mark, begin }) => {
+      await page.goto(`${SAMPLE}/demo?lang=en`);
+      await button(page, 'Start walking').waitFor();
+      await button(page, 'End').click();
+      await button(page, 'End and review').click();
+      await page.getByRole('heading', { name: 'Pothole draft' }).waitFor();
+      await page.waitForTimeout(800);
+      await begin();
+      await page.waitForTimeout(2500);
+      mark('confirm');
+      await button(page, 'Confirm report').first().click();
+      await page.waitForTimeout(1800);
+      mark('draft');
+      await button(page, 'Draft complaint').click();
+      await page.waitForTimeout(1500);
+      mark('write');
+      await button(page, 'Write complaint').click();
+      await page.getByRole('textbox').waitFor();
+      mark('complaint');
+      await page.waitForTimeout(5000);
+      await page.goto(`${SAMPLE}/map`);
+      await page.getByRole('heading', { name: /^Issue: / }).first().waitFor();
+      await page.waitForTimeout(2500);
+      mark('map');
+      await page.waitForTimeout(5000);
+    }),
 
-const page = await context.newPage();
-const marks = [];
-const mark = (name) => {
-  marks.push({ t: Date.now(), name });
-  console.log(`${((Date.now() - t0) / 1000).toFixed(1)}s ${name}`);
+  looks: (browser) =>
+    recordTake(browser, 'looks', { base: SAMPLE, storage: seen, setup: noMotion }, async ({ page, mark, begin }) => {
+      // Each look is loaded fresh: the street is painted for the look it starts with.
+      await page.goto(`${SAMPLE}/?lang=en`);
+      await button(page, 'Start walking').waitFor();
+      await begin();
+      for (const look of ['morning', 'comic', 'predawn', 'dusk']) {
+        await page.evaluate((value) => localStorage.setItem('wtp.theme', value), look);
+        await page.goto(`${SAMPLE}/?lang=en`);
+        await button(page, 'Start walking').waitFor();
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(1200);
+        mark(`look-${look}`);
+        await page.waitForTimeout(1300);
+      }
+    }),
+
+  languages: (browser) =>
+    recordTake(browser, 'languages', { base: SAMPLE, storage: seen, setup: noMotion }, async ({ page, mark, begin }) => {
+      await page.goto(`${SAMPLE}/?lang=en`);
+      await button(page, 'Start walking').waitFor();
+      await page.waitForTimeout(500);
+      await begin();
+      for (const lang of LANGUAGES.slice(1)) {
+        await page.goto(`${SAMPLE}/?lang=${lang}`);
+        await page.locator(`html[lang^="${lang === 'od' ? 'or' : lang}-"]`).waitFor({ state: 'attached' });
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(1200);
+        mark(`lang-${lang}`);
+        await page.waitForTimeout(700);
+      }
+    }),
 };
-const cdp = await context.newCDPSession(page);
-const frames = [];
-let n = 0;
-cdp.on('Page.screencastFrame', async ({ data, metadata, sessionId }) => {
-  const file = `f${String(n++).padStart(5, '0')}.jpg`;
-  frames.push({ file, t: Math.round(metadata.timestamp * 1000) });
-  await writeFile(path.join(OUT, 'frames', file), Buffer.from(data, 'base64'));
-  await cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => undefined);
-});
 
-const t0 = Date.now();
-await page.goto(`${BASE}/`);
-await page.getByRole('button', { name: 'Try at your desk' }).waitFor();
-await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, everyNthFrame: 1 });
-mark('welcome');
-await page.waitForTimeout(3500);
-
-mark('try-desk');
-await page.getByRole('button', { name: 'Try at your desk' }).click();
-const cont = page.getByRole('button', { name: /Continue · Hinglish/ });
-if (await cont.waitFor({ timeout: 4000 }).then(() => true, () => false)) {
-  await page.waitForTimeout(2500);
-  mark('continue-hinglish');
-  await cont.click();
+const names = process.argv.slice(2);
+if (names.length === 0 || names.some((n) => !takes[n])) throw new Error(`choose from: ${Object.keys(takes).join(', ')}`);
+const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+try {
+  for (const name of names) await takes[name](browser);
+} finally {
+  await browser.close();
 }
-await page.getByRole('button', { name: 'Start walking' }).waitFor();
-await page.waitForTimeout(2000);
-mark('start');
-await page.getByRole('button', { name: 'Start walking' }).click();
-await page.waitForTimeout(1500);
-mark('walk');
-await page.getByRole('button', { name: 'Walk', exact: true }).click();
-const STOP_AT = Number(process.env.STOP_AT ?? 0); // seconds after Walk; 0 = never stop
-const STOP_FOR = Number(process.env.STOP_FOR ?? 0);
-if (STOP_AT > 0) {
-  await page.waitForTimeout(STOP_AT * 1000);
-  mark('stop');
-  await page.getByRole('button', { name: 'Stop', exact: true }).click();
-  await page.waitForTimeout(STOP_FOR * 1000);
-  mark('walk-again');
-  await page.getByRole('button', { name: 'Walk', exact: true }).click();
-}
-
-const comparison = page.getByRole('region', { name: 'One sentence, two results' });
-await comparison.waitFor({ timeout: 90_000 });
-mark('comparison');
-await page.getByRole('heading', { name: 'The bell mystery is solved' }).waitFor({ timeout: 120_000 });
-mark('solved');
-await page.waitForTimeout(6000);
-await page.getByRole('button', { name: 'Review report drafts' }).click();
-await page.getByRole('heading', { name: 'Review your drafts' }).waitFor();
-mark('review');
-await page.waitForTimeout(4000);
-await page.mouse.wheel(0, 500);
-await page.waitForTimeout(3000);
-mark('end');
-await page.waitForTimeout(500);
-await cdp.send('Page.stopScreencast');
-
-const { log, blobUrls } = await page.evaluate(() => ({ log: window.__sounds.log, blobUrls: [...window.__sounds.blobs.keys()] }));
-const sources = {};
-for (const url of new Set(log.filter((e) => e.type === 'play').map((e) => e.src))) {
-  let bytes;
-  if (blobUrls.includes(url)) {
-    const b64 = await page.evaluate(async (u) => {
-      const buf = new Uint8Array(await window.__sounds.blobs.get(u).arrayBuffer());
-      let s = '';
-      for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
-      return btoa(s);
-    }, url);
-    bytes = Buffer.from(b64, 'base64');
-  } else {
-    bytes = Buffer.from(await (await context.request.get(url)).body());
-  }
-  const file = `s${Object.keys(sources).length + 1}.${bytes.subarray(0, 4).toString() === 'RIFF' ? 'wav' : 'mp3'}`;
-  await writeFile(path.join(OUT, 'sounds', file), bytes);
-  sources[url] = file;
-}
-await writeFile(path.join(OUT, 'timeline.json'), JSON.stringify({ t0, marks, frames, log, sources }, null, 1));
-console.log(`frames ${frames.length}, sounds ${Object.keys(sources).length}, plays ${log.filter((e) => e.type === 'play').length}`);
-await browser.close();
