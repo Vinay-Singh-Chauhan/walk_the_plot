@@ -1,6 +1,6 @@
 // Records the takes for the video (see README.md).
-//   node story/video/build/capture.mjs live      the desk demo on the live site: live Saaras and Prism
-//   node story/video/build/capture.mjs case|report|looks|languages   the app on sample data, from `pnpm preview`
+//   node story/video/build/capture.mjs live|stopgo   the desk demo on the live site: live Saaras and Prism
+//   node story/video/build/capture.mjs case|cases|report|looks|languages   the app on sample data, from `pnpm preview`
 import { chromium, recordTake } from './record.mjs';
 
 const LIVE = process.env.LIVE_BASE ?? 'https://walktheplot.stubdevs.in';
@@ -84,6 +84,42 @@ const takes = {
       mark('accuse');
       await suspects.nth(1).click();
       await page.waitForTimeout(8000);
+    }),
+
+  /** The live desk demo, stopped in the middle of Tara's first line: the story really waits. */
+  stopgo: (browser) =>
+    recordTake(browser, 'stopgo', { base: LIVE, storage: seen, setup: noMotion }, async ({ page, mark, begin }) => {
+      await page.goto(`${LIVE}/demo?lang=en`);
+      await button(page, 'Start walking').click();
+      await page.waitForTimeout(600);
+      await begin();
+      mark('walk');
+      await button(page, 'Walk').click();
+      await page.waitForTimeout(5200);
+      mark('stop');
+      await button(page, 'Stop').click();
+      await page.waitForTimeout(6500);
+      mark('walk-again');
+      await button(page, 'Walk').click();
+      await page.waitForTimeout(7000);
+    }),
+
+  /** The case list as cases are solved. */
+  cases: (browser) =>
+    recordTake(browser, 'cases', { base: SAMPLE, storage: seen, setup: noMotion }, async ({ page, mark, begin }) => {
+      const order = ['gayab-ghanti', 'ulti-ghadi', 'sookha-fawwara', 'laal-chhatri'];
+      await page.goto(`${SAMPLE}/?lang=en`);
+      await button(page, 'Start walking').waitFor();
+      await begin();
+      for (let solved = 0; solved <= order.length; solved++) {
+        await page.evaluate((ids) => localStorage.setItem('wtp.cases', JSON.stringify(ids)), order.slice(0, solved));
+        await page.goto(`${SAMPLE}/?lang=en`);
+        await page.getByRole('button', { name: /^Case \d of 5/ }).click();
+        await page.locator('[data-case="aakhri-chiraag"]').waitFor();
+        await page.waitForTimeout(1200);
+        mark(`solved-${solved}`);
+        await page.waitForTimeout(1000);
+      }
     }),
 
   report: (browser) =>

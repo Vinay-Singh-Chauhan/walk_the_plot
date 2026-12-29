@@ -1,71 +1,87 @@
 1
-00:00:00,000 --> 00:00:05,700
+00:00:01,410 --> 00:00:05,300
 TARA: Did you hear that? That was the bell's last sound.
 
 2
-00:00:06,100 --> 00:00:14,407
-We walk past the same broken things every day. Potholes. Garbage. Dark streetlights. Almost nobody reports them.
+00:00:05,900 --> 00:00:12,300
+Meet your new gym! No weights. No mirrors. Just a missing bell, and your own two feet!
 
 3
-00:00:14,800 --> 00:00:23,656
-Walk the Plot is a detective story powered by your feet. Inspector Tara asks what you see, and you answer aloud.
+00:00:13,800 --> 00:00:18,300
+Here's the trick. Keep walking, and the story plays. Stop, and it stops too!
 
 4
-00:00:24,000 --> 00:00:33,400
-TARA: Hello, assistant. I am Inspector Tara. The community hall's brass bell is missing. Come, let us look for clues from your desk.
+00:00:18,400 --> 00:00:24,280
+TARA: Hello, assistant. I am Inspector Tara. The community hall's brass bell is missing.
 
 5
-00:00:33,400 --> 00:00:37,400
-TARA: The thief ran with a cart. How is the road ahead?
+00:00:25,100 --> 00:00:27,800
+See? No steps, no story!
 
 6
-00:00:37,400 --> 00:00:42,600
-WALKER (recorded sample): There's a big pothole here, and the streetlight is off too.
+00:00:28,300 --> 00:00:31,600
+TARA: Come, let us look for clues from your desk.
 
 7
-00:00:42,600 --> 00:00:50,000
-TARA: A pothole! The cart must have got stuck here. Look at the wheel marks. This case is not straight.
+00:00:31,900 --> 00:00:36,900
+Solve one case, and the next one unlocks. So tomorrow morning, you'll actually want to get up!
 
 8
-00:00:50,100 --> 00:00:57,205
-One sentence, two results. The case moves forward, and the street gets two report drafts.
+00:00:38,400 --> 00:00:43,100
+And here's your second superpower. Tara asks what you see. You just talk!
 
 9
-00:00:57,400 --> 00:01:02,700
-TARA: One second, assistant. Before we look at the receipt, I want your hunch. Who did it?
+00:00:43,200 --> 00:00:46,900
+TARA: The thief ran with a cart. How is the road ahead?
 
 10
-00:01:02,700 --> 00:01:09,400
-TARA: Bhatia ji? Being annoyed is not the same as stealing. Noted. Let us see the evidence.
+00:00:47,400 --> 00:00:51,100
+WALKER (recorded sample): There's a big pothole here, and the streetlight is off too.
 
 11
-00:01:09,400 --> 00:01:20,250
-TARA: Here is the real twist. Nobody stole the bell. Ramu Kaka took it to be repaired. It had been broken for months. Things don't break in a day. We stop looking.
+00:00:52,270 --> 00:00:59,500
+TARA: A pothole! The cart must have got stuck here. Look at the wheel marks. This case is not straight.
 
 12
-00:01:23,250 --> 00:01:31,322
-Nothing is public until you confirm it. Then Sarvam drafts your complaint, and the report joins a public map.
+00:00:59,700 --> 00:01:04,200
+One sentence! Tara gets her clue, and your street gets two reports.
 
 13
-00:01:33,550 --> 00:01:36,450
-TARA, in Hindi: Hello, assistant. I am Inspector Tara.
+00:01:05,000 --> 00:01:08,500
+Check it, send it, and give that pothole a very bad day!
 
 14
-00:01:36,450 --> 00:01:39,200
-TARA, in Tamil: Hello, assistant. I am Inspector Tara.
+00:01:12,600 --> 00:01:19,100
+Your turn, detective! Who stole the bell? Three! Two! One!
 
 15
-00:01:39,200 --> 00:01:42,080
-TARA, in Bengali: Hello, assistant. I am Inspector Tara.
+00:01:19,400 --> 00:01:24,900
+TARA: Here is the real twist. Nobody stole the bell. Ramu Kaka took it to be repaired.
 
 16
-00:01:42,100 --> 00:01:44,900
-TARA, in Telugu: Hello, assistant. I am Inspector Tara.
+00:01:24,900 --> 00:01:30,000
+TARA: It had been broken for months. Things don't break in a day. We stop looking.
 
 17
-00:01:45,100 --> 00:01:51,892
-Eleven languages. Five cases. Four looks. On the web, and on Android.
+00:01:32,200 --> 00:01:35,500
+And she tells her stories in eleven languages!
 
 18
-00:01:52,500 --> 00:01:57,594
-Walk the Plot. Walk to move the story. Talk to fix your street.
+00:01:35,600 --> 00:01:38,500
+TARA, in Hindi: Hello, assistant. I am Inspector Tara.
+
+19
+00:01:38,500 --> 00:01:41,200
+TARA, in Tamil: Hello, assistant. I am Inspector Tara.
+
+20
+00:01:41,250 --> 00:01:44,100
+TARA, in Bengali: Hello, assistant. I am Inspector Tara.
+
+21
+00:01:44,150 --> 00:01:47,000
+TARA, in Telugu: Hello, assistant. I am Inspector Tara.
+
+22
+00:01:51,200 --> 00:01:55,400
+Walk the Plot! Get up, get walking, and get talking. Chalo!

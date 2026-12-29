@@ -7,7 +7,7 @@ Ready to paste into the Sarvam submission form (W6). Submit by **29 Dec, 20:00 I
 | Project | Walk the Plot |
 | Team | stubdevs |
 | Members | Vineet Singh Chauhan, Vinay Singh Chauhan |
-| Track | **TODO:** confirm the exact name on Discord. We planned to enter a fitness track |
+| Track | Hit the Gym |
 | Live link | https://walktheplot.stubdevs.in |
 | Desk demo | https://walktheplot.stubdevs.in/demo |
 | Code | https://github.com/Vinay-Singh-Chauhan/walk_the_plot |
@@ -17,6 +17,13 @@ Ready to paste into the Sarvam submission form (W6). Submit by **29 Dec, 20:00 I
 ## One line
 
 Walk to move the story. Talk to fix your street.
+
+## Why Hit the Gym
+
+The gym is your own street, and the habit is a story. Two things get you out of the door:
+
+1. **Walk to hear the story.** It plays only while you walk and pauses when you stop. Solving a case unlocks the next of five, so there is a reason to get up tomorrow.
+2. **Talk to fix your street.** Say what you see, and the same sentence that gives Tara a clue drafts a report about a pothole, garbage or a broken streetlight.
 
 ## Short description
 

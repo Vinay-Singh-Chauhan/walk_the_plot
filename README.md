@@ -255,4 +255,4 @@ Team **stubdevs**:
 - Vineet Singh Chauhan
 - Vinay Singh Chauhan
 
-**TODO (person):** add the hackathon track once it is confirmed on Discord.
+Hackathon track: **Hit the Gym**.

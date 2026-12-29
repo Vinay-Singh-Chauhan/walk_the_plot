@@ -1,0 +1,18 @@
+{
+  "speaker": "sunny_en_social",
+  "language": "en-IN",
+  "temperature": 0.9,
+  "pace": 1.05,
+  "lines": {
+    "gym": "Meet your new gym! No weights. No mirrors. Just a missing bell, and your own two feet!",
+    "trick": "Here's the trick. Keep walking, and the story plays. Stop, and it stops too!",
+    "nosteps": "See? No steps, no story!",
+    "unlock": "Solve one case, and the next one unlocks. So tomorrow morning, you'll actually want to get up!",
+    "talk": "And here's your second superpower. Tara asks what you see. You just talk!",
+    "two": "One sentence! Tara gets her clue, and your street gets two reports.",
+    "send": "Check it, send it, and give that pothole a very bad day!",
+    "quiz": "Your turn, detective! Who stole the bell? Three! Two! One!",
+    "languages": "And she tells her stories in eleven languages!",
+    "end": "Walk the Plot! Get up, get walking, and get talking. Chalo!"
+  }
+}
