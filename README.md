@@ -19,13 +19,13 @@ Built for the [Sarvam Year-End Hackathon 2026](https://www.sarvam.ai/year-end-ha
 
 More: [walk on a laptop](quality/screenshots/U6/dusk-walk-playing-1440.png) · [clue on a laptop](quality/screenshots/U6/dusk-clue-pothole-1440.png) · [share poster](quality/screenshots/S2/poster-pick.png)
 
-### Demo video (88 seconds)
+### Demo video (2 minutes)
 
-[![Desk demo video: the phone shows the case notebook with a pothole clue, and the panel beside it reads "One sentence, two results"](story/video/walk-the-plot-desk-demo.jpg)](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view)
+[![Demo video: a phone showing the Walk the Plot start screen beside the words "Meet your new gym! Your morning walk, your evening walk, a mystery, your own two feet"](story/video/walk-the-plot-demo.jpg)](https://drive.google.com/file/d/1Ps_vbPMFqnaG5tkMiR1wS09_WTmQ-Ots/view)
 
-[Watch the video on Google Drive](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view) · [captions](story/video/walk-the-plot-desk-demo.srt) · [how it was made](story/video/build/README.md)
+[Watch the video on Google Drive](https://drive.google.com/file/d/1Ps_vbPMFqnaG5tkMiR1wS09_WTmQ-Ots/view) · [captions](story/video/walk-the-plot-demo.srt) · [how it was made](story/video/build/README.md)
 
-A screen recording of the live desk demo, with Tara's real audio and an English narrator made with Bulbul. At a desk the Walk switch stands in for your feet and a recorded sample sentence stands in for a voice; the video says so on screen. The sentence goes through live Saaras and Prism. It was recorded on 26 December, before the notebook, the suspects and the other languages were added, and it shows the old design. The street version in the [shot list](story/video/shot-list.md) has not been filmed yet.
+An animated cut of screen recordings for the **Hit the Gym** track, with Tara's real audio and an English narrator made with Bulbul. The opening, the walking, and the question and answer were recorded on the live site on 29 December. At a desk the Walk switch stands in for your feet and a recorded Bulbul sentence stands in for a voice; the video says so. That sentence goes through live Saaras and Prism. The complaint and the map use sample data and are marked that way. The street version in the [shot list](story/video/shot-list.md) has not been filmed yet.
 
 ## Try it
 
@@ -35,7 +35,7 @@ A screen recording of the live desk demo, with Tara's real audio and an English 
 | Desk demo | <https://walktheplot.stubdevs.in/demo>. No permissions or sign-up, about a minute. It plays in the chosen language |
 | Android app | [Signed APK](https://walktheplot.stubdevs.in/download), always the build the site runs. Allow your browser to install unknown apps when Android asks. Not yet tested on a street walk |
 | Google Play closed test | Follow the three steps on the [download page](https://walktheplot.stubdevs.in/download): join the [tester group](https://groups.google.com/g/walktheplot/about), become a tester, then install from Google Play. Use the same Google account each time |
-| Demo video | [88-second desk demo](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view) (see [above](#demo-video-88-seconds)) |
+| Demo video | [Two-minute demo](https://drive.google.com/file/d/1Ps_vbPMFqnaG5tkMiR1wS09_WTmQ-Ots/view) (see [above](#demo-video-2-minutes)) |
 | On your machine, no Sarvam key | [Run it locally](#run-it-locally), then open <http://localhost:8090> |
 
 At a desk, choose **Try at your desk**. A Walk/Stop switch stands in for your feet, a sample street stands in for your location, and there is one question. It needs no permissions and no sign-up.
