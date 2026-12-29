@@ -49,10 +49,9 @@ Trivy will fail until finding 1 in `quality/security/scans-2026-12-26.md` (web i
 is fixed or added to a `.trivyignore` with a reason. Semgrep fails only on ERROR severity; the one
 WARNING (exported launcher activity) is accepted.
 
-## 2. AI-attribution check (already a script)
+## 2. AI-attribution check: removed on 29 December
 
-`.github/scripts/check-attribution.sh` exists; make sure the workflow runs it on PR titles,
-bodies and every commit message in the push.
+Only the local `commit-msg` hook checks for these lines now.
 
 ## 3. Deploy job: extra `.env.prod` lines (A2)
 

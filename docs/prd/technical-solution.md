@@ -797,7 +797,7 @@ Each agent takes one card, works in its own Git worktree and changes only that c
 - No `Co-Authored-By` lines for AI tools, and no AI tool links, badges or signatures.
 - No AI tool names in branch names, such as `claude/` or `copilot/`. Use the card ID: `b2-submit-answer`.
 - Commit with the responsible teammate’s own Git name and email. That person reviews the change and answers for it.
-- Turn off automatic attribution in each tool before the first commit. K1 adds a CI check that rejects these lines.
+- Turn off automatic attribution in each tool before the first commit. The `commit-msg` hook rejects these lines.
 
 Naming Sarvam as part of the product is fine and required in the README. If the hackathon asks how we used AI tools, we answer truthfully.
 

@@ -55,7 +55,7 @@ git push origin HEAD:main
 
 - No "Generated with", "Written by AI", 🤖, AI tool links, badges or signatures in code, comments, commit messages, branch names or docs.
 - No `Co-Authored-By:` lines for AI tools.
-- Run `scripts/install-hooks.sh` once per clone. The `commit-msg` hook rejects these lines, and CI checks again.
+- Run `scripts/install-hooks.sh` once per clone. The `commit-msg` hook rejects these lines.
 - Naming **Sarvam** products as part of the product is required. That is not attribution.
 
 ## 7. Secrets and privacy
