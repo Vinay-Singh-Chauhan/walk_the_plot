@@ -25,8 +25,8 @@ const icon = (body, size = 96, view = 48) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 ${view} ${view}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 const SHOE = '<path d="M14 6c5 0 8 5 8 11 0 4-1 6-1 9h-13c0-3-2-5-2-9C6 11 9 6 14 6Z M8 31h13c1 6-1 11-6 11s-8-5-7-11Z" fill="currentColor" stroke="none"/>';
 const ICONS = {
-  weights: icon('<path d="M6 18v12M12 13v22M36 13v22M42 18v12M12 24h24"/>'),
-  mirror: icon('<ellipse cx="24" cy="19" rx="12" ry="15"/><path d="M24 34v10M16 44h16M19 15l5-5"/>'),
+  morning: icon('<circle cx="24" cy="26" r="9" fill="currentColor"/><path d="M24 6v6M6 26h5M37 26h5M11 13l4 4M37 13l-4 4M6 40h36"/>'),
+  evening: icon('<path d="M33 29A14 14 0 0 1 19 9a14 14 0 1 0 14 20Z" fill="currentColor"/><path d="M34 9v8M30 13h8M6 44h36"/>'),
   bell: icon('<path d="M12 34c3-3 3-7 3-13a9 9 0 0 1 18 0c0 6 0 10 3 13H12ZM21 40a3 3 0 0 0 6 0M24 8v4"/>'),
   feet: icon(`<g transform="translate(-3 3) rotate(-8 14 24)">${SHOE}</g><g transform="translate(20 -3) rotate(8 14 24)">${SHOE}</g>`),
 };
@@ -42,7 +42,7 @@ window.paintGlow = () => {
 const phone = document.getElementById('phone');
 // [second, x of the centre, scale, tilt]
 const POSES = [
-  [0, 960, 1.0, 0], [5.0, 960, 1.0, 0], [5.8, 440, 0.94, -3], [13.4, 440, 0.94, -3], [14.2, 440, 0.98, 0], [38.0, 440, 0.98, 0],
+  [0, 960, 1.0, 0], [5.0, 960, 1.0, 0], [5.8, 440, 0.94, -3], [13.6, 440, 0.94, -3], [14.3, 440, 0.98, 0], [38.0, 440, 0.98, 0],
   [38.8, 1480, 0.98, 2], [42.7, 1480, 0.98, 2], [43.4, 440, 0.98, 0], [72.2, 440, 0.98, 0], [73.0, 1500, 0.98, 2],
   [79.2, 1500, 0.98, 2], [80.0, 440, 0.98, 0], [91.8, 440, 0.98, 0], [92.6, 960, 0.98, 0], [106.8, 960, 0.98, 0],
   [107.4, 440, 0.98, -3], [110.8, 440, 0.98, -3], [111.6, 380, 0.9, -5], [DURATION, 380, 0.9, -5],
@@ -108,12 +108,10 @@ on((t) => (ringing.style.transform = `rotate(${Math.sin(t * 22) * 24 * Math.exp(
 words('Did you hear that?', 'title', 1.45, 5.1, { x: 1290, y: 380, w: 560, times: [1.5, 1.7, 1.9, 2.1] });
 
 // ---------- 2. The new gym ----------
-words('Meet your new gym!', 'title huge', 5.9, 13.4, { x: X, y: 130, times: [5.95, 6.2, 6.4, 6.65] });
-const GYM = [['weights', 'No weights', 7.3, true], ['mirror', 'No mirrors', 8.3, true], ['bell', 'A missing bell', 9.3], ['feet', 'Your own two feet', 10.75]];
-GYM.forEach(([name, label, at, crossed], i) => {
-  const node = block(`<div class="tile">${ICONS[name]}<b>${label}</b>${crossed ? '<svg class="cross" viewBox="0 0 100 100"><path d="M14 14 86 86" pathLength="1"/></svg>' : ''}</div>`, at, 13.4, { x: X + (i % 2) * 490, y: 460 + Math.floor(i / 2) * 230, w: 460, enter: 'pop' });
-  if (crossed) on((t) => (node.querySelector('path[pathLength]').style.strokeDashoffset = 1 - out((t - at - 0.45) / 0.3)));
-});
+words('Meet your new gym!', 'title huge', 5.9, 13.7, { x: X, y: 130, times: [5.95, 6.2, 6.4, 6.65] });
+const GYM = [['morning', 'Your morning walk', 7.85], ['evening', 'Your evening walk', 9.25], ['bell', 'A mystery', 11.4], ['feet', 'Your own two feet', 12.1]];
+GYM.forEach(([name, label, at], i) =>
+  block(`<div class="tile">${ICONS[name]}<b>${label}</b></div>`, at, 13.7, { x: X + (i % 2) * 490, y: 460 + Math.floor(i / 2) * 230, w: 460, enter: 'pop' }));
 
 // ---------- 3. Walk and it plays, stop and it stops ----------
 words('Keep walking. |The story plays.', 'title', 14.5, 24.28, { x: X, y: 190, times: [14.55, 14.8, 15.6, 15.8, 16.0] });

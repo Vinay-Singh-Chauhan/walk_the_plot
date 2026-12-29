@@ -21,8 +21,6 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b162
 .tile { position: relative; display: flex; align-items: center; gap: 26px; padding: 34px 30px; border-radius: 28px; background: #1a2c45; color: #ffc371; font-size: 42px; }
 .tile b { color: #f6efe4; line-height: 1.1; }
 .tile svg { flex: none; }
-.cross { position: absolute; left: 24px; top: 28px; width: 108px; height: 108px; }
-.cross path { fill: none; stroke: #ff9478; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1; }
 .bars { display: flex; align-items: center; gap: 12px; height: 160px; }
 .bars i { width: 14px; border-radius: 7px; background: #ffc371; }
 .bars.small { height: 80px; gap: 9px; }

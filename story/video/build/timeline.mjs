@@ -10,8 +10,9 @@ export const STOP = [24.28, 28.1]; // the walker stops: story, music, footprints
 export const shots = [
   [0, 'live', 0, 1],
   [5.4, 'live', 9.4, 1],
-  [9.0, 'live', 12.9, 0],
-  [13.6, 'live', 13.2, 1],
+  [7.85, 'looks', 'look-morning', 0],
+  [9.25, 'looks', 'look-dusk', 0],
+  [13.7, 'live', 13.2, 1],
   [16.2, 'live', 15.8, 0],
   [19.0, 'stopgo', 0, 1],
   [28.1, 'stopgo', 11.78, 1],
@@ -85,7 +86,7 @@ export const sounds = [
 
 export const captions = [
   [1.41, 5.3, "TARA: Did you hear that? That was the bell's last sound."],
-  [5.9, 12.3, 'Meet your new gym! No weights. No mirrors. Just a missing bell, and your own two feet!'],
+  [5.9, 13.6, 'Meet your new gym! Your morning walk! Your evening walk! All you need is a mystery, and your own two feet!'],
   [13.8, 18.3, "Here's the trick. Keep walking, and the story plays. Stop, and it stops too!"],
   [18.4, 24.28, "TARA: Hello, assistant. I am Inspector Tara. The community hall's brass bell is missing."],
   [25.1, 27.8, 'See? No steps, no story!'],
