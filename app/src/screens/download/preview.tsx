@@ -7,7 +7,7 @@ import '../../ui/fonts.css';
 import { createTranslator, loadLocale } from '../../i18n';
 import { DownloadScreen } from './DownloadScreen';
 import type { Platform } from './downloadModel';
-import { TesterSignup } from './TesterSignup';
+import { TesterSteps } from './TesterSteps';
 
 const params = new URLSearchParams(window.location.search);
 const state = params.get('state') ?? 'ready';
@@ -45,7 +45,7 @@ if (root) {
         apkUrl="https://walk.example.org/download/walk-the-plot.apk"
         platform={platform}
         fetchImpl={fakeFetch}
-        testerSignup={<TesterSignup t={createTranslator(lang)} signUp={async () => undefined} />}
+        testerSteps={<TesterSteps t={createTranslator(lang)} />}
       />
     </StrictMode>,
   );

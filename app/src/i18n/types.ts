@@ -426,18 +426,14 @@ export interface MessageCatalog {
   readonly testers: {
     readonly heading: string;
     readonly body: string;
-    readonly emailLabel: string;
-    readonly emailHint: string;
+    readonly joinStep: string;
+    readonly joinLink: string;
+    readonly testStep: string;
+    readonly testLink: string;
+    readonly installStep: string;
+    readonly installLink: string;
     readonly note: string;
     readonly privacyLink: string;
-    readonly submit: string;
-    readonly sending: string;
-    readonly invalid: string;
-    readonly tooMany: string;
-    readonly failed: string;
-    readonly doneTitle: string;
-    readonly doneBody: string;
-    readonly doneLink: string;
   };
   readonly errors: {
     readonly generic: string;

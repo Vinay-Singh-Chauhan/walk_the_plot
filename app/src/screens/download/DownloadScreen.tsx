@@ -23,7 +23,7 @@ export interface DownloadScreenProps {
   /** Where "Play in the browser" goes. */
   readonly webAppHref?: string;
   /** The sign-up form for the closed test on Google Play. */
-  readonly testerSignup?: ReactNode;
+  readonly testerSteps?: ReactNode;
 }
 
 function useApkStatus(apkUrl: string, fetchImpl: DownloadScreenProps['fetchImpl']) {
@@ -78,7 +78,7 @@ function useQrDataUri(value: string, enabled: boolean): string | undefined {
   return enabled ? uri : undefined;
 }
 
-export function DownloadScreen({ apkUrl, platform, fetchImpl, webAppHref = '/', testerSignup }: DownloadScreenProps) {
+export function DownloadScreen({ apkUrl, platform, fetchImpl, webAppHref = '/', testerSteps }: DownloadScreenProps) {
   const url = useMemo(
     () => apkUrl ?? resolveApkUrl(import.meta.env.VITE_APK_URL as string | undefined, window.location.origin),
     [apkUrl],
@@ -197,7 +197,7 @@ export function DownloadScreen({ apkUrl, platform, fetchImpl, webAppHref = '/', 
         )}
       </aside>
 
-      {testerSignup}
+      {testerSteps}
 
       <section className="dl__steps" aria-labelledby="dl-steps-title">
         <h2 id="dl-steps-title" className="dl__steps-title">

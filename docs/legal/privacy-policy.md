@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Walk the Plot** (website https://walktheplot.stubdevs.in and Android app `in.stubdevs.wtp`)
-Effective date: 28 December 2026
+Effective date: 29 December 2026
 
 Walk the Plot is run by team **stubdevs** (Vineet Singh Chauhan and Vinay Singh Chauhan), India. In this policy, "we" means the team.
 Contact: stubdevs@gmail.com
@@ -24,7 +24,7 @@ Contact: stubdevs@gmail.com
 | **Location when you answer**, with its accuracy | To place the report. You can move the pin or walk without location | With the report. See the next row |
 | **Reports:** problem type, location, date and any note you add | To show you drafts, write the complaint letter and show confirmed reports on the map | Unconfirmed drafts: about 24 hours. Confirmed reports: until they are removed |
 | **Walk details:** language, case, steps, active time and which clue each answer led to | To run the walk and show your summary | Unfinished walks: about 24 hours. Finished walks: until removed. They hold no name or contact details |
-| **Your email**, only if you sign up to test the Android app | To add you to our tester list on Google Play | Deleted from our database after 90 days. It stays on the Google Play list, and in the copy emailed to our team, until the test ends or you ask us to remove it |
+| **Your email**, only if you join our tester group on Google Groups to test the Android app | To let you into the closed test on Google Play | It stays in the group, where only our team can see the members, until you leave it, the test ends or you ask us to remove it. If you gave us your email in our earlier sign-up form, we delete it from our database after 90 days; it stays on the Google Play list, and in the copy emailed to our team, until the test ends or you ask us to remove it |
 | **The map area you view** | To load the reports there. If you allowed location, the map opens near you | Not saved in our database. It can appear in server logs |
 | **IP address and basic request details** | To run the website, limit misuse and fix faults | In server logs, for as long as needed for these purposes |
 
@@ -55,7 +55,7 @@ A confirmed report shows its problem type, status, date and a location rounded t
 
 - **Sarvam AI** processes your spoken answer, its text, and the facts of a report you confirm (type, rounded location, date and your note) to write the complaint letter. Sarvam keeps data under its own terms and our account's retention setting, so it may keep it longer than we do. See https://www.sarvam.ai.
 - **OpenStreetMap** supplies the map images. It receives your IP address and can tell which area you are viewing.
-- **Google** receives your email if you sign up to test, because we add it to our tester list in Google Play and our team's mailbox is on Gmail.
+- **Google** runs the tester group and the closed test, so it knows which Google account joined. If you used our earlier sign-up form, your email is also in our team's Gmail mailbox and our tester list in Google Play.
 - **Our hosting provider** runs the server that holds the data above.
 - **Authorities**, only if the law requires it.
 

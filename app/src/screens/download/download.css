@@ -128,7 +128,7 @@
   font-size: var(--wtp-text-base);
 }
 
-/* Sign-up for the closed test on Google Play. */
+/* How to join the closed test on Google Play. */
 .dl__testers {
   grid-area: testers;
   box-sizing: border-box;
@@ -157,41 +157,28 @@
   text-underline-offset: 3px;
 }
 
-.dl__testers label {
-  display: block;
-  margin-top: var(--wtp-space-4);
-  font-weight: var(--wtp-weight-semibold);
-}
-
-.dl__testers input {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: var(--wtp-touch-min);
-  margin-top: var(--wtp-space-2);
-  padding: var(--wtp-space-3) var(--wtp-space-4);
-  border: 1px solid var(--wtp-text-muted);
-  border-radius: var(--wtp-radius-sm);
-  background: var(--wtp-bg);
-  color: var(--wtp-text);
-  font: inherit;
-}
-
-.dl__testers :is(input, a):focus-visible {
+.dl__testers a:focus-visible {
   outline: var(--wtp-focus-width) solid var(--wtp-focus-ring);
   outline-offset: var(--wtp-focus-offset);
 }
 
+.dl__testers .dl__list {
+  margin-top: var(--wtp-space-5);
+}
+
+.dl__testers .dl__list p {
+  margin: 0;
+  padding-top: var(--wtp-space-2);
+  color: var(--wtp-text);
+}
+
 .dl__testers .dl__cta {
-  margin-top: var(--wtp-space-4);
+  margin-top: var(--wtp-space-3);
 }
 
 .dl__testers .dl__testers-small {
+  margin-top: var(--wtp-space-5);
   font-size: var(--wtp-text-sm);
-}
-
-.dl__testers .dl__testers-error {
-  color: var(--wtp-text);
-  font-weight: var(--wtp-weight-semibold);
 }
 
 /* The ticket: a paper clue hanging in the lamp's glow. */

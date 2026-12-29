@@ -34,7 +34,7 @@ A screen recording of the live desk demo, with Tara's real audio and an English 
 | Public link | <https://walktheplot.stubdevs.in>. On a phone, choose **Start walking** |
 | Desk demo | <https://walktheplot.stubdevs.in/demo>. No permissions or sign-up, about a minute. It plays in the chosen language |
 | Android app | [Signed APK](https://walktheplot.stubdevs.in/download), always the build the site runs. Allow your browser to install unknown apps when Android asks. Not yet tested on a street walk |
-| Google Play closed test | Leave the email of your Google account on the [download page](https://walktheplot.stubdevs.in/download). We add testers by hand, so the Play link there works only once you are on the list |
+| Google Play closed test | Follow the three steps on the [download page](https://walktheplot.stubdevs.in/download): join the [tester group](https://groups.google.com/g/walktheplot/about), become a tester, then install from Google Play. Use the same Google account each time |
 | Demo video | [88-second desk demo](https://drive.google.com/file/d/1tfvDqP80fzoS00TBok70L9uxtCNC1XX7/view) (see [above](#demo-video-88-seconds)) |
 | On your machine, no Sarvam key | [Run it locally](#run-it-locally), then open <http://localhost:8090> |
 
@@ -223,7 +223,7 @@ For walkers: [privacy policy](docs/legal/privacy-policy.md) · [terms of use](do
 - **Transcripts:** erased from the database by an hourly job once they are 7 days old. Where nightly backups are on, a backup can hold a transcript for up to 7 more days.
 - **Location:** only the point where you answered, never your route. In review you can move the pin, or delete the report and its location.
 - **Reports:** private until you confirm them. Unconfirmed drafts are deleted after 24 hours. The public map shows the type, date, status and a point rounded to about 11 metres, with no names.
-- **Tester emails:** saved only if you sign up for the Google Play test, and deleted from the database after 90 days. A copy goes to the team mailbox and the Google Play tester list, and stays there until the test ends or you ask us to remove it.
+- **Tester emails:** testers join a Google Group, where only the team can see the members. Emails from the earlier sign-up form are deleted from the database after 90 days; a copy stays in the team mailbox and the Google Play tester list until the test ends or you ask us to remove it.
 - **Logs:** our app writes no recordings, transcripts, locations or keys to its logs. Like any website, the web server's log can record your IP address and the pages you ask for.
 - **Demo reports:** never appear on the public map.
 
@@ -232,7 +232,7 @@ For walkers: [privacy policy](docs/legal/privacy-policy.md) · [terms of use](do
 - Sarvam receives the recording (Saaras), the transcript (Prism, and 105B for the echo line), and the confirmed complaint facts: type, rounded location, date and your note (105B).
 - **How long Sarvam keeps data is a workspace setting.** Its [data retention page](https://docs.sarvam.ai/api/platform/data-retention), read on 26 December 2026, says data is "retained indefinitely" until the workspace owner sets a period. It also says Model APIs support zero retention.
 - **TODO (person):** the workspace owner must choose "No retention" for Model APIs, then record the setting and date here. Until then, assume Sarvam keeps the recordings. The change does not affect data already stored.
-- Google receives your email if you sign up for the closed test.
+- Google knows which account joined the tester group and the closed test.
 - Map images load from OpenStreetMap, which can see which area you view.
 
 **On the street:** watch the traffic, not the screen. Use one earbud or low volume, and walk a familiar route in daylight. This app is not for emergencies. One report means "reported by a walker", not "verified".

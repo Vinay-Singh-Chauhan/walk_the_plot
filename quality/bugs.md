@@ -7,3 +7,4 @@
 | 3 | The complaint letter gave the place only as coordinates | 27 Dec, by the owner | P1 | Fixed: the letter ends with a Google Maps link to the same rounded place, in all 11 languages |
 | 4 | The street drawing and boxed screens looked childish | 27 Dec, by the owner | P1 | Fixed (U6): new lane, type and layout, with Dusk as the default look. Smoothness not yet tried on a phone |
 | 5 | People could not ask to join the closed test on Google Play | 28 Dec, by the owner | P1 | Added: a sign-up form on the download page, in all 11 languages. Emails are read with `ops/testers.sh` and deleted after 90 days |
+| 6 | Testers waited for the team to add each email by hand, because Google Play has no API for email lists | 29 Dec, by the owner | P1 | Changed: the download page now gives three steps (join the Google Group, become a tester, install), in all 11 languages. The sign-up endpoint stays for older APKs |

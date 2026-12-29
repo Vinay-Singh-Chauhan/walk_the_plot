@@ -40,9 +40,7 @@ const MapPage = lazy(() => importMap().then((m) => ({ default: m.MapPage })));
 const DownloadScreen = lazy(() =>
   import('../screens/download/DownloadScreen.tsx').then((m) => ({ default: m.DownloadScreen })),
 );
-const TesterSignup = lazy(() =>
-  import('../screens/download/TesterSignup.tsx').then((m) => ({ default: m.TesterSignup })),
-);
+const TesterSteps = lazy(() => import('../screens/download/TesterSteps.tsx').then((m) => ({ default: m.TesterSteps })));
 const DebugScreen = lazy(() => import('../screens/debug/DebugScreen.tsx').then((m) => ({ default: m.DebugScreen })));
 
 const HOME: Route = { name: 'welcome' };
@@ -258,7 +256,7 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
       case 'map':
         return <MapPage t={t} api={api} storage={storage} online={online} onBack={() => router.back(HOME)} />;
       case 'download':
-        return <DownloadScreen testerSignup={<TesterSignup t={t} signUp={api.signUpTester} />} />;
+        return <DownloadScreen testerSteps={<TesterSteps t={t} />} />;
       case 'debug':
         return <DebugScreen />;
     }
