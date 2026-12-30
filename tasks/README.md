@@ -9,6 +9,7 @@ The cards live in one file per phase. Each card is the single source of truth fo
 | [phase-2-full-story.md](phase-2-full-story.md) | 2 Full story | 27 Dec 09:00 → 21:00 |
 | [phase-3-full-product.md](phase-3-full-product.md) | 3 Full product | 27 Dec 21:00 → 28 Dec 13:00 (freeze) |
 | [phase-4-win-it.md](phase-4-win-it.md) | 4 Win it | 28 Dec 13:00 → 29 Dec 20:00 (submit) |
+| [phase-5-habits.md](phase-5-habits.md) | 5 Habits and accounts | After the hackathon |
 
 ## Status values
 
