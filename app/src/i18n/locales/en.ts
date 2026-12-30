@@ -1,4 +1,5 @@
 import type { LocalePack, MessageCatalog } from '../types.ts';
+import { enHabits } from './habits.en.ts';
 
 export const enCatalog: MessageCatalog = {
   common: {
@@ -537,6 +538,7 @@ export const enCatalog: MessageCatalog = {
     FIXED: 'Fixed',
     DELETED: 'Deleted',
   },
+  habits: enHabits,
 };
 
 export const enLocalePack: LocalePack<'en'> = {

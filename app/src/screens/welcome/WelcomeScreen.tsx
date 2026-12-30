@@ -23,6 +23,9 @@ export interface WelcomeScreenProps {
   readonly onResumeWalk?: () => void;
   readonly onDiscardResume?: () => void;
   readonly onOpenDownload?: () => void;
+  /** A walk without the story, and the walker's own record. */
+  readonly onFreeWalk?: () => void;
+  readonly onOpenProfile?: () => void;
   /** The button that changes the look of the app. */
   readonly themeControl?: ReactNode;
   readonly loading?: boolean;
@@ -46,6 +49,8 @@ export function WelcomeScreen({
   onResumeWalk,
   onDiscardResume,
   onOpenDownload,
+  onFreeWalk,
+  onOpenProfile,
   themeControl,
   loading = false,
   loadingAction = null,
@@ -188,6 +193,23 @@ export function WelcomeScreen({
           {t('welcome.tryAtDesk')}
         </Button>
       </div>
+
+      {onFreeWalk || onOpenProfile ? (
+        <nav className="wtp-welcome-habits" aria-label={t('habits.profile')}>
+          {onFreeWalk ? (
+            <button type="button" className="wtp-welcome-habit-btn" onClick={onFreeWalk} disabled={loading}>
+              <Icon name="footsteps" size={18} />
+              <span>{t('habits.freeWalk')}</span>
+            </button>
+          ) : null}
+          {onOpenProfile ? (
+            <button type="button" className="wtp-welcome-habit-btn" onClick={onOpenProfile}>
+              <Icon name="check" size={18} />
+              <span>{t('habits.profile')}</span>
+            </button>
+          ) : null}
+        </nav>
+      ) : null}
     </ScreenShell>
   );
 }

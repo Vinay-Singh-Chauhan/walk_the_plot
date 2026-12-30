@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Walk the Plot** (website https://walktheplot.stubdevs.in and Android app `in.stubdevs.wtp`)
-Effective date: 29 December 2026
+Effective date: 30 December 2026
 
 Walk the Plot is run by team **stubdevs** (Vineet Singh Chauhan and Vinay Singh Chauhan), India. In this policy, "we" means the team.
 Contact: stubdevs@gmail.com
@@ -32,7 +32,9 @@ Backups can hold deleted data for up to 7 more days.
 
 ## What stays on your device
 
-Your language, look, finished cases and latest walk are saved on your device so you can continue. Tap answers given offline wait there, with their location, until they are sent. Clear the site's or app's data to remove all of this.
+Your language, look, finished cases and latest walk are saved on your device so you can continue.
+
+Your walking record also stays on your device: for each day, the steps, walking minutes, number of walks and cases solved, and, if you enter it, your height to turn steps into distance. It never holds where you walked. It is not sent to us. You can delete it from "Your walks" at any time. Tap answers given offline wait there, with their location, until they are sent. Clear the site's or app's data to remove all of this.
 
 The "Case Closed" poster is made on your device. It can quote your own words and show your steps, clues and minutes. It is shared only if you share it.
 
@@ -43,7 +45,7 @@ Each one is optional, and you can turn it off in your phone's settings.
 - **Microphone:** for spoken answers. Without it, you tap.
 - **Location:** for the point where you answer, and to open the map near you. Without it, you place a pin and move the map yourself.
 - **Motion sensors:** to tell when you are walking. The sensor readings stay on your device.
-- **Notifications (Android):** to show that a walk is in progress.
+- **Notifications (Android):** to show that a walk is in progress, and for the walk reminders and nudges you choose (a reminder at a set time, a streak about to end, a weekly summary, a new case, a milestone). They are scheduled on your phone; no server sends them. Each one can be turned off in "Your walks".
 
 During a walk you started, the Android app can keep playing, listening for answers and reading the answer point with the screen off. It shows a notification while it does this. It stops when the walk ends.
 

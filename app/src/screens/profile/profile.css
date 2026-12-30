@@ -1,0 +1,429 @@
+/* Your walks: today on top, then streak, week, all time, history and settings. */
+
+.wtp-profile-shell .wtp-shell-stage {
+  height: auto;
+  min-height: 0;
+  background-image: var(--wtp-header-gradient);
+  border-bottom: 1.5px solid var(--wtp-cream-line);
+}
+
+.wtp-profile-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-4);
+  padding: max(var(--wtp-space-4), var(--wtp-safe-top)) var(--wtp-space-4) var(--wtp-space-5);
+  background-image: var(--wtp-grain-texture);
+}
+
+.wtp-profile-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wtp-space-3);
+}
+
+.wtp-profile-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-1);
+}
+
+.wtp-profile-title {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-size: clamp(var(--wtp-text-2xl), 8vw, 2.25rem);
+  font-weight: var(--wtp-weight-bold);
+  line-height: var(--wtp-leading-tight);
+  color: var(--wtp-plum);
+}
+
+.wtp-profile-lead,
+.wtp-profile-section-lead {
+  margin: 0;
+  font-size: var(--wtp-text-base);
+  line-height: var(--wtp-leading-body);
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-profile-loading {
+  margin: 0;
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-profile-today {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-profile-eyebrow {
+  margin: 0;
+  font-size: var(--wtp-text-xs);
+  font-weight: var(--wtp-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--wtp-space-2);
+}
+
+.wtp-profile-stats--wide {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 560px) {
+  .wtp-profile-stats--wide {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.wtp-profile-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-1);
+  padding: var(--wtp-space-3);
+  border-radius: var(--wtp-radius-md);
+  background-color: var(--wtp-paper);
+  border: 1px solid var(--wtp-cream-line);
+}
+
+.wtp-profile-stat-value {
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-2xl);
+  font-weight: var(--wtp-weight-bold);
+  line-height: 1;
+  color: var(--wtp-plum);
+  font-variant-numeric: tabular-nums;
+}
+
+.wtp-profile-stat-label {
+  font-size: var(--wtp-text-xs);
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-profile-goal {
+  height: 8px;
+  border-radius: var(--wtp-radius-pill);
+  background-color: var(--wtp-cream-deep);
+  overflow: hidden;
+}
+
+.wtp-profile-goal > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--wtp-sage);
+}
+
+.wtp-profile-hint {
+  margin: 0;
+  font-size: var(--wtp-text-sm);
+  line-height: var(--wtp-leading-body);
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-profile-warn {
+  margin: 0;
+  font-size: var(--wtp-text-sm);
+  color: var(--wtp-orange-ink);
+}
+
+.wtp-profile-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-3);
+  padding: var(--wtp-space-4);
+  border-radius: var(--wtp-radius-lg);
+  background-color: var(--wtp-paper);
+  border: 1px dashed var(--wtp-cream-line);
+  color: var(--wtp-plum);
+}
+
+.wtp-profile-empty p {
+  margin: 0;
+}
+
+.wtp-profile-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-3);
+  padding: var(--wtp-space-4);
+  border-radius: var(--wtp-radius-lg);
+  background-color: var(--wtp-paper);
+  border: 1px solid var(--wtp-cream-line);
+}
+
+.wtp-profile-section-title {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-lg);
+  font-weight: var(--wtp-weight-semibold);
+  color: var(--wtp-plum);
+}
+
+.wtp-profile-streak {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-1);
+}
+
+.wtp-profile-streak-count {
+  margin: 0;
+  font-family: var(--wtp-font-display);
+  font-size: var(--wtp-text-3xl);
+  font-weight: var(--wtp-weight-bold);
+  line-height: 1;
+  color: var(--wtp-plum);
+}
+
+.wtp-profile-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--wtp-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wtp-profile-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--wtp-space-1);
+}
+
+.wtp-profile-day-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--wtp-cream-line);
+  color: var(--wtp-on-accent);
+}
+
+.wtp-profile-day--walked .wtp-profile-day-dot {
+  border-color: var(--wtp-sage);
+  background-color: var(--wtp-sage);
+}
+
+.wtp-profile-day-name {
+  font-size: var(--wtp-text-xs);
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-profile-bests {
+  display: grid;
+  gap: var(--wtp-space-2);
+  margin: 0;
+}
+
+.wtp-profile-bests > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--wtp-space-3);
+}
+
+.wtp-profile-bests dt {
+  color: var(--wtp-plum-soft);
+}
+
+.wtp-profile-bests dd {
+  margin: 0;
+  color: var(--wtp-plum);
+  font-weight: var(--wtp-weight-semibold);
+  text-align: end;
+}
+
+.wtp-profile-month {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wtp-profile-cell {
+  aspect-ratio: 1;
+  border-radius: var(--wtp-radius-xs);
+  background-color: var(--wtp-cream-deep);
+}
+
+.wtp-profile-cell--1 {
+  background-color: var(--wtp-sage-wash);
+  outline: 1px solid var(--wtp-sage);
+  outline-offset: -1px;
+}
+
+.wtp-profile-cell--2 {
+  background-color: var(--wtp-sage);
+}
+
+.wtp-profile-cell--3 {
+  background-color: var(--wtp-sage-ink);
+}
+
+.wtp-profile-toggles {
+  display: flex;
+  flex-direction: column;
+}
+
+.wtp-profile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wtp-space-3);
+  min-height: var(--wtp-touch-min);
+  color: var(--wtp-plum);
+  border-bottom: 1px solid var(--wtp-cream-line);
+  cursor: pointer;
+}
+
+.wtp-profile-toggle:last-child {
+  border-bottom: 0;
+}
+
+.wtp-profile-toggle input {
+  width: 48px;
+  height: 28px;
+  accent-color: var(--wtp-sage);
+  cursor: inherit;
+}
+
+.wtp-profile-toggle--disabled {
+  color: var(--wtp-plum-muted);
+  cursor: not-allowed;
+}
+
+.wtp-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-profile-label {
+  font-weight: var(--wtp-weight-semibold);
+  color: var(--wtp-plum);
+}
+
+.wtp-profile-input {
+  min-height: var(--wtp-touch-min);
+  max-width: 12rem;
+  padding: 0 var(--wtp-space-3);
+  border-radius: var(--wtp-radius-md);
+  border: 1.5px solid var(--wtp-cream-line);
+  background-color: var(--wtp-cream-warm);
+  color: var(--wtp-plum);
+  font: inherit;
+  font-size: var(--wtp-text-lg);
+}
+
+.wtp-profile-input:focus-visible {
+  outline: 3px solid var(--wtp-lavender-deep);
+  outline-offset: 2px;
+}
+
+.wtp-profile-danger {
+  padding-bottom: max(var(--wtp-space-6), var(--wtp-safe-bottom, 0px));
+}
+
+.wtp-profile-sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-2);
+}
+
+/* Reminders: a time, the days it rings, and a switch. */
+.wtp-profile-reminders {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-4);
+}
+
+.wtp-profile-reminder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wtp-space-3);
+  padding: var(--wtp-space-4);
+  border-radius: var(--wtp-radius-lg);
+  border: 1px solid var(--wtp-cream-line);
+  background-color: var(--wtp-paper);
+}
+
+.wtp-profile-reminder-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--wtp-space-3);
+}
+
+.wtp-profile-reminder-head .wtp-profile-toggle {
+  border-bottom: 0;
+  flex: 1 1 8rem;
+}
+
+.wtp-profile-time {
+  min-width: 8.5rem;
+}
+
+.wtp-profile-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--wtp-space-1);
+}
+
+.wtp-profile-day {
+  appearance: none;
+  min-height: 44px;
+  border-radius: var(--wtp-radius-pill);
+  border: 1.5px solid var(--wtp-cream-line);
+  background-color: var(--wtp-cream-warm);
+  color: var(--wtp-plum);
+  font: inherit;
+  font-weight: var(--wtp-weight-semibold);
+  cursor: pointer;
+}
+
+.wtp-profile-day[aria-pressed='true'] {
+  background-color: var(--wtp-sage-wash);
+  border-color: var(--wtp-sage);
+  color: var(--wtp-sage-ink);
+}
+
+.wtp-profile-day:focus-visible,
+.wtp-profile-link:focus-visible {
+  outline: 3px solid var(--wtp-lavender-deep);
+  outline-offset: 2px;
+}
+
+.wtp-profile-link {
+  appearance: none;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wtp-orange-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.wtp-profile-note {
+  margin: 0;
+  padding: var(--wtp-space-3);
+  border-radius: var(--wtp-radius-md);
+  background-color: var(--wtp-cream-deep);
+  color: var(--wtp-plum);
+}

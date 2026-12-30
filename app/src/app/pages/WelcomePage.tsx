@@ -26,6 +26,8 @@ export interface WelcomePageProps {
   readonly onStartDemo: () => void;
   readonly onResume: (progress: SavedWalkProgress) => void;
   readonly onOpenDownload?: () => void;
+  readonly onFreeWalk?: () => void;
+  readonly onOpenProfile?: () => void;
 }
 
 export function WelcomePage({
@@ -43,6 +45,8 @@ export function WelcomePage({
   onStartDemo,
   onResume,
   onOpenDownload,
+  onFreeWalk,
+  onOpenProfile,
 }: WelcomePageProps): ReactElement {
   const [saved, setSaved] = useState<SavedWalkProgress | null>(null);
   const [opening, setOpening] = useState(() => solved.length === 0 && !openingSeen(storage));
@@ -89,6 +93,8 @@ export function WelcomePage({
       onResumeWalk={saved ? () => onResume(saved) : undefined}
       onDiscardResume={startFresh}
       onOpenDownload={onOpenDownload}
+      onFreeWalk={onFreeWalk}
+      onOpenProfile={onOpenProfile}
       themeControl={<ThemePicker t={t} showLabel />}
       loading={starter.busy}
       loadingAction={starter.busy ? 'walk' : null}

@@ -22,6 +22,21 @@ describe('WelcomeScreen', () => {
     expect(props.onStartDemo).toHaveBeenCalledTimes(1);
   });
 
+  it('offers a free walk and the walker’s record only when asked to', () => {
+    const onFreeWalk = vi.fn();
+    const onOpenProfile = vi.fn();
+    setup({ onFreeWalk, onOpenProfile });
+    fireEvent.click(button(en('habits.freeWalk')));
+    fireEvent.click(button(en('habits.profile')));
+    expect(onFreeWalk).toHaveBeenCalledTimes(1);
+    expect(onOpenProfile).toHaveBeenCalledTimes(1);
+  });
+
+  it('hides the free walk and record when they are not wired', () => {
+    setup();
+    expect(screen.queryByRole('button', { name: en('habits.freeWalk') })).toBeNull();
+  });
+
   it('links to the privacy policy and the terms', () => {
     setup();
     expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy.html');

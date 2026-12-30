@@ -167,3 +167,41 @@
   border-color: transparent;
   background-color: transparent;
 }
+
+/* Free walk and the walker's record: quiet links under the two main choices. */
+.wtp-welcome-habits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--wtp-space-2);
+}
+
+.wtp-welcome-habit-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wtp-space-2);
+  min-height: var(--wtp-touch-min);
+  padding: 0 var(--wtp-space-3);
+  border-radius: var(--wtp-radius-md);
+  border: 1px solid var(--wtp-cream-line);
+  background-color: var(--wtp-cream-warm);
+  color: var(--wtp-plum);
+  font: inherit;
+  font-weight: var(--wtp-weight-semibold);
+  cursor: pointer;
+}
+
+.wtp-welcome-habit-btn:hover:not(:disabled) {
+  background-color: var(--wtp-cream-deep);
+}
+
+.wtp-welcome-habit-btn:focus-visible {
+  outline: 3px solid var(--wtp-lavender-deep);
+  outline-offset: 2px;
+}
+
+.wtp-welcome-habit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

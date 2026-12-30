@@ -48,7 +48,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd app && pnpm test && pnpm test:e2e`
 
 ### H3 · Free walk
-- **Lane:** E · **Status:** TODO
+- **Lane:** E · **Status:** DONE (this commit)
 - **Needs:** H1
 - **Writes in:** `app/src/screens/free-walk/`, `app/src/app/`, `app/src/i18n/`
 - **Steps:** a route with the painted street, the street sounds, live steps, minutes and km, and today's progress to 10 minutes; motion or the Walk/Stop switch; no story, mic or server walk; Pause and End; Android keeps going with the screen off
@@ -56,7 +56,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd app && pnpm test && pnpm test:e2e`
 
 ### H4 · Walk reminders on Android
-- **Lane:** A · **Status:** TODO
+- **Lane:** A · **Status:** DONE (this commit)
 - **Needs:** H1
 - **Writes in:** `app/src/platform/notify/`, `app/android/`, `app/src/screens/profile/`
 - **Steps:** a `Notifier` port with Android, web (no-op) and fake versions; weekly reminders at chosen times and days with sound and vibration; **Start walk** opens Free walk; ask for notification permission only when a reminder is turned on; say when exact timing isn't allowed
@@ -64,7 +64,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd app && pnpm test`; emulator check recorded in `quality/devices/`
 
 ### H5 · Regular notifications
-- **Lane:** D · **Status:** TODO
+- **Lane:** D · **Status:** DONE (this commit)
 - **Needs:** H1, H4
 - **Writes in:** `app/src/activity/`, `app/src/i18n/`
 - **Steps:** a pure scheduler for streak at risk (19:00, streak of 2 or more, not walked today), the weekly summary (Sunday 18:00), a new case waiting (next morning) and milestones; one a day, quiet hours, a toggle per type; texts in all 11 languages; reschedule on app open, walk end and settings change
@@ -72,7 +72,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd app && pnpm test`
 
 ### H6 · Profile and records screen
-- **Lane:** E · **Status:** TODO
+- **Lane:** E · **Status:** DONE (this commit)
 - **Needs:** H1
 - **Writes in:** `app/src/screens/profile/`, `app/src/app/`, `app/src/i18n/`
 - **Steps:** today, streak and the last 7 days, totals and personal bests, the last 30 days, settings (height, reminders, nudges, quiet hours, language, look), and clear data on this phone; empty, loading and offline states
@@ -104,7 +104,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd app && pnpm test && pnpm test:e2e`
 
 ### H10 · Privacy, deletion page and release
-- **Lane:** W · **Status:** TODO
+- **Lane:** W · **Status:** TODO (the on-device record and notifications are in the privacy policy already; the account parts wait for H9)
 - **Needs:** H9
 - **Writes in:** `docs/legal/`, `app/src/screens/`
 - **Steps:** privacy policy for account data, daily totals and height; a web page to delete an account; Play Data safety form (person); release and a real-phone check

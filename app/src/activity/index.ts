@@ -24,3 +24,6 @@ export type { ActivityChange, ActivityStore } from './store.ts';
 export { WalkTracker } from './walkTracker.ts';
 export type { ActivitySink, WalkTotals } from './walkTracker.ts';
 export { sharedActivityLog } from './shared.ts';
+export { formatCount, formatDay, formatKm, formatTime, weekdayName, wholeMinutes } from './format.ts';
+export { NEW_CASE_NUDGE_HOUR, STREAK_NUDGE_HOUR, WEEKLY_NUDGE_HOUR, planNudges, planReminders } from './scheduler.ts';
+export type { NudgeInput, NudgeKind, PlannedNudge, WeeklyReminder } from './scheduler.ts';

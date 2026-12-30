@@ -12,7 +12,9 @@ export type Route =
   | { readonly name: 'map' }
   | { readonly name: 'demo' }
   | { readonly name: 'download' }
-  | { readonly name: 'debug' };
+  | { readonly name: 'debug' }
+  | { readonly name: 'freeWalk' }
+  | { readonly name: 'profile' };
 
 const STATIC_PATHS = {
   welcome: '/',
@@ -23,6 +25,8 @@ const STATIC_PATHS = {
   demo: '/demo',
   download: DOWNLOAD_ROUTE,
   debug: DEBUG_PATH,
+  freeWalk: '/walk/free',
+  profile: '/profile',
 } as const;
 
 type StaticName = keyof typeof STATIC_PATHS;

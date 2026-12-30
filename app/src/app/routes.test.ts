@@ -8,3 +8,11 @@ it('has no public folder named like a page, because the web server would answer 
   expect(folders).toContain('/packs');
   expect([...folders].filter((folder) => parseRoute(folder))).toEqual([]);
 });
+
+it('opens the free walk and the walker’s record from their own addresses', async () => {
+  const { routePath } = await import('./routes.ts');
+  expect(parseRoute('/walk/free')).toEqual({ name: 'freeWalk' });
+  expect(parseRoute('/profile')).toEqual({ name: 'profile' });
+  expect(routePath({ name: 'freeWalk' })).toBe('/walk/free');
+  expect(routePath({ name: 'profile' })).toBe('/profile');
+});

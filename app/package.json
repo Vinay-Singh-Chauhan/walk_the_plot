@@ -23,6 +23,7 @@
   "dependencies": {
     "@capacitor/android": "^8.7.2",
     "@capacitor/core": "^8.7.2",
+    "@capacitor/local-notifications": "^8.3.2",
     "@fontsource/anek-bangla": "^6.0.0",
     "@fontsource/anek-devanagari": "^6.0.0",
     "@fontsource/anek-gujarati": "^6.0.0",

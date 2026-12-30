@@ -27,6 +27,7 @@ import { StatusScreen } from './StatusScreen.tsx';
 import { StoryLanguageSheet } from './StoryLanguageSheet.tsx';
 import { useOnline } from './useOnline.ts';
 import { useOwedWalks } from './useOwedWalks.ts';
+import { useHabits } from './useHabits.ts';
 import { useStartWalk } from './useStartWalk.ts';
 import { THEMES, useTheme } from '../ui/index.ts';
 import './app.css';
@@ -42,6 +43,8 @@ const DownloadScreen = lazy(() =>
   import('../screens/download/DownloadScreen.tsx').then((m) => ({ default: m.DownloadScreen })),
 );
 const TesterSteps = lazy(() => import('../screens/download/TesterSteps.tsx').then((m) => ({ default: m.TesterSteps })));
+const FreeWalkPage = lazy(() => import('./pages/FreeWalkPage.tsx').then((m) => ({ default: m.FreeWalkPage })));
+const ProfilePage = lazy(() => import('./pages/ProfilePage.tsx').then((m) => ({ default: m.ProfilePage })));
 const DebugScreen = lazy(() => import('../screens/debug/DebugScreen.tsx').then((m) => ({ default: m.DebugScreen })));
 
 const HOME: Route = { name: 'welcome' };
@@ -91,6 +94,8 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
   useEffect(() => {
     document.documentElement.lang = htmlLang(t.meta.bcp47);
   }, [t]);
+
+  const { habits, notifier } = useHabits(router, storage, t, solved.length);
 
   const theme = useTheme();
   useEffect(() => matchSystemBars(THEMES.some(({ id, dark }) => id === theme && dark)), [theme]);
@@ -180,6 +185,8 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
               go(resumed.walk.isDemo ? 'demo' : 'permissions');
             }}
             onOpenDownload={isAndroidApp() ? undefined : () => go('download')}
+            onFreeWalk={() => go('freeWalk')}
+            onOpenProfile={() => go('profile')}
           />
         );
       case 'permissions':
@@ -261,6 +268,26 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
         return <DownloadScreen testerSteps={<TesterSteps t={t} />} />;
       case 'debug':
         return <DebugScreen />;
+      case 'freeWalk':
+        return (
+          <FreeWalkPage
+            t={t}
+            storage={storage}
+            onHome={goHome}
+            onOpenProfile={() => router.navigate({ name: 'profile' }, { replace: true })}
+          />
+        );
+      case 'profile':
+        return (
+          <ProfilePage
+            t={t}
+            storage={storage}
+            notifier={notifier}
+            onBack={() => router.back(HOME)}
+            onFreeWalk={() => go('freeWalk')}
+            onSettingsChanged={async () => habits.reschedule(t)}
+          />
+        );
     }
   };
 

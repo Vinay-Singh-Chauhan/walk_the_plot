@@ -1,5 +1,6 @@
 import type { components } from '../api/schema.d.ts';
 import type { CaseId } from '../cases/cases.ts';
+import type { HabitsCopy } from './locales/habits.en.ts';
 
 export type ProblemType = components['schemas']['ProblemType'];
 export type ClueKey = components['schemas']['ClueKey'];
@@ -490,6 +491,7 @@ export interface MessageCatalog {
     readonly multipleIntro: string;
   };
   readonly reportStatus: Readonly<Record<ReportStatus, string>>;
+  readonly habits: HabitsCopy;
 }
 
 type DotJoin<K extends string, P extends string> = `${K}.${P}`;

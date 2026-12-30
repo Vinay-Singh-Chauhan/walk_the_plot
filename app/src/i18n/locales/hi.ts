@@ -1,4 +1,5 @@
 import type { LocalePack, MessageCatalog } from '../types.ts';
+import { hiHabits } from './habits.hi.ts';
 
 export const hiCatalog: MessageCatalog = {
   common: {
@@ -536,6 +537,7 @@ export const hiCatalog: MessageCatalog = {
     FIXED: 'Theek ho gaya',
     DELETED: 'Hataya gaya',
   },
+  habits: hiHabits,
 };
 
 export const hiLocalePack: LocalePack<'hi'> = {
