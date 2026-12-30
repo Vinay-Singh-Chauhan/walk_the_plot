@@ -21,3 +21,6 @@ export {
 export type { ActivitySettings, NudgeSettings, QuietHours, Reminder } from './settings.ts';
 export { ActivityLog, InMemoryActivityStore, createActivityStore } from './store.ts';
 export type { ActivityChange, ActivityStore } from './store.ts';
+export { WalkTracker } from './walkTracker.ts';
+export type { ActivitySink, WalkTotals } from './walkTracker.ts';
+export { sharedActivityLog } from './shared.ts';

@@ -1,3 +1,4 @@
+import { WalkTracker } from '../../activity/index.ts';
 import {
   AccusationRun,
   accusationAudioUrl,
@@ -190,6 +191,7 @@ export class WalkController implements WalkActions {
   private activeSince: number | null = null;
   private ticker: ReturnType<typeof setInterval> | null = null;
   private saving: Promise<void> = Promise.resolve();
+  private tracker: WalkTracker | null = null;
 
   constructor(options: WalkControllerOptions, ports: WalkPorts) {
     this.options = options;
@@ -571,6 +573,15 @@ export class WalkController implements WalkActions {
     const { story } = this;
     if (!story || this.begun) return;
     if (this.micDenied) story.player.setMicDenied();
+    const { activity, now } = this.ports;
+    if (activity && !this.options.session.isDemo) {
+      // A resumed walk starts from what it already counted.
+      this.tracker = new WalkTracker(activity, {
+        steps: this.restored.steps,
+        activeSeconds: Math.floor(this.activeMs / 1000),
+        at: now(),
+      });
+    }
     this.phase = 'active';
     this.ticker = setInterval(this.refresh, TICK_MS);
     // start() attaches motion synchronously, while manualSwitch still follows the permissions.
@@ -657,6 +668,12 @@ export class WalkController implements WalkActions {
       .then(async () => {
         await saveProgress(store, record, pinned);
         if (snapshot.ending) await markWalkEnded(store, session.walkId, record.savedAt);
+        // Counted only once the walk itself is saved, so a crash can lose a little but never count twice.
+        await this.tracker?.record({
+          steps: record.steps,
+          activeSeconds: record.activeSeconds ?? 0,
+          at: record.savedAt,
+        });
       })
       .catch(this.report);
     return this.saving;
@@ -777,6 +794,7 @@ export class WalkController implements WalkActions {
     this.stopTicker();
     this.motionSwitch?.dispose();
     const body = this.finishBody();
+    void this.tracker?.finish({ ...body, at: this.ports.now() });
     const info: WalkEndInfo = {
       reason,
       ...body,

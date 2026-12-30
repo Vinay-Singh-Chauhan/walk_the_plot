@@ -1,4 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
+import { sharedActivityLog } from '../activity/index.ts';
 import { currentCase, markSolved, readSolved, type CaseId } from '../cases/index.ts';
 import {
   LOCALE_STORAGE_KEY,
@@ -139,11 +140,12 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
       }
       if (session && !session.walk.isDemo && session.caseId) {
         const { caseId } = session;
+        if (!solved.includes(caseId)) void sharedActivityLog().solveCase();
         setSolved((current) => markSolved(storage, current, caseId));
         setChosenCase(null);
       }
     },
-    [router, session, storage],
+    [router, session, solved, storage],
   );
 
   const leaveDemo = () => {

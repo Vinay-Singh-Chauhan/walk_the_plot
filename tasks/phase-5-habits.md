@@ -40,7 +40,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd app && pnpm test && pnpm lint && npx tsc -b`
 
 ### H2 · Count story walks in the daily ledger
-- **Lane:** D · **Status:** TODO
+- **Lane:** D · **Status:** DONE (this commit)
 - **Needs:** H1
 - **Writes in:** `app/src/walk/controller/`, `app/src/app/`
 - **Steps:** on each progress save and at the end of a walk, add the steps and active seconds since the last save to today; count one walk per walk; count a solved case on the day it is solved

@@ -1,3 +1,4 @@
+import { sharedActivityLog, type ActivitySink } from '../../activity/index.ts';
 import { api as sharedApi, type ApiClient } from '../../api/client.ts';
 import type { ContentPack } from '../../api/contentPack.ts';
 import { DemoMotionSource, SampleAnswerRecorder } from '../../demo/index.ts';
@@ -61,6 +62,8 @@ export interface WalkPorts {
   readonly rng?: RngFn;
   /** Receives errors the walk recovered from. Never pass details on to a log. */
   readonly onError?: (error: unknown) => void;
+  /** This device's daily walking record. Demo walks never write to it. */
+  readonly activity?: ActivitySink;
 }
 
 /** `crypto.randomUUID` is missing on plain-http pages, such as a phone on the local network. */
@@ -148,5 +151,6 @@ export function createBrowserPorts(api: ApiClient = sharedApi): WalkPorts {
     readFix: readBrowserFix,
     now: () => Date.now(),
     createId: createUuid,
+    activity: sharedActivityLog(),
   };
 }
