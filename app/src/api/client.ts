@@ -1,5 +1,5 @@
 // Tiny typed client for contracts/openapi.yaml. The walk token travels only in
-// the X-Walk-Token header; this module never logs requests, tokens or bodies.
+// the X-Walk-Token header and the account token only in X-Account-Token; this module never logs requests, tokens or bodies.
 import type { components } from './schema';
 
 type S = components['schemas'];
@@ -25,8 +25,16 @@ export type PublicReport = S['PublicReport'];
 export type PublicReportList = S['PublicReportList'];
 export type Handoff = S['Handoff'];
 export type HandoffRedeemed = S['HandoffRedeemed'];
+export type AccountSession = S['AccountSession'];
+export type Account = S['Account'];
+export type AccountPatch = S['AccountPatch'];
+export type WalkDay = S['WalkDay'];
+export type WalkDayList = S['WalkDayList'];
+export type AccountActivitySummary = S['ActivitySummary'];
+export type CaseProgress = S['CaseProgress'];
 
 export const WALK_TOKEN_HEADER = 'X-Walk-Token';
+export const ACCOUNT_TOKEN_HEADER = 'X-Account-Token';
 
 /** A non-2xx reply. `problem` is the server's problem+json body, when it sent one. */
 export class ApiError extends Error {
@@ -75,9 +83,10 @@ export interface ApiClientOptions {
 type Expect = 'json' | 'blob-or-empty' | 'empty';
 
 interface RequestSpec {
-  method: 'GET' | 'POST' | 'PATCH';
+  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   path: string;
   token?: string;
+  accountToken?: string;
   json?: unknown;
   form?: FormData;
   expect?: Expect;
@@ -120,6 +129,7 @@ export function createApiClient(options: ApiClientOptions = {}) {
   async function call<T>(spec: RequestSpec): Promise<T> {
     const headers = new Headers({ Accept: 'application/json, application/problem+json' });
     if (spec.token) headers.set(WALK_TOKEN_HEADER, spec.token);
+    if (spec.accountToken) headers.set(ACCOUNT_TOKEN_HEADER, spec.accountToken);
     let body: BodyInit | undefined;
     if (spec.form) {
       body = spec.form;
@@ -202,6 +212,40 @@ export function createApiClient(options: ApiClientOptions = {}) {
     /** Closed test on Google Play. Never says whether the email was already on the list. */
     signUpTester: (email: string, opts: CallOptions = {}) =>
       call<undefined>({ method: 'POST', path: '/testers', json: { email }, expect: 'empty', ...opts }),
+
+    /** `idToken` comes from Google's own sign-in. Use it once; never store or log it. */
+    signInWithGoogle: (idToken: string, opts: CallOptions = {}) =>
+      call<AccountSession>({ method: 'POST', path: '/auth/google', json: { idToken }, ...opts }),
+
+    signOut: (accountToken: string, opts: CallOptions = {}) =>
+      call<undefined>({ method: 'POST', path: '/auth/logout', accountToken, expect: 'empty', ...opts }),
+
+    getAccount: (accountToken: string, opts: CallOptions = {}) =>
+      call<Account>({ method: 'GET', path: '/me', accountToken, ...opts }),
+
+    updateAccount: (accountToken: string, patch: AccountPatch, opts: CallOptions = {}) =>
+      call<Account>({ method: 'PATCH', path: '/me', accountToken, json: patch, ...opts }),
+
+    deleteAccount: (accountToken: string, opts: CallOptions = {}) =>
+      call<undefined>({ method: 'DELETE', path: '/me', accountToken, expect: 'empty', ...opts }),
+
+    /** Totals across all devices. Dates are YYYY-MM-DD, both included. */
+    listDays: (accountToken: string, from: string, to: string, opts: CallOptions = {}) =>
+      call<WalkDayList>({ method: 'GET', path: `/me/days?from=${seg(from)}&to=${seg(to)}`, accountToken, ...opts }),
+
+    /** Send only what this device counted, at most 100 days; totals from the server would count twice. */
+    putDays: (accountToken: string, deviceId: string, days: readonly WalkDay[], opts: CallOptions = {}) =>
+      call<WalkDayList>({ method: 'PUT', path: '/me/days', accountToken, json: { deviceId, days }, ...opts }),
+
+    getActivitySummary: (accountToken: string, today: string, opts: CallOptions = {}) =>
+      call<AccountActivitySummary>({ method: 'GET', path: `/me/summary?today=${seg(today)}`, accountToken, ...opts }),
+
+    getProgress: (accountToken: string, opts: CallOptions = {}) =>
+      call<CaseProgress>({ method: 'GET', path: '/me/progress', accountToken, ...opts }),
+
+    /** Adds to the solved cases; the reply holds all of them. */
+    addProgress: (accountToken: string, solvedCases: readonly string[], opts: CallOptions = {}) =>
+      call<CaseProgress>({ method: 'PUT', path: '/me/progress', accountToken, json: { solvedCases }, ...opts }),
   };
 }
 

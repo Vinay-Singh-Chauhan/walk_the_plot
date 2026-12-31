@@ -24,7 +24,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 ---
 
 ### H0 · Docs and contract for accounts and daily records
-- **Lane:** K · **Status:** BLOCKED: both people must agree the contract change (AGENT.md section 3)
+- **Lane:** K · **Status:** DONE (this commit); both people agreed on 31 December 2026
 - **Needs:** none
 - **Writes in:** `docs/brd/`, `docs/prd/`, `contracts/`, `app/src/api/`
 - **Steps:** add this phase to the product requirements and technical solution; add `/auth/google`, `/auth/logout`, `/me`, `/me/days`, `/me/summary`, `/me/progress` to `contracts/openapi.yaml`; regenerate types and mocks in the same commit
@@ -83,7 +83,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Lane:** B · **Status:** TODO
 - **Needs:** H0
 - **Writes in:** `server/src/main/java/com/walktheplot/account/`, `server/src/main/resources/db/migration/`
-- **Steps:** verify Google ID tokens (signature, issuer, audience, expiry); create the account by Google `sub`; issue an opaque session token stored hashed; `/me`, `PATCH /me`, `/auth/logout`, `DELETE /me`; rate limits; ArchUnit rules for the new module
+- **Steps:** allow `X-Account-Token` and the `PUT` and `DELETE` methods in CORS, and keep the token out of logs; verify Google ID tokens (signature, issuer, audience, expiry); create the account by Google `sub`; issue an opaque session token stored hashed; `/me`, `PATCH /me`, `/auth/logout`, `DELETE /me`; rate limits; ArchUnit rules for the new module
 - **Done when:** a fake key set proves bad signatures, wrong audiences and expired tokens are refused; deletion removes everything
 - **Verify:** `cd server && ./mvnw -B verify`
 

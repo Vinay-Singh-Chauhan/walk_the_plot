@@ -1,0 +1,20 @@
+{
+  "days": [
+    {
+      "date": "2026-12-30",
+      "steps": 2140,
+      "activeSeconds": 1260,
+      "walks": 2,
+      "casesSolved": 1,
+      "longestWalkSeconds": 780
+    },
+    {
+      "date": "2026-12-31",
+      "steps": 1120,
+      "activeSeconds": 660,
+      "walks": 1,
+      "casesSolved": 0,
+      "longestWalkSeconds": 660
+    }
+  ]
+}

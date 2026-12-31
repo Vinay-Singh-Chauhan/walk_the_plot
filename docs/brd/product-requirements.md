@@ -21,7 +21,7 @@ Dec 26, 2026 · @Vineet Singh Chauhan
 | Web app and Android app from one codebase, plus a desktop demo mode | iPhone app and locked-screen walking |
 | A content format that can hold other modes | Exam Case: study a chapter while walking |
 
-**Not building now:** login, payments, leaderboards, society dashboards, automatic complaint filing, or Exam Case.
+**Not building now:** payments, leaderboards, society dashboards, automatic complaint filing, or Exam Case.
 
 ## Users, goals and success
 
@@ -99,7 +99,8 @@ Each phase ends with something we could demo. Don’t start the next phase until
 | 2. Street reports | 27 Dec 21:00 → 28 Dec 13:00 IST | Drafts, review, map, complaint, desk demo, public link, Android app file | One walk creates correct reports, and a laptop user finishes the demo |
 | 3. Win it | 28 Dec 13:00 → 29 Dec 20:00 IST | Bug fixes, street tests, video, submission | Submitted by 29 Dec 8 PM, four hours before the deadline (30 Dec 00:00 IST) |
 | 4. Make it a habit | January 2027 | New cases, more languages, neighbour confirmation, photos | Testers return for a second case |
-| 5. Exam Case | After Phase 4 | PDF chapter to summary, spoken questions and weak points | Students finish a revision walk and trust the marking |
+| 5. Habits and accounts | From 30 December 2026 | Free walk, reminders, nudges, streaks and daily records; then an optional Google sign-in that backs them up | A walker signs in on a second phone and sees the same streak |
+| 6. Exam Case | After Phase 5 | PDF chapter to summary, spoken questions and weak points | Students finish a revision walk and trust the marking |
 
 **Feature freeze: 28 December, 1 PM IST** (end of the 48-hour build). After that, only fixes, recording and submission. The hour-by-hour plan is in [the 48-hour plan](../plan/48h-plan.md).
 
@@ -171,6 +172,19 @@ P0 must ship for the hackathon. P1 ships only when all P0 items in its phase pas
 | D1 | Desk mode with a Walk/Stop switch | P0 | 2 | A laptop user finishes in 90 seconds |
 | D2 | Sample street and sample voice answer | P0 | 2 | Works without location or microphone |
 | D3 | Show the transcript, clue and report side by side | P0 | 2 | The two results are clear without explanation |
+
+### Habits and accounts
+
+Added after the hackathon. The rules and task cards are in [phase 5](../../tasks/phase-5-habits.md).
+
+| ID | Requirement | Priority | Phase | Done when |
+| --- | --- | --- | --- | --- |
+| H1 | Record steps, minutes, distance, walks and solved cases for each day | P0 | 5 | A walk across midnight counts on both days |
+| H2 | Show the current and best streak; a walk day is 10 active minutes | P0 | 5 | Today not yet walked doesn’t break the streak until midnight |
+| H3 | Free walk without a story | P0 | 5 | It adds to today and needs no microphone or server |
+| H4 | Walk reminders and nudges on Android | P0 | 5 | At most one nudge a day, quiet at night, each can be turned off |
+| H5 | Back up records with an optional Google sign-in | P0 | 5 | Everything still works signed out, and W1 still holds |
+| H6 | Delete the account from the app and the web | P0 | 5 | Nothing about the account stays in the database |
 
 ## UI and experience: non-negotiable
 
@@ -444,6 +458,10 @@ Exam Case later adds a pack made from a PDF and an `EXAM` evaluator that returns
 | walk | id, token\_hash, pack\_id, mode, is\_demo, started\_at, ended\_at, steps, active\_seconds |
 | answer | id, walk\_id, client\_answer\_id, beat\_id, source (voice or tap), transcript, outcome, created\_at |
 | report | id, walk\_id, answer\_id, type, lat, lng, accuracy\_m, note, status, created\_at |
+| account (Phase 5) | id, google\_sub, height\_cm, created\_at |
+| account\_session (Phase 5) | token\_hash, account\_id, created\_at, expires\_at |
+| account\_day (Phase 5) | account\_id, device\_id, date, steps, active\_seconds, walks, cases\_solved, longest\_walk\_seconds |
+| account\_case (Phase 5) | account\_id, case\_id |
 | confirmation (Phase 4) | id, report\_id, device\_hash, kind (seen or fixed), created\_at |
 
 Report status is DRAFT, CONFIRMED, FIXED or DELETED. `walk_id` with `client_answer_id` is unique, so a retry can’t create duplicates.
@@ -461,7 +479,7 @@ Report status is DRAFT, CONFIRMED, FIXED or DELETED. `walk_id` with `client_answ
 | `POST /api/v1/reports/{id}/complaint` | Create complaint text |
 | `GET /api/v1/reports?bbox=` | List confirmed, non-demo reports for the map |
 
-The [technical solution](../prd/technical-solution.md) adds paths for the echo audio and the private handoff link. Use its contract section for exact API details.
+The [technical solution](../prd/technical-solution.md) adds paths for the echo audio, the private handoff link, and the optional account with its daily records. Use its contract section for exact API details.
 
 Every call that reads or changes a walk needs its token. Only the map list is public.
 
@@ -493,6 +511,7 @@ These are P0 requirements. A feature that breaks one doesn’t ship.
 | Emergencies | State that the app is not for emergencies. |
 | Audio | Send voice only for transcription. Don’t store recordings on our server. |
 | Location | Save only the point for each answer, never the full route. |
+| Accounts | Optional. Store Google’s account ID, height, daily totals and solved cases; never the name, email, photo or a route. Walks and reports are not linked to the account. |
 | Publishing | Keep reports private until the user confirms them. Show no user details on the map. |
 | Accuracy | Call a single report “reported by a walker”, not “verified”. |
 | Access | Large text, strong contrast, captions for all of Tara’s lines, and tap answers throughout. |
@@ -565,7 +584,7 @@ Posts earn 4 points each, for up to 5 a day. Two good clips are a better use of 
 ## Rules for coding agents
 
 1. Read [`AGENT.md`](../../AGENT.md) and this document before starting. Claim one task card in [`tasks/`](../../tasks/README.md) at a time and name its ID in the commit.
-2. Build only P0 items in the current phase. Don’t build Exam Case, login or extra services.
+2. Build only P0 items in the current phase. Don’t build Exam Case, payments or extra services. Sign-in is only the optional one in Phase 5.
 3. Follow the state names, API paths and enum values exactly. If one must change, update this document first.
 4. Check Sarvam’s current documentation before writing an API call. Never guess a field, voice or limit.
 5. Put every Sarvam product behind a Java interface with a fake version for tests.

@@ -1,0 +1,33 @@
+{
+  "today": {
+    "date": "2026-12-31",
+    "steps": 1120,
+    "activeSeconds": 660,
+    "walks": 1,
+    "casesSolved": 0,
+    "longestWalkSeconds": 660
+  },
+  "currentStreak": 2,
+  "totals": {
+    "steps": 3260,
+    "activeSeconds": 1920,
+    "walks": 3,
+    "casesSolved": 1,
+    "walkDays": 2
+  },
+  "week": {
+    "steps": 3260,
+    "activeSeconds": 1920,
+    "walks": 3,
+    "casesSolved": 1,
+    "walkDays": 2
+  },
+  "bests": {
+    "bestDay": {
+      "date": "2026-12-30",
+      "steps": 2140
+    },
+    "longestWalkSeconds": 780,
+    "bestStreak": 2
+  }
+}

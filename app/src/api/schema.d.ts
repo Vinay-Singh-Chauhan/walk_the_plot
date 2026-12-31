@@ -254,6 +254,112 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/auth/google": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign in with a Google ID token; the first time creates the account */
+        post: operations["signInWithGoogle"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End this session; other devices stay signed in */
+        post: operations["signOut"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The signed-in account */
+        get: operations["getAccount"];
+        put?: never;
+        post?: never;
+        /** Delete the account and everything saved with it */
+        delete: operations["deleteAccount"];
+        options?: never;
+        head?: never;
+        /** Change the height */
+        patch: operations["updateAccount"];
+        trace?: never;
+    };
+    "/me/days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daily totals across all devices, oldest first */
+        get: operations["listDays"];
+        /** Save this device's own daily counts; repeating it changes nothing */
+        put: operations["putDays"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Streak, totals and personal bests across all devices */
+        get: operations["getActivitySummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cases solved on any device */
+        get: operations["getProgress"];
+        /** Add solved cases; a case is never un-solved */
+        put: operations["addProgress"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -437,6 +543,85 @@ export interface components {
              */
             email: string;
         };
+        GoogleSignIn: {
+            /** @description ID token from Google for our web client ID. Used once to sign in; never stored or logged. */
+            idToken: string;
+        };
+        AccountSession: {
+            /** @description Send as X-Account-Token. Shown once; the server keeps only its hash. */
+            token: string;
+            /** Format: date-time */
+            expiresAt: string;
+            account: components["schemas"]["Account"];
+        };
+        /** @description Holds no name, email, photo or Google ID. */
+        Account: {
+            heightCm: number | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AccountPatch: {
+            /** @description Null removes the height. */
+            heightCm: number | null;
+        };
+        /** @description One calendar day on the phone. No location or route. */
+        WalkDay: {
+            /** Format: date */
+            date: string;
+            steps: number;
+            activeSeconds: number;
+            walks: number;
+            casesSolved: number;
+            longestWalkSeconds: number;
+        };
+        /** @description One device's own counts for a day. */
+        DeviceDay: components["schemas"]["WalkDay"] & {
+            steps?: number;
+            walks?: number;
+            casesSolved?: number;
+        };
+        DeviceDays: {
+            /**
+             * Format: uuid
+             * @description Random ID made by the app, not a hardware ID. A new one is made when the walker clears the data on the phone.
+             */
+            deviceId: string;
+            /** @description Only what was counted on this device, never totals that came from the server. Each date at most once. */
+            days: components["schemas"]["DeviceDay"][];
+        };
+        WalkDayList: {
+            days: components["schemas"]["WalkDay"][];
+        };
+        ActivityTotals: {
+            steps: number;
+            activeSeconds: number;
+            walks: number;
+            casesSolved: number;
+            /** @description Days with at least 600 active seconds */
+            walkDays: number;
+        };
+        PersonalBests: {
+            /** @description The day with the most steps; null before the first step. */
+            bestDay: {
+                /** Format: date */
+                date: string;
+                steps: number;
+            } | null;
+            longestWalkSeconds: number;
+            bestStreak: number;
+        };
+        ActivitySummary: {
+            today: components["schemas"]["WalkDay"] | null;
+            /** @description Walk days in a row, ending today or yesterday */
+            currentStreak: number;
+            totals: components["schemas"]["ActivityTotals"];
+            /** @description Monday to Sunday of the week holding `today`. */
+            week: components["schemas"]["ActivityTotals"];
+            bests: components["schemas"]["PersonalBests"];
+        };
+        CaseProgress: {
+            solvedCases: string[];
+        };
     };
     responses: {
         /** @description The request is malformed or fails validation */
@@ -450,6 +635,24 @@ export interface components {
         };
         /** @description Missing, wrong or expired walk token */
         Unauthorized: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
+        /** @description Missing, wrong or expired account token (`ACCOUNT_TOKEN_INVALID`) */
+        AccountUnauthorized: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
+        /** @description Google did not issue this ID token for us, or it has expired (`GOOGLE_TOKEN_INVALID`) */
+        GoogleTokenInvalid: {
             headers: {
                 [name: string]: unknown;
             };
@@ -493,7 +696,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description The server cannot serve this right now, for example `PACK_UNAVAILABLE` when the default story pack is missing. Safe to retry later. */
+        /** @description The server cannot serve this right now, for example `PACK_UNAVAILABLE` when the default story pack is missing, or `SIGN_IN_UNAVAILABLE` when Google's keys cannot be loaded. Safe to retry later. */
         ServiceUnavailable: {
             headers: {
                 [name: string]: unknown;
@@ -922,6 +1125,246 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    signInWithGoogle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoogleSignIn"];
+            };
+        };
+        responses: {
+            /** @description Signed in */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountSession"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["GoogleTokenInvalid"];
+            429: components["responses"]["TooManyRequests"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    signOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Signed out */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AccountUnauthorized"];
+        };
+    };
+    getAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The account */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+            401: components["responses"]["AccountUnauthorized"];
+        };
+    };
+    deleteAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted; every session of this account has ended */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AccountUnauthorized"];
+        };
+    };
+    updateAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountPatch"];
+            };
+        };
+        responses: {
+            /** @description The updated account */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AccountUnauthorized"];
+        };
+    };
+    listDays: {
+        parameters: {
+            query: {
+                /** @description First day, at most 366 days before `to` */
+                from: string;
+                /** @description Last day, included */
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The days that have a record */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalkDayList"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AccountUnauthorized"];
+        };
+    };
+    putDays: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeviceDays"];
+            };
+        };
+        responses: {
+            /** @description The uploaded dates, as totals across all devices */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalkDayList"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AccountUnauthorized"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    getActivitySummary: {
+        parameters: {
+            query: {
+                /** @description The calendar day on the phone; streaks and the week are counted from it */
+                today: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The summary */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivitySummary"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AccountUnauthorized"];
+        };
+    };
+    getProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Solved cases */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaseProgress"];
+                };
+            };
+            401: components["responses"]["AccountUnauthorized"];
+        };
+    };
+    addProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CaseProgress"];
+            };
+        };
+        responses: {
+            /** @description Every solved case, old and new */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaseProgress"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["AccountUnauthorized"];
             429: components["responses"]["TooManyRequests"];
         };
     };

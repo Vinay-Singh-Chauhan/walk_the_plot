@@ -26,6 +26,11 @@ export const MOCK_EXAMPLES = [
   ['error-409.json', 'error409', "S['Problem']"],
   ['handoff.json', 'handoff', "S['Handoff']"],
   ['handoff-redeemed.json', 'handoffRedeemed', "S['HandoffRedeemed']"],
+  ['account-session.json', 'accountSession', "S['AccountSession']"],
+  ['account.json', 'account', "S['Account']"],
+  ['walk-days.json', 'walkDays', "S['WalkDayList']"],
+  ['activity-summary.json', 'activitySummary', "S['ActivitySummary']"],
+  ['case-progress.json', 'caseProgress', "S['CaseProgress']"],
   ['sample-pack.json', 'samplePack', 'ContentPack'],
 ];
 

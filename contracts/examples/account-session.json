@@ -1,0 +1,8 @@
+{
+  "token": "mock-account-token-not-a-secret-00000000",
+  "expiresAt": "2027-03-31T10:00:00Z",
+  "account": {
+    "heightCm": null,
+    "createdAt": "2026-12-31T10:00:00Z"
+  }
+}

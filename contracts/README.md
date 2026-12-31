@@ -4,7 +4,7 @@ The frozen agreement between the app and the server. The PRD section "Contracts 
 
 | File | What it is |
 | --- | --- |
-| `openapi.yaml` | OpenAPI 3.1 for every `/api/v1` path, its status codes, the `X-Walk-Token` header, problem+json errors and the enums |
+| `openapi.yaml` | OpenAPI 3.1 for every `/api/v1` path, its status codes, the `X-Walk-Token` and `X-Account-Token` headers, problem+json errors and the enums |
 | `content-pack.schema.json` | JSON Schema 2020-12 for a story content pack |
 | `examples/*.json` | One example per response shape, plus `sample-pack.json` (B1 → Q1 → B2 → END) |
 | `tools/validate-examples.mjs` | Checks `openapi.yaml` itself, then each example against the response it documents (`EXAMPLES` map) |

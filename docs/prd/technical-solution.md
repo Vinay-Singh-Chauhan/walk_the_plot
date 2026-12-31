@@ -255,6 +255,7 @@ walk-the-plot/
     report/         domain, application, adapter
     handoff/        domain, application, adapter
     tester/         domain, application, adapter: sign-ups for the closed test
+    account/        domain, application, adapter: optional sign-in, daily records and solved cases
     bootstrap/      Spring wiring and configuration
   app/src/
     walk/           pure TypeScript rules and state machine
@@ -341,10 +342,35 @@ Every path starts with `/api/v1`. Private calls send the walk token in `X-Walk-T
 | `POST /walks/{id}/handoff` (P1) | 201: one-use code, valid 24 hours | 401, 429 |
 | `POST /handoffs/redeem` (P1) | 200: token limited to that walk | 404, 429 |
 | `POST /testers` | 204: email saved for the closed test on Google Play, same reply if repeated | 400, 429 |
+| `POST /auth/google` | 200: account token, its expiry and the account | 400, 401, 429, 503 |
+| `POST /auth/logout` | 204: this token no longer works | 401 |
+| `GET /me` | 200: the account | 401 |
+| `PATCH /me` | 200: updated account | 400, 401 |
+| `DELETE /me` | 204: the account and everything saved with it is deleted | 401 |
+| `GET /me/days?from=&to=` | 200: daily totals across all devices | 400, 401 |
+| `PUT /me/days` | 200: the uploaded dates, as totals across all devices | 400, 401, 429 |
+| `GET /me/summary?today=` | 200: streak, totals and personal bests | 400, 401 |
+| `GET /me/progress` | 200: solved cases | 401 |
+| `PUT /me/progress` | 200: every solved case, old and new | 400, 401, 429 |
 
-**Cases and languages.** `POST /walks` takes two optional fields. `language` is a BCP 47 tag; `case` is a case ID such as `ulti-ghadi`. Without them the server plays its default language and the first case, so older app versions keep working. A pack ID is `<case>-<language code>`, for example `ulti-ghadi-ta`. The order of cases, and which one is open, live in the app: finishing a case opens the next one on that device. There is no login, so the server does not check the order; a locked case is a nudge, not a secret.
+**Cases and languages.** `POST /walks` takes two optional fields. `language` is a BCP 47 tag; `case` is a case ID such as `ulti-ghadi`. Without them the server plays its default language and the first case, so older app versions keep working. A pack ID is `<case>-<language code>`, for example `ulti-ghadi-ta`. The order of cases, and which one is open, live in the app: finishing a case opens the next one on that device. A walk never needs an account, so the server does not check the order; a locked case is a nudge, not a secret.
 
 The echo, handoff and tester paths are technical additions to the product document.
+
+### Accounts and daily records (Phase 5)
+
+**Signing in is optional.** Signed out, everything stays on the phone and every other path works as before. Account calls send the token in `X-Account-Token`, never in the URL. A walk token never opens an account, and an account token never opens a walk or report.
+
+- **Sign-in.** The app sends the Google ID token once. The server checks its signature, issuer, audience (our web client ID, on the web and on Android) and expiry. A bad token is 401 `GOOGLE_TOKEN_INVALID`. If Google’s keys can’t be loaded, it is 503 `SIGN_IN_UNAVAILABLE`.
+- **What we keep.** Google’s account ID (`sub`), height if given, daily totals and solved cases. Not the name, email or photo: the app may show the email from the ID token, but it doesn’t send it anywhere else.
+- **Token.** Random 256-bit, stored only as a SHA-256 hash, valid for 90 days. Then the walker signs in again. A missing, wrong or expired token is 401 `ACCOUNT_TOKEN_INVALID`.
+- **Days.** `date` is the calendar day on the phone. A device uploads **its own** counts for up to 100 days at a time, with a random `deviceId` that the app makes. The server keeps one row per device and day, and a value there only grows, so a repeated or late upload changes nothing.
+- **Totals.** Steps, active seconds, walks and solved cases are added up across devices. `longestWalkSeconds` is the longest one. Active seconds stop at 86,400 a day.
+- **Never upload totals that came from the server**, or other devices’ steps would count twice. The app keeps its own counts apart from the merged ones. After “clear data on this phone” it makes a new `deviceId`, because the old rows can’t shrink.
+- **Limits per day and device:** 345,600 steps (4 a second), 86,400 active seconds, 1,000 walks and 1,000 solved cases. A date later than tomorrow in UTC is 400.
+- **Summary.** Uses the rules in `app/src/activity`: a walk day is 600 active seconds, and the streak ends today or yesterday. The phone sends `today`, because only it knows the local date. The server returns steps, not distance; the app works out distance from height.
+- **Progress.** Solved cases are a union: a case is never un-solved.
+- **Deleting.** `DELETE /me` removes the account, sessions, days and solved cases at once. Walks and reports hold no account ID, so they stay under their own rules.
 
 ### Voice answer request
 
@@ -586,6 +612,7 @@ CREATE INDEX public_report_area
 
 - **Accepted answers:** PROBLEM, CLEAR and STOP. UNCLEAR and NEEDS\_TAP leave the question open for another answer.
 - **Tester emails:** kept only for the Google Play tester list and deleted after 90 days. No API returns them; read them on the server with `ops/testers.sh`.
+- **Accounts:** `account`, `account_session`, `account_day` and `account_case`, all removed by `DELETE /me`. No walk or report row points to an account.
 - **Transcripts:** delete them after 7 days. The report keeps only its type and the user’s approved note.
 - **Deleted reports:** erase location and note at once.
 - **Unfinished walks:** delete them after 24 hours, with drafts the user never confirmed.
@@ -650,6 +677,8 @@ The largest risks are exposed location data, a leaked Sarvam key and someone spe
 | Threat | Control | Proof |
 | --- | --- | --- |
 | Reading another person’s walk | Random 256-bit token per walk; save only its SHA-256 hash; check ownership in every use case | Two-user test on every private endpoint |
+| Forged or replayed sign-in | Check the ID token’s signature, issuer, audience and expiry; never trust an ID sent beside it | Tests with a fake key set |
+| Reading another person’s record | Every `/me` path finds the account only from the token; no account ID in a path or reply | Two-user test |
 | Stolen token | Keep it out of URLs and logs; expire it 24 hours after the walk | Log scan and expiry test |
 | Leaked Sarvam key | Server environment only; secret scan before merge; replace the key if exposed | Search the website and APK files |
 | Credit theft | Limits per IP address and walk, plus a daily spending cap | Automated flood test |
@@ -671,6 +700,8 @@ The largest risks are exposed location data, a leaked Sarvam key and someone spe
 | Public map | 60 requests a minute per IP address |
 | Redeem a handoff code | 10 attempts an hour per IP address |
 | Sign up as a tester | 20 an hour per IP address |
+| Sign in with Google | 30 an hour per IP address |
+| Upload days or solved cases | 60 an hour per account |
 
 Many users can share one mobile network address, so watch blocked requests and raise limits if real users are affected. The walk-start and voice-answer limits are set by `RATE_LIMIT_START_WALK` and `RATE_LIMIT_VOICE_ANSWER` without a rebuild.
 

@@ -39,7 +39,7 @@ describe('openapi.yaml and examples', () => {
     }
   });
 
-  test('every private path requires X-Walk-Token; map list, health, start, redeem and tester sign-up are public', () => {
+  test('every private path requires its own token; map list, health, start, redeem, tester sign-up and Google sign-in are public', () => {
     const doc = loadOpenApi();
     assert.deepEqual(doc.components.securitySchemes.walkToken, {
       type: 'apiKey',
@@ -47,16 +47,32 @@ describe('openapi.yaml and examples', () => {
       name: 'X-Walk-Token',
       description: doc.components.securitySchemes.walkToken.description,
     });
-    const publicOps = new Set(['get /health', 'post /walks', 'get /reports', 'post /handoffs/redeem', 'post /testers']);
+    assert.equal(doc.components.securitySchemes.accountToken.in, 'header');
+    assert.equal(doc.components.securitySchemes.accountToken.name, 'X-Account-Token');
+    const publicOps = new Set([
+      'get /health',
+      'post /walks',
+      'get /reports',
+      'post /handoffs/redeem',
+      'post /testers',
+      'post /auth/google',
+    ]);
+    const isAccount = (path) => path === '/auth/logout' || path === '/me' || path.startsWith('/me/');
     for (const [path, item] of Object.entries(doc.paths)) {
-      for (const method of ['get', 'post', 'patch']) {
+      for (const method of ['get', 'post', 'put', 'patch', 'delete']) {
         if (!item[method]) continue;
         const key = `${method} ${path}`;
         const security = item[method].security ?? doc.security;
         if (publicOps.has(key)) assert.deepEqual(security, [], key);
-        else assert.deepEqual(security, [{ walkToken: [] }], key);
+        else assert.deepEqual(security, [isAccount(path) ? { accountToken: [] } : { walkToken: [] }], key);
       }
     }
+  });
+
+  test('account replies hold no name, email or Google ID', () => {
+    const { Account, AccountSession } = loadOpenApi().components.schemas;
+    assert.deepEqual(Object.keys(Account.properties), ['heightCm', 'createdAt']);
+    assert.deepEqual(Object.keys(AccountSession.properties), ['token', 'expiresAt', 'account']);
   });
 });
 

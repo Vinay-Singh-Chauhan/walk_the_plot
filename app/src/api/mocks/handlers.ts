@@ -4,6 +4,7 @@
 // Pick the voice-answer result with ?mockAnswer=problem|clear|needs-tap|stop on
 // the page URL, with setMockAnswerScenario(), or with worker.use(...needsTapHandlers).
 import { delay, http, HttpResponse } from 'msw';
+import { summarize } from '../../activity/records';
 import type { components } from '../schema';
 import * as ex from './examples';
 
@@ -47,8 +48,83 @@ interface MockWalk {
 
 const walks = new Map<string, MockWalk>();
 
+// ---------- In-memory account (one per page load) ----------
+
+type Day = S['WalkDay'];
+
+interface MockAccount {
+  heightCm: number | null;
+  days: Map<string, Day>; // by "<deviceId> <date>"
+  solvedCases: Set<string>;
+}
+
+const newAccount = (): MockAccount => ({ heightCm: null, days: new Map(), solvedCases: new Set() });
+let account = newAccount();
+const accountTokens = new Set<string>();
+
+const accountBody = (): S['Account'] => ({ ...ex.account, heightCm: account.heightCm });
+const signedIn = (request: Request) => accountTokens.has(request.headers.get('X-Account-Token') ?? '');
+const accountUnauthorized = () => problem(401, 'ACCOUNT_TOKEN_INVALID', 'Sign in again');
+
+/** Counts from all devices added up, oldest day first. */
+function mergedDays(): Day[] {
+  const byDate = new Map<string, Day>();
+  for (const day of account.days.values()) {
+    const sum = byDate.get(day.date);
+    byDate.set(
+      day.date,
+      sum
+        ? {
+            date: day.date,
+            steps: sum.steps + day.steps,
+            activeSeconds: Math.min(sum.activeSeconds + day.activeSeconds, 86_400),
+            walks: sum.walks + day.walks,
+            casesSolved: sum.casesSolved + day.casesSolved,
+            longestWalkSeconds: Math.max(sum.longestWalkSeconds, day.longestWalkSeconds),
+          }
+        : day,
+    );
+  }
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** One device's day only grows, so an old upload that arrives late changes nothing. */
+function saveDay(deviceId: string, day: Day): void {
+  const key = `${deviceId} ${day.date}`;
+  const old = account.days.get(key) ?? day;
+  account.days.set(key, {
+    date: day.date,
+    steps: Math.max(old.steps, day.steps),
+    activeSeconds: Math.max(old.activeSeconds, day.activeSeconds),
+    walks: Math.max(old.walks, day.walks),
+    casesSolved: Math.max(old.casesSolved, day.casesSolved),
+    longestWalkSeconds: Math.max(old.longestWalkSeconds, day.longestWalkSeconds),
+  });
+}
+
+function activitySummary(today: string): S['ActivitySummary'] {
+  const book = Object.fromEntries(mergedDays().map((day) => [day.date, { ...day, updatedAt: 0 }]));
+  const { totals, week, bests, currentStreak } = summarize(book, today, 1);
+  const totalsBody = (t: typeof totals): S['ActivityTotals'] => ({
+    steps: t.steps,
+    activeSeconds: t.activeSeconds,
+    walks: t.walks,
+    casesSolved: t.casesSolved,
+    walkDays: t.walkDays,
+  });
+  return {
+    today: mergedDays().find((day) => day.date === today) ?? null,
+    currentStreak,
+    totals: totalsBody(totals),
+    week: totalsBody(week),
+    bests: { ...bests, bestDay: bests.bestDay && { date: bests.bestDay.date, steps: bests.bestDay.steps } },
+  };
+}
+
 export function resetMockState(): void {
   walks.clear();
+  account = newAccount();
+  accountTokens.clear();
   scenarioOverride = null;
 }
 
@@ -274,6 +350,78 @@ export const handlers = [
     const body = (await request.json().catch(() => null)) as S['TesterSignup'] | null;
     if (!body?.email.includes('@')) return problem(400, 'INVALID_EMAIL', 'Enter a valid email address');
     return new HttpResponse(null, { status: 204 });
+  }),
+
+  http.post(`${API}/auth/google`, async ({ request }) => {
+    const body = (await request.json().catch(() => null)) as S['GoogleSignIn'] | null;
+    if (!body?.idToken) return problem(400, 'INVALID_SIGN_IN', 'idToken is required');
+    const token = `mock-account-token-${crypto.randomUUID()}`;
+    accountTokens.add(token);
+    return HttpResponse.json({ ...ex.accountSession, token, account: accountBody() });
+  }),
+
+  http.post(`${API}/auth/logout`, ({ request }) => {
+    if (!signedIn(request)) return accountUnauthorized();
+    accountTokens.delete(request.headers.get('X-Account-Token') ?? '');
+    return new HttpResponse(null, { status: 204 });
+  }),
+
+  http.get(`${API}/me`, ({ request }) =>
+    signedIn(request) ? HttpResponse.json(accountBody()) : accountUnauthorized(),
+  ),
+
+  http.patch(`${API}/me`, async ({ request }) => {
+    if (!signedIn(request)) return accountUnauthorized();
+    const body = (await request.json().catch(() => null)) as S['AccountPatch'] | null;
+    if (body?.heightCm === undefined) return problem(400, 'INVALID_ACCOUNT_PATCH', 'heightCm is required');
+    account.heightCm = body.heightCm;
+    return HttpResponse.json(accountBody());
+  }),
+
+  http.delete(`${API}/me`, ({ request }) => {
+    if (!signedIn(request)) return accountUnauthorized();
+    account = newAccount();
+    accountTokens.clear();
+    return new HttpResponse(null, { status: 204 });
+  }),
+
+  http.get(`${API}/me/days`, ({ request }) => {
+    if (!signedIn(request)) return accountUnauthorized();
+    const query = new URL(request.url).searchParams;
+    const from = query.get('from');
+    const to = query.get('to');
+    if (!from || !to || from > to) return problem(400, 'INVALID_DATE_RANGE', 'from and to are required, in order');
+    return HttpResponse.json({ days: mergedDays().filter((day) => day.date >= from && day.date <= to) });
+  }),
+
+  http.put(`${API}/me/days`, async ({ request }) => {
+    if (!signedIn(request)) return accountUnauthorized();
+    const body = (await request.json().catch(() => null)) as S['DeviceDays'] | null;
+    if (!body || !UUID.test(body.deviceId) || !body.days?.length || body.days.length > 100) {
+      return problem(400, 'INVALID_DAYS', 'deviceId and 1 to 100 days are required');
+    }
+    for (const day of body.days) saveDay(body.deviceId, day);
+    const dates = new Set(body.days.map((day) => day.date));
+    return HttpResponse.json({ days: mergedDays().filter((day) => dates.has(day.date)) });
+  }),
+
+  http.get(`${API}/me/summary`, ({ request }) => {
+    if (!signedIn(request)) return accountUnauthorized();
+    const today = new URL(request.url).searchParams.get('today');
+    if (!today) return problem(400, 'INVALID_DATE', 'today is required');
+    return HttpResponse.json(activitySummary(today));
+  }),
+
+  http.get(`${API}/me/progress`, ({ request }) =>
+    signedIn(request) ? HttpResponse.json({ solvedCases: [...account.solvedCases] }) : accountUnauthorized(),
+  ),
+
+  http.put(`${API}/me/progress`, async ({ request }) => {
+    if (!signedIn(request)) return accountUnauthorized();
+    const body = (await request.json().catch(() => null)) as S['CaseProgress'] | null;
+    if (!Array.isArray(body?.solvedCases)) return problem(400, 'INVALID_PROGRESS', 'solvedCases is required');
+    for (const id of body.solvedCases) account.solvedCases.add(id);
+    return HttpResponse.json({ solvedCases: [...account.solvedCases] });
   }),
 
   http.get(`${API}/reports`, ({ request }) => {

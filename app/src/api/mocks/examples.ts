@@ -183,6 +183,86 @@ export const handoffRedeemed: S['HandoffRedeemed'] = {
   "token": "mock-handoff-token-not-a-secret-00000000"
 };
 
+/** contracts/examples/account-session.json */
+export const accountSession: S['AccountSession'] = {
+  "token": "mock-account-token-not-a-secret-00000000",
+  "expiresAt": "2027-03-31T10:00:00Z",
+  "account": {
+    "heightCm": null,
+    "createdAt": "2026-12-31T10:00:00Z"
+  }
+};
+
+/** contracts/examples/account.json */
+export const account: S['Account'] = {
+  "heightCm": 168,
+  "createdAt": "2026-12-31T10:00:00Z"
+};
+
+/** contracts/examples/walk-days.json */
+export const walkDays: S['WalkDayList'] = {
+  "days": [
+    {
+      "date": "2026-12-30",
+      "steps": 2140,
+      "activeSeconds": 1260,
+      "walks": 2,
+      "casesSolved": 1,
+      "longestWalkSeconds": 780
+    },
+    {
+      "date": "2026-12-31",
+      "steps": 1120,
+      "activeSeconds": 660,
+      "walks": 1,
+      "casesSolved": 0,
+      "longestWalkSeconds": 660
+    }
+  ]
+};
+
+/** contracts/examples/activity-summary.json */
+export const activitySummary: S['ActivitySummary'] = {
+  "today": {
+    "date": "2026-12-31",
+    "steps": 1120,
+    "activeSeconds": 660,
+    "walks": 1,
+    "casesSolved": 0,
+    "longestWalkSeconds": 660
+  },
+  "currentStreak": 2,
+  "totals": {
+    "steps": 3260,
+    "activeSeconds": 1920,
+    "walks": 3,
+    "casesSolved": 1,
+    "walkDays": 2
+  },
+  "week": {
+    "steps": 3260,
+    "activeSeconds": 1920,
+    "walks": 3,
+    "casesSolved": 1,
+    "walkDays": 2
+  },
+  "bests": {
+    "bestDay": {
+      "date": "2026-12-30",
+      "steps": 2140
+    },
+    "longestWalkSeconds": 780,
+    "bestStreak": 2
+  }
+};
+
+/** contracts/examples/case-progress.json */
+export const caseProgress: S['CaseProgress'] = {
+  "solvedCases": [
+    "gayab-ghanti"
+  ]
+};
+
 /** contracts/examples/sample-pack.json */
 export const samplePack: ContentPack = {
   "packId": "sample-hi",

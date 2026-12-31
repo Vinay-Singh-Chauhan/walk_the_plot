@@ -23,6 +23,11 @@ export const EXAMPLES = {
   'error-409.json': { method: 'post', path: '/walks/{id}/answers', status: 409 },
   'handoff.json': { method: 'post', path: '/walks/{id}/handoff', status: 201 },
   'handoff-redeemed.json': { method: 'post', path: '/handoffs/redeem', status: 200 },
+  'account-session.json': { method: 'post', path: '/auth/google', status: 200 },
+  'account.json': { method: 'get', path: '/me', status: 200 },
+  'walk-days.json': { method: 'get', path: '/me/days', status: 200 },
+  'activity-summary.json': { method: 'get', path: '/me/summary', status: 200 },
+  'case-progress.json': { method: 'get', path: '/me/progress', status: 200 },
   'sample-pack.json': { pack: true },
 };
 

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Walk the Plot API
-  version: 1.0.0
+  version: 1.1.0
   summary: Frozen contract between the Walk the Plot app and server.
   description: |
     Source of truth for the app and the server. Change it only after both people
@@ -9,6 +9,8 @@ info:
     and mocks in the same `K2:` commit.
 
     Private calls send the walk token in the `X-Walk-Token` header, never in the URL.
+    Account calls send `X-Account-Token` instead. An account is optional, and neither
+    token opens what the other one protects.
     Sarvam trouble is never an HTTP error: the answer endpoints return 200 with
     outcome `NEEDS_TAP` so the story continues.
   license:
@@ -26,6 +28,8 @@ tags:
     description: Private one-use link from one device to another (P1)
   - name: testers
     description: Sign-up for the closed test on Google Play
+  - name: account
+    description: Optional Google sign-in with daily records and solved cases
   - name: system
     description: Health
 security:
@@ -408,6 +412,226 @@ paths:
         '429':
           $ref: '#/components/responses/TooManyRequests'
 
+  /auth/google:
+    post:
+      tags: [account]
+      operationId: signInWithGoogle
+      summary: Sign in with a Google ID token; the first time creates the account
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoogleSignIn'
+      responses:
+        '200':
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountSession'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/GoogleTokenInvalid'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /auth/logout:
+    post:
+      tags: [account]
+      operationId: signOut
+      summary: End this session; other devices stay signed in
+      security:
+        - accountToken: []
+      responses:
+        '204':
+          description: Signed out
+        '401':
+          $ref: '#/components/responses/AccountUnauthorized'
+
+  /me:
+    get:
+      tags: [account]
+      operationId: getAccount
+      summary: The signed-in account
+      security:
+        - accountToken: []
+      responses:
+        '200':
+          description: The account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        '401':
+          $ref: '#/components/responses/AccountUnauthorized'
+    patch:
+      tags: [account]
+      operationId: updateAccount
+      summary: Change the height
+      security:
+        - accountToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountPatch'
+      responses:
+        '200':
+          description: The updated account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/AccountUnauthorized'
+    delete:
+      tags: [account]
+      operationId: deleteAccount
+      summary: Delete the account and everything saved with it
+      security:
+        - accountToken: []
+      responses:
+        '204':
+          description: Deleted; every session of this account has ended
+        '401':
+          $ref: '#/components/responses/AccountUnauthorized'
+
+  /me/days:
+    get:
+      tags: [account]
+      operationId: listDays
+      summary: Daily totals across all devices, oldest first
+      security:
+        - accountToken: []
+      parameters:
+        - name: from
+          in: query
+          required: true
+          description: First day, at most 366 days before `to`
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          required: true
+          description: Last day, included
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: The days that have a record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalkDayList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/AccountUnauthorized'
+    put:
+      tags: [account]
+      operationId: putDays
+      summary: Save this device's own daily counts; repeating it changes nothing
+      security:
+        - accountToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceDays'
+      responses:
+        '200':
+          description: The uploaded dates, as totals across all devices
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalkDayList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/AccountUnauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /me/summary:
+    get:
+      tags: [account]
+      operationId: getActivitySummary
+      summary: Streak, totals and personal bests across all devices
+      security:
+        - accountToken: []
+      parameters:
+        - name: today
+          in: query
+          required: true
+          description: The calendar day on the phone; streaks and the week are counted from it
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: The summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActivitySummary'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/AccountUnauthorized'
+
+  /me/progress:
+    get:
+      tags: [account]
+      operationId: getProgress
+      summary: Cases solved on any device
+      security:
+        - accountToken: []
+      responses:
+        '200':
+          description: Solved cases
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseProgress'
+        '401':
+          $ref: '#/components/responses/AccountUnauthorized'
+    put:
+      tags: [account]
+      operationId: addProgress
+      summary: Add solved cases; a case is never un-solved
+      security:
+        - accountToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaseProgress'
+      responses:
+        '200':
+          description: Every solved case, old and new
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseProgress'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/AccountUnauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
 components:
   securitySchemes:
     walkToken:
@@ -415,6 +639,11 @@ components:
       in: header
       name: X-Walk-Token
       description: Random per-walk token returned by POST /walks. Never put it in a URL or a log.
+    accountToken:
+      type: apiKey
+      in: header
+      name: X-Account-Token
+      description: Random token returned by POST /auth/google, valid for 90 days. Never put it in a URL or a log.
 
   parameters:
     WalkId:
@@ -441,6 +670,18 @@ components:
             $ref: '#/components/schemas/Problem'
     Unauthorized:
       description: Missing, wrong or expired walk token
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    AccountUnauthorized:
+      description: Missing, wrong or expired account token (`ACCOUNT_TOKEN_INVALID`)
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    GoogleTokenInvalid:
+      description: Google did not issue this ID token for us, or it has expired (`GOOGLE_TOKEN_INVALID`)
       content:
         application/problem+json:
           schema:
@@ -472,7 +713,7 @@ components:
     ServiceUnavailable:
       description: >-
         The server cannot serve this right now, for example `PACK_UNAVAILABLE` when the default story
-        pack is missing. Safe to retry later.
+        pack is missing, or `SIGN_IN_UNAVAILABLE` when Google's keys cannot be loaded. Safe to retry later.
       content:
         application/problem+json:
           schema:
@@ -867,3 +1108,200 @@ components:
           minLength: 6
           maxLength: 254
           description: The Google account email used in the Play Store. Never log it.
+
+    # ---------- Accounts and daily records (Phase 5) ----------
+    GoogleSignIn:
+      type: object
+      additionalProperties: false
+      required: [idToken]
+      properties:
+        idToken:
+          type: string
+          minLength: 1
+          maxLength: 4096
+          description: ID token from Google for our web client ID. Used once to sign in; never stored or logged.
+    AccountSession:
+      type: object
+      additionalProperties: false
+      required: [token, expiresAt, account]
+      properties:
+        token:
+          type: string
+          minLength: 32
+          description: Send as X-Account-Token. Shown once; the server keeps only its hash.
+        expiresAt:
+          type: string
+          format: date-time
+        account:
+          $ref: '#/components/schemas/Account'
+    Account:
+      type: object
+      additionalProperties: false
+      description: Holds no name, email, photo or Google ID.
+      required: [heightCm, createdAt]
+      properties:
+        heightCm:
+          type: [integer, 'null']
+          minimum: 100
+          maximum: 230
+        createdAt:
+          type: string
+          format: date-time
+    AccountPatch:
+      type: object
+      additionalProperties: false
+      required: [heightCm]
+      properties:
+        heightCm:
+          type: [integer, 'null']
+          minimum: 100
+          maximum: 230
+          description: Null removes the height.
+    WalkDay:
+      type: object
+      additionalProperties: false
+      description: One calendar day on the phone. No location or route.
+      required: [date, steps, activeSeconds, walks, casesSolved, longestWalkSeconds]
+      properties:
+        date:
+          type: string
+          format: date
+        steps:
+          type: integer
+          minimum: 0
+        activeSeconds:
+          type: integer
+          minimum: 0
+          maximum: 86400
+        walks:
+          type: integer
+          minimum: 0
+        casesSolved:
+          type: integer
+          minimum: 0
+        longestWalkSeconds:
+          type: integer
+          minimum: 0
+          maximum: 86400
+    DeviceDay:
+      description: One device's own counts for a day.
+      allOf:
+        - $ref: '#/components/schemas/WalkDay'
+        - type: object
+          properties:
+            steps:
+              type: integer
+              maximum: 345600
+            walks:
+              type: integer
+              maximum: 1000
+            casesSolved:
+              type: integer
+              maximum: 1000
+    DeviceDays:
+      type: object
+      additionalProperties: false
+      required: [deviceId, days]
+      properties:
+        deviceId:
+          type: string
+          format: uuid
+          description: Random ID made by the app, not a hardware ID. A new one is made when the walker clears the data on the phone.
+        days:
+          type: array
+          minItems: 1
+          maxItems: 100
+          description: Only what was counted on this device, never totals that came from the server. Each date at most once.
+          items:
+            $ref: '#/components/schemas/DeviceDay'
+    WalkDayList:
+      type: object
+      additionalProperties: false
+      required: [days]
+      properties:
+        days:
+          type: array
+          maxItems: 367
+          items:
+            $ref: '#/components/schemas/WalkDay'
+    ActivityTotals:
+      type: object
+      additionalProperties: false
+      required: [steps, activeSeconds, walks, casesSolved, walkDays]
+      properties:
+        steps:
+          type: integer
+          minimum: 0
+        activeSeconds:
+          type: integer
+          minimum: 0
+        walks:
+          type: integer
+          minimum: 0
+        casesSolved:
+          type: integer
+          minimum: 0
+        walkDays:
+          type: integer
+          minimum: 0
+          description: Days with at least 600 active seconds
+    PersonalBests:
+      type: object
+      additionalProperties: false
+      required: [bestDay, longestWalkSeconds, bestStreak]
+      properties:
+        bestDay:
+          description: The day with the most steps; null before the first step.
+          oneOf:
+            - type: object
+              additionalProperties: false
+              required: [date, steps]
+              properties:
+                date:
+                  type: string
+                  format: date
+                steps:
+                  type: integer
+                  minimum: 1
+            - type: 'null'
+        longestWalkSeconds:
+          type: integer
+          minimum: 0
+          maximum: 86400
+        bestStreak:
+          type: integer
+          minimum: 0
+    ActivitySummary:
+      type: object
+      additionalProperties: false
+      required: [today, currentStreak, totals, week, bests]
+      properties:
+        today:
+          oneOf:
+            - $ref: '#/components/schemas/WalkDay'
+            - type: 'null'
+        currentStreak:
+          type: integer
+          minimum: 0
+          description: Walk days in a row, ending today or yesterday
+        totals:
+          $ref: '#/components/schemas/ActivityTotals'
+        week:
+          description: Monday to Sunday of the week holding `today`.
+          allOf:
+            - $ref: '#/components/schemas/ActivityTotals'
+        bests:
+          $ref: '#/components/schemas/PersonalBests'
+    CaseProgress:
+      type: object
+      additionalProperties: false
+      required: [solvedCases]
+      properties:
+        solvedCases:
+          type: array
+          maxItems: 200
+          uniqueItems: true
+          items:
+            type: string
+            pattern: '^[a-z0-9][a-z0-9-]{0,59}$'
+            description: Case ID, for example ulti-ghadi
