@@ -3,6 +3,8 @@ package com.walktheplot.bootstrap.adapter.config;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.walktheplot.bootstrap.adapter.in.web.RequestIdFilter;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -37,8 +39,13 @@ class LogRedactionTests {
 
 	private static final String TRANSCRIPT = "bada gadda hai mere ghar ke saamne";
 
-	// Split so secret scanners do not take this made-up ID token for a real one.
-	private static final String ID_TOKEN = "eyJhbGciOiJSUzI1NiJ9" + ".eyJzdWIiOiIxMTAxNjk0In0" + ".c2lnbmF0dXJl";
+	// The shape of a Google ID token, made here so no token-like text sits in the repo.
+	private static final String ID_TOKEN = part("{\"alg\":\"RS256\"}") + "." + part("{\"sub\":\"1101694\"}") + "."
+			+ part("signature");
+
+	private static String part(String text) {
+		return Base64.getUrlEncoder().withoutPadding().encodeToString(text.getBytes(StandardCharsets.UTF_8));
+	}
 
 	@AfterEach
 	void clearMdc() {
