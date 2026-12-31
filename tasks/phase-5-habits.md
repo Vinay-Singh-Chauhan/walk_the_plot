@@ -80,7 +80,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd app && pnpm test && pnpm test:e2e`
 
 ### H7 · Server accounts
-- **Lane:** B · **Status:** DONE (this commit). Sign-in answers 503 until the GitHub variable `GOOGLE_CLIENT_ID` is set, which waits for the app (H9) and the privacy policy (H10)
+- **Lane:** B · **Status:** DONE (this commit). The GitHub variable `GOOGLE_CLIENT_ID` turned it on for the live server on 31 Dec, for testing
 - **Needs:** H0
 - **Writes in:** `server/src/main/java/com/walktheplot/account/`, `server/src/main/resources/db/migration/`
 - **Steps:** allow `X-Account-Token` and the `PUT` and `DELETE` methods in CORS, and keep the token out of logs; verify Google ID tokens (signature, issuer, audience, expiry); create the account by Google `sub`; issue an opaque session token stored hashed; `/me`, `PATCH /me`, `/auth/logout`, `DELETE /me`; rate limits; ArchUnit rules for the new module
@@ -96,7 +96,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd server && ./mvnw -B verify`
 
 ### H9 · Google sign-in and sync in the app
-- **Lane:** E · **Status:** DONE on mocks (this commit); hidden until `GOOGLE_CLIENT_ID` is set, and the real-phone check waits for a person
+- **Lane:** E · **Status:** DONE on mocks (this commit); hidden in the public site and app until the GitHub variable `SHOW_GOOGLE_SIGN_IN` is `true`, which waits for H10, and the real-phone check waits for a person
 - **Needs:** H6, H8, Google OAuth client IDs from a person
 - **Writes in:** `app/src/account/`, `app/src/screens/profile/`, `app/android/`
 - **Steps:** Sign in with Google on Android and the web; upload local days and solved cases, then pull the merged result; push changes after walks and on app open; sign out keeps local data; delete account

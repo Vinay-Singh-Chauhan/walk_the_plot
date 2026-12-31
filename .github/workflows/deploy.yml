@@ -16,7 +16,8 @@ name: Deploy
 #   (a token that can read this repo's GHCR packages), SARVAM_API_KEY, DB_PASSWORD, DOMAIN
 # optional variables: GHCR_USER (owner of GIT_TOKEN_DEPLOY; defaults to the repo owner), WEB_PORT (8090), VERCEL_ORIGIN, RATE_LIMIT_START_WALK (120),
 #   SARVAM_DAILY_CAP_INR (150), FEATURE_ECHO (true), FEATURE_HANDOFF (false), FEATURE_MAP_PUBLISH (true),
-#   GOOGLE_CLIENT_ID (the web client ID; empty turns Google sign-in off)
+#   GOOGLE_CLIENT_ID (the web client ID; lets the server accept Google sign-in, empty turns it off),
+#   SHOW_GOOGLE_SIGN_IN ("true" shows accounts in the public site and app; only after a person approves the privacy policy, H10)
 
 on:
   push:
@@ -97,7 +98,7 @@ jobs:
           WTP_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           WTP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           VITE_API_BASE: ${{ vars.APK_API_BASE || 'https://walktheplot.stubdevs.in' }}
-          VITE_GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.SHOW_GOOGLE_SIGN_IN == 'true' && vars.GOOGLE_CLIENT_ID || '' }}
         run: |
           set -euo pipefail
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$WTP_KEYSTORE_PASSWORD" ]; then
@@ -198,7 +199,7 @@ jobs:
           build-args: |
             VITE_API_BASE=
             VITE_USE_MOCKS=false
-            VITE_GOOGLE_CLIENT_ID=${{ vars.GOOGLE_CLIENT_ID }}
+            VITE_GOOGLE_CLIENT_ID=${{ vars.SHOW_GOOGLE_SIGN_IN == 'true' && vars.GOOGLE_CLIENT_ID || '' }}
           tags: |
             ghcr.io/${{ steps.owner.outputs.lower }}/walk-the-plot-web:latest
             ghcr.io/${{ steps.owner.outputs.lower }}/walk-the-plot-web:${{ github.sha }}
