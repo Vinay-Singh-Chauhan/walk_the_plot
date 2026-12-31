@@ -45,6 +45,11 @@ export interface AccountDeps {
   readonly onSolved?: (solved: readonly CaseId[]) => void;
 }
 
+/** `sync: false` is for someone who signs in only to delete: nothing is copied either way first. */
+export interface SignInOptions {
+  readonly sync?: boolean;
+}
+
 const isRefused = (error: unknown): boolean => error instanceof ApiError && error.status === 401;
 
 /** The signed-out-while-waiting signal: whatever the request brought back belongs to nobody. */
@@ -100,12 +105,12 @@ export class Account {
   }
 
   /** For our own button. The web's button is drawn by Google and calls `finishSignIn`. */
-  async signIn(): Promise<void> {
+  async signIn({ sync = true }: SignInOptions = {}): Promise<void> {
     if (this.google.kind !== 'button' || this.state.busy) return;
     this.set({ busy: true, notice: null });
     try {
       const result = await this.google.getIdToken();
-      if (result.status === 'token') await this.exchange(result.idToken);
+      if (result.status === 'token') await this.exchange(result.idToken, sync);
       else if (result.status === 'unavailable') this.set({ notice: 'unavailable' });
     } catch {
       this.set({ notice: 'failed' });
@@ -114,10 +119,10 @@ export class Account {
     }
   }
 
-  async finishSignIn(idToken: string): Promise<void> {
+  async finishSignIn(idToken: string, { sync = true }: SignInOptions = {}): Promise<void> {
     if (this.state.busy) return;
     this.set({ busy: true, notice: null });
-    await this.exchange(idToken);
+    await this.exchange(idToken, sync);
     this.set({ busy: false });
   }
 
@@ -194,7 +199,7 @@ export class Account {
     };
   }
 
-  private async exchange(idToken: string): Promise<void> {
+  private async exchange(idToken: string, sync: boolean): Promise<void> {
     try {
       const session = await this.api.signInWithGoogle(idToken);
       const mine = readSettings(this.storage).heightCm;
@@ -208,7 +213,7 @@ export class Account {
       };
       writeAccount(this.storage, this.saved);
       this.set({ signedIn: true, email: this.saved.email, others: {}, notice: null });
-      void this.sync();
+      if (sync) void this.sync();
     } catch (error) {
       this.set({ notice: error instanceof ApiError && error.status === 503 ? 'unavailable' : 'failed' });
     }

@@ -503,3 +503,12 @@
 .wtp-google-mark-green {
   fill: var(--wtp-google-green);
 }
+
+.wtp-profile-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--wtp-touch-min);
+  color: var(--wtp-lavender-ink);
+  text-underline-offset: 3px;
+}

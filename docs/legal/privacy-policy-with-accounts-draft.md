@@ -53,7 +53,7 @@ Your account never holds where you walked, your answers or your reports. We don'
 Your record and solved cases already on the device are added to your account when you sign in. After that, the app sends new totals after a walk and when you open it.
 
 - **Sign out:** the record stays on your device and in your account. The device stops sending it. Clearing the walks on your device also signs you out.
-- **Delete your account:** in the app under "Your walks", or on our website. This deletes your ID number, height, daily record, solved cases and sessions from our database at once. Backups can hold them for up to 7 more days. The record on your device stays until you delete it there. Reports you confirmed stay on the map, because we can't tell which are yours; write to us to have one removed.
+- **Delete your account:** in the app under "Your walks", or on our website at https://walktheplot.stubdevs.in/delete-account. This deletes your ID number, height, daily record, solved cases and sessions from our database at once. Backups can hold them for up to 7 more days. The record on your device stays until you delete it there. Reports you confirmed stay on the map, because we can't tell which are yours; write to us to have one removed.
 
 You can also remove Walk the Plot from your Google Account's list of connected apps. That alone does not delete your account with us.
 

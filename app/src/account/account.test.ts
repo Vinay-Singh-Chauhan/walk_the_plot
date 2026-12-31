@@ -248,6 +248,18 @@ describe('Account', () => {
     expect((await b.shown()).totals.steps).toBe(0);
   });
 
+  it('copies nothing when the walker signs in only to delete', async () => {
+    const a = phone();
+    await a.walk(700);
+    const putDays = vi.spyOn(api, 'putDays');
+    await a.account.signIn({ sync: false });
+    expect(a.account.getState()).toMatchObject({ signedIn: true, sync: 'idle' });
+    await a.account.deleteAccount();
+    expect(a.account.getState().notice).toBe('deleted');
+    expect(putDays).not.toHaveBeenCalled();
+    putDays.mockRestore();
+  });
+
   it('stays signed in when deleting fails', async () => {
     const a = await signedIn();
     server.use(http.delete('*/api/v1/me', () => HttpResponse.error()));

@@ -89,4 +89,6 @@ export const hiHabits: HabitsCopy = {
   deletePageTitle: 'Apna Walk the Plot account delete karo',
   deletePageBody:
     'Jis Google account se sign in kiya tha usse sign in karo, phir delete karo. Hum tumhara account, uske backup kiye din aur solve kiye case turant mita dete hain. Phone ki walks tab tak rahengi jab tak tum app mein unhe nahi mitate.',
+  deletePageKept:
+    'Backup mein copy 7 din aur reh sakti hai. Confirm ki hui reports map par rehti hain, kyunki woh account se judi nahi hain. Kisi ko hatwana ho to {email} par likho.',
 };

@@ -14,7 +14,8 @@ export type Route =
   | { readonly name: 'download' }
   | { readonly name: 'debug' }
   | { readonly name: 'freeWalk' }
-  | { readonly name: 'profile' };
+  | { readonly name: 'profile' }
+  | { readonly name: 'deleteAccount' };
 
 const STATIC_PATHS = {
   welcome: '/',
@@ -27,6 +28,8 @@ const STATIC_PATHS = {
   debug: DEBUG_PATH,
   freeWalk: '/walk/free',
   profile: '/profile',
+  /** Google Play links here. Not reachable while accounts are switched off. */
+  deleteAccount: '/delete-account',
 } as const;
 
 type StaticName = keyof typeof STATIC_PATHS;

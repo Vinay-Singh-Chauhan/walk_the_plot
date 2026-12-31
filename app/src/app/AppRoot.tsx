@@ -46,6 +46,9 @@ const DownloadScreen = lazy(() =>
 const TesterSteps = lazy(() => import('../screens/download/TesterSteps.tsx').then((m) => ({ default: m.TesterSteps })));
 const FreeWalkPage = lazy(() => import('./pages/FreeWalkPage.tsx').then((m) => ({ default: m.FreeWalkPage })));
 const ProfilePage = lazy(() => import('./pages/ProfilePage.tsx').then((m) => ({ default: m.ProfilePage })));
+const DeleteAccountPage = lazy(() =>
+  import('./pages/DeleteAccountPage.tsx').then((m) => ({ default: m.DeleteAccountPage })),
+);
 const DebugScreen = lazy(() => import('../screens/debug/DebugScreen.tsx').then((m) => ({ default: m.DebugScreen })));
 
 const HOME: Route = { name: 'welcome' };
@@ -290,6 +293,12 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
             onFreeWalk={() => go('freeWalk')}
             onSettingsChanged={async () => habits.reschedule(t)}
           />
+        );
+      case 'deleteAccount':
+        return account ? (
+          <DeleteAccountPage t={t} account={account} onHome={goHome} />
+        ) : (
+          <Redirect router={router} to={HOME} />
         );
     }
   };

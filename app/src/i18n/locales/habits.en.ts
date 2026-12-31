@@ -87,6 +87,8 @@ export const enHabits = {
   deletePageTitle: 'Delete your Walk the Plot account',
   deletePageBody:
     'Sign in with the Google account you used, then delete. We remove your account, its backed-up days and solved cases at once. Walks on your phone stay until you clear them in the app.',
+  deletePageKept:
+    "Backups can hold a copy for up to 7 more days. Reports you confirmed stay on the map, because they aren't linked to your account. To remove one, write to {email}.",
 } as const;
 
 export type HabitsCopy = { readonly [K in keyof typeof enHabits]: string };

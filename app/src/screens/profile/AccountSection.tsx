@@ -15,6 +15,8 @@ export interface AccountSectionProps {
   readonly onSignOut: () => void;
   readonly onDelete: () => void;
   readonly onRetry: () => void;
+  /** On the page for deleting an account: no backup status, and nothing to sign in to once it is gone. */
+  readonly deleteOnly?: boolean;
 }
 
 const NOTICE: Readonly<Record<AccountNotice, MessageKey>> = {
@@ -120,13 +122,14 @@ export function AccountSection({
   onSignOut,
   onDelete,
   onRetry,
+  deleteOnly = false,
 }: AccountSectionProps): ReactElement {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const { signedIn, email, busy, sync, notice } = state;
-  const syncText = SYNC[sync];
+  const syncText = deleteOnly ? null : SYNC[sync];
 
   return (
-    <Section title={t('habits.account')} lead={signedIn ? undefined : t('habits.accountLead')}>
+    <Section title={t('habits.account')} lead={signedIn || deleteOnly ? undefined : t('habits.accountLead')}>
       {notice ? (
         <p
           className={notice === 'deleted' ? 'wtp-profile-hint' : 'wtp-profile-warn'}
@@ -144,7 +147,7 @@ export function AccountSection({
               {t(syncText)}
             </p>
           ) : null}
-          {sync === 'failed' ? (
+          {sync === 'failed' && !deleteOnly ? (
             <Button variant="secondary" fullWidth onClick={onRetry}>
               {t('common.retry')}
             </Button>
@@ -156,7 +159,7 @@ export function AccountSection({
             {t('habits.deleteAccount')}
           </Button>
         </>
-      ) : google.kind === 'widget' ? (
+      ) : deleteOnly && notice === 'deleted' ? null : google.kind === 'widget' ? (
         <GoogleDrawnButton t={t} google={google} onIdToken={onIdToken} />
       ) : (
         <button type="button" className="wtp-google-button" disabled={busy} aria-busy={busy} onClick={onSignIn}>

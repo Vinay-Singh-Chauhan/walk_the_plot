@@ -104,7 +104,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd app && pnpm test && pnpm test:e2e`
 
 ### H10 · Privacy, deletion page and release
-- **Lane:** W · **Status:** TODO (the on-device record and notifications are in the privacy policy already; the account parts are drafted in `docs/legal/privacy-policy-with-accounts-draft.md` and wait for H9 and a person's approval)
+- **Lane:** W · **Status:** TODO (the page `/delete-account` is built and hidden with the rest of the accounts; the on-device record and notifications are in the privacy policy already; the account parts are drafted in `docs/legal/privacy-policy-with-accounts-draft.md` and wait for H9 and a person's approval)
 - **Needs:** H9
 - **Writes in:** `docs/legal/`, `app/src/screens/`
 - **Steps:** privacy policy for account data, daily totals and height; a web page to delete an account; Play Data safety form (person); release and a real-phone check

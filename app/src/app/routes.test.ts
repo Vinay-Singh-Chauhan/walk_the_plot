@@ -13,6 +13,7 @@ it('opens the free walk and the walker’s record from their own addresses', asy
   const { routePath } = await import('./routes.ts');
   expect(parseRoute('/walk/free')).toEqual({ name: 'freeWalk' });
   expect(parseRoute('/profile')).toEqual({ name: 'profile' });
+  expect(parseRoute('/delete-account/')).toEqual({ name: 'deleteAccount' });
   expect(routePath({ name: 'freeWalk' })).toBe('/walk/free');
   expect(routePath({ name: 'profile' })).toBe('/profile');
 });
