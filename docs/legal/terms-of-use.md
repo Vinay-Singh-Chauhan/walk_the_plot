@@ -18,6 +18,8 @@ Walk the Plot is a free audio detective story that plays while you walk. It can 
 
 You should be 18 or older, or have permission from a parent or guardian, who then accepts these terms for you.
 
+An account is optional. If you sign in with Google, keep your Google account and your phone safe: we treat what is done through your account as done by you. You can delete your account at any time in "Your walks" or at https://walktheplot.stubdevs.in/delete-account. We may close accounts that break these terms.
+
 ## 3. Your safety comes first
 
 - Watch the traffic and the path, not the screen.

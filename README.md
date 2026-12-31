@@ -35,6 +35,7 @@ An animated cut of screen recordings for the **Hit the Gym** track, with Tara's 
 | Desk demo | <https://walktheplot.stubdevs.in/demo>. No permissions or sign-up, about a minute. It plays in the chosen language |
 | Android app | [Signed APK](https://walktheplot.stubdevs.in/download), always the build the site runs. Allow your browser to install unknown apps when Android asks. Not yet tested on a street walk |
 | Google Play closed test | Follow the three steps on the [download page](https://walktheplot.stubdevs.in/download): join the [tester group](https://groups.google.com/g/walktheplot/about), become a tester, then install from Google Play. Use the same Google account each time |
+| Sign in (optional) | In **Your walks**, sign in with Google to back up steps, streak and solved cases and use them on another phone. Nothing needs an account. [Delete an account](https://walktheplot.stubdevs.in/delete-account) |
 | Demo video | [Two-minute demo](https://drive.google.com/file/d/1Ps_vbPMFqnaG5tkMiR1wS09_WTmQ-Ots/view) (see [above](#demo-video-2-minutes)) |
 | On your machine, no Sarvam key | [Run it locally](#run-it-locally), then open <http://localhost:8090> |
 

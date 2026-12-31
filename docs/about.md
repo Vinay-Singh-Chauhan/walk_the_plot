@@ -19,7 +19,7 @@ Many people want to walk every day and find it hard to keep going. The same peop
 3. After the case, check each draft report. Change it, move its pin, delete it or confirm it.
 4. A confirmed report appears on the public map without your name, and you get a complaint letter to send yourself.
 
-There is also a **free walk** without a story. "Your walks" keeps your steps, minutes and streak on your own device.
+There is also a **free walk** without a story. "Your walks" keeps your steps, minutes and streak on your own device. If you like, sign in with Google to back them up and see them on another phone. You never need an account to play.
 
 No time for a walk? The desk demo takes about a minute: https://walktheplot.stubdevs.in/demo
 
@@ -27,6 +27,7 @@ No time for a walk? The desk demo takes about a minute: https://walktheplot.stub
 
 - **Sarvam AI:** Saaras turns speech into text, Prism helps to tell which problem you described, Sarvam 105B helps write the complaint letters, and Bulbul is Tara's voice.
 - **OpenStreetMap** supplies the map.
+- **Google** handles the optional sign-in.
 
 Walk the Plot is an independent project. It is not run, approved or endorsed by Sarvam AI, Google, OpenStreetMap, or any city or government body.
 

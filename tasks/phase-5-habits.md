@@ -96,7 +96,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd server && ./mvnw -B verify`
 
 ### H9 · Google sign-in and sync in the app
-- **Lane:** E · **Status:** DONE on mocks (this commit); hidden in the public site and app until the GitHub variable `SHOW_GOOGLE_SIGN_IN` is `true`, which waits for H10, and the real-phone check waits for a person
+- **Lane:** E · **Status:** DONE on mocks (this commit); public since H10 (GitHub variable `SHOW_GOOGLE_SIGN_IN`); a person signed in on a real phone on 31 Dec
 - **Needs:** H6, H8, Google OAuth client IDs from a person
 - **Writes in:** `app/src/account/`, `app/src/screens/profile/`, `app/android/`
 - **Steps:** Sign in with Google on Android and the web; upload local days and solved cases, then pull the merged result; push changes after walks and on app open; sign out keeps local data; delete account
@@ -104,7 +104,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd app && pnpm test && pnpm test:e2e`
 
 ### H10 · Privacy, deletion page and release
-- **Lane:** W · **Status:** TODO (the page `/delete-account` is built and hidden with the rest of the accounts; the on-device record and notifications are in the privacy policy already; the account parts are drafted in `docs/legal/privacy-policy-with-accounts-draft.md` and wait for H9 and a person's approval)
+- **Lane:** W · **Status:** DONE for the website and its Android app (this commit; policy approved by both people on 31 Dec 2026). A person still has to upload a new version to Google Play and update its Data safety form
 - **Needs:** H9
 - **Writes in:** `docs/legal/`, `app/src/screens/`
 - **Steps:** privacy policy for account data, daily totals and height; a web page to delete an account; Play Data safety form (person); release and a real-phone check
