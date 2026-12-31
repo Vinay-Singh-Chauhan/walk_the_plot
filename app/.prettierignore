@@ -15,5 +15,6 @@ src/ui/art/
 public/packs
 
 # Written by scripts/legal-pages.mjs
+public/about.html
 public/privacy.html
 public/terms.html

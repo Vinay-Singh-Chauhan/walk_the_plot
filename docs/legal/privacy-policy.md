@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Walk the Plot** (website https://walktheplot.stubdevs.in and Android app `in.stubdevs.wtp`)
-Effective date: 30 December 2026
+Effective date: 31 December 2026
 
 Walk the Plot is run by team **stubdevs** (Vineet Singh Chauhan and Vinay Singh Chauhan), India. In this policy, "we" means the team.
 Contact: stubdevs@gmail.com
@@ -14,6 +14,13 @@ Contact: stubdevs@gmail.com
 - We save the point where you answered, never your route.
 - Nothing goes on the public map until you confirm it.
 - We don't sell your data.
+- **Please don't share sensitive information with the app**, by voice or in writing.
+
+## Please don't share sensitive information
+
+The app only needs to hear what you see on the street. Never say or type passwords, PINs, OTPs, bank, card or UPI details, ID numbers such as Aadhaar or PAN, health details, or anyone's name, phone number or address. This applies to spoken answers, report notes and anything you send us.
+
+We can't stop you from saying such things, and we don't filter them out. If you do, they can be in the text of your answer, which we erase about 7 days later, and they reach Sarvam AI, which may keep them longer. If it happens, write to us and we will delete what we can find.
 
 ## What we collect and why
 
@@ -64,6 +71,8 @@ A confirmed report shows its problem type, status, date and a location rounded t
 If you send or share a complaint letter yourself, the person or service you choose receives it. The letter includes the rounded location and a Google Maps link to it; Google receives data only if someone opens the link. We don't send it for you.
 
 ## Your choices and rights
+
+By using Walk the Plot, you agree that we may use your data as this policy describes. You can withdraw that at any time: stop using the app, turn off its permissions, or write to us.
 
 You can edit or delete a draft report before you confirm it. You can also ask us to show, correct or delete your data, or withdraw your consent, by writing to stubdevs@gmail.com. As we don't know who you are, please give the date, place and type of the report so we can find it. We may not be able to match other data to you. If you signed up to test, write from that email address and we will remove it from our database, our mailbox and the Google Play list.
 

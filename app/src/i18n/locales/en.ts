@@ -114,6 +114,7 @@ export const enCatalog: MessageCatalog = {
     webNote: 'No account needed. Works on phone and laptop.',
     privacyNote: 'We never store your recordings. Only confirmed reports go on the map.',
     safetyPreview: 'Use one earbud and watch traffic first.',
+    consent: 'By using the app, you accept our Terms and walk at your own risk.',
   },
   permissions: {
     title: 'Allow access to walk',
@@ -156,6 +157,7 @@ export const enCatalog: MessageCatalog = {
       eyesUp: 'Keep your eyes on the road. You never need to watch the screen while walking.',
       familiarRoute: 'Choose a familiar street in daylight.',
       noEmergency: 'Walk the Plot is not for emergencies.',
+      noSensitive: "Don't say or type passwords, OTPs, bank or ID details.",
     },
     acknowledgement: 'I am on a safe path and ready to listen.',
     confirmAction: 'Start the case',

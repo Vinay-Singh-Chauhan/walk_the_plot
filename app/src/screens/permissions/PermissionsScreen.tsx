@@ -248,6 +248,12 @@ export function PermissionsScreen({
                   </span>
                   <span>{t('safety.checklist.noEmergency')}</span>
                 </li>
+                <li className="wtp-safety-check-item">
+                  <span className="wtp-safety-check-icon" aria-hidden="true">
+                    <Icon name="alert" size={14} />
+                  </span>
+                  <span>{t('safety.checklist.noSensitive')}</span>
+                </li>
               </ul>
             </div>
 

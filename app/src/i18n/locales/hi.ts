@@ -113,6 +113,7 @@ export const hiCatalog: MessageCatalog = {
     webNote: 'Koi account nahi chahiye. Phone aur laptop dono par chalta hai.',
     privacyNote: 'Hum recording save nahi karte. Sirf confirm ki gayi reports map par dikhti hain.',
     safetyPreview: 'Ek earbud lagao aur traffic pehle dekho.',
+    consent: 'App use karke tum hamari Terms maante ho aur apne risk par chalte ho.',
   },
   permissions: {
     title: 'Walk ke liye permission do',
@@ -155,6 +156,7 @@ export const hiCatalog: MessageCatalog = {
       eyesUp: 'Nazar raaste par rakho. Chalte waqt screen dekhne ki zaroorat nahi.',
       familiarRoute: 'Din ki roshni mein jaana-pehchana raasta chuno.',
       noEmergency: 'Yeh app emergency ke liye nahi hai.',
+      noSensitive: 'Password, OTP, bank ya ID ki details na bolo, na likho.',
     },
     acknowledgement: 'Main surakshit raaste par hoon aur sunne ke liye ready hoon.',
     confirmAction: 'Case shuru karo',

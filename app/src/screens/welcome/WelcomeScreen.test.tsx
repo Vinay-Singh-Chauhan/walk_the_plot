@@ -39,6 +39,8 @@ describe('WelcomeScreen', () => {
 
   it('links to the privacy policy and the terms', () => {
     setup();
+    expect(screen.getByText(en('welcome.consent'))).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about.html');
     expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy.html');
     expect(screen.getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/terms.html');
   });

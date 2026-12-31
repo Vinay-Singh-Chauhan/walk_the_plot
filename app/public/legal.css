@@ -78,7 +78,16 @@ h2 {
   font-size: 1.3rem;
 }
 
-ul {
+main img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  border-radius: 12px;
+}
+
+ul,
+ol {
   padding-left: 1.25rem;
 }
 
@@ -103,6 +112,10 @@ td {
 
 /* On a phone each row becomes a card, so nothing scrolls sideways. */
 @media (max-width: 640px) {
+  nav {
+    column-gap: 0.75rem;
+  }
+
   thead {
     display: none;
   }

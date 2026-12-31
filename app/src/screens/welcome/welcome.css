@@ -112,6 +112,10 @@
   color: var(--wtp-plum-muted);
 }
 
+.wtp-welcome-consent {
+  flex-basis: 100%;
+}
+
 .wtp-welcome-install-btn {
   appearance: none;
   display: inline-flex;

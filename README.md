@@ -209,7 +209,7 @@ Server setup, backup, rollback and release APK steps are in [`ops/README.md`](op
 
 ## Privacy and safety
 
-For walkers: [privacy policy](docs/legal/privacy-policy.md) · [terms of use](docs/legal/terms-of-use.md). `node app/scripts/legal-pages.mjs` turns them into the site's `/privacy.html` and `/terms.html`.
+For walkers: [about](docs/about.md) · [privacy policy](docs/legal/privacy-policy.md) · [terms of use](docs/legal/terms-of-use.md). `node app/scripts/legal-pages.mjs` turns them into the site's `/about.html`, `/privacy.html` and `/terms.html`.
 
 **On your device**
 

@@ -80,3 +80,11 @@ Spend for DR voice and text lines: `story/drown/spend.json` (cap ₹40), separat
 - [ ] Same team name everywhere
 - [ ] Check Discord for the final submission rules and the track name
 - [ ] Product feedback form (+10 points, once)
+
+### W3-7 · About page, stronger terms and a warning about sensitive details
+- **Lane:** W · **Status:** DONE (this commit)
+- **Needs:** W3-6
+- **Writes in:** `docs/about.md`, `docs/legal/`, `app/scripts/legal-pages.mjs`, `app/public/`, `app/src/screens/`, `app/src/i18n/`
+- **Steps:** `/about.html`; terms with the risks a walker accepts and the limits of our responsibility; advice in the terms, the privacy policy and before each walk not to share sensitive details
+- **Done when:** the pages are live and linked from the start screen
+- **Verify:** `node app/scripts/legal-pages.mjs`; `cd app && pnpm test && pnpm test:e2e`

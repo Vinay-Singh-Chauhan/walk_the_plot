@@ -128,6 +128,7 @@ export interface MessageCatalog {
     readonly webNote: string;
     readonly privacyNote: string;
     readonly safetyPreview: string;
+    readonly consent: string;
   };
   readonly permissions: {
     readonly title: string;
@@ -155,6 +156,7 @@ export interface MessageCatalog {
       readonly eyesUp: string;
       readonly familiarRoute: string;
       readonly noEmergency: string;
+      readonly noSensitive: string;
     };
     readonly acknowledgement: string;
     readonly confirmAction: string;
