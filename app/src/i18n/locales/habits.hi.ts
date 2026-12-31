@@ -23,6 +23,7 @@ export const hiHabits: HabitsCopy = {
   km: 'km',
   profile: 'Tumhari walks',
   profileLead: 'Isi phone par rakha hai. Kahan chale, yeh nahi, sirf kitna chale.',
+  profileLeadSignedIn: 'Tumhare account mein backup hai. Kahaan chale ye nahi, sirf kitna chale.',
   today: 'Aaj',
   streak: 'Streak',
   streakDays: '{count} din',
@@ -57,6 +58,8 @@ export const hiHabits: HabitsCopy = {
   quietHours: '{start} se {end} tak koi nudge nahi.',
   clearData: 'Is phone se walks mitao',
   clearConfirm: 'Isse tumhare din, streak aur records is phone se hat jayenge.',
+  clearConfirmSignedIn:
+    'Isse is phone se tumhare din, streak aur records hat jayenge aur tum sign out ho jaoge. Account delete karne tak uski copy account mein rahegi.',
   notifyReminderTitle: 'Walk ka time ho gaya',
   notifyReminderBody: 'Tara ne gali taiyaar rakhi hai. Kuch minute kaafi hain.',
   notifyStartAction: 'Walk shuru karo',
@@ -74,6 +77,7 @@ export const hiHabits: HabitsCopy = {
   signedInAs: '{email} se sign in',
   signOut: 'Sign out karo',
   signInFailed: 'Sign in nahi hua. Phir koshish karo.',
+  signInAgain: 'Walks ka backup chalta rahe, iske liye phir se sign in karo.',
   signInUnavailable: 'Sign in abhi yahan uplabdh nahi hai.',
   syncing: 'Backup ho raha hai…',
   synced: 'Backup ho gaya',
@@ -81,6 +85,7 @@ export const hiHabits: HabitsCopy = {
   deleteAccount: 'Account delete karo',
   deleteConfirm: 'Isse tumhara account aur uska backup hamesha ke liye mit jayega. Is phone ki walks rahengi.',
   deleted: 'Tumhara account delete ho gaya.',
+  deleteFailed: 'Account delete nahi hua. Internet dekho aur phir try karo.',
   deletePageTitle: 'Apna Walk the Plot account delete karo',
   deletePageBody:
     'Jis Google account se sign in kiya tha usse sign in karo, phir delete karo. Hum tumhara account, uske backup kiye din aur solve kiye case turant mita dete hain. Phone ki walks tab tak rahengi jab tak tum app mein unhe nahi mitate.',

@@ -2,7 +2,7 @@ import { CASE_IDS, FIRST_CASE, type CaseId } from './cases.ts';
 
 export const CASES_STORAGE_KEY = 'wtp.cases';
 
-/** Solved cases on this device. There is no login, so nothing leaves the phone. */
+/** Solved cases on this device. They leave it only when the walker signs in (src/account). */
 export function readSolved(storage: Pick<Storage, 'getItem'> | null): readonly CaseId[] {
   try {
     const saved: unknown = JSON.parse(storage?.getItem(CASES_STORAGE_KEY) ?? '[]');

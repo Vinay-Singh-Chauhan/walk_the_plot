@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, type ReactElement, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
+import { withOthers, type Account } from '../../account/index.ts';
 import {
   localDate,
   readSettings,
@@ -13,7 +14,8 @@ import {
 } from '../../activity/index.ts';
 import type { Translator } from '../../i18n/index.ts';
 import { FakeNotifier, type Notifier, type NotifyPermission } from '../../platform/notify/index.ts';
-import { ProfileScreen, RemindersSection } from '../../screens/profile/index.ts';
+import { AccountSection, ProfileScreen, RemindersSection } from '../../screens/profile/index.ts';
+import { useAccountState } from '../useAccount.ts';
 
 const NO_NOTIFIER = new FakeNotifier(false, 'denied');
 
@@ -26,7 +28,8 @@ export interface ProfilePageProps {
   readonly notifier?: Notifier;
   /** Called after any change, so reminders and nudges are planned again. Resolves whether timing is inexact. */
   readonly onSettingsChanged?: (settings: ActivitySettings) => Promise<{ inexact: boolean }> | undefined;
-  readonly accountSection?: ReactNode;
+  /** Null while accounts are switched off: then nothing about them is shown. */
+  readonly account?: Account | null;
   readonly log?: ActivityLog;
 }
 
@@ -37,11 +40,19 @@ export function ProfilePage({
   onFreeWalk,
   notifier = NO_NOTIFIER,
   onSettingsChanged,
-  accountSection,
+  account = null,
   log = sharedActivityLog(),
 }: ProfilePageProps): ReactElement {
   const [book, setBook] = useState<DayBook | null>(null);
   const [settings, setSettings] = useState(() => readSettings(storage));
+  const accountState = useAccountState(account);
+  const others = accountState?.others;
+  const heightRevision = accountState?.heightRevision ?? 0;
+  const [seenRevision, setSeenRevision] = useState(heightRevision);
+  if (seenRevision !== heightRevision) {
+    setSeenRevision(heightRevision);
+    setSettings(readSettings(storage));
+  }
   const [permission, setPermission] = useState<NotifyPermission>('prompt');
   const [inexact, setInexact] = useState(false);
   // The day is read when the book is, so a page left open past midnight moves on with it.
@@ -78,9 +89,10 @@ export function ProfilePage({
   }, [log]);
 
   const stride = strideM(settings.heightCm);
-  const summary = useMemo(() => (book ? summarize(book, today, stride) : null), [book, today, stride]);
-  const week = useMemo(() => recentDays(book ?? {}, today, 7), [book, today]);
-  const month = useMemo(() => recentDays(book ?? {}, today, 30), [book, today]);
+  const shown = useMemo(() => (book && others ? withOthers(book, others) : book), [book, others]);
+  const summary = useMemo(() => (shown ? summarize(shown, today, stride) : null), [shown, today, stride]);
+  const week = useMemo(() => recentDays(shown ?? {}, today, 7), [shown, today]);
+  const month = useMemo(() => recentDays(shown ?? {}, today, 30), [shown, today]);
 
   const save = (next: ActivitySettings) => {
     const clean = writeSettings(storage, next);
@@ -96,6 +108,14 @@ export function ProfilePage({
     return state === 'granted';
   };
 
+  const onIdToken = useCallback((idToken: string) => void account?.finishSignIn(idToken), [account]);
+
+  const clear = async () => {
+    // Signed in, the account would bring the days straight back.
+    if (accountState?.signedIn) await account?.signOut();
+    await log.clear();
+  };
+
   return (
     <ProfileScreen
       t={t}
@@ -108,9 +128,13 @@ export function ProfilePage({
       nudgesAvailable={notifier.available}
       onBack={onBack}
       onFreeWalk={onFreeWalk}
-      onChangeHeight={(heightCm) => save({ ...settings, heightCm })}
+      onChangeHeight={(heightCm) => {
+        if (heightCm === settings.heightCm) return;
+        save({ ...settings, heightCm });
+        account?.heightChanged();
+      }}
       onToggleNudge={(key, on) => save({ ...settings, nudges: { ...settings.nudges, [key]: on } })}
-      onClearData={() => void log.clear()}
+      onClearData={() => void clear()}
       remindersSection={
         <RemindersSection
           t={t}
@@ -122,7 +146,21 @@ export function ProfilePage({
           onNeedPermission={askPermission}
         />
       }
-      accountSection={accountSection}
+      signedIn={accountState?.signedIn}
+      accountSection={
+        account && accountState ? (
+          <AccountSection
+            t={t}
+            state={accountState}
+            google={account.google}
+            onSignIn={() => void account.signIn()}
+            onIdToken={onIdToken}
+            onSignOut={() => void account.signOut()}
+            onDelete={() => void account.deleteAccount()}
+            onRetry={() => void account.sync()}
+          />
+        ) : undefined
+      }
     />
   );
 }

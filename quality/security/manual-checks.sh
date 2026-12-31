@@ -105,7 +105,7 @@ pre=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS -H 'Origin: https://evil
 case "$pre" in 403|401|400) pass "an unknown origin's preflight is refused ($pre)";; *) fail "an unknown origin's preflight is refused (got $pre)";; esac
 headers=$(curl -s -o /dev/null -D - "$BASE/")
 for h in 'x-content-type-options: nosniff' 'x-frame-options: deny' 'referrer-policy' 'permissions-policy' \
-  "content-security-policy: default-src 'self'; script-src 'self';" 'cross-origin-opener-policy: same-origin'; do
+  "content-security-policy: default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client;" 'cross-origin-opener-policy: same-origin-allow-popups'; do
   if echo "$headers" | grep -qi "^$h"; then pass "header $h"; else fail "header $h is missing"; fi
 done
 if echo "$headers" | grep -qiE '^server: .*[0-9]'; then fail "the server header shows a version"; else pass "the server header shows no version"; fi

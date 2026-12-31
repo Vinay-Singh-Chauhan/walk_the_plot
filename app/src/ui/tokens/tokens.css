@@ -21,6 +21,15 @@
   --wtp-plum: #22303a;
   --wtp-coral: #d4583c;
 
+  /* Google's own colours, only for its sign-in button; the same in every theme */
+  --wtp-google-ground: #ffffff;
+  --wtp-google-line: #747775;
+  --wtp-google-ink: #1f1f1f;
+  --wtp-google-red: #ea4335;
+  --wtp-google-blue: #4285f4;
+  --wtp-google-yellow: #fbbc05;
+  --wtp-google-green: #34a853;
+
   /* Warm paper surfaces & sandstone lines */
   --wtp-paper: #ffffff;
   --wtp-cream-warm: #f2ebdf;

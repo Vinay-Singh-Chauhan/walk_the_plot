@@ -3,7 +3,12 @@ import { apiUrl, packAddress, readConfig } from './config.ts';
 
 describe('readConfig', () => {
   it('defaults to same origin with mocks off', () => {
-    expect(readConfig({} as ImportMetaEnv)).toEqual({ apiBase: '', bundledPacks: null, useMocks: false });
+    expect(readConfig({} as ImportMetaEnv)).toEqual({
+      apiBase: '',
+      bundledPacks: null,
+      useMocks: false,
+      googleClientId: '',
+    });
   });
 
   it('reads the API base without a trailing slash and the mock switch', () => {
@@ -12,6 +17,7 @@ describe('readConfig', () => {
       apiBase: 'https://api.example.test',
       bundledPacks: null,
       useMocks: true,
+      googleClientId: '',
     });
   });
 

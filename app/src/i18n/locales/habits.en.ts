@@ -21,6 +21,7 @@ export const enHabits = {
   km: 'km',
   profile: 'Your walks',
   profileLead: 'Kept on this phone. Nothing about where you walked, only how much.',
+  profileLeadSignedIn: 'Backed up to your account. Nothing about where you walked, only how much.',
   today: 'Today',
   streak: 'Streak',
   streakDays: '{count}-day streak',
@@ -55,6 +56,8 @@ export const enHabits = {
   quietHours: 'No nudges between {start} and {end}.',
   clearData: 'Clear walks on this phone',
   clearConfirm: 'This removes your days, streak and records from this phone.',
+  clearConfirmSignedIn:
+    'This removes your days, streak and records from this phone and signs you out. Your account keeps its copy until you delete the account.',
   notifyReminderTitle: 'Time for your walk',
   notifyReminderBody: 'Tara has the street ready. A few minutes is enough.',
   notifyStartAction: 'Start walk',
@@ -72,6 +75,7 @@ export const enHabits = {
   signedInAs: 'Signed in as {email}',
   signOut: 'Sign out',
   signInFailed: "Sign-in didn't work. Try again.",
+  signInAgain: 'Please sign in again to keep your walks backed up.',
   signInUnavailable: "Sign-in isn't available here yet.",
   syncing: 'Backing up…',
   synced: 'Backed up',
@@ -79,6 +83,7 @@ export const enHabits = {
   deleteAccount: 'Delete account',
   deleteConfirm: 'This deletes your account and its backup for good. Walks on this phone stay.',
   deleted: 'Your account is deleted.',
+  deleteFailed: "Couldn't delete the account. Check your internet and try again.",
   deletePageTitle: 'Delete your Walk the Plot account',
   deletePageBody:
     'Sign in with the Google account you used, then delete. We remove your account, its backed-up days and solved cases at once. Walks on your phone stay until you clear them in the app.',

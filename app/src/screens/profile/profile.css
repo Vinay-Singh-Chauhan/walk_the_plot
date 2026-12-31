@@ -427,3 +427,79 @@
   background-color: var(--wtp-cream-deep);
   color: var(--wtp-plum);
 }
+
+/* Account */
+.wtp-profile-email {
+  margin: 0;
+  font-size: var(--wtp-text-base);
+  color: var(--wtp-plum);
+  overflow-wrap: anywhere;
+}
+
+/* Google draws its own button in here, 40 px tall and at most 400 px wide. */
+.wtp-profile-google {
+  display: flex;
+  align-items: center;
+  min-height: var(--wtp-touch-min);
+  max-width: 100%;
+  overflow: hidden;
+  color-scheme: light;
+}
+
+.wtp-profile-google[hidden] {
+  display: none;
+}
+
+/* Its stand-in until the real button arrives needs inline styles, which our security header refuses. */
+.wtp-profile-google > div > div {
+  display: none;
+}
+
+/* Google's branding rules: white, a grey line and the mark in its own colours, in every theme. */
+.wtp-google-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wtp-space-3);
+  width: 100%;
+  min-height: var(--wtp-touch-min);
+  padding: 0 var(--wtp-space-3);
+  border: 1px solid var(--wtp-google-line);
+  border-radius: var(--wtp-radius-pill);
+  background-color: var(--wtp-google-ground);
+  color: var(--wtp-google-ink);
+  font-family: inherit;
+  font-size: var(--wtp-text-base);
+  font-weight: var(--wtp-weight-semibold);
+  cursor: pointer;
+}
+
+.wtp-google-button:focus-visible {
+  outline: 3px solid var(--wtp-lavender-deep);
+  outline-offset: 2px;
+}
+
+.wtp-google-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.wtp-google-mark {
+  flex: none;
+}
+
+.wtp-google-mark-red {
+  fill: var(--wtp-google-red);
+}
+
+.wtp-google-mark-blue {
+  fill: var(--wtp-google-blue);
+}
+
+.wtp-google-mark-yellow {
+  fill: var(--wtp-google-yellow);
+}
+
+.wtp-google-mark-green {
+  fill: var(--wtp-google-green);
+}

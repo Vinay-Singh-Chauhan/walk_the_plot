@@ -37,6 +37,8 @@ export interface ProfileScreenProps {
   readonly onClearData: () => void;
   readonly remindersSection?: ReactNode;
   readonly accountSection?: ReactNode;
+  /** The record then also has a copy in the account, and clearing the phone signs out. */
+  readonly signedIn?: boolean;
 }
 
 function Stat({ value, label }: { readonly value: string; readonly label: string }): ReactElement {
@@ -84,6 +86,12 @@ function HeightField({
 }): ReactElement {
   const id = useId();
   const [draft, setDraft] = useState(heightCm === null ? '' : String(heightCm));
+  // The account can bring a height while the page is open.
+  const [shown, setShown] = useState(heightCm);
+  if (shown !== heightCm) {
+    setShown(heightCm);
+    setDraft(heightCm === null ? '' : String(heightCm));
+  }
   const commit = () => {
     const trimmed = draft.trim();
     if (trimmed === '') {
@@ -162,6 +170,7 @@ export function ProfileScreen({
   onClearData,
   remindersSection,
   accountSection,
+  signedIn = false,
 }: ProfileScreenProps): ReactElement {
   const bcp47 = t.meta.bcp47;
   const [confirmClear, setConfirmClear] = useState(false);
@@ -182,7 +191,7 @@ export function ProfileScreen({
       </div>
       <div className="wtp-profile-hero">
         <h1 className="wtp-profile-title">{t('habits.profile')}</h1>
-        <p className="wtp-profile-lead">{t('habits.profileLead')}</p>
+        <p className="wtp-profile-lead">{t(signedIn ? 'habits.profileLeadSignedIn' : 'habits.profileLead')}</p>
       </div>
       {summary === null ? (
         <p className="wtp-profile-loading" role="status">
@@ -355,7 +364,7 @@ export function ProfileScreen({
       <Sheet
         open={confirmClear}
         title={t('habits.clearData')}
-        description={t('habits.clearConfirm')}
+        description={t(signedIn ? 'habits.clearConfirmSignedIn' : 'habits.clearConfirm')}
         closeLabel={t('common.close')}
         onClose={() => setConfirmClear(false)}
       >

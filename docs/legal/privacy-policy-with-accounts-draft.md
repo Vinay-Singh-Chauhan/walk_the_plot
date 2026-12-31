@@ -39,13 +39,13 @@ Backups can hold deleted data for up to 7 more days.
 
 ## If you sign in with Google
 
-Google sends us a signed message to prove it is you. That message can include your name, email address and photo. We use only the ID number in it and don't save the rest. We never see your Google password.
+Google sends us a signed message to prove it is you. That message can include your name, email address and photo. We use only the ID number in it and don't save the rest on our server. The app shows your email so you know which account is signed in; it stays on your device and is removed when you sign out. We never see your Google password.
 
 Your account never holds where you walked, your answers or your reports. We don't connect your account to them, so we can't tell from your account which reports are yours.
 
 Your record and solved cases already on the device are added to your account when you sign in. After that, the app sends new totals after a walk and when you open it.
 
-- **Sign out:** the record stays on your device and in your account. The device stops sending it.
+- **Sign out:** the record stays on your device and in your account. The device stops sending it. Clearing the walks on your device also signs you out.
 - **Delete your account:** in the app under "Your walks", or on our website. This deletes your ID number, height, daily record, solved cases and sessions from our database at once. Backups can hold them for up to 7 more days. The record on your device stays until you delete it there. Reports you confirmed stay on the map, because we can't tell which are yours; write to us to have one removed.
 
 You can also remove Walk the Plot from your Google Account's list of connected apps. That alone does not delete your account with us.
@@ -77,7 +77,7 @@ A confirmed report shows its problem type, status, date and a location rounded t
 
 - **Sarvam AI** processes your spoken answer, its text, and the facts of a report you confirm (type, rounded location, date and your note) to write the complaint letter. Sarvam keeps data under its own terms and our account's retention setting, so it may keep it longer than we do. See https://www.sarvam.ai.
 - **OpenStreetMap** supplies the map images. It receives your IP address and can tell which area you are viewing.
-- **Google** handles sign-in if you choose it, so it knows that you signed in to Walk the Plot. We don't send Google your walking record. Google also runs the tester group and the closed test, so it knows which Google account joined. If you used our earlier sign-up form, your email is also in our team's Gmail mailbox and our tester list in Google Play.
+- **Google** handles sign-in if you choose it, so it knows that you signed in to Walk the Plot. On our website, opening "Your walks" while signed out loads Google's button, so Google receives your IP address and browser details even if you don't sign in. We don't send Google your walking record. Google also runs the tester group and the closed test, so it knows which Google account joined. If you used our earlier sign-up form, your email is also in our team's Gmail mailbox and our tester list in Google Play.
 - **Our hosting provider** runs the server that holds the data above.
 - **Authorities**, only if the law requires it.
 

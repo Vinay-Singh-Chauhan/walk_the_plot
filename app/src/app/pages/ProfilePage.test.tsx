@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ActivityLog, InMemoryActivityStore, readSettings } from '../../activity/index.ts';
+import { Account, FakeGoogleSignIn, type AccountApi } from '../../account/index.ts';
+import { ActivityLog, InMemoryActivityStore, localDate, readSettings } from '../../activity/index.ts';
 import { createTranslator } from '../../i18n/index.ts';
 import { FakeNotifier } from '../../platform/notify/index.ts';
 import { ProfilePage } from './ProfilePage.tsx';
@@ -72,5 +73,45 @@ describe('ProfilePage', () => {
     fireEvent.click(within(sheet).getByRole('button', { name: en('common.delete') }));
     await waitFor(async () => expect(await log.read()).toEqual({}));
     expect(await screen.findByText(en('habits.noWalksYet'))).toBeInTheDocument();
+  });
+
+  it('shows nothing about accounts while they are switched off', async () => {
+    setup();
+    await screen.findByText(en('habits.noWalksYet'));
+    expect(screen.queryByText(en('habits.account'))).toBeNull();
+  });
+
+  it('adds other devices once signed in, takes their height, and signs out before clearing', async () => {
+    const today = localDate(NOW);
+    const other = { date: today, steps: 500, activeSeconds: 300, walks: 1, casesSolved: 0, longestWalkSeconds: 300 };
+    const api = {
+      signInWithGoogle: vi.fn(async () => ({
+        token: 'made-up',
+        expiresAt: '2027-03-31T00:00:00Z',
+        account: { createdAt: '2026-12-31T00:00:00Z', heightCm: 175 },
+      })),
+      signOut: vi.fn(async () => undefined),
+      getAccount: vi.fn(async () => ({ createdAt: '2026-12-31T00:00:00Z', heightCm: 175 })),
+      listDays: vi.fn(async () => ({ days: [other] })),
+      getProgress: vi.fn(async () => ({ solvedCases: [] })),
+    } as unknown as AccountApi;
+    const log = new ActivityLog(new InMemoryActivityStore());
+    const account = new Account({ api, google: new FakeGoogleSignIn(), log, storage: localStorage });
+    render(
+      <ProfilePage t={en} storage={localStorage} log={log} account={account} onBack={vi.fn()} onFreeWalk={vi.fn()} />,
+    );
+    fireEvent.click(await screen.findByRole('button', { name: en('habits.signIn') }));
+    expect(await screen.findByText(en('habits.synced'))).toBeInTheDocument();
+    expect(screen.getAllByText('500').length).toBeGreaterThan(0);
+    expect(screen.getByLabelText(en('habits.height'))).toHaveValue(175);
+    expect(screen.getByText(en('habits.profileLeadSignedIn'))).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: en('habits.clearData') }));
+    const sheet = await screen.findByRole('dialog');
+    expect(within(sheet).getByText(en('habits.clearConfirmSignedIn'))).toBeInTheDocument();
+    fireEvent.click(within(sheet).getByRole('button', { name: en('common.delete') }));
+    expect(await screen.findByText(en('habits.noWalksYet'))).toBeInTheDocument();
+    expect(api.signOut).toHaveBeenCalledWith('made-up');
+    expect(screen.getByRole('button', { name: en('habits.signIn') })).toBeInTheDocument();
   });
 });

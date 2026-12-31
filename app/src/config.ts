@@ -8,6 +8,8 @@ export interface AppConfig {
   readonly bundledPacks: readonly string[] | null;
   /** Serve the contract examples from MSW instead of calling the server. */
   readonly useMocks: boolean;
+  /** Public web client ID for Google sign-in. Empty hides everything about accounts. */
+  readonly googleClientId: string;
 }
 
 export function readConfig(env: ImportMetaEnv): AppConfig {
@@ -15,6 +17,7 @@ export function readConfig(env: ImportMetaEnv): AppConfig {
     apiBase: (env.VITE_API_BASE ?? '').trim().replace(/\/+$/, ''),
     bundledPacks: env.VITE_BUNDLED_PACKS ? env.VITE_BUNDLED_PACKS.split(',') : null,
     useMocks: env.VITE_USE_MOCKS === 'true',
+    googleClientId: (env.VITE_GOOGLE_CLIENT_ID ?? '').trim(),
   };
 }
 

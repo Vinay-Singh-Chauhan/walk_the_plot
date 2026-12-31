@@ -27,6 +27,7 @@ import { StatusScreen } from './StatusScreen.tsx';
 import { StoryLanguageSheet } from './StoryLanguageSheet.tsx';
 import { useOnline } from './useOnline.ts';
 import { useOwedWalks } from './useOwedWalks.ts';
+import { useAccount } from './useAccount.ts';
 import { useHabits } from './useHabits.ts';
 import { useStartWalk } from './useStartWalk.ts';
 import { THEMES, useTheme } from '../ui/index.ts';
@@ -95,7 +96,8 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
     document.documentElement.lang = htmlLang(t.meta.bcp47);
   }, [t]);
 
-  const { habits, notifier } = useHabits(router, storage, t, solved.length);
+  const account = useAccount(api, storage, setSolved);
+  const { habits, notifier } = useHabits(router, storage, t, solved.length, account);
 
   const theme = useTheme();
   useEffect(() => matchSystemBars(THEMES.some(({ id, dark }) => id === theme && dark)), [theme]);
@@ -283,6 +285,7 @@ export function AppRoot({ services: given }: AppRootProps): ReactElement {
             t={t}
             storage={storage}
             notifier={notifier}
+            account={account}
             onBack={() => router.back(HOME)}
             onFreeWalk={() => go('freeWalk')}
             onSettingsChanged={async () => habits.reschedule(t)}

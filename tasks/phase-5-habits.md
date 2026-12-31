@@ -96,7 +96,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd server && ./mvnw -B verify`
 
 ### H9 · Google sign-in and sync in the app
-- **Lane:** E · **Status:** TODO
+- **Lane:** E · **Status:** DONE on mocks (this commit); hidden until `GOOGLE_CLIENT_ID` is set, and the real-phone check waits for a person
 - **Needs:** H6, H8, Google OAuth client IDs from a person
 - **Writes in:** `app/src/account/`, `app/src/screens/profile/`, `app/android/`
 - **Steps:** Sign in with Google on Android and the web; upload local days and solved cases, then pull the merged result; push changes after walks and on app open; sign out keeps local data; delete account

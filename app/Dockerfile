@@ -10,8 +10,11 @@ COPY . .
 # Public build-time settings only. Never pass a secret as a VITE_* variable.
 ARG VITE_API_BASE=
 ARG VITE_USE_MOCKS=false
+# Public web client ID; empty hides Google sign-in.
+ARG VITE_GOOGLE_CLIENT_ID=
 ENV VITE_API_BASE=$VITE_API_BASE \
-    VITE_USE_MOCKS=$VITE_USE_MOCKS
+    VITE_USE_MOCKS=$VITE_USE_MOCKS \
+    VITE_GOOGLE_CLIENT_ID=$VITE_GOOGLE_CLIENT_ID
 # Tests import ../contracts, which is outside this build context, so type checks run in CI instead.
 RUN pnpm exec vite build
 

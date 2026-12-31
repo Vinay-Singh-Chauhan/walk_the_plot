@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_BUNDLED_PACKS?: string;
   /** "true" serves the contract examples from MSW instead of calling the server. */
   readonly VITE_USE_MOCKS?: string;
+  /** Public web client ID for Google sign-in. Empty hides accounts. */
+  readonly VITE_GOOGLE_CLIENT_ID?: string;
 }
 
 interface ImportMeta {

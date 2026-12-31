@@ -32,6 +32,8 @@ export interface HabitsDeps {
   readonly log: ActivityLog;
   readonly storage: Storage | null;
   readonly now?: () => number;
+  /** Adds what other devices of a signed-in walker recorded, so a streak kept there is not called at risk. */
+  readonly view?: (book: DayBook) => DayBook;
 }
 
 /** The case the walker would play next, while it waits unplayed after a solve. */
@@ -50,13 +52,15 @@ export class Habits {
   private readonly log: ActivityLog;
   private readonly storage: Storage | null;
   private readonly now: () => number;
+  private readonly view: (book: DayBook) => DayBook;
   private queue: Promise<unknown> = Promise.resolve();
 
-  constructor({ notifier, log, storage, now = Date.now }: HabitsDeps) {
+  constructor({ notifier, log, storage, now = Date.now, view = (book) => book }: HabitsDeps) {
     this.notifier = notifier;
     this.log = log;
     this.storage = storage;
     this.now = now;
+    this.view = view;
   }
 
   /** Plans reminders and nudges again. Safe to call often: each run replaces the last. */
@@ -101,7 +105,7 @@ export class Habits {
     }));
     const reminders = await this.notifier.replace('reminders', reminderItems, startLabel);
 
-    const book = await this.log.read();
+    const book = this.view(await this.log.read());
     const waiting = waitingCase(this.storage);
     const nudges = planNudges({
       book,

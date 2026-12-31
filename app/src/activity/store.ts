@@ -19,11 +19,25 @@ export const ACTIVITY_DB_VERSION = 1;
 export interface ActivityStore {
   readAll(): Promise<DayBook>;
   putDays(days: readonly DayRecord[]): Promise<void>;
+  /** Forgets the device ID too: the next one is new. */
   clear(): Promise<void>;
+  /** Random ID that keeps this device's counts apart in an account. Made when first asked for. */
+  deviceId(): Promise<string>;
+}
+
+/**
+ * The device ID sits beside the days, so both are always lost together. It is a row of its own rather
+ * than a new store: a higher database version could not be opened again by an older app version.
+ */
+const DEVICE_ROW = 'device';
+
+interface DeviceRow {
+  readonly date: typeof DEVICE_ROW;
+  readonly id: string;
 }
 
 interface ActivityDbSchema extends DBSchema {
-  days: { key: string; value: DayRecord };
+  days: { key: string; value: DayRecord | DeviceRow };
 }
 
 class IndexedDbActivityStore implements ActivityStore {
@@ -55,10 +69,20 @@ class IndexedDbActivityStore implements ActivityStore {
   async clear(): Promise<void> {
     await (await this.db).clear('days');
   }
+
+  async deviceId(): Promise<string> {
+    const tx = (await this.db).transaction('days', 'readwrite');
+    const row = await tx.store.get(DEVICE_ROW);
+    const id = row && 'id' in row ? row.id : crypto.randomUUID();
+    if (!row) await tx.store.put({ date: DEVICE_ROW, id });
+    await tx.done;
+    return id;
+  }
 }
 
 export class InMemoryActivityStore implements ActivityStore {
   private days = new Map<LocalDate, DayRecord>();
+  private device: string | null = null;
 
   async readAll(): Promise<DayBook> {
     return Object.fromEntries([...this.days].map(([date, day]) => [date, { ...day }]));
@@ -70,6 +94,11 @@ export class InMemoryActivityStore implements ActivityStore {
 
   async clear(): Promise<void> {
     this.days.clear();
+    this.device = null;
+  }
+
+  async deviceId(): Promise<string> {
+    return (this.device ??= crypto.randomUUID());
   }
 }
 
@@ -108,6 +137,11 @@ export class ActivityLog {
 
   read(): Promise<DayBook> {
     return this.enqueue(async () => this.load());
+  }
+
+  /** What is saved on this device, for uploading. Reads the store, as another tab may have changed it. */
+  saved(): Promise<{ deviceId: string; book: DayBook }> {
+    return this.enqueue(async () => ({ deviceId: await this.store.deviceId(), book: await this.store.readAll() }));
   }
 
   addActivity(delta: ActivityDelta): Promise<ActivityChange> {
