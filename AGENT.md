@@ -34,7 +34,7 @@ Applies to every coding agent and every person, on any machine. If this file and
 - Follow the state names, API paths and enum values in the docs **exactly**.
 - **Sarvam:** check the current docs at <https://docs.sarvam.ai> before writing any call. Never guess a field, voice or limit. Every Sarvam product sits behind its own Java port with a fake. Every external call has a timeout, a fallback and a log line that contains no audio, transcript, location, token or key.
 - **UI:** use the `hallmark` and `frontend-design` skills. Use tokens from `app/src/ui/tokens` only, with no default component styling, stock art, placeholder text or purple gradients. Design every state: loading, empty, error, offline and permission denied. Fit 360 px phones up to laptops, respect reduced motion, keep contrast at 4.5:1 or better, and make buttons at least 56 px tall. Save screenshots at 360 px, a large phone and a laptop to `quality/screenshots/<ID>/`.
-- Build only P0 items for the current wave. No Exam Case, login, payments or extra services.
+- Build only P0 items for the current wave. No Exam Case, payments or extra services, and no login except the optional Google sign-in in [phase 5](tasks/phase-5-habits.md).
 
 ## 5. Finish: commit straight to main
 
