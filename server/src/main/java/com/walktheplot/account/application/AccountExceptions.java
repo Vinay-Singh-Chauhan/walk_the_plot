@@ -26,4 +26,19 @@ public final class AccountExceptions {
             super("account token refused");
         }
     }
+
+    /** This account uploads too often. */
+    public static class TooManyUploads extends RuntimeException {
+
+        private final long retryAfterSeconds;
+
+        public TooManyUploads(long retryAfterSeconds) {
+            super("too many uploads for one account");
+            this.retryAfterSeconds = retryAfterSeconds;
+        }
+
+        public long retryAfterSeconds() {
+            return retryAfterSeconds;
+        }
+    }
 }
