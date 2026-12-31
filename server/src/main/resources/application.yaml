@@ -127,6 +127,7 @@ wtp:
     map: { capacity: 60, period: 1m }
     handoff-redeem: { capacity: 10, period: 1h }
     tester-signup: { capacity: 20, period: 1h }
+    google-sign-in: { capacity: 30, period: 1h }
   cors:
     # Comma lists. https://localhost (the Android app) is always added in code.
     public-origins: ${PUBLIC_ORIGIN:}
@@ -136,6 +137,16 @@ logging:
   structured:
     json:
       customizer: com.walktheplot.bootstrap.adapter.config.LoggingRedactionCustomizer
+
+---
+# H7: optional Google sign-in (account/adapter/config).
+wtp:
+  account:
+    google:
+      # Our web client ID: public, and the audience of every ID token. Empty turns sign-in off (503).
+      client-id: ${GOOGLE_CLIENT_ID:}
+      connect-timeout: 1s
+      read-timeout: 2s
 
 ---
 # B2-B4: walk module settings (walk/adapter/config). A separate YAML document, like A2's above.

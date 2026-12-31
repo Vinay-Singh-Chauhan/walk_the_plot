@@ -69,7 +69,15 @@ class CorsFilterTests {
 
 	@Test
 	void methodsOutsideTheListAreRefused() {
-		assertThat(preflight("https://localhost", "DELETE", "content-type")).hasStatus(403);
+		assertThat(preflight("https://localhost", "TRACE", "content-type")).hasStatus(403);
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "GET", "PUT", "PATCH", "DELETE" })
+	void accountCallsPassPreflight(String method) {
+		MvcTestResult result = preflight("https://localhost", method, "x-account-token,content-type");
+		assertThat(result).hasStatusOk();
+		assertThat(result.getResponse().getHeader("Access-Control-Allow-Headers")).containsIgnoringCase("X-Account-Token");
 	}
 
 	@Test

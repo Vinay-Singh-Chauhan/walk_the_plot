@@ -33,6 +33,7 @@ services:
       SARVAM_BASE_URL: ${SARVAM_BASE_URL:-https://api.sarvam.ai}
       SARVAM_DAILY_CAP_INR: ${SARVAM_DAILY_CAP_INR:-150}
       TARA_SPEAKER: ${TARA_SPEAKER:-ishita_enhi_companion}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       FEATURE_ECHO: ${FEATURE_ECHO:-true}
       FEATURE_HANDOFF: ${FEATURE_HANDOFF:-false}
       FEATURE_MAP_PUBLISH: ${FEATURE_MAP_PUBLISH:-true}

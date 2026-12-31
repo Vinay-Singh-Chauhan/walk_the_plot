@@ -29,7 +29,8 @@ public class RateLimitConfiguration {
 				rule("VOICE_ANSWER", "POST", API + "/walks/[^/]+/answers/?", props.voiceAnswer()),
 				rule("MAP", "GET", API + "/reports/?", props.map()),
 				rule("HANDOFF_REDEEM", "POST", API + "/handoffs/redeem/?", props.handoffRedeem()),
-				rule("TESTER_SIGNUP", "POST", API + "/testers/?", props.testerSignup()));
+				rule("TESTER_SIGNUP", "POST", API + "/testers/?", props.testerSignup()),
+				rule("GOOGLE_SIGN_IN", "POST", API + "/auth/google/?", props.googleSignIn()));
 	}
 
 	private static Rule rule(String name, String method, String regex, RateLimitProperties.Limit limit) {

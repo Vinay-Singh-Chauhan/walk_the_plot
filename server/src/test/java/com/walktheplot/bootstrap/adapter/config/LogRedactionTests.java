@@ -37,6 +37,9 @@ class LogRedactionTests {
 
 	private static final String TRANSCRIPT = "bada gadda hai mere ghar ke saamne";
 
+	// Split so secret scanners do not take this made-up ID token for a real one.
+	private static final String ID_TOKEN = "eyJhbGciOiJSUzI1NiJ9" + ".eyJzdWIiOiIxMTAxNjk0In0" + ".c2lnbmF0dXJl";
+
 	@AfterEach
 	void clearMdc() {
 		MDC.clear();
@@ -50,6 +53,9 @@ class LogRedactionTests {
 
 		log.info("calling sarvam with api-subscription-key: {} and X-Walk-Token={}", KEY, TOKEN);
 		log.info("answer transcript=\"{}\" at lat=12.971598, lng=77.594566", TRANSCRIPT);
+		log.info("X-Account-Token: {} idToken={}", TOKEN, ID_TOKEN);
+		log.info("could not parse {}", ID_TOKEN);
+		log.atInfo().addKeyValue("googleSub", "110169484474386276334").log("signed in");
 		log.info("point {}", "12.971598, 77.594566");
 		log.info("Detail: Key (email)=({}) already exists.", "asha.rao@example.com");
 		log.atInfo().addKeyValue("transcript", TRANSCRIPT).addKeyValue("lng", 77.594566).addKeyValue("token", TOKEN)
@@ -58,7 +64,7 @@ class LogRedactionTests {
 
 		String out = output.getOut();
 		assertThat(out).contains("answer understood", "\"beatId\":\"Q1\"", "req_feedface12345678", "[REDACTED]")
-			.doesNotContain(KEY, TOKEN, TRANSCRIPT, "12.971598", "77.594566", "77.59", "asha.rao");
+			.doesNotContain(KEY, TOKEN, TRANSCRIPT, "eyJ", "110169484474386276334", "12.971598", "77.594566", "77.59", "asha.rao");
 		// One JSON object per line.
 		out.lines().filter(line -> line.contains("answer understood")).forEach(line -> assertThat(line).startsWith("{"));
 	}

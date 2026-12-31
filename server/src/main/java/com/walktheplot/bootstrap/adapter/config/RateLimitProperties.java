@@ -17,11 +17,12 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param map {@code GET /api/v1/reports}: 60 a minute
  * @param handoffRedeem {@code POST /api/v1/handoffs/redeem}: 10 an hour
  * @param testerSignup {@code POST /api/v1/testers}: 20 an hour
+ * @param googleSignIn {@code POST /api/v1/auth/google}: 30 an hour
  */
 @ConfigurationProperties("wtp.rate-limit")
 public record RateLimitProperties(Boolean enabled, List<String> trustedProxies, Integer maxTrackedClients,
 		Limit startWalk, Limit voiceAnswer, Limit map, Limit handoffRedeem,
-		Limit testerSignup) {
+		Limit testerSignup, Limit googleSignIn) {
 
 	public RateLimitProperties {
 		enabled = (enabled == null) ? Boolean.TRUE : enabled;
@@ -32,6 +33,7 @@ public record RateLimitProperties(Boolean enabled, List<String> trustedProxies, 
 		map = Limit.orDefault(map, 60, Duration.ofMinutes(1));
 		handoffRedeem = Limit.orDefault(handoffRedeem, 10, Duration.ofHours(1));
 		testerSignup = Limit.orDefault(testerSignup, 20, Duration.ofHours(1));
+		googleSignIn = Limit.orDefault(googleSignIn, 30, Duration.ofHours(1));
 	}
 
 	/** {@code capacity} requests per {@code period}, refilled smoothly. */

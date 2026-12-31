@@ -66,6 +66,14 @@ class RateLimitFloodTests {
 	}
 
 	@Test
+	void googleSignInFloodGets429AfterThirty() {
+		for (int i = 0; i < 30; i++) {
+			assertAllowed(post("/api/v1/auth/google", "198.51.100.60"));
+		}
+		assertTooManyRequests(post("/api/v1/auth/google", "198.51.100.60"));
+	}
+
+	@Test
 	void voiceAnswerFloodGets429AfterThirtyAcrossWalks() {
 		for (int i = 0; i < 30; i++) {
 			// Different walks, same address: the per-IP limit still applies.

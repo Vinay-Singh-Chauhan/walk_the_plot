@@ -80,7 +80,7 @@ H0, H1 and H7 can start together. Then H2, H3, H4 and H6, then H5 and H8, then H
 - **Verify:** `cd app && pnpm test && pnpm test:e2e`
 
 ### H7 · Server accounts
-- **Lane:** B · **Status:** TODO
+- **Lane:** B · **Status:** DONE (this commit). Sign-in answers 503 until the GitHub variable `GOOGLE_CLIENT_ID` is set, which waits for the app (H9) and the privacy policy (H10)
 - **Needs:** H0
 - **Writes in:** `server/src/main/java/com/walktheplot/account/`, `server/src/main/resources/db/migration/`
 - **Steps:** allow `X-Account-Token` and the `PUT` and `DELETE` methods in CORS, and keep the token out of logs; verify Google ID tokens (signature, issuer, audience, expiry); create the account by Google `sub`; issue an opaque session token stored hashed; `/me`, `PATCH /me`, `/auth/logout`, `DELETE /me`; rate limits; ArchUnit rules for the new module

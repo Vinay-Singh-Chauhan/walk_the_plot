@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
  * Scrubs private data out of log text before it is written. Applied to every JSON log member by
  * {@link LoggingRedactionCustomizer}, including the message and stack trace.
  *
- * <p>Never logged: walk tokens, {@code X-Walk-Token}, Sarvam keys, passwords, email addresses, exact
+ * <p>Never logged: walk and account tokens, Google ID tokens, Sarvam keys, passwords, email addresses, exact
  * latitude and longitude, transcripts and audio. Two layers: members whose <em>name</em> is sensitive are
  * replaced outright, and free text is scrubbed by pattern. Code should still never log these; this
  * is the safety net.
@@ -20,7 +20,7 @@ public final class LoggingRedaction {
 	public static final String REDACTED = "[REDACTED]";
 
 	/** Member names (MDC keys, key-value pairs) whose value is always dropped. Lower case, no separators. */
-	private static final Set<String> SENSITIVE_NAMES = Set.of("token", "walktoken", "xwalktoken", "authorization",
+	private static final Set<String> SENSITIVE_NAMES = Set.of("token", "walktoken", "xwalktoken", "accounttoken", "xaccounttoken", "idtoken", "sub", "googlesub", "authorization",
 			"apikey", "apisubscriptionkey", "sarvamapikey", "password", "dbpassword", "secret", "key", "lat", "lng",
 			"lon", "latitude", "longitude", "accuracym", "location", "geopoint", "transcript", "text", "audio",
 			"code", "email", "handoffcode", "keystorepassword");
@@ -38,6 +38,8 @@ public final class LoggingRedaction {
 			// header or field = value for secrets and tokens.
 			new Rule(Pattern.compile("(?i)(x-walk-token|walk[_-]?token|api-subscription-key|api[_-]?key|authorization"
 					+ "|password|passwd|secret|token)" + SEP + "[^\\s,;&\"'}\\]]+"), "$1$2" + REDACTED),
+			// A signed token such as a Google ID token, wherever it turns up.
+			new Rule(Pattern.compile("eyJ[A-Za-z0-9_\\-]+\\.[A-Za-z0-9_\\-]+(\\.[A-Za-z0-9_\\-]*)?"), REDACTED),
 			// Email addresses (tester sign-ups), also inside database error text.
 			new Rule(Pattern.compile("[A-Za-z0-9._%+\\-]{1,64}@[A-Za-z0-9.\\-]{1,253}\\.[A-Za-z]{2,24}"), REDACTED),
 			// Coordinates as named fields.

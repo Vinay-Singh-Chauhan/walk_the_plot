@@ -33,6 +33,26 @@ class HexagonalArchitectureTests {
 		.because("use cases depend on ports, never on adapters")
 		.allowEmptyShould(true);
 
+	@ArchTest
+	static final ArchRule ACCOUNTS_KNOW_NOTHING_ABOUT_WALKS = noClasses()
+		.that().resideInAPackage("com.walktheplot.account..")
+		.should().dependOnClassesThat()
+		.resideInAnyPackage("com.walktheplot.walk..", "com.walktheplot.report..", "com.walktheplot.handoff..",
+			"com.walktheplot.understanding..", "com.walktheplot.tester..")
+		.because("walks and reports are never linked to an account");
+
+	@ArchTest
+	static final ArchRule NOTHING_ELSE_KNOWS_ABOUT_ACCOUNTS = noClasses()
+		.that().resideOutsideOfPackage("com.walktheplot.account..")
+		.should().dependOnClassesThat().resideInAPackage("com.walktheplot.account..")
+		.because("walks and reports are never linked to an account");
+
+	@ArchTest
+	static final ArchRule ONLY_THE_GOOGLE_ADAPTER_READS_ID_TOKENS = noClasses()
+		.that().resideOutsideOfPackage("com.walktheplot.account.adapter.out.google..")
+		.should().dependOnClassesThat().resideInAPackage("com.nimbusds..")
+		.because("the rest of the app sees only the port GoogleIdentity");
+
 	@Test
 	void domainRuleCatchesSpringSqlAndAdapterImports() {
 		JavaClasses fixture = new ClassFileImporter()

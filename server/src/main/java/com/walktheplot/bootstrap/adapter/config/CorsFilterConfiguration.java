@@ -14,7 +14,7 @@ import org.springframework.web.filter.CorsFilter;
 /**
  * CORS for {@code /api/**}. Only the configured origins get CORS headers; any other cross-origin
  * request is refused with 403 before it reaches a controller. No cookies are used: private calls
- * carry the walk token in {@code X-Walk-Token}, so credentials stay off.
+ * carry a token in {@code X-Walk-Token} or {@code X-Account-Token}, so credentials stay off.
  */
 @Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties(CorsProperties.class)
@@ -25,8 +25,9 @@ public class CorsFilterConfiguration {
 	static CorsConfiguration corsConfiguration(CorsProperties props) {
 		CorsConfiguration config = new CorsConfiguration();
 		config.setAllowedOrigins(props.allowedOrigins());
-		config.setAllowedMethods(List.of("GET", "POST", "PATCH", "OPTIONS"));
-		config.setAllowedHeaders(List.of("Content-Type", "Accept", "Accept-Language", "X-Walk-Token", RequestIdFilter.HEADER));
+		config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+		config.setAllowedHeaders(List.of("Content-Type", "Accept", "Accept-Language", "X-Walk-Token",
+				"X-Account-Token", RequestIdFilter.HEADER));
 		config.setExposedHeaders(List.of(RequestIdFilter.HEADER, "Retry-After", "Location", "X-RateLimit-Remaining"));
 		config.setAllowCredentials(false);
 		config.setMaxAge(Duration.ofMinutes(10));
